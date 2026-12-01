@@ -16,11 +16,7 @@ function ensureX2(){
  const v=s.v4;
  if(v.x2&&x2Checked.has(v.x2))return;
  const src=v.x2&&typeof v.x2==='object'?v.x2:{};
- const num=(x,a,b,def)=>typeof x==='number'&&Number.isFinite(x)?clip(x,a,b):def;
- const int=(x,a,b,def)=>Math.round(num(x,a,b,def));
- const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
- const arr=(x,n)=>Array.isArray(x)?x.slice(0,n).filter(o=>o&&typeof o==='object'):[];
- const txt=(x,n,def)=>String(x??def).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def;
+ const {num,int,obj,arr,txt}=SAN;
  const nb=companies.length-1, nr=s.rivals?s.rivals.length-1:0;
  const r=obj(src.rivalry), t=obj(src.tenders), m=obj(src.margin), a=obj(src.art), md=obj(src.media), e={};
  e.rivalry={day:int(r.day,-1,1e9,-1),seq:int(r.seq,1,1e9,1),won:int(r.won,0,1e9,0),lost:int(r.lost,0,1e9,0),

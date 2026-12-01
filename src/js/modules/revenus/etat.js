@@ -44,10 +44,7 @@ function ensureX6(){
  const v=s.v4;
  if(v.x6&&x6Checked.has(v.x6))return;
  const fresh=!v.x6, src=v.x6&&typeof v.x6==='object'?v.x6:{}, d=defaultX6();
- const num=(x,a,b,def)=>typeof x==='number'&&Number.isFinite(x)?clip(x,a,b):def;
- const int=(x,a,b,def)=>Math.round(num(x,a,b,def));
- const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
- const arr=(x,n)=>Array.isArray(x)?x.slice(0,n).filter(o=>o&&typeof o==='object'):[];
+ const {num,int,obj,arr}=SAN;
  const txt=(x,n,def='')=>String(x??def).replace(/[\u0000-\u001f<>&"'\\]/g,'').trim().slice(0,n);
  const big=1e15, e={};
  e.exp=fresh?int(s.xp,0,1e6,0):int(src.exp,0,1e6,0);

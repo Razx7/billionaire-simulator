@@ -14,9 +14,7 @@ function ensureExt(){
  const v=s.v4;
  if(v.ext&&extChecked.has(v.ext))return;
  const d=defaultExt(), src=v.ext&&typeof v.ext==='object'?v.ext:{};
- const num=(x,a,b,def)=>typeof x==='number'&&Number.isFinite(x)?clip(x,a,b):def;
- const int=(x,a,b,def)=>Math.round(num(x,a,b,def));
- const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+ const {num,int,obj}=SAN;
  const arr=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
  const takenList=(x,max)=>[...new Set(arr(x,max).map(k=>int(k,0,max-1,-1)).filter(k=>k>=0))];
  const e={salt:int(src.salt,1,2147483647,d.salt)};

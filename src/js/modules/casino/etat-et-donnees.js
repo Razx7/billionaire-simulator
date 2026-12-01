@@ -45,9 +45,7 @@ function ensureX4(){
  const v=s.v4;
  if(v.x4&&x4Checked.has(v.x4))return;
  const root=v.x4&&typeof v.x4==='object'?v.x4:{}, src=root.casino&&typeof root.casino==='object'?root.casino:{};
- const num=(x,a,b,def)=>typeof x==='number'&&Number.isFinite(x)?clip(x,a,b):def;
- const int=(x,a,b,def)=>Math.round(num(x,a,b,def));
- const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+ const {num,int,obj}=SAN;
  const cards=(a,lo,hi)=>Array.isArray(a)&&a.length>=lo&&a.length<=hi&&a.every(x=>Number.isInteger(x)&&x>=0&&x<52)?a.slice():null;
  const big=1e15, d=defaultX4().casino, ss=obj(src.session), lf=obj(src.life), pr=obj(src.per);
  const e={table:int(src.table,0,CASINO_TABLES.length-1,0),

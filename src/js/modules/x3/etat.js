@@ -26,11 +26,7 @@ function ensureX3(){
  const v=s.v4;
  if(v.x3&&x3Checked.has(v.x3))return;
  const src=v.x3&&typeof v.x3==='object'?v.x3:{};
- const num=(x,a,b,def)=>typeof x==='number'&&Number.isFinite(x)?clip(x,a,b):def;
- const int=(x,a,b,def)=>Math.round(num(x,a,b,def));
- const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
- const arr=(x,n)=>Array.isArray(x)?x.slice(0,n).filter(o=>o&&typeof o==='object'):[];
- const txt=(x,n,def)=>String(x??def).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def;
+ const {num,int,obj,arr,txt}=SAN;
  const nc=countries.length-1, nr=s.rivals?s.rivals.length-1:0;
  const d=obj(src.distress), t=obj(src.trade), st=obj(src.studio), e={};
  e.distress={day:int(d.day,-1,1e9,-1),seq:int(d.seq,1,1e9,1),bought:int(d.bought,0,1e9,0),gain:num(d.gain,-1e15,1e15,0),

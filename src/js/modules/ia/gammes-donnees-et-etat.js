@@ -15,8 +15,7 @@ let aiSel={line:0}, aiChipSel={gen:2,partner:1,budget:1};
 
 /* ---------- Données de l’état (tout est assaini ici) ---------- */
 function aiSanX(src){
- const num=(v,a,b,d)=>typeof v==='number'&&Number.isFinite(v)?clip(v,a,b):d, int=(v,a,b,d)=>Math.round(num(v,a,b,d));
- const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{}, arr=(v,n)=>Array.isArray(v)?v.slice(0,n).filter(o=>o&&typeof o==='object'):[];
+ const {num,int,obj,arr}=SAN;
  const z=obj(src), big=1e15, x={};
  const pr=obj(z.pricing);x.pricing={mode:int(pr.mode,0,1,0),mul:Math.round(num(pr.mul,.6,1.6,1)*10)/10};
  const w=obj(z.war);x.war={until:num(w.until,0,1e12,0),mul:num(w.mul,.5,1,1)};

@@ -1,5 +1,5 @@
 /* ---------- Pages v6.5 ---------- */
-const aiFr=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
+const aiFr=fmtFr;
 function aiNeedLab(title,sub){return heading(title,sub)+'<div class="card"><p class="muted">Fonde d’abord ton laboratoire d’IA.</p>'+jump('Fonder le laboratoire','ailab',true)+'</div>';}
 function aiModelBtns(m){
  const e=aiLab(), can=['eval','shelved','live'].includes(m.status), b=[];

@@ -3,7 +3,7 @@ const DZ_KEY='billionaire-dash-v1';
 let dz={classic:false,range:90,sel:-1};
 try{const o=JSON.parse(localStorage.getItem(DZ_KEY)||'{}');dz.classic=!!o.classic;dz.range=[30,90,240].includes(o.range)?o.range:90;}catch(e){}
 const dzSave=()=>{try{localStorage.setItem(DZ_KEY,JSON.stringify({classic:dz.classic,range:dz.range}));}catch(e){}};
-const dzFr=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
+const dzFr=fmtFr;
 const dzPct=n=>(n>=0?'+':'−')+dzFr(Math.abs(n)*100,1)+' %';
 const DZ_MILES=[[1e4,'Aisance'],[1e5,'Centenaire'],[1e6,'Millionnaire'],[1e7,'Décamillionnaire'],[1e8,'Centimillionnaire'],[1e9,'Milliardaire'],[1e10,'Décamilliardaire'],[1e11,'Centimilliardaire'],[1e12,'Billionnaire']];
 function dzMile(net){

@@ -26,10 +26,7 @@ function ensureX5(){
  const v=s.v4;
  if(v.x5&&x5Checked.has(v.x5))return;
  const src=v.x5&&typeof v.x5==='object'?v.x5:{}, d=defaultX5();
- const num=(x,a,b,def)=>typeof x==='number'&&Number.isFinite(x)?clip(x,a,b):def;
- const int=(x,a,b,def)=>Math.round(num(x,a,b,def));
- const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
- const arr=(x,n)=>Array.isArray(x)?x.slice(0,n).filter(o=>o&&typeof o==='object'):[];
+ const {num,int,obj,arr}=SAN;
  const big=1e15, nc=countries.length-1, e={};
  const id=obj(src.id);
  e.id={founded:int(id.founded,0,1e9,0)?1:0,since:num(id.since,0,1e12,0),name:aiClean(id.name),shape:int(id.shape,0,5,0),sym:int(id.sym,0,12,0),bg:int(id.bg,0,15,7),fg:int(id.fg,0,15,0),ring:int(id.ring,0,15,0)};

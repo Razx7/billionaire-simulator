@@ -89,6 +89,10 @@ clip · const · core/outils-formats.js:12
 sum · const · core/outils-formats.js:13
 keep · const · core/outils-formats.js:14
 
+## core/assainissement-et-formats.js
+SAN · const · core/assainissement-et-formats.js:4
+fmtFr · const · core/assainissement-et-formats.js:11
+
 ## core/aides-profil-et-modes.js
 initMarket · const · core/aides-profil-et-modes.js:1
 defaultProfile · const · core/aides-profil-et-modes.js:4
@@ -482,7 +486,7 @@ endTouch · const · pages/vue-empire-canvas.js:494
 extChecked · var · modules/ext/etat.js:5
 defaultExt · fn · modules/ext/etat.js:6
 ensureExt · fn · modules/ext/etat.js:12
-extWorth · const · modules/ext/etat.js:47
+extWorth · const · modules/ext/etat.js:45
 
 ## core/hash32.js
 hash32 · const · core/hash32.js:1
@@ -537,11 +541,11 @@ ICON_PAUSE · const · ui/icones-navigation.js:34
 x2Checked · var · modules/x2/etat.js:4
 defaultX2 · fn · modules/x2/etat.js:5
 ensureX2 · fn · modules/x2/etat.js:14
-x2Salt · const · modules/x2/etat.js:47
-marginMetrics · const · modules/x2/etat.js:48
-artValue · const · modules/x2/etat.js:53
-artNet · const · modules/x2/etat.js:54
-x2Worth · const · modules/x2/etat.js:55
+x2Salt · const · modules/x2/etat.js:43
+marginMetrics · const · modules/x2/etat.js:44
+artValue · const · modules/x2/etat.js:49
+artNet · const · modules/x2/etat.js:50
+x2Worth · const · modules/x2/etat.js:51
 
 ## modules/x2/rivaux-actifs.js
 mediaBonus · const · modules/x2/rivaux-actifs.js:2
@@ -637,9 +641,9 @@ studioWordsB · const · modules/x3/etat.js:15
 TRADE_SLOTS_BASE · const · modules/x3/etat.js:16
 defaultX3 · fn · modules/x3/etat.js:17
 ensureX3 · fn · modules/x3/etat.js:24
-x3Salt · const · modules/x3/etat.js:54
-x3Worth · const · modules/x3/etat.js:55
-x3Refresh · fn · modules/x3/etat.js:59
+x3Salt · const · modules/x3/etat.js:50
+x3Worth · const · modules/x3/etat.js:51
+x3Refresh · fn · modules/x3/etat.js:55
 
 ## modules/x3/actifs-en-difficulte.js
 DISTRESS_LIFE · const · modules/x3/actifs-en-difficulte.js:2

@@ -24,6 +24,7 @@
   "js/data/catalogues-photos-recherche.js",
   "js/data/catalogues-revente-projets.js",
   "js/core/outils-formats.js",
+  "js/core/assainissement-et-formats.js",
   "js/core/aides-profil-et-modes.js",
   "js/core/etat-v4-et-migration.js",
   "js/core/aides-economie.js",

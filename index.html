@@ -951,7 +951,7 @@ const compact = n => {
  }
  return money(n);
 };
-const percent = n => number.format(n*100)+' %';
+const percent = n => { const v=n*100; return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:Math.abs(v)<10?2:1}).format(Number.isFinite(v)?v:0)+' %'; };
 const round = n => Math.abs(n)>=9e13?Math.round(n*8)/8:Math.round(n*100)/100;
 const clip = (n,a,b)=>Math.max(a,Math.min(b,n));
 const sum = (list,fn)=>list.reduce((total,item,i)=>total+fn(item,i),0);

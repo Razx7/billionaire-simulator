@@ -1,0 +1,5 @@
+# Captures d'écran et fichiers temporaires produits par les tests
+*.png
+shots/
+ui/
+node_modules/

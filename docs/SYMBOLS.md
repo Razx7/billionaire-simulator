@@ -1063,19 +1063,17 @@ dzPalClose · fn · modules/tableau-de-bord.js:244
 ## modules/pilotage-visuel.js
 PV_MONTH · const · modules/pilotage-visuel.js:3
 pvH · const · modules/pilotage-visuel.js:4
-pvScene · fn · modules/pilotage-visuel.js:5
-pvSpark · fn · modules/pilotage-visuel.js:35
-PV_ICO · const · modules/pilotage-visuel.js:41
-pvIco · const · modules/pilotage-visuel.js:47
-pvKpiData · fn · modules/pilotage-visuel.js:48
-pvKpis · fn · modules/pilotage-visuel.js:52
-PV_SECT · const · modules/pilotage-visuel.js:63
-pvSceneArt · fn · modules/pilotage-visuel.js:73
-pvBiz · fn · modules/pilotage-visuel.js:87
-pvNews · fn · modules/pilotage-visuel.js:101
-pvActions · fn · modules/pilotage-visuel.js:106
-pvBlocks · fn · modules/pilotage-visuel.js:110
-pvLive · fn · modules/pilotage-visuel.js:111
+pvSpark · fn · modules/pilotage-visuel.js:5
+PV_ICO · const · modules/pilotage-visuel.js:11
+pvIco · const · modules/pilotage-visuel.js:17
+pvKpiData · fn · modules/pilotage-visuel.js:18
+pvKpis · fn · modules/pilotage-visuel.js:22
+PV_SECT · const · modules/pilotage-visuel.js:33
+pvBiz · fn · modules/pilotage-visuel.js:43
+pvNews · fn · modules/pilotage-visuel.js:57
+pvActions · fn · modules/pilotage-visuel.js:62
+pvBlocks · fn · modules/pilotage-visuel.js:66
+pvLive · fn · modules/pilotage-visuel.js:67
 
 ## modules/responsable-rh.js
 HR_ROLE · const · modules/responsable-rh.js:2

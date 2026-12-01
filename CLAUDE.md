@@ -9,7 +9,7 @@ Jeu de gestion « idle » en français, livré en **un seul fichier** `index.htm
 2. Localiser avant de lire : `python3 tools/where.py NOM` (définition, action, page, enveloppes, fichiers utilisateurs),
    `python3 tools/show.py NOM` (code d'une fonction ou constante), `grep -n "mot" docs/SYMBOLS.md`.
 3. Lire par tranches (`Read` avec `offset`/`limit`) ; toujours `| cut -c1-200` sur les sorties shell : certaines lignes font 30 000 caractères
-   (`src/js/data/carte-du-monde.js` : tracés ; `src/js/data/*.js` : catalogues ; `src/assets/` et polices : base64).
+   (`src/js/data/carte-du-monde.js` : tracés ; `src/js/data/*.js` : catalogues ; `src/assets/` et polices : base64 ; `src/css/95-images-pilotage.css` : 10 images WebP en base64).
 4. Une action, une page ou une fonction peut être **redéfinie plus loin** : modifier la définition **effective** (la dernière) — voir `docs/OVERRIDES.md`.
 5. Les fichiers sont rangés par rôle (`core/ data/ ui/ pages/ modules/`) et **nommés d'après leur contenu** ; l'ordre de chargement est celui de `src/manifest.json` (pas l'ordre alphabétique). En cas de doute : `where.py`.
 6. Pour une nouvelle fonctionnalité : **créer un nouveau fichier** (dans `src/js/modules/<nom>/`) et l'ajouter au manifeste **avant** `js/core/demarrage.js`, plutôt que d'agrandir un fichier existant.
@@ -68,7 +68,7 @@ Le serveur multijoueur (`server/worker.js`) est collé **à la main** dans Cloud
 | **`modules/casino/`** | état, mises, cartes/statistiques, actions, pages, `holdem`, `succes` (`x4`) | **oui** |
 | **`modules/ia/`** (11) | `x5` : identité et logo, rivaux, constantes-et-état, calcul-et-économie, simulation quotidienne, actions, gammes/B2B, extensions, pages, branchements | **oui** (3 accroches dans le noyau) |
 | `modules/revenus/` | `x6` : carrière, clients, énergie, frais de vie, impôts | oui (surcharge `startJob`, `journal`, page `work`) |
-| `modules/` (fichiers seuls) | `biens-d-exception`, `multijoueur` (+ `server/worker.js`), `tableau-de-bord` (centre de commande), `pilotage-visuel` (scène SVG du bandeau, chiffres clés, portefeuille, actualités, actions rapides ; injecté dans `dashboardWow` par `pvScene()` et `pvBlocks()`), `responsable-rh`, `parcours-de-demarrage` | **oui** |
+| `modules/` (fichiers seuls) | `biens-d-exception`, `multijoueur` (+ `server/worker.js`), `tableau-de-bord` (centre de commande), `pilotage-visuel` (chiffres clés, portefeuille, actualités, actions rapides ; injecté dans `dashboardWow` par `pvBlocks()` ; images : variables `--img-*` de `css/95-images-pilotage.css`), `responsable-rh`, `parcours-de-demarrage` | **oui** |
 | `modules/vues/`, `modules/monde/` | vues d'ensemble Marchés, Immobilier+Entreprises ; carte du monde ; classement+rivalités | **oui** (une injection chacune) |
 
 CSS : `src/css/*.css` par domaine (thèmes = variables `--gold`, `--green`, `--panel`…). Le thème par défaut est **« Empire »** (`css/90-theme-empire.css` : variables + habillage vitré, scopé `body[data-theme="empire"]`) ; les autres thèmes sont dans `00-themes.css`. Un nouveau thème = entrée dans `VALID_THEMES` (`core/emplacements-et-themes.js`) + les deux listes `themeSelect`. `src/html/` : début, corps, fermeture. `src/assets/` : photos immobilières (base64, chargées en dernier pour survivre à une troncature).

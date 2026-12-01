@@ -60,16 +60,43 @@ function pvKpis(){
  const col=['var(--cyan)','var(--green)','#c77dff','var(--gold)'];
  return '<div class="pv-kpis">'+K.map((k,i)=>'<article class="pv-kpi" style="--c:'+col[i]+'"><span class="pv-ico">'+pvIco(k[0])+'</span><div><small class="muted">'+k[1]+'</small><b id="'+k[3]+'">'+compact(k[2])+'</b>'+sub[i]+'</div>'+(i===0?pvSpark(h.slice(-60),col[0]):'')+'</article>').join('')+'</div>';
 }
+const PV_SECT=[
+ [32,'<path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/>'],
+ [190,'<path d="M5 21V6l7-3v18M12 9l7 3v9M3 21h18M8 9h1M8 13h1M8 17h1"/>'],
+ [215,'<path d="M3 21V11l6 4v-4l6 4V6h3v15zM6 21v-3M12 21v-3M18 9V4"/>'],
+ [265,'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>'],
+ [150,'<path d="M4 20V10M10 20V5M16 20v-8M22 20H2M13 5l4-2 3 3"/>'],
+ [120,'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>'],
+ [8,'<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7M6 19a1.6 1.6 0 1 0 0-.01M17 19a1.6 1.6 0 1 0 0-.01"/>'],
+ [340,'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11zM12 9v5M9.5 11.5h5"/>']
+];
+function pvSceneArt(k){
+ const r=(x,y,w,h,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(o?' style="'+o+'"':'')+'/>';
+ const win=(x0,y0,cols,rows,dx,dy)=>{let o='';for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)o+=r(x0+i*dx,y0+j*dy,3,4,'fill:#ffe29a;opacity:'+(.4+pvH(k*9+i,j)*.55).toFixed(2));return o;};
+ switch(k){
+  case 0:return r(14,34,40,46)+r(58,26,42,54)+r(104,38,44,42)+[0,1,2,3].map(i=>r(14+i*10,28,5,8,'fill:#ff7a5a')+r(58+i*10.5,20,5,8,'fill:#ffd479')).join('')+win(20,48,3,3,11,10)+win(64,40,3,3,12,10)+win(110,52,3,2,13,10);
+  case 1:return r(12,24,32,56)+r(48,8,34,72)+r(86,30,28,50)+r(118,18,30,62)+win(17,30,3,5,9,10)+win(53,14,3,6,10,10)+win(91,36,2,4,10,10)+win(123,24,3,5,9,10);
+  case 2:return r(10,44,110,36)+r(18,24,10,22)+r(40,18,10,28)+r(62,28,10,18)+'<circle cx="24" cy="18" r="7" style="fill:#fff;opacity:.18"/><circle cx="46" cy="10" r="8" style="fill:#fff;opacity:.15"/>'+r(126,52,26,28)+win(20,54,8,2,12,10);
+  case 3:return [0,1,2,3].map(i=>r(14+i*36,14,28,64)+[0,1,2,3,4].map(j=>r(18+i*36,20+j*11,20,6,'fill:#0a1a3c')+r(34+i*36,22+j*11,3,3,'fill:'+((i+j)%3?'#36e0a0':'#4da3ff'))).join('')).join('');
+  case 4:return [0,1,2,3,4,5].map(i=>r(16+i*22,66-(10+i*8+pvH(i,k)*8),14,10+i*8+pvH(i,k)*8)).join('')+'<circle cx="30" cy="24" r="13" style="fill:#ffd479;opacity:.9"/><text x="30" y="29" text-anchor="middle" style="fill:#7a5a10;font:700 14px sans-serif">€</text>';
+  case 5:return [[34,64],[84,52],[132,70]].map(([x,h])=>'<path d="M'+(x-1.5)+' 80L'+x+' '+(80-h)+'L'+(x+1.5)+' 80z" style="fill:#e9f0ff"/><g style="fill:#e9f0ff"><path d="M'+x+' '+(80-h)+'l-4 -22 4 -2z"/><path d="M'+x+' '+(80-h)+'l17 12 -2 3z"/><path d="M'+x+' '+(80-h)+'l-14 11 -3 -2z"/></g>').join('')+'<path d="M0 78Q40 66 80 76T160 72V80H0z" style="fill:#0a2a1e;opacity:.8"/>';
+  case 6:return r(0,66,160,14,'fill:#0a1a3c')+r(10,69,16,2,'fill:#ffd479')+r(46,69,16,2,'fill:#ffd479')+r(82,69,16,2,'fill:#ffd479')+r(30,38,62,28,'fill:#e9f0ff;opacity:.92')+r(92,48,26,18,'fill:#c5d6ff')+'<circle cx="44" cy="68" r="6" style="fill:#0a1a3c"/><circle cx="102" cy="68" r="6" style="fill:#0a1a3c"/>';
+  default:return r(30,22,100,58)+r(74,30,12,36,'fill:#fff;opacity:.9')+r(62,42,36,12,'fill:#fff;opacity:.9')+win(36,28,3,1,14,0)+win(104,28,2,1,12,0);
+ }
+}
 function pvBiz(){
- const list=s.businesses.map((b,i)=>b?[b,i,businessValue(b,i)]:null).filter(Boolean).sort((a,c)=>c[2]-a[2]).slice(0,4);
- if(!list.length)return '<section class="card pv-card"><h2>Ton portefeuille d’entreprises</h2><p class="muted">Aucune société pour l’instant. Achète la première dans le catalogue : elle te versera des revenus passifs.</p><div class="actions">'+jump('Voir le catalogue','business',true)+'</div></section>';
- return '<section class="card pv-card"><div class="row"><h2>Ton portefeuille d’entreprises</h2>'+jump('Toutes mes entreprises','owned')+'</div><div class="pv-biz-grid">'
-  +list.map(([b,i])=>{
-   const f=businessFinance(b,i), profit=(f.revenue-f.payroll-f.fixed-f.tax)*PV_MONTH, hp=Math.round(clip(100-(b.stress||0),0,100)), hue=Math.round(pvH(20,companies[i][2]+i)*360);
-   return '<button class="pv-biz" data-action="focusFirm" data-i="'+i+'" style="--h:'+hue+'"><span class="pv-biz-art" aria-hidden="true"><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMax slice"><rect x="10" y="22" width="26" height="34"/><rect x="40" y="8" width="30" height="48"/><rect x="74" y="26" width="32" height="30"/><path d="M46 14h4M54 14h4M46 22h4M54 22h4M46 30h4M54 30h4M80 34h4M90 34h4M80 42h4M90 42h4M16 30h4M26 30h4M16 38h4M26 38h4" style="stroke:#fff;stroke-width:2;opacity:.55"/></svg><em>Niv. '+(b.level||1)+'</em></span>'
-    +'<strong>'+esc(businessName(b,i))+'</strong><small class="muted">Profit mensuel</small><b class="'+(profit>=0?'good':'bad')+'">'+compact(profit)+'</b>'
-    +'<span class="pv-bar" title="État de la société"><i style="width:'+hp+'%"></i></span><small class="muted">Santé '+hp+' %</small></button>';
-  }).join('')+'</div></section>';
+ const all=s.businesses.map((b,i)=>b?[b,i,businessValue(b,i)]:null).filter(Boolean).sort((a,c)=>c[2]-a[2]), list=all.slice(0,4);
+ const head='<div class="row"><h2>Ton portefeuille d’entreprises</h2>'+jump('Voir toutes mes entreprises →','owned')+'</div>';
+ if(!list.length)return '<section class="card pv-card">'+head+'<p class="muted">Aucune société pour l’instant. Achète la première dans le catalogue : elle te versera des revenus passifs.</p><div class="actions">'+jump('Voir le catalogue','business',true)+'</div></section>';
+ return '<section class="card pv-card">'+head+'<div class="pv-biz-grid">'
+  +list.map(([b,i,val])=>{
+   const f=businessFinance(b,i), sec=companies[i][2]%8, [hue,ico]=PV_SECT[sec], profit=(f.revenue-f.payroll-f.fixed-f.tax)*PV_MONTH, hp=Math.round(clip(100-(b.stress||0),0,100));
+   const ret=f.revenue>0?(f.revenue-f.payroll-f.fixed-f.tax)/f.revenue:0;
+   return '<button class="pv-biz" data-action="focusFirm" data-i="'+i+'" style="--h:'+hue+'"><span class="pv-biz-art" aria-hidden="true"><svg viewBox="0 0 160 80" preserveAspectRatio="xMidYMax slice">'+pvSceneArt(sec)+'</svg><em>Niv. '+(b.level||1)+'</em></span>'
+    +'<span class="pv-biz-id"><i class="pv-logo"><svg viewBox="0 0 24 24" aria-hidden="true">'+ico+'</svg></i><strong>'+esc(businessName(b,i))+'</strong></span>'
+    +'<small class="muted">Profit mensuel</small><span class="pv-biz-profit"><b class="'+(profit>=0?'good':'bad')+'">'+compact(profit)+'</b><small class="'+(ret>=0?'good':'bad')+'" title="Marge : profit rapporté au chiffre d’affaires">'+(ret>=0?'▲ ':'▼ ')+fmtFr(Math.abs(ret)*100,1)+' % de marge</small></span>'
+    +'<span class="pv-biz-health"><span class="pv-bar" title="État de la société (100 − stress)"><i style="width:'+hp+'%"></i></span><small>'+hp+' %</small></span></button>';
+  }).join('')+'</div>'+(all.length>4?'<p class="muted pv-more">+ '+(all.length-4)+' autre'+(all.length>5?'s':'')+' société'+(all.length>5?'s':'')+' dans « Mes entreprises ».</p>':'')+'</section>';
 }
 function pvNews(){
  const items=s.log.slice(-4).reverse(), dots=['#4da3ff','#3ddc97','#ffcf70','#c77dff'];
@@ -80,7 +107,7 @@ function pvActions(){
  return '<section class="card pv-card"><h2>Actions rapides</h2><div class="pv-quick">'
   +jump('Investir en Bourse','stock',true)+jump('Créer une entreprise','business')+jump('Recruter du personnel','staff')+jump('Emprunter à la banque','bank')+jump('Lancer une recherche','research')+'</div></section>';
 }
-function pvBlocks(){return pvKpis()+'<div class="pv-split">'+pvBiz()+'<div class="pv-side">'+pvNews()+pvActions()+'</div></div>';}
+function pvBlocks(){return pvKpis()+pvBiz()+'<div class="pv-split">'+pvNews()+pvActions()+'</div>';}
 function pvLive(){
  const {v}=pvKpiData(), set=(id,x)=>{const e=byId(id);if(e&&e.textContent!==x)e.textContent=x;};
  set('pvK0',compact(v.net));set('pvK1',compact(v.revenue*PV_MONTH));set('pvK2',compact(v.expense*PV_MONTH));set('pvK3',compact(v.business));

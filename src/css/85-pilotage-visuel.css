@@ -11,21 +11,26 @@
 .pv-ico{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
 .pv-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .pv-spark{position:absolute;right:10px;top:10px;width:30%;height:30px}
-.pv-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:14px;align-items:stretch}
+.pv-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:14px;align-items:stretch}
 .pv-side{display:grid;gap:14px}.pv-card h2{margin:0}.pv-card .row{align-items:center;margin-bottom:8px}
-.pv-biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.pv-biz{display:grid;gap:3px;text-align:left;padding:0 0 12px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel-alt);color:var(--text);cursor:pointer;font:inherit}
-.pv-biz:hover{border-color:hsl(var(--h) 70% 60%)}
-.pv-biz>*:not(.pv-biz-art){margin:0 12px}
-.pv-biz-art{position:relative;display:block;height:64px;margin-bottom:6px;background:linear-gradient(160deg,hsl(var(--h) 60% 34%),hsl(calc(var(--h) + 40) 55% 14%))}
-.pv-biz-art svg{position:absolute;inset:0;width:100%;height:100%}.pv-biz-art rect{fill:hsl(var(--h) 45% 10%);opacity:.85}
-.pv-biz-art em{position:absolute;top:6px;right:6px;font-style:normal;font-size:.72rem;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff}
-.pv-biz b{font-size:1.1rem}
-.pv-bar{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
-.pv-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px}
 .pv-news{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pv-news li{display:flex;gap:10px;align-items:flex-start}.pv-news p{margin:0}
 .pv-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:6px}
 .pv-quick{display:grid;gap:8px}.pv-quick button{width:100%;justify-content:flex-start}
 @media (max-width:1100px){.pv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-split{grid-template-columns:1fr}}
 @media (max-width:560px){.pv-kpis{grid-template-columns:1fr}.dz-hero>.pv-scene{opacity:.45;width:100%}}
+.pv-biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pv-biz{display:grid;gap:4px;text-align:left;padding:0 0 12px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel-alt);color:var(--text);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pv-biz:hover{border-color:hsl(var(--h) 80% 62%);transform:translateY(-2px);box-shadow:0 10px 26px hsl(var(--h) 80% 40%/.28)}
+.pv-biz>*:not(.pv-biz-art){margin:0 14px}
+.pv-biz-art{position:relative;display:block;height:92px;margin-bottom:8px;background:linear-gradient(170deg,hsl(var(--h) 65% 38%),hsl(calc(var(--h) + 30) 60% 12%))}
+.pv-biz-art svg{position:absolute;inset:0;width:100%;height:100%}.pv-biz-art svg rect{fill:hsl(var(--h) 50% 9%);opacity:.9}
+.pv-biz-art em{position:absolute;top:8px;right:8px;font-style:normal;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(5,11,31,.6);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.pv-biz-id{display:flex;align-items:center;gap:9px;min-width:0}.pv-biz-id strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-logo{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:hsl(var(--h) 70% 45%/.25);color:hsl(var(--h) 90% 72%)}
+.pv-logo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv-biz-profit{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pv-biz-profit b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.pv-biz-health{display:flex;align-items:center;gap:8px;margin-top:2px}.pv-biz-health .pv-bar{flex:1;margin:0}
+.pv-bar{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.pv-bar i{display:block;height:100%;background:linear-gradient(90deg,#2d8cff,var(--green));border-radius:99px}
+.pv-more{margin:10px 0 0;font-size:.85rem}

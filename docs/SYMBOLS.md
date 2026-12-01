@@ -1069,11 +1069,13 @@ PV_ICO · const · modules/pilotage-visuel.js:41
 pvIco · const · modules/pilotage-visuel.js:47
 pvKpiData · fn · modules/pilotage-visuel.js:48
 pvKpis · fn · modules/pilotage-visuel.js:52
-pvBiz · fn · modules/pilotage-visuel.js:63
-pvNews · fn · modules/pilotage-visuel.js:74
-pvActions · fn · modules/pilotage-visuel.js:79
-pvBlocks · fn · modules/pilotage-visuel.js:83
-pvLive · fn · modules/pilotage-visuel.js:84
+PV_SECT · const · modules/pilotage-visuel.js:63
+pvSceneArt · fn · modules/pilotage-visuel.js:73
+pvBiz · fn · modules/pilotage-visuel.js:87
+pvNews · fn · modules/pilotage-visuel.js:101
+pvActions · fn · modules/pilotage-visuel.js:106
+pvBlocks · fn · modules/pilotage-visuel.js:110
+pvLive · fn · modules/pilotage-visuel.js:111
 
 ## modules/responsable-rh.js
 HR_ROLE · const · modules/responsable-rh.js:2

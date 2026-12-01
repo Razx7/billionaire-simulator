@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   offlineRunning=true;s=fresh();s.seed=9;s.cash=3e8;session=true;s.paused=true;ensureV4();
   const R={};
   navigate(tabIndex('dashboard'));render(true);
-  R.empty=!!document.querySelector('.pv-scene')&&document.querySelectorAll('.pv-kpi').length===4&&/Aucune société/.test(document.querySelector('.pv-split').innerText);
+  R.empty=!!document.querySelector('.pv-scene')&&document.querySelectorAll('.pv-kpi').length===4&&/Aucune société/.test(document.querySelector('.pv-card').innerText);
   [0,1,2,3,4].forEach(i=>{try{buyBusiness(i)}catch(e){}});for(let k=0;k<3000;k++)step();offlineRunning=false;
   render(true);
   R.biz=document.querySelectorAll('.pv-biz').length;R.news=document.querySelectorAll('.pv-news li').length;

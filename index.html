@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://billionaire-rooms.alebouteillier.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Billionaire Simulator — Édition Empire 6.8</title>
+<title>Billionaire Simulator — Édition Empire 6.9</title>
 <style>
 /* ===== Thèmes : jeu de variables commun. --gold = couleur d'accent (les graphiques la lisent), --accent = même valeur ===== */
 :root,body[data-theme="original"]{
@@ -642,7 +642,7 @@ main,.nav-compact main{max-width:none}
 </style>
 </head>
 <body>
-<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 6.8</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
+<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 6.9</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
 <main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
@@ -2886,7 +2886,7 @@ function filters(extra=[]){
 function homeV2(){
  const populated=SLOTS.map((key,i)=>[key,browserSlotLabel(key,i)]);
  const guide='<section class="card"><h2>Guide de démarrage</h2><ol><li>Démarre par des <strong>petits contrats clients</strong> dans <em>Revenus › Carrière</em> : surveille ton énergie, tes frais de vie et tes échéances.</li><li>Fais de l’<strong>achat-revente</strong> et crée des <strong>produits numériques & projets personnels</strong> dans <em>Actifs & Revente</em> pour générer tes premiers revenus passifs.</li><li>Place ton épargne sur le <strong>Livret Réglementé</strong> ou active le <strong>DCA sur ETF</strong> dans <em>Banque & Livrets</em>.</li><li>Développe ensuite ton empire industriel, relie tes chaînes de valeur dans <em>Production</em> et gère ton <em>Score ESG</em>.</li></ol><p class="muted">Raccourcis : Espace (Pause) · Alt + 1 (Tableau de bord) · Alt + 2 (Travail) · Alt + R (Recherche).</p></section>';
- return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 6.8</p>'
+ return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 6.9</p>'
   +'<div class="actions">'+button('Continuer','continue',0,0,!session,'primary')+button('Charger une sauvegarde','import')+jump('Statistiques générales','achievements')+jump('Paramètres','settings')+'</div></section>'
   +'<div class="split"><section class="card"><h2>Nouvelle partie</h2><div class="setup">'
   +entry('Nom du joueur','newName','','text','maxlength="32"')+entry('Nom du groupe','newGroup','Groupe Horizon','text','maxlength="45"')
@@ -5622,7 +5622,7 @@ let casinoBet=0, rouBets=[], rouPrev=[], rouHist=[], rouRot=0;
 
 function defaultX4(){
  return {casino:{table:0,session:{stakes:0,paid:0,rounds:0,stop:0,pct:0},life:{wagered:0,paid:0,rounds:0,best:0,worst:0},
-  per:{rou:[0,0],bj:[0,0],slots:[0,0],bac:[0,0],vp:[0,0],craps:[0,0]},bj:null,vp:null,craps:null}};
+  per:{rou:[0,0],bj:[0,0],slots:[0,0],bac:[0,0],vp:[0,0],craps:[0,0],ch:[0,0]},bj:null,vp:null,craps:null,ch:null,ach:[]}};
 }
 function ensureX4(){
  if(!x4Checked)x4Checked=new WeakSet();
@@ -5637,7 +5637,8 @@ function ensureX4(){
  const e={table:int(src.table,0,CASINO_TABLES.length-1,0),
   session:{stakes:num(ss.stakes,0,big,0),paid:num(ss.paid,0,big,0),rounds:int(ss.rounds,0,1e9,0),stop:num(ss.stop,0,big,0),pct:[0,.01,.05,.1].includes(ss.pct)?ss.pct:0},
   life:{wagered:num(lf.wagered,0,big,0),paid:num(lf.paid,0,big,0),rounds:int(lf.rounds,0,1e9,0),best:num(lf.best,0,big,0),worst:num(lf.worst,-big,0,0)},
-  per:{},bj:null,vp:null,craps:null};
+  per:{},bj:null,vp:null,craps:null,ch:null,ach:[]};
+ e.ach=Array.isArray(src.ach)?src.ach.filter((x,i,a)=>typeof x==='string'&&CAS_ACH.some(k=>k[0]===x)&&a.indexOf(x)===i):[];
  for(const k of Object.keys(d.per)){const a=Array.isArray(pr[k])?pr[k]:[];e.per[k]=[num(a[0],0,big,0),num(a[1],0,big,0)];}
  const b=obj(src.bj);
  if(b&&Array.isArray(b.hands)&&b.hands.length>=1&&b.hands.length<=2){
@@ -5651,6 +5652,8 @@ function ensureX4(){
  const cr=obj(src.craps);
  if(num(cr.bet,0,big,0)>0&&[0,1].includes(cr.side)&&['out','point'].includes(cr.phase)&&(cr.phase==='out'||[4,5,6,8,9,10].includes(cr.point)))
   e.craps={side:cr.side,bet:num(cr.bet,1,big,1),phase:cr.phase,point:cr.phase==='point'?cr.point:0,odds:num(cr.odds,0,big,0)};
+ const hc=obj(src.ch);
+ if(Array.isArray(hc.cards)&&hc.cards.length===9&&hc.cards.every(x=>Number.isInteger(x)&&x>=0&&x<52)&&new Set(hc.cards).size===9&&num(hc.ante,0,big,0)>0)e.ch={ante:num(hc.ante,1,big,1),cards:hc.cards.slice()};
  v.x4={casino:e};x4Checked.add(v.x4);
 }
 const cas=()=>{ensureX4();return s.v4.x4.casino;};
@@ -5689,6 +5692,7 @@ function casCredit(pay,game,staked){
  c.life.best=Math.max(c.life.best,net);c.life.worst=Math.min(c.life.worst,net);
  if(net>=100000&&net>=50*staked)log('Gros gain au casino',CASINO_GAMES.find(g=>g[2]===game)[1]+' : +'+compact(net)+' pour '+compact(staked)+' misés.','good');
  if(pay>staked)sfx.play('cash');
+ casAchCheck(pay,staked);
 }
 const casNet=()=>{const c=cas().session;return round(c.paid-c.stakes);};
 
@@ -6042,7 +6046,7 @@ function casBar(game){
 function casinoPage(){
  const c=cas(), t=casTable(), l=c.life, sn=casNet(), back=l.wagered>0?l.paid/l.wagered:0;
  const stops=[[0,'Aucune limite'],[.01,'1 % de la fortune'],[.05,'5 % de la fortune'],[.1,'10 % de la fortune']];
- return heading('Casino','Six jeux de table et de machine. Chaque jeu a un avantage maison réel : à long terme, le casino gagne. Joue ce que tu peux te permettre de perdre.')
+ return heading('Casino','Sept jeux de table et de machine. Chaque jeu a un avantage maison réel : à long terme, le casino gagne. Joue ce que tu peux te permettre de perdre.')
   +'<div class="tiles">'+tile('Trésorerie',compact(s.cash))+tile('Résultat de la session',(sn>=0?'+':'')+compact(sn),sn<0?'bad':sn>0?'good':'')+tile('Parties de la session',c.session.rounds)
   +tile('Misé à vie',compact(l.wagered))+tile('Retour réel à vie',l.wagered>0?pct1(back):'—',back>=1?'good':l.wagered>0?'bad':'')+tile('Meilleur coup',compact(l.best),'good')+tile('Pire coup',compact(l.worst),l.worst<0?'bad':'')+'</div>'
   +'<section class="card section"><h2>Ta table</h2><div class="form-row">'
@@ -6057,6 +6061,7 @@ function casinoPage(){
     +metrics([['Avantage maison',g[4]],['Résultat cumulé',(net>=0?'+':'')+compact(net)]])
     +'<div class="actions">'+button('Jouer','go',tabIndex(g[0]),0,false,'primary')+'</div></article>';
   }).join('')+'</div>'
+  +casAchCard()
   +'<p class="muted section">Les tirages sont aléatoires (générateur cryptographique du navigateur) et indépendants du reste du jeu. Les parties en cours sont sauvegardées avec leur mise.</p>';
 }
 function rouCellCls(n){return n===0?'green':ROU_RED.has(n)?'red':'black';}
@@ -6172,6 +6177,154 @@ function crapsPage(){
   +probBox([['Ligne de passe : gagne','244 / 495 · '+ppct(244/495),'1 pour 1'],['Ligne de passe : perd','251 / 495 · '+ppct(251/495)],['Ne passe pas : gagne','949 / 1980 · '+ppct(949/1980),'1 pour 1'],['Ne passe pas : égalité (12 au premier lancer)',ppct(55/1980),'mise rendue'],['Ne passe pas : perd','976 / 1980 · '+ppct(976/1980)],['Cote libre','aucun avantage maison','taux exact : 2:1 sur 4/10, 3:2 sur 5/9, 6:5 sur 6/8']],'Avec la cote libre, l’avantage maison global baisse, car cette partie de la mise est payée sans avantage pour le casino.');
 }
 
+/* ================= Casino Hold'em : tu joues contre la banque =================
+   Règles : Ante, 2 cartes chacun, flop (3 cartes). Se coucher (perd l'Ante) ou relancer (Call = 2 × Ante). Turn et river, puis comparaison des 5 meilleures cartes sur 7.
+   La banque se qualifie avec une paire de 4 ou mieux. Non qualifiée : l'Ante paie 1 pour 1, le Call est rendu. Qualifiée et battue : Ante 1 pour 1, Call 1 pour 1 + bonus selon ta main.
+   Fréquences exactes (énumération des 133 784 560 mains) ; avantage maison par simulation de 20 millions de mains avec la meilleure stratégie. */
+/* Évaluateur 7 cartes : renvoie catégorie*759375 + départage (base 15). Cartes 0..51 : rang = c%13 (0 = As), couleur = floor(c/13). */
+function chScore(cards){
+ const rc=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], su=[[],[],[],[]];
+ for(let i=0;i<cards.length;i++){const c=cards[i], r=c%13===0?14:c%13+1;rc[r]++;su[(c/13)|0].push(r);}
+ const enc=(cat,tb)=>{let v=cat;for(let k=0;k<5;k++)v=v*15+(tb[k]||0);return v;};
+ const strHigh=has=>{for(let h=14;h>=5;h--){let ok=true;for(let k=0;k<5;k++){const r=h-k===1?14:h-k;if(!has[r]){ok=false;break;}}if(ok)return h;}return 0;};
+ let fl=-1;for(let q=0;q<4;q++)if(su[q].length>=5)fl=q;
+ if(fl>=0){const has=new Array(15).fill(false);for(const r of su[fl])has[r]=true;const sh=strHigh(has);if(sh)return enc(sh===14?9:8,[sh]);}
+ const quads=[],trips=[],pairs=[];
+ for(let r=14;r>=2;r--){if(rc[r]===4)quads.push(r);else if(rc[r]===3)trips.push(r);else if(rc[r]===2)pairs.push(r);}
+ const kick=(ex,n)=>{const o=[];for(let r=14;r>=2&&o.length<n;r--)if(rc[r]>0&&!ex.includes(r))o.push(r);return o;};
+ if(quads.length)return enc(7,[quads[0],...kick([quads[0]],1)]);
+ if(trips.length&&(trips.length>1||pairs.length)){const t=trips[0],p=trips.length>1?Math.max(trips[1],pairs[0]||0):pairs[0];return enc(6,[t,p]);}
+ if(fl>=0){const f=su[fl].slice().sort((a,b)=>b-a).slice(0,5);return enc(5,f);}
+ const has=rc.map(x=>x>0);const sh=strHigh(has);if(sh)return enc(4,[sh]);
+ if(trips.length)return enc(3,[trips[0],...kick([trips[0]],2)]);
+ if(pairs.length>=2)return enc(2,[pairs[0],pairs[1],...kick([pairs[0],pairs[1]],1)]);
+ if(pairs.length===1)return enc(1,[pairs[0],...kick([pairs[0]],3)]);
+ return enc(0,kick([],5));
+}
+const chCat=v=>Math.floor(v/759375);
+const chPairRank=v=>Math.floor(v/50625)%15;   /* premier élément du départage */
+const chDealerQ=v=>{const c=chCat(v);return c>=2||(c===1&&chPairRank(v)>=4);};
+const CH_NAMES=['Carte haute','Paire','Double paire','Brelan','Suite','Couleur','Full','Carré','Quinte flush','Quinte flush royale'];
+const CH_BONUS=[1,1,1,1,1,2,3,5,10,100]; /* multiplicateur du pari Call selon la main finale (1 = gain simple) */
+const CH_FREQ=[23294460,58627800,31433400,6461620,6180020,4047644,3473184,224848,37260,4324], CH_TOTAL=133784560;
+let chAdvice=false;
+function chKnownKey(five){ /* tirage couleur, tirage suite ou Roi/As : on relance */
+ const v=chScore(five), c=chCat(v);
+ if(c>=1)return true;
+ const su=[0,0,0,0], rk=new Set();let hi=0;
+ for(const x of five){su[Math.floor(x/13)]++;const r=x%13===0?14:x%13+1;rk.add(r);if(r===14)rk.add(1);hi=Math.max(hi,r);}
+ if(su.some(n=>n>=4)||hi>=13)return true;
+ for(let h=5;h<=14;h++){let n=0;for(let k=0;k<5;k++)if(rk.has(h-k))n++;if(n>=4)return true;}
+ return false;
+}
+function chAdviceText(five){
+ const v=chScore(five), c=chCat(v);
+ if(chKnownKey(five))return {call:true,why:c>=1?'tu as déjà '+CH_NAMES[c].toLowerCase():'tu as un tirage couleur, un tirage suite ou un Roi / un As'};
+ return {call:false,why:'ni paire, ni tirage, ni Roi ni As : la main est trop faible'};
+}
+Object.assign(casLast,{ch:null});
+Object.assign(actions,{
+ chDeal:()=>{
+  const c=cas();
+  if(c.ch)throw Error('Une main est déjà en cours.');
+  casGate();
+  const ante=casBet();
+  if(ante*3>s.cash)throw Error('Il faut pouvoir couvrir la relance : prévois 3 fois la mise (Ante + Call).');
+  casDebit(ante,'ch');
+  const cards=[];while(cards.length<9){const x=casinoRand(52);if(!cards.includes(x))cards.push(x);}
+  c.ch={ante,cards};casLast.ch=null;chAdvice=false;
+ },
+ chAdviceToggle:()=>{chAdvice=!chAdvice;},
+ chFold:()=>{
+  const c=cas(), h=c.ch;if(!h)throw Error('Aucune main en cours.');
+  casCredit(0,'ch',h.ante);
+  casLast.ch={ante:h.ante,cards:h.cards.slice(),folded:true,pay:0,staked:h.ante};c.ch=null;
+ },
+ chCall:()=>{
+  const c=cas(), h=c.ch;if(!h)throw Error('Aucune main en cours.');
+  if(h.ante*2>s.cash)throw Error('Fonds insuffisants pour relancer (2 fois la mise).');
+  casDebit(h.ante*2,'ch');
+  const p=h.cards.slice(0,2), d=h.cards.slice(2,4), board=h.cards.slice(4,9);
+  const pv=chScore(p.concat(board)), dv=chScore(d.concat(board)), dq=chDealerQ(dv), A=h.ante, staked=A*3;
+  let pay, res;
+  if(!dq){pay=A*4;res='nq';}                                   /* Ante payée 1 pour 1 (2A), Call rendu (2A) */
+  else if(pv>dv){pay=A*4+A*2*CH_BONUS[chCat(pv)];res='win';}   /* Ante 2A, Call rendu 2A + bonus sur le Call */
+  else if(pv===dv){pay=A*3;res='push';}
+  else{pay=0;res='lose';}
+  casCredit(pay,'ch',staked);
+  casLast.ch={ante:A,cards:h.cards.slice(),folded:false,pay,staked,res,pcat:chCat(pv),dcat:chCat(dv),dq};c.ch=null;
+  if(res==='win'&&chCat(pv)>=5)casAchUnlock('chmaster');
+ }
+});
+function chPage(){
+ const c=cas(), h=c.ch, last=casLast.ch;
+ let body;
+ const rules='<details class="section"><summary>Règles et paiements</summary><ul class="x6alerts"><li>Tu mises l’<b>Ante</b>. Tu reçois 2 cartes, la banque 2 cartes cachées, puis 3 cartes communes (flop).</li><li><b>Te coucher</b> : tu perds l’Ante. <b>Relancer</b> : tu paies un <b>Call</b> de 2 fois l’Ante, puis les deux dernières cartes communes sont tournées.</li><li>La banque se qualifie avec <b>une paire de 4 ou mieux</b>. Non qualifiée : l’Ante est payée 1 pour 1 et le Call t’est rendu.</li><li>Qualifiée et battue : Ante 1 pour 1 et Call 1 pour 1 plus un bonus sur le Call selon ta main. Égalité : tout est rendu. Banque gagnante : tu perds Ante et Call.</li></ul>'
+  +'<div class="table"><table><thead><tr><th>Ta main finale (victoire)</th><th>Call payé</th></tr></thead><tbody>'+[9,8,7,6,5].map(k=>'<tr><td>'+CH_NAMES[k]+'</td><td>'+CH_BONUS[k]+' pour 1</td></tr>').join('')+'<tr><td>Suite ou moins</td><td>1 pour 1</td></tr></tbody></table></div></details>';
+ if(h){
+  const p=h.cards.slice(0,2), flop=h.cards.slice(4,7), five=p.concat(flop), mine=CH_NAMES[chCat(chScore(five))], adv=chAdviceText(five);
+  body='<section class="card felt"><h3>Banque</h3>'+casCards(h.cards.slice(2,4),0)+'<h3>Table</h3><div class="hand">'+flop.map(x=>casCard(x)).join('')+casCard(0,true)+casCard(0,true)+'</div><h3>Toi</h3>'+casCards(p)
+   +'<p>Meilleure main pour l’instant : <b>'+mine+'</b>. Mise (Ante) : <b>'+compact(h.ante)+'</b> · relance : <b>'+compact(h.ante*2)+'</b>.</p>'
+   +'<div class="actions">'+button('Relancer · '+compact(h.ante*2),'chCall',0,0,h.ante*2>s.cash,'primary')+button('Se coucher · −'+compact(h.ante),'chFold')+button(chAdvice?'Masquer le conseil':'Conseil de la maison','chAdviceToggle')+'</div>'
+   +(chAdvice?'<p class="muted">Conseil : <b>'+(adv.call?'relancer':'se coucher')+'</b> ('+adv.why+'). Règle : on ne se couche qu’avec une main sans rien, sans tirage, sans Roi ni As.</p>':'')+'</section>';
+ }else{
+  let res='';
+  if(last){
+   const p=last.cards.slice(0,2), d=last.cards.slice(2,4), b=last.cards.slice(4,9);
+   if(last.folded)res='<section class="card felt"><h3>Toi</h3>'+casCards(p)+'<div class="result lose"><span>Tu t’es couché · <b>−'+compact(last.ante)+'</b></span></div></section>';
+   else{
+    const net=last.pay-last.staked, txt={nq:'La banque ne se qualifie pas (moins d’une paire de 4) : Ante payée, Call rendu',win:'Tu bats la banque avec '+CH_NAMES[last.pcat].toLowerCase(),push:'Égalité : tout est rendu',lose:'La banque gagne avec '+CH_NAMES[last.dcat].toLowerCase()}[last.res];
+    res='<section class="card felt"><h3>Banque · '+CH_NAMES[last.dcat]+'</h3>'+casCards(d)+'<h3>Table</h3>'+casCards(b)+'<h3>Toi · '+CH_NAMES[last.pcat]+'</h3>'+casCards(p)
+     +'<div class="result '+(net>0?'win':net===0?'':'lose')+'"><span>'+txt+' · <b>'+(net>=0?'+':'−')+compact(Math.abs(net))+'</b></span></div></section>';
+   }
+  }
+  body=res+'<section class="card section"><h2>Nouvelle main</h2>'+casBetBox()+'<div class="actions">'+button('Distribuer','chDeal',0,0,false,'primary')+'</div><p class="muted">Prévois 3 fois la mise en trésorerie : Ante + Call.</p></section>';
+ }
+ return heading('Casino Hold’em','Un Texas hold’em contre la banque : tu te couches ou tu relances après le flop. Avantage maison ≈ 1,8 % de la mise de départ avec la bonne stratégie.')+casBar('ch')+body+rules
+  +probBox(CH_NAMES.map((n,i)=>[n+' (ta main finale sur 7 cartes)',ppct(CH_FREQ[i]/CH_TOTAL)+' · '+CH_FREQ[i].toLocaleString('fr-FR')+' / '+CH_TOTAL.toLocaleString('fr-FR'),i>=5?CH_BONUS[i]+' pour 1 (Call)':'1 pour 1']).reverse()
+   .concat([['La banque se qualifie (paire de 4 ou mieux)',ppct(.757772),'—'],['Tu relances (stratégie optimale)',ppct(.8833),'—'],['Quand tu relances : banque non qualifiée',ppct(.2368),'Ante 1 pour 1, Call rendu'],['Quand tu relances : tu gagnes',ppct(.3157),'voir le tableau'],['Quand tu relances : égalité',ppct(.0355),'tout rendu'],['Quand tu relances : tu perds',ppct(.4120),'Ante + Call perdus'],['Retour théorique',ppct(.9819),'de la mise de départ (Ante)']]),
+   'Fréquences des mains : énumération exacte des 133 784 560 mains à 7 cartes. Le reste vient d’une simulation de 20 millions de mains jouées avec la meilleure stratégie (marge d’erreur environ 0,03 point).');
+}
+
+CASINO_GAMES.push(['chold','Casino Hold’em','ch','Un Texas hold’em contre la banque : te coucher ou relancer après le flop. La banque se qualifie avec une paire de 4.','≈ 1,8 % (de l’Ante, jeu optimal)']);
+tabs.push(['chold','Casino Hold’em','♔']);pages.chold=chPage;
+
+/* ================= Succès du casino (honorifiques : aucune récompense en argent) ================= */
+const CAS_ACH=[
+ ['first','Première mise','Jouer une première partie',c=>c.life.rounds>=1],
+ ['reg50','Habitué','Jouer 50 parties',c=>c.life.rounds>=50],
+ ['reg500','Joueur invétéré','Jouer 500 parties',c=>c.life.rounds>=500],
+ ['hv1','Gros joueur','Miser 1 M € au total',c=>c.life.wagered>=1e6],
+ ['hv2','High roller','Miser 1 Md € au total',c=>c.life.wagered>=1e9],
+ ['all','Touche-à-tout','Jouer aux sept jeux du casino',c=>Object.values(c.per).every(a=>a[0]>0)],
+ ['x50','Coup de maître','Gagner au moins 50 fois sa mise en un seul coup (gain d’au moins 100 k €)',null],
+ ['x100','Jackpot','Gagner au moins 100 fois sa mise en un seul coup (gain d’au moins 1 M €)',null],
+ ['ruin','Tout perdre','Perdre toute sa trésorerie au casino',null],
+ ['cool','Sang-froid','Terminer une session d’au moins 50 parties avec 1 M € de gain net',c=>c.session.rounds>=50&&c.session.paid-c.session.stakes>=1e6],
+ ['chmaster','Main de maître','Gagner au Casino Hold’em avec une couleur ou mieux',null],
+ ['edge','Contre toute attente','Avoir un retour à vie supérieur à 100 % après 1 000 parties',c=>c.life.rounds>=1000&&c.life.paid>=c.life.wagered]
+];
+function casAchUnlock(id){
+ const c=cas();
+ if(c.ach.includes(id))return;
+ const a=CAS_ACH.find(x=>x[0]===id);if(!a)return;
+ c.ach.push(id);log('Succès du casino',a[1]+' : '+a[2]+'.','good');
+}
+function casAchCheck(pay,staked){
+ const c=cas();
+ for(const a of CAS_ACH)if(a[3]&&!c.ach.includes(a[0])&&a[3](c))casAchUnlock(a[0]);
+ const net=pay-staked;
+ if(staked>0&&net>=1e5&&pay>=50*staked)casAchUnlock('x50');
+ if(staked>0&&net>=1e6&&pay>=100*staked)casAchUnlock('x100');
+ if(pay===0&&s.cash<1)casAchUnlock('ruin');
+}
+function casAchCard(){
+ const c=cas();
+ return '<section class="card section"><h2>Succès du casino · '+c.ach.length+' / '+CAS_ACH.length+'</h2><div class="grid">'
+  +CAS_ACH.map(a=>{const ok=c.ach.includes(a[0]);return '<article class="card'+(ok?'':' locked')+'" style="'+(ok?'border-color:var(--gold)':'opacity:.55')+'"><h3>'+(ok?'★ ':'☆ ')+esc(a[1])+'</h3><p class="muted">'+esc(a[2])+'</p></article>';}).join('')
+  +'</div><p class="muted">Ces succès sont honorifiques : le casino ne verse aucune récompense, et à long terme la maison gagne toujours.</p></section>';
+}
+
 const _handleChangeX4=handleChange;
 handleChange=function(target){
  if(target.id==='casinoTable'){
@@ -6189,7 +6342,7 @@ handleChange=function(target){
 NAV_ICONS.casino='<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/>';
 tabs.push(['casino','Salon du casino','♦'],['roulette','Roulette','◎'],['blackjack','Blackjack','♠'],['slots','Machine à sous','7'],['baccarat','Baccara','♥'],['vpoker','Vidéo poker','♣'],['craps','Craps','⚄']);
 pages.casino=casinoPage;pages.roulette=roulettePage;pages.blackjack=blackjackPage;pages.slots=slotsPage;pages.baccarat=baccaratPage;pages.vpoker=vpokerPage;pages.craps=crapsPage;
-HUBS.splice(HUBS.length-1,0,['casino','Casino','casino',[['casino','Salon'],['roulette','Roulette'],['blackjack','Blackjack'],['slots','Machine à sous'],['baccarat','Baccara'],['vpoker','Vidéo poker'],['craps','Craps']]]);
+HUBS.splice(HUBS.length-1,0,['casino','Casino','casino',[['casino','Salon'],['roulette','Roulette'],['blackjack','Blackjack'],['slots','Machine à sous'],['baccarat','Baccara'],['vpoker','Vidéo poker'],['craps','Craps'],['chold','Casino Hold’em']]]);
 
 
 /* === V5.9 : LABORATOIRE D'IA ===

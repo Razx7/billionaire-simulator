@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://billionaire-rooms.alebouteillier.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Billionaire Simulator — Édition Empire 6.9</title>
+<title>Billionaire Simulator — Édition Empire 7.0</title>
 <style>
 /* ===== Thèmes : jeu de variables commun. --gold = couleur d'accent (les graphiques la lisent), --accent = même valeur ===== */
 :root,body[data-theme="original"]{
@@ -639,10 +639,12 @@ main,.nav-compact main{max-width:none}
 .dz-empty p{margin:0}
 #dzChart{max-height:300px}
 .dz-axis{font-size:10px}
+
+.dz-next{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel-alt);margin:10px 0}.dz-next h3{margin:2px 0}.dz-next p{margin:0 0 8px}
 </style>
 </head>
 <body>
-<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 6.9</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
+<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 7.0</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
 <main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
@@ -2886,7 +2888,7 @@ function filters(extra=[]){
 function homeV2(){
  const populated=SLOTS.map((key,i)=>[key,browserSlotLabel(key,i)]);
  const guide='<section class="card"><h2>Guide de démarrage</h2><ol><li>Démarre par des <strong>petits contrats clients</strong> dans <em>Revenus › Carrière</em> : surveille ton énergie, tes frais de vie et tes échéances.</li><li>Fais de l’<strong>achat-revente</strong> et crée des <strong>produits numériques & projets personnels</strong> dans <em>Actifs & Revente</em> pour générer tes premiers revenus passifs.</li><li>Place ton épargne sur le <strong>Livret Réglementé</strong> ou active le <strong>DCA sur ETF</strong> dans <em>Banque & Livrets</em>.</li><li>Développe ensuite ton empire industriel, relie tes chaînes de valeur dans <em>Production</em> et gère ton <em>Score ESG</em>.</li></ol><p class="muted">Raccourcis : Espace (Pause) · Alt + 1 (Tableau de bord) · Alt + 2 (Travail) · Alt + R (Recherche).</p></section>';
- return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 6.9</p>'
+ return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 7.0</p>'
   +'<div class="actions">'+button('Continuer','continue',0,0,!session,'primary')+button('Charger une sauvegarde','import')+jump('Statistiques générales','achievements')+jump('Paramètres','settings')+'</div></section>'
   +'<div class="split"><section class="card"><h2>Nouvelle partie</h2><div class="setup">'
   +entry('Nom du joueur','newName','','text','maxlength="32"')+entry('Nom du groupe','newGroup','Groupe Horizon','text','maxlength="45"')
@@ -8273,9 +8275,10 @@ function dashboardWow(){
   +'<div class="dz-hero-main"><div class="row"><span class="hero-mark">'+esc(s.profile.logo)+'</span><span><strong>'+esc(s.profile.group)+'</strong></span><span class="pill">'+level()+'</span><small class="muted">'+countryLabel(s.profile.country)+' · '+modes().name+'</small></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'
   +'<div class="dz-sub"><span class="'+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s</span><span class="muted">· rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span><span class="muted">· liquidités <b data-live="cash">'+compact(v.cash)+'</b></span></div>'
-  +'<div class="actions">'+button('Palette de commandes · Ctrl K','dzPalette',0,0,false,'primary')+jump('Carrière','work')+jump('Mes entreprises','owned')+jump('Vue empire','empire')+(s.tutorial<5?button('Guide · étape '+(s.tutorial+1),'tutorial'):'')+'</div></div>'
+  +'<div class="actions">'+button('Palette de commandes · Ctrl K','dzPalette',0,0,false,'primary')+jump('Carrière','work')+jump('Mes entreprises','owned')+jump('Vue empire','empire')+'</div></div>'
   +'<div class="dz-ring" title="Progression vers le prochain palier"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dz-ring-bg"/><circle id="dzRingC" cx="60" cy="60" r="52" class="dz-ring-fg" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-ms.p)).toFixed(1)+'" transform="rotate(-90 60 60)"/></svg>'
   +'<div class="dz-ring-t"><b id="dzRingP">'+Math.round(ms.p*100)+' %</b><small>vers '+esc(ms.name)+'</small></div></div></section>'
+  +gdCard()
   +'<div class="dz-ticker" id="dzTicker" aria-label="Marchés et actualité">'+dzTicker()+'</div>'
   +(eta>0?'<p class="muted dz-eta">'+(eta/10800<=60?'Au rythme actuel, le palier « '+esc(ms.name)+' » ('+compact(ms.next)+') arrive dans environ '+aiDays(eta)+' de jeu.':'Au rythme actuel, le palier « '+esc(ms.name)+' » ('+compact(ms.next)+') est hors de portée : développe tes revenus passifs pour l’atteindre.')+'</p>':'')
   +fiscalCards()
@@ -8284,7 +8287,7 @@ function dashboardWow(){
   +'<div class="dz-chartinfo muted">'+(hs.length>1?'Variation sur la période affichée : <b class="'+(ch>=0?'good':'bad')+'">'+dzPct(ch)+'</b>':'')+'</div>'+dzChart()+'</section>'
   +'<h2 class="section">Ce que tu peux faire maintenant</h2><div class="dz-adv">'+(adv.length?adv.map(a=>'<article class="card dz-a p'+a[0]+'"><h3>'+esc(a[1])+'</h3><p class="muted">'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],a[0]<=1)+'</div></article>').join(''):'<p class="muted">Tout est sous contrôle.</p>')+'</div>'
   +'<h2 class="section">Accès rapide</h2>'+dzTiles()
-  +'<div class="actions section">'+button('Vue classique du tableau de bord','dzClassic')+'</div></div>';
+  +'<div class="actions section">'+button('Vue classique du tableau de bord','dzClassic')+(gd.hidden&&!gdDone().every(Boolean)?button('Réafficher le parcours de démarrage','gdShow'):'')+'</div></div>';
 }
 function dashboardPage(){
  if(dz.classic)return dashboardV2()+'<div class="actions section">'+button('Revenir au centre de commande','dzClassic')+'</div>';
@@ -8437,6 +8440,47 @@ handleChange=function(target){
  }
  _hcHR(target);
 };
+
+/* ================= Parcours de démarrage général ================= */
+const GD_KEY='billionaire-guide-v1';
+let gd={hidden:false,seen:null,last:0};
+try{const o=JSON.parse(localStorage.getItem(GD_KEY)||'{}');gd.hidden=!!o.hidden;gd.seen=Array.isArray(o.seen)?o.seen.filter(x=>typeof x==='string').slice(0,30):null;}catch(e){}
+const gdSave=()=>{try{localStorage.setItem(GD_KEY,JSON.stringify({hidden:gd.hidden,seen:gd.seen||[]}));}catch(e){}};
+const GD_STEPS=[
+ ['job1','Décrocher ton premier contrat','Dans Revenus › Travail, choisis un contrat client et lance-le : c’est ton premier revenu.',()=>s.stats.jobs>=1,'work'],
+ ['job10','Terminer 10 contrats','Enchaîne les contrats pour monter en niveau et débloquer de meilleures missions.',()=>s.stats.jobs>=10,'work'],
+ ['save','Placer un premier montant sur un livret','Dans Banque, ouvre un livret : ton argent y rapporte des intérêts sans risque.',()=>s.saving+(s.v4.livretA||0)+(s.fixedSaving?.amount||0)>0,'bank'],
+ ['biz','Créer ta première société','Dans Entreprises › Catalogue, crée une activité : elle te rapporte des revenus passifs.',()=>s.businesses.some(Boolean),'business'],
+ ['emp','Recruter un employé','Dans Entreprises › Employés, embauche quelqu’un pour faire grandir ta société.',()=>employeeCount()>=1,'staff'],
+ ['stock','Acheter un premier titre','Dans Marchés › Bourse, achète une action : les cours bougent chaque seconde.',()=>s.hold.some(p=>p&&(p.qty+p.stake)>0),'stock'],
+ ['estate','Acquérir un bien immobilier','Dans Patrimoine › Immobilier, achète un bien : il prend de la valeur et peut être loué.',()=>s.estates.some(Boolean),'estate'],
+ ['million','Atteindre 1 M € de fortune','Fais travailler ton argent : sociétés, titres, immobilier. C’est ton premier grand palier.',()=>worth()>=1e6,'owned'],
+ ['friends','Jouer avec tes amis (facultatif)','Dans Amis, crée une salle et compare ta fortune en direct.',()=>!!mp.room,'friends'],
+ ['ai','Fonder un laboratoire d’IA','À partir de 10 M € de fortune, nomme ton IA et construis ton premier data center.',()=>{const e=s.v4.x5;return !!(e&&e.id.founded);},'ailab']
+];
+const gdDone=()=>GD_STEPS.map(x=>{try{return !!x[3]();}catch(e){return false;}});
+function gdCard(){
+ const done=gdDone(), n=done.filter(Boolean).length, all=n===GD_STEPS.length;
+ if(gd.hidden||all)return '';
+ const next=done.findIndex(x=>!x), st=GD_STEPS[next];
+ return '<section class="card section dz-guide"><div class="row"><h2>Parcours de démarrage · '+n+' / '+GD_STEPS.length+'</h2>'+button('Masquer','gdHide')+'</div>'+x6Bar(n,GD_STEPS.length,'good')
+  +'<div class="dz-next"><small class="muted">Prochaine étape</small><h3>'+esc(st[1])+'</h3><p class="muted">'+esc(st[2])+'</p><div class="actions">'+jump('Y aller',st[4],true)+'</div></div>'
+  +'<details><summary>Voir toutes les étapes</summary><ol class="ai-steps">'+GD_STEPS.map((x,i)=>'<li class="'+(done[i]?'done':i===next?'next':'')+'">'+(done[i]?'✓ ':'')+esc(x[1])+'</li>').join('')+'</ol></details></section>';
+}
+function gdCheck(){
+ if(!session||Date.now()-gd.last<2000)return;
+ gd.last=Date.now();
+ const done=gdDone();
+ if(gd.seen===null){gd.seen=GD_STEPS.filter((x,i)=>done[i]).map(x=>x[0]);gdSave();return;}
+ let changed=false;
+ GD_STEPS.forEach((x,i)=>{if(done[i]&&!gd.seen.includes(x[0])){gd.seen.push(x[0]);changed=true;notice('Parcours · étape accomplie : '+x[1],'good');log('Parcours de démarrage','Étape accomplie : '+x[1]+'.','good');}});
+ if(changed){gdSave();if(tab==='dashboard'&&!dz.classic)render(true);}
+}
+Object.assign(actions,{
+ gdHide:()=>{gd.hidden=true;gdSave();},
+ gdShow:()=>{gd.hidden=false;gdSave();}
+});
+setInterval(gdCheck,2500);
 
 boot();bootT=s.t;document.documentElement.dataset.ready='1';
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde

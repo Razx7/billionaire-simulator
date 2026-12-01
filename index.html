@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://billionaire-rooms.alebouteillier.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Billionaire Simulator — Édition Empire 7.1</title>
+<title>Billionaire Simulator — Édition Empire 7.2</title>
 <style>
 /* ===== Thèmes : jeu de variables commun. --gold = couleur d'accent (les graphiques la lisent), --accent = même valeur ===== */
 :root,body[data-theme="original"]{
@@ -653,10 +653,21 @@ main,.nav-compact main{max-width:none}
 .mk-spark{width:100%;height:34px;display:block;margin:6px 0}
 .mk-share{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.mk-share i{display:block;height:100%;background:var(--gold)}
 @media(max-width:560px){.mk-mov{grid-template-columns:1fr}}
+
+.ov-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
+.ov-tile{display:grid;gap:3px;justify-items:start;text-align:left;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer;transition:transform .12s}
+.ov-tile:hover,.ov-tile:focus-visible{transform:translateY(-2px)}.ov-tile small{color:var(--muted)}.ov-y{font-size:1.25rem;font-weight:800}
+.ov-co{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ov-cot{display:grid;gap:3px;justify-items:start;text-align:left;min-height:84px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--text);cursor:pointer;transition:transform .12s}
+.ov-cot:hover,.ov-cot:focus-visible{transform:translateY(-2px);border-color:var(--text)}.ov-cot small{color:var(--muted)}.ov-cot span{font-weight:700}
+.ov-bar{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ov-bar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ov-track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ov-track i{display:block;height:6px;border-radius:3px}.ov-track.flex{display:flex}.ov-track.flex i{border-radius:0}
+.ov-cot small,.ov-tile small{color:var(--text);opacity:.78}
+.dz-row>.dz-dot.dz-dot{flex:0 0 10px;width:10px;min-width:10px;height:10px}.dz-row>.dz-dot+span{flex:1}
 </style>
 </head>
 <body>
-<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 7.1</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
+<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 7.2</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
 <main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
@@ -2900,7 +2911,7 @@ function filters(extra=[]){
 function homeV2(){
  const populated=SLOTS.map((key,i)=>[key,browserSlotLabel(key,i)]);
  const guide='<section class="card"><h2>Guide de démarrage</h2><ol><li>Démarre par des <strong>petits contrats clients</strong> dans <em>Revenus › Carrière</em> : surveille ton énergie, tes frais de vie et tes échéances.</li><li>Fais de l’<strong>achat-revente</strong> et crée des <strong>produits numériques & projets personnels</strong> dans <em>Actifs & Revente</em> pour générer tes premiers revenus passifs.</li><li>Place ton épargne sur le <strong>Livret Réglementé</strong> ou active le <strong>DCA sur ETF</strong> dans <em>Banque & Livrets</em>.</li><li>Développe ensuite ton empire industriel, relie tes chaînes de valeur dans <em>Production</em> et gère ton <em>Score ESG</em>.</li></ol><p class="muted">Raccourcis : Espace (Pause) · Alt + 1 (Tableau de bord) · Alt + 2 (Travail) · Alt + R (Recherche).</p></section>';
- return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 7.1</p>'
+ return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 7.2</p>'
   +'<div class="actions">'+button('Continuer','continue',0,0,!session,'primary')+button('Charger une sauvegarde','import')+jump('Statistiques générales','achievements')+jump('Paramètres','settings')+'</div></section>'
   +'<div class="split"><section class="card"><h2>Nouvelle partie</h2><div class="setup">'
   +entry('Nom du joueur','newName','','text','maxlength="32"')+entry('Nom du groupe','newGroup','Groupe Horizon','text','maxlength="45"')
@@ -3126,7 +3137,7 @@ function estateV2(){
  const owned=s.estates.map((p,i)=>p?i:-1).filter(i=>i>=0), own=listingMode==='owned';
  const [rows,pager]=filterList(own?owned:estateCatalog.map((_,i)=>i),i=>properties[i][0]+(own?' '+countryLabel(s.estates[i].country):''));
  return heading('Immobilier',estateCatalog.length+' catégories · '+owned.length+' biens détenus. Achète, construis ou finance un bien à crédit.')
-  +filters([['owned','Mes propriétés']])+(!own?'<div class="card row">'+chooseCountry('estateCountry',selectedCountry)+'</div>':'')
+  +estOverview(owned)+filters([['owned','Mes propriétés']])+(!own?'<div class="card row">'+chooseCountry('estateCountry',selectedCountry)+'</div>':'')
   +'<div class="section">'+cards(rows.map(i=>{
    const [name]=properties[i],p=s.estates[i],available=freeEstate(i)!==undefined,base=propertyCost(i,selectedCountry);
    const leased=estateFinance({level:0,factor:1,lease:true,empty:0,...newProperty(selectedCountry)},i);
@@ -5009,6 +5020,7 @@ function ownedCompaniesPage(){
  });
  return heading('Mes sociétés','Choisis une société dans la liste pour la gérer : développement, prix, investissements, finances et salariés.')
   +'<div class="tiles">'+tile('Sociétés',owned.length)+tile('Chiffre d’affaires / s',compact(revenue))+tile('Résultat net / s',compact(net),net<0?'bad':'good')+tile('Salariés',staff+' / '+seats)+tile('En déficit',deficits,deficits?'bad':'')+'</div>'
+  +coOverview(owned)
   +'<div class="filterbar">'+entry('Rechercher','catalogSearch',catalogFilter,'search')
   +select('Filtre','fleetFilter',[['all','Toutes'],['profit','Rentables'],['loss','En déficit'],['debt','Avec crédit'],['hiring','Postes ouverts']],fleetFilter)+'<small>'+rows.length+' sur '+owned.length+'</small></div>'
   +'<div class="master-detail"><section class="card md-list" aria-label="Liste des sociétés">'
@@ -8506,10 +8518,10 @@ function mkSpark(i,w=120,h=34){
  const pts=hs.map((v,k)=>(k/(hs.length-1)*w).toFixed(1)+','+(h-2-(v-lo)/sp*(h-4)).toFixed(1)).join(' ');
  return '<svg class="mk-spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+(up?'var(--green)':'var(--red)')+'" stroke-width="2" stroke-linejoin="round"/></svg>';
 }
-function mkDonut(slices,total){
+function mkDonut(slices,total,label='investi'){
  const R=54, C=2*Math.PI*R;let off=0,g='';
  slices.forEach((x,k)=>{const len=x[1]/total*C;g+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+MK_COL[k%MK_COL.length]+'" stroke-width="20" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)"><title>'+esc(x[0])+' : '+compact(x[1])+' ('+Math.round(x[1]/total*100)+' %)</title></circle>';off+=len;});
- return '<svg class="mk-donut" viewBox="0 0 140 140" role="img" aria-label="Répartition du portefeuille">'+g+'<text x="70" y="68" text-anchor="middle" class="mk-dn">'+compact(total)+'</text><text x="70" y="84" text-anchor="middle" class="mk-ds">investi</text></svg>';
+ return '<svg class="mk-donut" viewBox="0 0 140 140" role="img" aria-label="Répartition du portefeuille">'+g+'<text x="70" y="68" text-anchor="middle" class="mk-dn">'+compact(total)+'</text><text x="70" y="84" text-anchor="middle" class="mk-ds">'+esc(label)+'</text></svg>';
 }
 function mkOverview(crypto,eligible){
  const pos=eligible.filter(k=>s.hold[k].qty+s.hold[k].stake>0).map(k=>({k,v:positionValue(s.hold[k],k),b:s.hold[k].basis,chg:mkChg(k)}));
@@ -8544,6 +8556,61 @@ function mkLive(){
  }
 }
 setInterval(mkLive,2000);
+
+/* ================= Immobilier et Entreprises : vues d'ensemble interactives ================= */
+const OV_YEAR=10800;
+const ovYield=(net,val)=>val>0?net*OV_YEAR/val:0;
+const ovCol=y=>y>=.05?'var(--green)':y>0?'var(--gold)':'var(--red)';
+function estOverview(owned){
+ if(!owned.length)return '<section class="card section"><div class="dz-empty"><strong>Aucun bien pour l’instant.</strong><p class="muted">Un bien immobilier prend de la valeur et rapporte des loyers. Choisis une catégorie ci-dessous, puis achète-la comptant, à crédit, ou fais-la construire.</p></div></section>';
+ const rows=owned.map(i=>{
+  const p=s.estates[i], f=estateFinance(p,i), v=estateValue(p,i), net=f.rent-f.tax-f.fee, loan=s.debt.find(d=>d.collateral===i);
+  const st=p.ready>s.t?'Chantier':p.lease?(p.empty?'Vacant':'Loué'):'Non loué';
+  return {i,p,f,v,net,y:ovYield(net,v),st,name:properties[i%estateCatalog.length][0],country:place(p.country).name,loan:loan?loan.balance:0};
+ });
+ const val=sum(rows,r=>r.v), net=sum(rows,r=>r.net), loans=sum(rows,r=>r.loan), rented=rows.filter(r=>r.st==='Loué').length;
+ const by={};for(const r of rows)by[r.country]=(by[r.country]||0)+r.v;
+ let slices=Object.entries(by).sort((a,b)=>b[1]-a[1]);if(slices.length>7){const rest=sum(slices.slice(7),x=>x[1]);slices=slices.slice(0,7).concat([['Autres',rest]]);}
+ const warn=[];
+ for(const r of rows){
+  if(r.st==='Vacant')warn.push(r.name+' ('+r.country+') est vacant : il ne rapporte rien.');
+  else if(r.st==='Non loué')warn.push(r.name+' ('+r.country+') n’est pas mis en location.');
+  if(!r.p.insured&&r.v>1e6)warn.push(r.name+' ('+r.country+') vaut '+compact(r.v)+' et n’est pas assuré.');
+  if(r.y<0&&r.st==='Loué')warn.push(r.name+' ('+r.country+') coûte plus qu’il ne rapporte.');
+ }
+ const sorted=rows.slice().sort((a,b)=>b.y-a.y), maxY=Math.max(.001,...rows.map(r=>Math.abs(r.y)));
+ return '<div class="tiles">'+tile('Valeur du parc',compact(val))+tile('Loyers nets / s',compact(net),net<0?'bad':'good')+tile('Rendement net annuel',pct1(ovYield(net,val)),net<0?'bad':'good')+tile('Biens loués',rented+' / '+rows.length)+tile('Crédits restants',compact(loans),loans>0?'bad':'')+'</div>'
+  +'<section class="card section"><h2>Carte du parc</h2><p class="muted">Chaque case est un bien. La couleur donne son rendement net annuel : vert au-dessus de 5 %, doré en dessous, rouge s’il perd de l’argent. Clique pour ouvrir tes propriétés.</p><div class="ov-map">'
+  +rows.map(r=>'<button class="ov-tile" data-action="estOpen" data-i="'+r.i+'" data-j="0" style="border-color:'+ovCol(r.y)+'" title="'+esc(r.name+' · '+r.country+' · '+compact(r.v)+' · rendement '+pct1(r.y))+'"><b>'+esc(r.name)+'</b><small>'+esc(r.country)+'</small><span class="ov-y" style="color:'+ovCol(r.y)+'">'+pct1(r.y)+'</span><small>'+compact(r.v)+' · '+r.st+'</small></button>').join('')+'</div></section>'
+  +'<div class="split section"><section class="card"><h2>Rendement par bien</h2>'+sorted.slice(0,10).map(r=>'<div class="ov-bar"><span>'+esc(r.name)+' <small class="muted">'+esc(r.country)+'</small></span><div class="ov-track"><i style="width:'+Math.round(Math.abs(r.y)/maxY*100)+'%;background:'+ovCol(r.y)+'"></i></div><b>'+pct1(r.y)+'</b></div>').join('')+'</section>'
+  +'<section class="card"><h2>Répartition par pays</h2><div class="mk-alloc">'+mkDonut(slices,val,'de valeur')+'<div>'+slices.map((x,k)=>'<div class="dz-row"><span class="dz-dot" style="background:'+MK_COL[k%MK_COL.length]+'"></span><span>'+esc(x[0])+'</span><b>'+Math.round(x[1]/val*100)+' %</b></div>').join('')+'</div></div></section></div>'
+  +(warn.length?'<section class="card section"><h2>À surveiller</h2><ul class="x6alerts">'+warn.slice(0,6).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></section>':'');
+}
+function coOverview(owned){
+ const fin=owned.map(i=>{const b=s.businesses[i],f=businessFinance(b,i);return {i,b,f,name:businessName(b,i),sec:sectors[companies[i].sector]};});
+ const maxRev=Math.max(.0001,...fin.map(x=>x.f.revenue)), totalRev=Math.max(.0001,sum(fin,x=>x.f.revenue));
+ const by={};for(const x of fin)by[x.sec]=(by[x.sec]||0)+Math.max(0,x.f.revenue);
+ let slices=Object.entries(by).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const warn=[];let hiring=0;
+ for(const x of fin){
+  if(x.f.net<0)warn.push([0,x.name+' perd de l’argent ('+compact(x.f.net)+' / s).']);
+  if(x.b.stress>70)warn.push([1,x.name+' est très sollicitée (stress '+Math.round(x.b.stress)+' / 100).']);
+  if(x.b.staff.length===0)warn.push([1,x.name+' n’a aucun salarié.']);
+  else if(x.b.staff.length<maxTeam(x.b)&&x.f.net>0)hiring++;
+  if(x.b.office.loan>0)warn.push([1,x.name+' a un crédit professionnel de '+compact(x.b.office.loan)+'.']);
+ }
+ if(hiring)warn.push([2,hiring+' société'+(hiring>1?'s peuvent':' peut')+' encore recruter (Entreprises › Employés, ou un responsable RH pour le faire à ta place).']);
+ warn.sort((a,b)=>a[0]-b[0]);
+ const ordered=fin.slice().sort((a,b)=>b.f.revenue-a.f.revenue);
+ return '<section class="card section"><h2>Carte du groupe</h2><p class="muted">La largeur de chaque case suit le chiffre d’affaires, la couleur le résultat : vert si la société gagne, rouge si elle perd. Clique pour ouvrir la société.</p><div class="ov-co">'
+  +ordered.map(x=>{const m=x.f.revenue>0?x.f.net/x.f.revenue:-1, w=Math.max(8,Math.round(x.f.revenue/maxRev*100));return '<button class="ov-cot" data-action="companyPanel" data-i="'+x.i+'" data-j="0" style="flex:'+w+' 1 '+(60+w)+'px;background:'+mkBg(clip(m/6,-.06,.06))+'" title="'+esc(x.name+' · CA '+compact(x.f.revenue)+' / s · résultat '+compact(x.f.net)+' / s')+'"><b>'+esc(x.name)+'</b><small>'+esc(x.sec)+'</small><span>'+compact(x.f.net)+' / s</span></button>';}).join('')+'</div></section>'
+  +'<div class="split section"><section class="card"><h2>Chiffre d’affaires et charges</h2>'+ordered.slice(0,10).map(x=>{const w=x.f.revenue/maxRev*100, cost=Math.max(0,x.f.revenue-x.f.net), rw=x.f.revenue>0?(x.f.net>=0?w*cost/x.f.revenue:w):0, gw=x.f.net>0&&x.f.revenue>0?w*x.f.net/x.f.revenue:0;
+   return '<div class="ov-bar"><span>'+esc(x.name)+'</span><div class="ov-track flex"><i style="width:'+rw.toFixed(1)+'%;background:var(--red)"></i><i style="width:'+gw.toFixed(1)+'%;background:var(--green)"></i></div><b>'+compact(x.f.revenue)+'</b></div>';}).join('')
+  +'<p class="muted">La longueur de la barre suit le chiffre d’affaires. Rouge : part absorbée par les charges (salaires, frais fixes, impôts). Vert : résultat net.</p></section>'
+  +'<section class="card"><h2>Chiffre d’affaires par secteur</h2>'+(slices.length?'<div class="mk-alloc">'+mkDonut(slices,sum(slices,x=>x[1]),'CA / s')+'<div>'+slices.map((x,k)=>'<div class="dz-row"><span class="dz-dot" style="background:'+MK_COL[k%MK_COL.length]+'"></span><span>'+esc(x[0])+'</span><b>'+Math.round(x[1]/totalRev*100)+' %</b></div>').join('')+'</div></div>':'<p class="muted">Aucun chiffre d’affaires pour l’instant.</p>')+'</section></div>'
+  +(warn.length?'<section class="card section"><h2>À surveiller</h2><ul class="x6alerts">'+warn.slice(0,7).map(w=>'<li class="'+(w[0]===0?'bad':'')+'">'+esc(w[1])+'</li>').join('')+'</ul></section>':'');
+}
+Object.assign(actions,{estOpen:i=>{listingMode='owned';listingPage=0;render(true);}});
 
 boot();bootT=s.t;document.documentElement.dataset.ready='1';
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde

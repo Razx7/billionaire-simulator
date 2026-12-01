@@ -824,6 +824,17 @@ body[data-theme="empire"] aside{background:linear-gradient(180deg,rgba(6,13,38,.
 @media(max-width:700px){body[data-theme="empire"] aside{background:linear-gradient(180deg,#0b1840,#060d26)}body:not([data-theme="slate"]) .dz-hero{background:linear-gradient(180deg,rgba(6,12,34,.82),rgba(6,12,34,.55)),var(--img-hero) 70% 60%/cover no-repeat}}
 .dz-ring{border-radius:50%;background:radial-gradient(circle,rgba(6,12,34,.82) 0,rgba(6,12,34,.7) 62%,rgba(6,12,34,0) 74%)}
 .dz-ring-t small{text-shadow:0 1px 6px #000}
+/* Menu : skyline aussi dans les thèmes sombres (voile de la couleur du thème) */
+body:is([data-theme="original"],[data-theme="emerald"],[data-theme="terminal"],[data-theme="neon"]) aside{background:linear-gradient(180deg,var(--panel) 0,color-mix(in srgb,var(--panel) 82%,transparent) 45%,color-mix(in srgb,var(--panel) 48%,transparent) 100%),var(--img-menu) center bottom/cover no-repeat,var(--panel)}
+body[data-theme="terminal"] aside{background-blend-mode:normal,luminosity,normal}
+/* Galerie (clair) : photo du bandeau sous un voile blanc, texte sombre lisible */
+body[data-theme="slate"] .dz-hero{background:linear-gradient(90deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.9) 38%,rgba(255,255,255,.4) 66%,rgba(255,255,255,.06) 100%),var(--img-hero) right 58%/clamp(560px,58%,900px) auto no-repeat,#eef0f6}
+body[data-theme="slate"] .dz-ring{background:radial-gradient(circle,rgba(255,255,255,.92) 0,rgba(255,255,255,.8) 62%,rgba(255,255,255,0) 74%)}
+body[data-theme="slate"] .dz-ring-t small{text-shadow:none}
+@media(max-width:700px){
+ body:is([data-theme="original"],[data-theme="emerald"],[data-theme="terminal"],[data-theme="neon"],[data-theme="empire"]) aside{background:var(--panel)}
+ body[data-theme="slate"] .dz-hero{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.75)),var(--img-hero) 70% 60%/cover no-repeat,#eef0f6}
+}
 </style>
 </head>
 <body>

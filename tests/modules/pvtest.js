@@ -20,12 +20,14 @@ const { chromium } = require('playwright');
   R.hero=!!document.querySelector('.pv-heroline');
   try{validate(migrate(JSON.parse(JSON.stringify(s))));R.save=true;}catch(e){R.save=e.message;}
   s.v4.pv.rev=[[1,NaN],'x',null,[2,'a']];pvChecked=new WeakSet();ensureV4();R.clean=Array.isArray(s.v4.pv.rev)&&s.v4.pv.rev.length===0;
+  const im=e=>e&&/data:image/.test(getComputedStyle(e).backgroundImage);R.themes=VALID_THEMES.filter(th=>{applyTheme(th);render(true);return !(im(document.querySelector('.dz-hero'))&&im(document.querySelector('.pv-biz-art'))&&(th==='slate'||im(document.querySelector('aside'))));});
+  applyTheme('empire');render(true);
   document.querySelector('.pv-biz').click();R.open=tab==='owned';
   return R;
  }).catch(e=>({ERR:e.message}));
  await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{navigate(tabIndex('dashboard'));render(true);});
  R.overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
  console.log(JSON.stringify(R),errs);
- const ok=!R.ERR&&R.empty&&R.biz===4&&R.art&&R.news>0&&!R.bad&&R.live&&R.chart&&R.range&&R.hero&&R.save===true&&R.clean&&R.open&&!R.overflow&&!errs.length;
+ const ok=!R.ERR&&R.empty&&R.biz===4&&R.art&&R.news>0&&!R.bad&&R.live&&R.chart&&R.range&&R.hero&&R.save===true&&R.clean&&R.themes.length===0&&R.open&&!R.overflow&&!errs.length;
  console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);
 })();

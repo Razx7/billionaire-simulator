@@ -84,11 +84,11 @@ Principe : chaque étape est **réversible**, vérifiée par `build.py --check` 
 | **D — fait (partiel)** | `core/registre.js` : `onChange` (7 enveloppes de `handleChange` supprimées), `onEnsure`, `onDay`, `onWorth` (le noyau n'appelle plus `ensureX2…6`, `extrasDay*`, `xNWorth` en dur). **Non fait** : `registerPage` / `registerAction(…,{ui:true})` (voir G) ; les anciennes API restent valides | moyen | `check.js` (équivalence legacy), `modules/regtest.js`, suite complète |
 | **E — fait** | Retrait de 13 actions masquées jamais appelées (45 lignes), des pages mortes `workV2`/`officeDetail`/`worldPage` (2 fichiers) ; **conservées volontairement** : `hire` et `sellEstate` de `ui/actions-de-base.js` (appelées via `originalHire`/`originalSale`) | faible | `check.js` + `--full` |
 | **F — fait** | `core/assainissement-et-formats.js` : `SAN` (num, int, obj, arr, txt) et `fmtFr` ; 7 copies de helpers remplacées (x2, x3, ia ×2, casino, ext, revenus) et `aiFr`/`dzFr` = `fmtFr`. **Gardés locaux (différents)** : `arr` d'`ext` (ne filtre pas), `txt` de `revenus` (trim + antislash), `percent/pct1/ppct/dzPct` (formats distincts) | faible | 180 sauvegardes corrompues assainies à l'identique (ancienne vs nouvelle version) + suite complète |
-| G | Séparer `dispatch` : actions d'affichage sans sauvegarde (`ui:true`) | faible | `legacy/ui.js`, `idb.js` |
+| **G — fait** | `uiActions(...)` (`core/registre.js`) : `dispatch` ne sauvegarde ni ne refait le rendu pour `rkSel`, `rkScale`, `rvSel`, `mkMode`, `wmLayer`, `dzRange`, `dzClassic`, `estOpen` (elles se rendent elles-mêmes) ; elles marchent aussi dans un onglet en lecture seule. Non migrées : `gdHide/gdShow`, `dzPalette`, `mp*` (pas de rendu propre) | moyen | `modules/regtest.js` (0 sauvegarde pour ces actions) + suite complète |
 | H | Envelopper chaque domaine dans une fonction/IIFE exportant un espace de noms (`Casino`, `AI`, `Career`…) **en gardant les globaux** utilisés par les autres fichiers | élevé (portée) | suite complète + sauvegardes réelles |
-| I | CI : workflow GitHub Actions lançant `build.py --check` et `tests/check.js` (nécessite que Claude/GitHub accorde le droit d'écrire `.github/workflows`) | faible | exécution distante |
+| **I — fait** | `.github/workflows/tests.yml` : à chaque envoi sur `main` et chaque pull request, `build.py --check` + `tests/run-all.sh` ; lancement manuel avec la suite complète possible (onglet Actions) | faible | — (non exécutable ici : à vérifier au premier envoi) |
 
-Ordre conseillé (B, D, E, F faits) : **G** (la documentation et les index font déjà le gros du travail), puis E/F. Ne faire H qu'en cas de besoin réel.
+Ordre conseillé (B à G et I faits) : **H** seulement si besoin (la documentation et les index font déjà le gros du travail), puis E/F. Ne faire H qu'en cas de besoin réel.
 
 ## 6. Consommation de jetons : ce qui coûte, ce qui économise
 

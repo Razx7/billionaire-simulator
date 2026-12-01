@@ -78,3 +78,4 @@ setInterval(wmLive,400);
  });
  V.addEventListener('mouseout',e=>{const d=e.target.closest&&e.target.closest('circle.wm-dot');if(d){const tip=byId('wmTip');if(tip)tip.hidden=true;}});
 })();
+uiActions('wmLayer');

@@ -52,4 +52,4 @@ function coOverview(owned){
   +(warn.length?'<section class="card section"><h2>À surveiller</h2><ul class="x6alerts">'+warn.slice(0,7).map(w=>'<li class="'+(w[0]===0?'bad':'')+'">'+esc(w[1])+'</li>').join('')+'</ul></section>':'');
 }
 Object.assign(actions,{estOpen:i=>{listingMode='owned';listingPage=0;render(true);}});
-
+uiActions('estOpen');

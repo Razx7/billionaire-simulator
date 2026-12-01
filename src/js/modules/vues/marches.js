@@ -48,4 +48,4 @@ function mkLive(){
  }
 }
 setInterval(mkLive,2000);
-
+uiActions('mkMode');

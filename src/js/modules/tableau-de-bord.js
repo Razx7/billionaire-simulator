@@ -246,4 +246,4 @@ window.addEventListener('keydown',e=>{
 });
 
 (function dzResize(){let h=0;window.addEventListener('resize',()=>{clearTimeout(h);h=setTimeout(()=>{if(tab==='dashboard'&&!dz.classic&&session)render(true);},250);});})();
-
+uiActions('dzRange','dzClassic');

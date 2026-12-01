@@ -17,9 +17,15 @@ const { chromium } = require('playwright');
   R.worth=Number.isFinite(worth());
   // ensureV4 assainit tous les modules
   delete s.v4.x5;delete s.v4.x6;delete s.v4.x4;ensureV4();R.ens=!!(s.v4.x5&&s.v4.x6&&s.v4.x4);
+  // actions d'affichage seul : pas de sauvegarde, rendu fait, actions de jeu : sauvegarde
+  const so=save;let n=0;save=()=>{n++;};
+  navigate(tabIndex('rank'));render(true);
+  dispatch('rkSel',0);dispatch('rkScale',1);dispatch('mkMode',1);dispatch('wmLayer',0);dispatch('dzRange',30);dispatch('estOpen',0);
+  R.uiSaves=n;R.uiSet=['rkSel','rkScale','rvSel','mkMode','wmLayer','dzRange','dzClassic','estOpen'].every(x=>uiOnly.has(x));
+  s.cash=1e9;dispatch('luxury',0);R.gameSaves=n-R.uiSaves;save=so;
   return R;
  }).catch(e=>({ERR:e.message}));
  console.log(JSON.stringify(R),errs);
- const ok=!R.ERR&&R.hooks.join()==='7,5,5,4'&&R.unknown&&R.handled.length===0&&R.speed&&R.worth&&R.ens&&!errs.length;
+ const ok=!R.ERR&&R.hooks.join()==='7,5,5,4'&&R.unknown&&R.handled.length===0&&R.speed&&R.worth&&R.ens&&R.uiSaves===0&&R.uiSet&&R.gameSaves>=1&&!errs.length;
  console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);
 })();

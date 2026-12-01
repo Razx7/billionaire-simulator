@@ -25,7 +25,7 @@ tests/run-all.sh              # rapide (~30 s) : tests/check.js + suite historiq
 node tests/check.js           # pages, sauvegarde, probabilités casino, simulation d'origine
 node tests/modules/NOM.js     # test d'un module (casino, IA, RH, marchés, monde, classement…)
 python3 tools/analyze.py      # régénère docs/SYMBOLS.md, FILES.md, OVERRIDES.md
-git push origin main          # GitHub Pages publie index.html (2 à 5 min)
+git push origin main          # GitHub Pages publie index.html (2 à 5 min) ; GitHub Actions lance build --check + tests (onglet Actions)
 ```
 Prérequis des tests : Node + `playwright` + Chromium. Toujours committer `src/` **et** `index.html` ensemble.
 Le serveur multijoueur (`server/worker.js`) est collé **à la main** dans Cloudflare : il ne se met pas à jour tout seul.
@@ -76,7 +76,7 @@ CSS : `src/css/*.css` par domaine (thèmes = variables `--gold`, `--green`, `--p
 ## Recettes (fichiers à toucher, rien d'autre)
 
 - **Nouvelle page** : `function xPage(){ return heading(titre,aide)+… }` ; `pages.x=xPage;` ; `tabs.push(['x','Libellé','◈']);` ; entrée dans `HUBS` (`HUBS.splice(HUBS.length-1,0,[…])` pour un nouveau domaine, `.push` dans `HUBS[i][3]` sinon) ; icône dans `NAV_ICONS.hubId`.
-- **Nouvelle action** : `Object.assign(actions,{ nom:(i,j)=>{ …; throw Error('message') } });` — le bouton : `button('Libellé','nom',i,j,désactivé,'primary')`. **Piège** : `dispatch` (`ui/dispatch-temps-demarrage.js`) sauvegarde et re-rend après chaque action non listée dans sa liste `readOnly` ; une action purement visuelle doit soit s'y ajouter, soit appeler `render(true)` elle-même (c'est ce que font les modules récents, au prix d'une sauvegarde de plus).
+- **Nouvelle action** : `Object.assign(actions,{ nom:(i,j)=>{ …; throw Error('message') } });` — le bouton : `button('Libellé','nom',i,j,désactivé,'primary')`. **Piège** : `dispatch` (`ui/dispatch-temps-demarrage.js`) sauvegarde et re-rend après chaque action non listée dans sa liste `readOnly` ; une action purement visuelle doit appeler `render(true)` elle-même **et** être déclarée `uiActions('nom')` (`core/registre.js`) : sinon `dispatch` sauvegarde et re-rend en plus.
 - **Nouveau champ de sauvegarde** : dans l'`ensureXn` du module (assainissement par bornes), ou `validate()` + `fresh()` pour le noyau ; jamais de `JSON.parse` brut. Tester `validate(migrate(JSON.parse(JSON.stringify(s))))`.
 - **Nouvel effet quotidien** : `onDay(monModuleDay);` à la fin du fichier du module (appelé par `runDay()` dans `step()`). Pas de `rng()`. De même `onEnsure(ensureXn)` (assainissement de `s.v4.xn`), `onWorth(xnWorth)` (composante de la fortune), `onChange(fn)` (champ de saisie).
 - **Influencer le noyau** (accroches existantes ; voir aussi `core/registre.js`) : `businessFinance` (facteur `aiSectorBoost`), `mediaBonus` (+`aiMediaBonus`), `worth()` (`onWorth`), `computeESG` (enveloppe), `refreshLive` (rafraîchissements d'onglets), boucle des sociétés (`hrTick`).

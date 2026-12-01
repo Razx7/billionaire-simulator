@@ -76,3 +76,4 @@ function rvOverview(){
  V.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('circle.rv-b');if(d)actions.rvSel(d.dataset.rv);});
  V.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('circle.rv-b');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();actions.rvSel(d.dataset.rv);}});
 })();
+uiActions('rkSel','rkScale','rvSel');

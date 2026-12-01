@@ -726,7 +726,7 @@ const byId = id => document.getElementById(id);
    - onEnsure(fn)  : assainissement de s.v4 (appelé par ensureV4, dans l'ordre d'inscription)
    - onDay(fn)     : effet quotidien (appelé par step(), dans l'ordre d'inscription, une fois par jour simulé)
    - onWorth(fn)   : composante de la fortune (valeur numérique ; ajoutée dans l'ordre d'inscription) */
-const changeHandlers=[], ensureHooks=[], dayHooks=[], worthHooks=[];
+const uiOnly=new Set(), changeHandlers=[], ensureHooks=[], dayHooks=[], worthHooks=[];
 function onChange(fn){changeHandlers.unshift(fn);}
 function onEnsure(fn){ensureHooks.push(fn);}
 function onDay(fn){dayHooks.push(fn);}
@@ -735,6 +735,8 @@ function runChange(target){for(const h of changeHandlers)if(h(target)===true)ret
 function runEnsure(){for(const h of ensureHooks)h();}
 function runDay(){for(const h of dayHooks)h();}
 function addWorth(total){for(const h of worthHooks)total+=h();return total;}
+/* uiActions(...noms) : actions d'affichage seul (elles appellent render() elles-mêmes) — dispatch ne sauvegarde pas et ne refait pas le rendu ; autorisées aussi dans un onglet en lecture seule. */
+function uiActions(...names){names.forEach(n=>uiOnly.add(n));}
 /* === WEB AUDIO SYNTHESIZER === */
 const sfx = (() => {
   let ctx = null;
@@ -2475,7 +2477,7 @@ const actions={
 const estatePrice=i=>round(properties[i][1]*macro()[3]*(activeEvent()?.[6]||1));
 function dispatch(name,i=0,j=0){
  userActed=true;
- const readOnly=['companyPanel','closeCompany','companyList','catalogList','hrList','hrClose','hrFocus','hrSelectAll','hrClear','recruitQty','collapseNav','markAlerts','focusFirm','go','team','selectAsset','filterPrev','filterNext','gotoSlot','period','full','recover','navigateAsset','catalogItem','searchPage','toggleWidget','casChip','rouBet','rouClear','rouUndo','rouRepeat','rouDouble','x6Tab'].includes(name)||name==='export';
+ const readOnly=['companyPanel','closeCompany','companyList','catalogList','hrList','hrClose','hrFocus','hrSelectAll','hrClear','recruitQty','collapseNav','markAlerts','focusFirm','go','team','selectAsset','filterPrev','filterNext','gotoSlot','period','full','recover','navigateAsset','catalogItem','searchPage','toggleWidget','casChip','rouBet','rouClear','rouUndo','rouRepeat','rouDouble','x6Tab'].includes(name)||name==='export'||uiOnly.has(name);
  if(!readOnly&&name!=='newGame'&&!canWrite())return;
  sfx.play('click');
  try{
@@ -8328,7 +8330,7 @@ window.addEventListener('keydown',e=>{
 });
 
 (function dzResize(){let h=0;window.addEventListener('resize',()=>{clearTimeout(h);h=setTimeout(()=>{if(tab==='dashboard'&&!dz.classic&&session)render(true);},250);});})();
-
+uiActions('dzRange','dzClassic');
 /* ================= Responsable RH : recrute et forme les équipes à ta place ================= */
 const HR_ROLE=7;
 const hrRH=b=>b.staff.filter(e=>e.role===HR_ROLE).sort((a,c)=>c.skill-a.skill)[0];
@@ -8478,7 +8480,7 @@ function mkLive(){
  }
 }
 setInterval(mkLive,2000);
-
+uiActions('mkMode');
 /* ================= Immobilier et Entreprises : vues d'ensemble interactives ================= */
 const OV_YEAR=10800;
 const ovYield=(net,val)=>val>0?net*OV_YEAR/val:0;
@@ -8533,7 +8535,7 @@ function coOverview(owned){
   +(warn.length?'<section class="card section"><h2>À surveiller</h2><ul class="x6alerts">'+warn.slice(0,7).map(w=>'<li class="'+(w[0]===0?'bad':'')+'">'+esc(w[1])+'</li>').join('')+'</ul></section>':'');
 }
 Object.assign(actions,{estOpen:i=>{listingMode='owned';listingPage=0;render(true);}});
-
+uiActions('estOpen');
 /* ================= Carte du monde interactive : couches, routes commerciales, jour et nuit, alertes ================= */
 const WM_LAYERS=[['score','Attractivité'],['presence','Ma présence'],['demand','Demande locale'],['growth','Croissance'],['tax','Fiscalité'],['energy','Coût de l’énergie'],['stable','Stabilité']];
 const WM_DESC={score:'Note globale pour investir : demande, stabilité et croissance fortes, fiscalité et énergie faibles.',presence:'Les pays où tu possèdes des sociétés ou des biens. Plus c’est gros, plus tu y es implanté.',demand:'Pouvoir d’achat local : les ventes y sont plus élevées.',growth:'Croissance indicative de l’économie.',tax:'Impôt effectif sur le bénéfice (rouge = lourd).',energy:'Coût de l’énergie (rouge = cher).',stable:'Stabilité politique : moins de pannes et de risques.'};
@@ -8614,6 +8616,7 @@ setInterval(wmLive,400);
  });
  V.addEventListener('mouseout',e=>{const d=e.target.closest&&e.target.closest('circle.wm-dot');if(d){const tip=byId('wmTip');if(tip)tip.hidden=true;}});
 })();
+uiActions('wmLayer');
 /* ================= Classement mondial et Rivalités : vues d'ensemble interactives ================= */
 const RK_COL=['var(--green)','var(--red)','var(--gold)','var(--cyan)','#9aab81','#c78ae6'];
 const RK_PROFILES=['Investisseur prudent','Spéculateur','Industriel','Entrepreneur technologique','Magnat immobilier','Financier offensif'];
@@ -8692,6 +8695,7 @@ function rvOverview(){
  V.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('circle.rv-b');if(d)actions.rvSel(d.dataset.rv);});
  V.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('circle.rv-b');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();actions.rvSel(d.dataset.rv);}});
 })();
+uiActions('rkSel','rkScale','rvSel');
 boot();bootT=s.t;document.documentElement.dataset.ready='1';
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

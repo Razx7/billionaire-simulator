@@ -1,38 +1,112 @@
-# Fichiers de src/js
+# Fichiers de src/js (dans l'ordre de chargement)
 
 | Fichier | Lignes | Ko | Fonctions | Constantes | Dépend surtout de |
 |---|---:|---:|---:|---:|---|
-| 00-prelude.js | 4 | 0 | 0 | 1 |  |
-| 01-audio.js | 39 | 2 | 0 | 3 |  |
-| 02-metiers-donnees.js | 227 | 19 | 4 | 36 | 04(5), 07(3), 01(2), 03(1) |
-| 03-catalogues.js | 77 | 5 | 0 | 40 | 02(7), 04(3), 11(1), 01(1) |
-| 04-etat-et-assainissement.js | 897 | 50 | 50 | 56 | 03(32), 02(18), 07(8), 13(5) |
-| 05-sauvegarde-indexeddb.js | 98 | 3 | 8 | 3 | 04(4), 07(3), 02(2), 06(2) |
-| 06-rattrapage-hors-ligne.js | 102 | 3 | 5 | 2 | 04(10), 02(5), 07(3), 05(3) |
-| 07-interface-et-actions.js | 852 | 53 | 30 | 48 | 04(54), 03(20), 02(19), 10(9) |
-| 08-tableau-de-bord-classique.js | 29 | 3 | 1 | 0 | 07(16), 04(7), 03(4), 02(2) |
-| 09-revente-et-projets.js | 261 | 72 | 12 | 6 | 04(37), 07(30), 03(21), 02(12) |
-| 10-chaine-logistique.js | 235 | 17 | 8 | 15 | 07(30), 04(13), 09(11), 03(7) |
-| 11-vue-empire.js | 523 | 28 | 19 | 30 | 07(12), 04(12), 03(8), 02(3) |
-| 12-renovation-brevets-investisseurs.js | 358 | 25 | 10 | 29 | 07(15), 04(12), 02(5), 03(4) |
-| 13-rivaux-marches-publics.js | 582 | 40 | 26 | 26 | 04(19), 07(11), 03(9), 12(6) |
-| 14-navigation.js | 51 | 4 | 3 | 4 | 07(8), 04(4), 03(1), 12(1) |
-| 15-pages-rangees-1.js | 109 | 9 | 4 | 2 | 07(14), 04(9), 03(4), 10(2) |
-| 16-pages-rangees-2.js | 99 | 13 | 5 | 1 | 04(17), 07(11), 03(7), 02(6) |
-| 17-actifs-difficulte-commerce-studio.js | 412 | 28 | 20 | 21 | 04(17), 07(15), 03(7), 02(6) |
-| 18-casino.js | 596 | 38 | 30 | 28 | 07(9), 03(4), 20(3), 04(3) |
-| 19-casino-holdem.js | 113 | 9 | 4 | 7 | 18(13), 07(5), 20(1), 02(1) |
-| 20-casino-succes.js | 57 | 3 | 3 | 2 | 18(9), 03(2), 05(2), 07(2) |
-| 21-ia-laboratoire.js | 448 | 31 | 29 | 54 | 22(20), 04(10), 03(4), 07(3) |
-| 22-ia-extensions-v65.js | 811 | 78 | 46 | 31 | 21(62), 07(15), 04(8), 03(4) |
-| 23-revenus-carriere.js | 379 | 33 | 16 | 35 | 07(15), 04(8), 03(5), 02(4) |
-| 24-biens-d-exception.js | 83 | 6 | 0 | 2 | 02(2), 04(2) |
-| 25-multijoueur.js | 70 | 5 | 4 | 6 | 07(7), 03(3), 21(3), 04(2) |
-| 26-centre-de-commande.js | 250 | 23 | 16 | 10 | 07(17), 04(14), 03(6), 02(3) |
-| 27-responsable-rh.js | 60 | 4 | 3 | 5 | 04(7), 07(6), 03(3), 10(3) |
-| 28-parcours-de-demarrage.js | 42 | 3 | 2 | 5 | 07(6), 04(2), 02(1), 23(1) |
-| 29-marches-vue-d-ensemble.js | 52 | 6 | 4 | 5 | 07(5), 03(5), 04(2), 11(1) |
-| 30-immobilier-entreprises.js | 56 | 7 | 2 | 3 | 04(5), 03(4), 07(4), 29(3) |
-| 30-monde-carte-interactive.js | 81 | 9 | 5 | 5 | 07(10), 03(5), 09(5), 04(4) |
-| 30-monde-classement-rivalites.js | 79 | 11 | 5 | 4 | 04(7), 07(6), 03(3), 11(1) |
-| 31-demarrage.js | 7 | 0 | 0 | 0 | 05(3), 07(1) |
+| core/00-prelude.js | 4 | 0 | 0 | 1 |  |
+| core/audio.js | 29 | 1 | 0 | 1 |  |
+| data/societes.js | 11 | 1 | 0 | 2 |  |
+| data/metiers-actifs-evenements.js | 62 | 5 | 0 | 9 | ui/actions-de-base(1), core/objectifs-et-marches(1) |
+| core/emplacements-et-themes.js | 26 | 1 | 3 | 5 | core/aides-economie(1), core/00-prelude(1) |
+| data/onglets-pays-regions.js | 43 | 3 | 0 | 5 | pages/banque-et-actualites-anciennes(2), data/societes(1), core/outils-formats(1) |
+| data/catalogues-photos-recherche.js | 99 | 8 | 1 | 17 | data/metiers-actifs-evenements(7), data/societes(2), core/etat-initial-et-valeurs(2) |
+| data/catalogues-revente-projets.js | 29 | 2 | 0 | 4 |  |
+| core/outils-formats.js | 15 | 0 | 0 | 9 |  |
+| core/aides-profil-et-modes.js | 35 | 2 | 0 | 27 | data/onglets-pays-regions(3), data/catalogues-photos-recherche(2), core/etat-initial-et-valeurs(2) |
+| core/etat-v4-et-migration.js | 89 | 4 | 6 | 1 | core/aides-profil-et-modes(3), data/metiers-actifs-evenements(3), data/catalogues-revente-projets(3) |
+| core/aides-economie.js | 47 | 2 | 5 | 17 | core/etat-initial-et-valeurs(4), data/catalogues-photos-recherche(2), data/metiers-actifs-evenements(2) |
+| core/simulation-evenements.js | 113 | 4 | 4 | 0 | core/etat-initial-et-valeurs(6), core/outils-formats(6), data/metiers-actifs-evenements(2) |
+| core/comptabilite-permis-codage.js | 132 | 8 | 9 | 4 | core/etat-initial-et-valeurs(3), data/metiers-actifs-evenements(3), core/outils-formats(3) |
+| core/etat-initial-et-valeurs.js | 123 | 8 | 14 | 26 | core/aides-economie(10), data/metiers-actifs-evenements(9), core/aides-profil-et-modes(6) |
+| core/objectifs-et-marches.js | 67 | 4 | 1 | 4 | core/etat-initial-et-valeurs(5), core/outils-formats(4), data/catalogues-photos-recherche(3) |
+| core/rivaux-exploitation-banque.js | 170 | 9 | 4 | 2 | core/etat-initial-et-valeurs(16), core/aides-profil-et-modes(10), core/aides-economie(6) |
+| core/boucle-de-jeu.js | 52 | 1 | 1 | 0 | core/etat-initial-et-valeurs(5), data/metiers-actifs-evenements(3), core/simulation-evenements(3) |
+| core/operations-credit.js | 52 | 2 | 5 | 0 | core/etat-initial-et-valeurs(6), core/aides-profil-et-modes(4), core/aides-economie(3) |
+| core/validation-sauvegarde.js | 61 | 3 | 1 | 2 | data/metiers-actifs-evenements(8), core/etat-initial-et-valeurs(2), core/objectifs-et-marches(2) |
+| core/sauvegarde-indexeddb.js | 98 | 3 | 8 | 3 | core/rattrapage-et-chargement(2), core/comptabilite-permis-codage(2), ui/rendu-et-navigation(2) |
+| core/rattrapage-et-chargement.js | 102 | 3 | 5 | 2 | core/emplacements-et-themes(5), core/comptabilite-permis-codage(3), core/sauvegarde-indexeddb(3) |
+| ui/notifications.js | 25 | 0 | 1 | 0 | ui/helpers-html(1), core/00-prelude(1) |
+| ui/helpers-html.js | 14 | 1 | 0 | 11 | data/metiers-actifs-evenements(2), core/rivaux-exploitation-banque(1), core/objectifs-et-marches(1) |
+| pages/banque-et-actualites-anciennes.js | 34 | 4 | 2 | 0 | ui/helpers-html(5), core/etat-initial-et-valeurs(3), core/outils-formats(3) |
+| ui/rendu-et-navigation.js | 87 | 4 | 7 | 4 | core/outils-formats(2), ui/helpers-calculs-affichage(2), ui/icones-navigation(2) |
+| ui/actions-de-base.js | 164 | 8 | 0 | 2 | core/etat-initial-et-valeurs(14), core/operations-credit(5), data/catalogues-revente-projets(4) |
+| ui/dispatch-temps-demarrage.js | 75 | 3 | 3 | 1 | core/rattrapage-et-chargement(4), ui/rendu-et-navigation(4), ui/rafraichissement-et-saisies(3) |
+| ui/emplacements-et-operations.js | 126 | 7 | 9 | 16 | core/etat-initial-et-valeurs(7), core/aides-economie(5), core/aides-profil-et-modes(5) |
+| ui/actions-etendues.js | 257 | 15 | 0 | 1 | ui/emplacements-et-operations(17), core/etat-initial-et-valeurs(12), core/aides-economie(8) |
+| ui/helpers-formulaires.js | 26 | 2 | 2 | 12 | data/onglets-pays-regions(2), core/aides-economie(1), ui/helpers-html(1) |
+| pages/accueil-et-indicateurs.js | 53 | 5 | 6 | 1 | core/etat-initial-et-valeurs(5), ui/helpers-formulaires(5), ui/helpers-html(4) |
+| pages/tableau-de-bord-classique.js | 29 | 3 | 1 | 0 | pages/accueil-et-indicateurs(5), ui/helpers-html(5), ui/helpers-formulaires(4) |
+| pages/revente-et-projets.js | 41 | 4 | 1 | 0 | ui/helpers-html(5), data/catalogues-revente-projets(4), core/outils-formats(2) |
+| pages/travail-v2-ancien.js | 69 | 9 | 2 | 0 | core/etat-initial-et-valeurs(8), ui/helpers-formulaires(7), ui/helpers-html(5) |
+| pages/marches-et-immobilier.js | 59 | 8 | 2 | 0 | core/etat-initial-et-valeurs(7), core/aides-profil-et-modes(7), ui/helpers-html(6) |
+| pages/luxe-et-classement.js | 24 | 2 | 2 | 1 | ui/helpers-html(5), core/etat-initial-et-valeurs(4), core/aides-economie(2) |
+| pages/objectifs-et-parametres.js | 26 | 3 | 2 | 0 | ui/helpers-formulaires(5), ui/helpers-html(4), ui/emplacements-et-operations(3) |
+| data/carte-du-monde.js | 6 | 38 | 0 | 5 |  |
+| pages/monde-ancien.js | 18 | 2 | 1 | 0 | data/carte-du-monde(5), core/outils-formats(3), ui/helpers-html(3) |
+| pages/groupe-et-comptabilite.js | 25 | 3 | 2 | 0 | ui/helpers-formulaires(6), ui/helpers-html(5), core/etat-initial-et-valeurs(2) |
+| ui/logistique-actions-et-series.js | 55 | 3 | 1 | 0 | core/outils-formats(4), ui/rendu-et-navigation(4), ui/actions-de-base(1) |
+| ui/rafraichissement-et-saisies.js | 66 | 3 | 4 | 0 | ui/rendu-et-navigation(5), ui/emplacements-et-operations(3), ui/helpers-calculs-affichage(3) |
+| ui/helpers-calculs-affichage.js | 46 | 3 | 1 | 14 | core/outils-formats(3), pages/banque-et-actualites-anciennes(2), data/onglets-pays-regions(1) |
+| pages/societe-detail-et-alertes.js | 27 | 4 | 2 | 0 | core/etat-initial-et-valeurs(7), ui/helpers-formulaires(6), ui/helpers-calculs-affichage(5) |
+| ui/registre-pages-et-actions.js | 45 | 2 | 0 | 1 | ui/navigation-domaines(4), pages/employes-catalogue-laboratoire-banque(4), pages/societes-logistique-recherche(3) |
+| pages/vue-empire-canvas.js | 523 | 28 | 19 | 30 | core/etat-initial-et-valeurs(8), core/aides-profil-et-modes(5), ui/helpers-html(4) |
+| modules/ext/etat.js | 48 | 3 | 2 | 2 | core/outils-formats(3), data/metiers-actifs-evenements(1), data/catalogues-photos-recherche(1) |
+| core/hash32.js | 6 | 0 | 0 | 1 |  |
+| modules/ext/regles.js | 70 | 4 | 4 | 19 | core/etat-initial-et-valeurs(4), data/metiers-actifs-evenements(2), core/outils-formats(2) |
+| modules/ext/simulation-quotidienne.js | 49 | 2 | 1 | 0 | modules/ext/regles(7), core/etat-initial-et-valeurs(3), core/outils-formats(3) |
+| modules/ext/actions.js | 70 | 3 | 0 | 0 | modules/ext/regles(11), core/etat-initial-et-valeurs(4), core/outils-formats(2) |
+| modules/ext/pages.js | 76 | 7 | 3 | 0 | modules/ext/regles(16), ui/helpers-html(5), ui/helpers-calculs-affichage(3) |
+| modules/ext/rafraichissement.js | 9 | 0 | 0 | 2 | ui/rendu-et-navigation(2), ui/rafraichissement-et-saisies(1) |
+| ui/icones-navigation.js | 37 | 3 | 0 | 5 | pages/banque-et-actualites-anciennes(2), core/outils-formats(1) |
+| modules/x2/etat.js | 59 | 4 | 2 | 6 | core/outils-formats(3), core/etat-initial-et-valeurs(2), data/metiers-actifs-evenements(1) |
+| modules/x2/rivaux-actifs.js | 90 | 4 | 9 | 4 | core/etat-initial-et-valeurs(3), modules/ext/regles(3), core/outils-formats(3) |
+| modules/x2/marches-publics.js | 40 | 2 | 3 | 3 | core/etat-initial-et-valeurs(6), core/outils-formats(2), modules/ext/regles(1) |
+| modules/x2/decouvert-levier.js | 22 | 1 | 1 | 1 | core/etat-initial-et-valeurs(2), core/outils-formats(2), modules/x2/etat(1) |
+| modules/x2/encheres-art.js | 17 | 1 | 1 | 5 | core/outils-formats(2), modules/x2/etat(1), core/hash32(1) |
+| modules/x2/studio-media.js | 51 | 2 | 4 | 6 | core/etat-initial-et-valeurs(6), modules/x2/etat(2), modules/x2/rivaux-actifs(2) |
+| modules/x2/actions.js | 184 | 9 | 0 | 0 | core/etat-initial-et-valeurs(8), modules/x2/studio-media(7), modules/x2/marches-publics(4) |
+| modules/x2/pages.js | 126 | 15 | 6 | 1 | modules/x2/studio-media(8), core/etat-initial-et-valeurs(6), ui/helpers-html(5) |
+| ui/navigation-domaines.js | 51 | 4 | 3 | 4 | ui/helpers-html(3), core/etat-initial-et-valeurs(2), pages/banque-et-actualites-anciennes(2) |
+| pages/societes-logistique-recherche.js | 109 | 9 | 4 | 2 | ui/helpers-formulaires(5), ui/helpers-html(4), core/aides-economie(4) |
+| pages/employes-catalogue-laboratoire-banque.js | 99 | 13 | 5 | 1 | core/aides-economie(6), ui/helpers-formulaires(6), core/etat-initial-et-valeurs(5) |
+| modules/x3/etat.js | 66 | 4 | 3 | 10 | core/outils-formats(3), data/catalogues-photos-recherche(2), core/etat-initial-et-valeurs(2) |
+| modules/x3/actifs-en-difficulte.js | 74 | 3 | 5 | 2 | core/etat-initial-et-valeurs(6), core/outils-formats(3), core/aides-economie(2) |
+| modules/x3/commerce-international.js | 59 | 3 | 6 | 7 | core/outils-formats(3), modules/x3/etat(3), core/aides-economie(2) |
+| modules/x3/studio-de-production.js | 42 | 2 | 3 | 1 | modules/x3/etat(5), core/outils-formats(3), modules/x3/actifs-en-difficulte(1) |
+| modules/x3/actions.js | 89 | 4 | 0 | 0 | modules/x3/etat(8), modules/x3/commerce-international(7), core/etat-initial-et-valeurs(5) |
+| modules/x3/pages.js | 87 | 9 | 3 | 1 | modules/x3/commerce-international(10), ui/helpers-formulaires(6), ui/helpers-html(5) |
+| modules/casino/etat-et-donnees.js | 75 | 6 | 2 | 16 | core/outils-formats(3), ui/helpers-calculs-affichage(1), ui/helpers-html(1) |
+| modules/casino/mises-et-paiements.js | 41 | 1 | 5 | 3 | modules/casino/etat-et-donnees(5), core/outils-formats(2), core/etat-initial-et-valeurs(1) |
+| modules/casino/cartes-et-statistiques.js | 146 | 5 | 10 | 8 | modules/casino/etat-et-donnees(6), core/emplacements-et-themes(1), core/outils-formats(1) |
+| modules/casino/actions.js | 188 | 6 | 0 | 0 | modules/casino/etat-et-donnees(9), modules/casino/mises-et-paiements(6), modules/casino/cartes-et-statistiques(6) |
+| modules/casino/pages.js | 150 | 18 | 13 | 1 | modules/casino/etat-et-donnees(12), modules/casino/cartes-et-statistiques(9), ui/helpers-html(4) |
+| modules/casino/holdem.js | 113 | 9 | 4 | 7 | modules/casino/cartes-et-statistiques(4), modules/casino/mises-et-paiements(4), modules/casino/etat-et-donnees(3) |
+| modules/casino/succes.js | 57 | 3 | 3 | 2 | modules/casino/pages(7), modules/casino/etat-et-donnees(2), core/sauvegarde-indexeddb(2) |
+| modules/ia/identite-et-logo.js | 45 | 4 | 2 | 11 | core/hash32(1), modules/ia/constantes-et-etat(1), core/outils-formats(1) |
+| modules/ia/rivaux-niveau-marche.js | 16 | 0 | 3 | 3 | modules/ia/gammes-marche-b2b(1), modules/ia/identite-et-logo(1) |
+| modules/ia/constantes-et-etat.js | 73 | 6 | 2 | 15 | modules/ia/identite-et-logo(3), core/outils-formats(3), modules/ia/calcul-et-economie(2) |
+| modules/ia/calcul-et-economie.js | 90 | 5 | 20 | 21 | modules/ia/constantes-et-etat(10), modules/ia/gammes-marche-b2b(5), modules/ia/gammes-donnees-et-etat(3) |
+| modules/ia/simulation-quotidienne.js | 100 | 5 | 2 | 0 | modules/ia/calcul-et-economie(10), modules/ia/constantes-et-etat(5), modules/ia/gammes-marche-b2b(3) |
+| modules/ia/actions-de-base.js | 129 | 8 | 0 | 4 | modules/ia/calcul-et-economie(15), modules/ia/constantes-et-etat(7), core/etat-initial-et-valeurs(4) |
+| modules/ia/gammes-donnees-et-etat.js | 46 | 5 | 1 | 13 | core/outils-formats(3), pages/vue-empire-canvas(2), modules/ia/identite-et-logo(1) |
+| modules/ia/gammes-marche-b2b.js | 58 | 3 | 6 | 11 | modules/ia/calcul-et-economie(5), core/outils-formats(3), modules/ia/gammes-donnees-et-etat(3) |
+| modules/ia/extensions-quotidien.js | 103 | 7 | 1 | 0 | modules/ia/calcul-et-economie(4), modules/ia/gammes-donnees-et-etat(3), core/outils-formats(3) |
+| modules/ia/actions-extensions.js | 173 | 11 | 2 | 0 | modules/ia/calcul-et-economie(10), modules/ia/gammes-donnees-et-etat(8), modules/ia/constantes-et-etat(7) |
+| modules/ia/pages-base-cartes.js | 153 | 14 | 16 | 3 | modules/ia/calcul-et-economie(18), modules/ia/constantes-et-etat(7), modules/ia/identite-et-logo(6) |
+| modules/ia/pages-base.js | 100 | 14 | 5 | 0 | modules/ia/calcul-et-economie(20), modules/ia/pages-base-cartes(11), modules/ia/constantes-et-etat(11) |
+| modules/ia/pages-extensions.js | 116 | 17 | 14 | 1 | modules/ia/gammes-donnees-et-etat(7), modules/ia/gammes-marche-b2b(7), modules/ia/calcul-et-economie(4) |
+| modules/ia/branchements.js | 69 | 4 | 1 | 3 | modules/ia/pages-base(4), modules/ia/pages-extensions(3), modules/ia/gammes-donnees-et-etat(3) |
+| modules/revenus/etat.js | 81 | 6 | 2 | 19 | core/outils-formats(3), modules/revenus/mecanique(1), data/catalogues-photos-recherche(1) |
+| modules/revenus/mecanique.js | 129 | 8 | 6 | 9 | modules/revenus/etat(14), core/etat-initial-et-valeurs(5), core/outils-formats(3) |
+| modules/revenus/contrats-et-enveloppes.js | 29 | 1 | 3 | 2 | modules/revenus/etat(3), core/outils-formats(2), modules/revenus/mecanique(2) |
+| modules/revenus/actions.js | 24 | 1 | 0 | 0 | modules/revenus/contrats-et-enveloppes(3), modules/revenus/mecanique(3), modules/revenus/etat(2) |
+| modules/revenus/pages.js | 120 | 15 | 5 | 5 | modules/revenus/etat(11), modules/revenus/mecanique(7), ui/helpers-html(6) |
+| modules/biens-d-exception.js | 83 | 6 | 0 | 2 | data/catalogues-photos-recherche(2), core/etat-v4-et-migration(1), core/boucle-de-jeu(1) |
+| modules/multijoueur.js | 70 | 5 | 4 | 6 | core/outils-formats(3), ui/helpers-html(3), modules/ia/identite-et-logo(2) |
+| modules/tableau-de-bord.js | 250 | 23 | 16 | 10 | core/etat-initial-et-valeurs(6), ui/helpers-html(4), ui/helpers-formulaires(4) |
+| modules/responsable-rh.js | 60 | 4 | 3 | 5 | core/etat-initial-et-valeurs(4), core/aides-economie(3), core/sauvegarde-indexeddb(2) |
+| modules/parcours-de-demarrage.js | 42 | 3 | 2 | 5 | core/etat-initial-et-valeurs(2), ui/actions-de-base(1), core/sauvegarde-indexeddb(1) |
+| modules/vues/marches.js | 52 | 6 | 4 | 5 | core/outils-formats(4), ui/helpers-html(3), ui/actions-de-base(1) |
+| modules/vues/immobilier-entreprises.js | 56 | 7 | 2 | 3 | core/etat-initial-et-valeurs(4), core/outils-formats(3), modules/vues/marches(3) |
+| modules/monde/carte.js | 81 | 9 | 5 | 5 | data/carte-du-monde(5), ui/helpers-html(5), core/outils-formats(4) |
+| modules/monde/classement-rivalites.js | 79 | 11 | 5 | 4 | core/etat-initial-et-valeurs(5), ui/helpers-html(3), core/outils-formats(3) |
+| core/demarrage.js | 7 | 0 | 0 | 0 | core/sauvegarde-indexeddb(3), ui/dispatch-temps-demarrage(1) |

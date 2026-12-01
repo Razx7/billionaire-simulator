@@ -4,13 +4,14 @@
     python3 tools/show.py NOM --all            (toutes les définitions)
 Heuristique : s'arrête quand les accolades/parenthèses se referment. Vérifier avec tools/where.py en cas de doute."""
 import re, glob, os, sys
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, js_files
 args=[a for a in sys.argv[1:] if not a.startswith('--')]
 mx=120
 if '--max' in sys.argv: mx=int(sys.argv[sys.argv.index('--max')+1]); args=[a for a in args if a!=str(mx)]
 if not args: sys.exit(__doc__)
 name=args[0]; found=[]
-for f in sorted(glob.glob(os.path.join(ROOT,'src/js/*.js'))):
+for f,_ in js_files():
     L=open(f,encoding='utf8').read().split('\n')
     for n,line in enumerate(L):
         if re.match(r'^(async\s+)?function\s*\*?\s*'+re.escape(name)+r'\s*\(',line) or re.match(r'^(const|let|var)\s+'+re.escape(name)+r'\b\s*[=;]',line):

@@ -2,8 +2,9 @@
 """Localise un symbole sans rien lire d'autre :  python3 tools/where.py NOM [NOM…]
 Affiche : définition(s) de premier niveau, action éventuelle, pages/enveloppes liées, et les fichiers qui l'utilisent (avec le nombre d'occurrences)."""
 import re, glob, os, sys, collections
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files=sorted(glob.glob(os.path.join(ROOT,'src/js/*.js'))+glob.glob(os.path.join(ROOT,'src/css/*.css')))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, js_files, css_files
+files=[f for f,_ in js_files()]+[f for f,_ in css_files()]
 for name in sys.argv[1:]:
     pat=re.compile(r'(?<![\w$.])'+re.escape(name)+r'(?![\w$])')
     print('==',name)
@@ -21,4 +22,4 @@ for name in sys.argv[1:]:
                 print('  enveloppe   %s:%d  %s'%(base,n,line.strip()[:110]))
             elif re.search(r'pages\.[A-Za-z_]\w*\s*=\s*'+re.escape(name)+r'\b',line):
                 print('  page        %s:%d  %s'%(base,n,line.strip()[:110]))
-    print('  utilisé dans :',', '.join('%s×%d'%(k.split('/')[-1],v) for k,v in sorted(uses.items())) or '—')
+    print('  utilisé dans :',', '.join('%s×%d'%(k.replace('src/js/',''),v) for k,v in sorted(uses.items())) or '—')

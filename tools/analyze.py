@@ -2,14 +2,16 @@
 """Cartographie du code de src/js : symboles de premier niveau, dépendances entre fichiers, doublons, code mort probable.
 Usage : python3 tools/analyze.py            -> écrit docs/SYMBOLS.md et docs/FILES.md, affiche un résumé
 Lecture seule sur le code du jeu : n'écrit que dans docs/."""
-import re, glob, os, json, collections
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files=sorted(glob.glob(os.path.join(ROOT,'src/js/*.js')))
+import re, glob, os, json, collections, sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, js_files
+files=[f for f,_ in js_files()]
+SHORT=dict(js_files())
 decl=re.compile(r'^(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(|^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=|^(?:const|let|var)\s+\[?\{?\s*([A-Za-z_$][\w$,\s]*)\}?\]?\s*=')
 syms=[]            # (nom, genre, fichier, ligne)
 src={}
 for f in files:
-    name=os.path.basename(f); text=open(f,encoding='utf8').read(); src[name]=text
+    name=SHORT[f]; text=open(f,encoding='utf8').read(); src[name]=text
     for n,line in enumerate(text.split('\n'),1):
         m=re.match(r'^(async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(',line)
         if m: syms.append((m.group(2),'fn',name,n));continue
@@ -54,22 +56,22 @@ for k,f in pagesreg: pg[k].append(f)
 os.makedirs(os.path.join(ROOT,'docs'),exist_ok=True)
 # SYMBOLS.md
 out=['# Index des symboles de premier niveau','','Généré par `python3 tools/analyze.py`. **Ne pas lire en entier** : chercher avec `grep -n "nom" docs/SYMBOLS.md`.','Format : `nom · genre · fichier:ligne`','']
-for name in sorted(src):
+for name in src:
     out.append('## '+name)
     for s_ in [x for x in syms if x[2]==name]: out.append('%s · %s · %s:%d'%(s_[0],s_[1],name,s_[3]))
     out.append('')
 open(os.path.join(ROOT,'docs/SYMBOLS.md'),'w',encoding='utf8').write('\n'.join(out))
 # FILES.md
-rows=['# Fichiers de src/js','','| Fichier | Lignes | Ko | Fonctions | Constantes | Dépend surtout de |','|---|---:|---:|---:|---:|---|']
+rows=['# Fichiers de src/js (dans l\'ordre de chargement)','','| Fichier | Lignes | Ko | Fonctions | Constantes | Dépend surtout de |','|---|---:|---:|---:|---:|---|']
 for name,text in src.items():
     fs=[x for x in syms if x[2]==name]
-    deps=', '.join(k.split('-')[0]+'('+str(v)+')' for k,v in dep[name].most_common(4))
+    deps=', '.join(k.replace('.js','')+'('+str(v)+')' for k,v in dep[name].most_common(3))
     rows.append('| %s | %d | %d | %d | %d | %s |'%(name,text.count('\n')+1,len(text.encode())//1024,sum(1 for x in fs if x[1]=='fn'),sum(1 for x in fs if x[1]!='fn'),deps))
 open(os.path.join(ROOT,'docs/FILES.md'),'w',encoding='utf8').write('\n'.join(rows)+'\n')
 # résumé
 print('fichiers',len(src),'symboles',len(syms),'fonctions',sum(1 for x in syms if x[1]=='fn'))
 print('\nDOUBLONS DE DÉCLARATION (%d) :'%len(dups))
-for k,v in sorted(dups.items()): print(' ',k,' | '.join('%s:%d(%s)'%(x[2][:2],x[3],x[1]) for x in v))
+for k,v in sorted(dups.items()): print(' ',k,' | '.join('%s:%d(%s)'%(x[2],x[3],x[1]) for x in v))
 print('\nENVELOPPES / RÉAFFECTATIONS (%d) :'%len(wrap))
 for w in wrap: print(' ',w)
 print('\nPAGES ENREGISTRÉES PLUSIEURS FOIS :')
@@ -102,15 +104,14 @@ out=open(os.path.join(ROOT,'docs/SYMBOLS.md'),'a',encoding='utf8')
 out.write('\n# Actions (boutons data-action)\n\nFormat : `action · fichier:ligne`\n\n')
 for a in sorted(acts): out.write('%s · %s:%d\n'%a)
 out.close()
-print('\nACTIONS :',len(acts),'uniques',len(ab),'| définies plusieurs fois :',{k:[(x[1][:2],x[2]) for x in v] for k,v in adup.items()})
+print('\nACTIONS :',len(acts),'uniques',len(ab),'| définies plusieurs fois :',{k:[(x[1],x[2]) for x in v] for k,v in adup.items()})
 
 # ---- docs/OVERRIDES.md : quelle définition est la VRAIE (la dernière chargée l'emporte) ----
 ov=['# Surcharges : la dernière définition est celle qui s\'exécute','',
     'Le jeu est assemblé par couches : une action, une page ou une fonction peut être redéfinie plus tard dans l\'ordre de chargement.',
     '**Modifier la définition EFFECTIVE (la dernière), jamais la première.** Généré par `python3 tools/analyze.py`.','','## Actions définies plusieurs fois','']
 for k,v in sorted(adup.items()):
-    v=sorted(v,key=lambda x:(x[1],x[2]))
-    ov.append('- `%s` : effective **%s:%d** · masquée(s) : %s'%(k,v[-1][1],v[-1][2],', '.join('%s:%d'%(x[1],x[2]) for x in v[:-1])))
+        ov.append('- `%s` : effective **%s:%d** · masquée(s) : %s'%(k,v[-1][1],v[-1][2],', '.join('%s:%d'%(x[1],x[2]) for x in v[:-1])))
 ov+=['','## Pages enregistrées plusieurs fois (pages.nom = …)','']
 reg=collections.defaultdict(list)
 for name,text in src.items():

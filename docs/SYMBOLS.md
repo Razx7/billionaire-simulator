@@ -3,1219 +3,1367 @@
 Généré par `python3 tools/analyze.py`. **Ne pas lire en entier** : chercher avec `grep -n "nom" docs/SYMBOLS.md`.
 Format : `nom · genre · fichier:ligne`
 
-## 00-prelude.js
-byId · const · 00-prelude.js:2
+## core/00-prelude.js
+byId · const · core/00-prelude.js:2
 
-## 01-audio.js
-sfx · const · 01-audio.js:2
-sectors · const · 01-audio.js:29
-companies · const · 01-audio.js:30
+## core/audio.js
+sfx · const · core/audio.js:2
 
-## 02-metiers-donnees.js
-jobs · const · 02-metiers-donnees.js:2
-roles · const · 02-metiers-donnees.js:21
-stocks · const · 02-metiers-donnees.js:24
-coins · const · 02-metiers-donnees.js:27
-properties · const · 02-metiers-donnees.js:30
-techs · const · 02-metiers-donnees.js:33
-luxuries · const · 02-metiers-donnees.js:43
-cycles · const · 02-metiers-donnees.js:46
-events · const · 02-metiers-donnees.js:49
-LEGACY · const · 02-metiers-donnees.js:62
-slot · let · 02-metiers-donnees.js:63
-SAVE_GROUP · const · 02-metiers-donnees.js:64
-THEME_KEY · const · 02-metiers-donnees.js:65
-VALID_THEMES · const · 02-metiers-donnees.js:66
-readThemePreference · fn · 02-metiers-donnees.js:67
-writeThemePreference · fn · 02-metiers-donnees.js:75
-applyTheme · fn · 02-metiers-donnees.js:79
-tabs · const · 02-metiers-donnees.js:87
-countries · const · 02-metiers-donnees.js:90
-regions · const · 02-metiers-donnees.js:101
-difficulty · const · 02-metiers-donnees.js:105
-businessGroups · const · 02-metiers-donnees.js:112
-companyCatalog · const · 02-metiers-donnees.js:129
-jobTracks · const · 02-metiers-donnees.js:131
-diplomas · const · 02-metiers-donnees.js:146
-careerSkills · const · 02-metiers-donnees.js:147
-prefixes · const · 02-metiers-donnees.js:148
-listedSectors · const · 02-metiers-donnees.js:149
-listedCount · const · 02-metiers-donnees.js:154
-coinNames · const · 02-metiers-donnees.js:160
-customAsset · const · 02-metiers-donnees.js:162
-estateExtras · const · 02-metiers-donnees.js:164
-estateCatalog · const · 02-metiers-donnees.js:174
-estatePhotos · const · 02-metiers-donnees.js:176
-estatePhotoLabels · const · 02-metiers-donnees.js:178
-estateImage · fn · 02-metiers-donnees.js:179
-labTracks · const · 02-metiers-donnees.js:186
-luxuryGroups · const · 02-metiers-donnees.js:206
-editions · const · 02-metiers-donnees.js:210
-nameFields · const · 02-metiers-donnees.js:214
+## data/societes.js
+sectors · const · data/societes.js:1
+companies · const · data/societes.js:2
 
-## 03-catalogues.js
-resaleCatalog · const · 03-catalogues.js:2
-digitalAssetCatalog · const · 03-catalogues.js:9
-personalProjectCatalog · const · 03-catalogues.js:16
-rentalAssetCatalog · const · 03-catalogues.js:22
-currency · const · 03-catalogues.js:29
-number · const · 03-catalogues.js:30
-money · const · 03-catalogues.js:31
-compact · const · 03-catalogues.js:32
-percent · const · 03-catalogues.js:38
-round · const · 03-catalogues.js:39
-clip · const · 03-catalogues.js:40
-sum · const · 03-catalogues.js:41
-keep · const · 03-catalogues.js:42
-initMarket · const · 03-catalogues.js:43
-defaultProfile · const · 03-catalogues.js:46
-newOffice · const · 03-catalogues.js:47
-newProperty · const · 03-catalogues.js:49
-presets · const · 03-catalogues.js:50
-modes · const · 03-catalogues.js:51
-licensed · const · 03-catalogues.js:52
-salary · const · 03-catalogues.js:53
-branchFee · const · 03-catalogues.js:54
-businessName · const · 03-catalogues.js:55
-regionOfCountry · const · 03-catalogues.js:56
-lobbyBonus · const · 03-catalogues.js:57
-effectiveTax · const · 03-catalogues.js:58
-minePower · const · 03-catalogues.js:62
-miningDifficulty · const · 03-catalogues.js:63
-mineableCoins · const · 03-catalogues.js:64
-frCount · const · 03-catalogues.js:65
-franchiseCost · const · 03-catalogues.js:66
-franchiseRoyalty · const · 03-catalogues.js:67
-saasCap · const · 03-catalogues.js:68
-saasIncome · const · 03-catalogues.js:69
-updateSubs · const · 03-catalogues.js:70
-coinHash · const · 03-catalogues.js:71
-bestMineCoin · const · 03-catalogues.js:72
-mineTarget · const · 03-catalogues.js:73
-projectAvailable · const · 03-catalogues.js:74
-assetName · const · 03-catalogues.js:75
+## data/metiers-actifs-evenements.js
+jobs · const · data/metiers-actifs-evenements.js:2
+roles · const · data/metiers-actifs-evenements.js:21
+stocks · const · data/metiers-actifs-evenements.js:24
+coins · const · data/metiers-actifs-evenements.js:27
+properties · const · data/metiers-actifs-evenements.js:30
+techs · const · data/metiers-actifs-evenements.js:33
+luxuries · const · data/metiers-actifs-evenements.js:43
+cycles · const · data/metiers-actifs-evenements.js:46
+events · const · data/metiers-actifs-evenements.js:49
 
-## 04-etat-et-assainissement.js
-defaultV4 · fn · 04-etat-et-assainissement.js:2
-ensureV4 · fn · 04-etat-et-assainissement.js:16
-activeDisruption · const · 04-etat-et-assainissement.js:37
-computeESG · fn · 04-etat-et-assainissement.js:38
-sideHustleIncome · fn · 04-etat-et-assainissement.js:51
-newV2State · fn · 04-etat-et-assainissement.js:59
-migrate · fn · 04-etat-et-assainissement.js:68
-makeEmployee · fn · 04-etat-et-assainissement.js:89
-workerRate · const · 04-etat-et-assainissement.js:93
-staffEfficiency · const · 04-etat-et-assainissement.js:94
-place · const · 04-etat-et-assainissement.js:95
-luxValue · const · 04-etat-et-assainissement.js:96
-rivalProfile · const · 04-etat-et-assainissement.js:97
-rivalRisk · const · 04-etat-et-assainissement.js:98
-freeCompany · const · 04-etat-et-assainissement.js:99
-freeEstate · const · 04-etat-et-assainissement.js:100
-companyCost · const · 04-etat-et-assainissement.js:101
-propertyCost · const · 04-etat-et-assainissement.js:102
-totalOffices · const · 04-etat-et-assainissement.js:103
-stakeValue · const · 04-etat-et-assainissement.js:104
-lockedFunds · const · 04-etat-et-assainissement.js:105
-professionalFunds · const · 04-etat-et-assainissement.js:106
-industrial · const · 04-etat-et-assainissement.js:107
-stage · fn · 04-etat-et-assainissement.js:108
-supplyLink · fn · 04-etat-et-assainissement.js:115
-techOutput · const · 04-etat-et-assainissement.js:119
-techCache · let · 04-etat-et-assainissement.js:120
-technologyBonuses · fn · 04-etat-et-assainissement.js:121
-journal · fn · 04-etat-et-assainissement.js:131
-riskPressure · fn · 04-etat-et-assainissement.js:135
-processOrders · fn · 04-etat-et-assainissement.js:146
-advanceV2 · fn · 04-etat-et-assainissement.js:167
-managementDay · fn · 04-etat-et-assainissement.js:185
-accountingSnapshot · fn · 04-etat-et-assainissement.js:247
-walletSnapshot · fn · 04-etat-et-assainissement.js:251
-offlineDelta · fn · 04-etat-et-assainissement.js:255
-luxMaintenance · const · 04-etat-et-assainissement.js:262
-validateExtras · fn · 04-etat-et-assainissement.js:263
-permitTiers · const · 04-etat-et-assainissement.js:315
-permitSeconds · fn · 04-etat-et-assainissement.js:318
-permitLabel · fn · 04-etat-et-assainissement.js:323
-allowExpansion · fn · 04-etat-et-assainissement.js:328
-investmentYield · const · 04-etat-et-assainissement.js:331
-recordFlow · const · 04-etat-et-assainissement.js:333
-encodeSave · fn · 04-etat-et-assainissement.js:334
-decodeSave · fn · 04-etat-et-assainissement.js:356
-fresh · fn · 04-etat-et-assainissement.js:378
-s · let · 04-etat-et-assainissement.js:393
-day · const · 04-etat-et-assainissement.js:394
-macro · const · 04-etat-et-assainissement.js:395
-activeEvent · const · 04-etat-et-assainissement.js:396
-rng · fn · 04-etat-et-assainissement.js:397
-log · fn · 04-etat-et-assainissement.js:400
-give · fn · 04-etat-et-assainissement.js:406
-spend · fn · 04-etat-et-assainissement.js:410
-requireCash · fn · 04-etat-et-assainissement.js:415
-transferIn · fn · 04-etat-et-assainissement.js:419
-positive · fn · 04-etat-et-assainissement.js:420
-maxTeam · const · 04-etat-et-assainissement.js:424
-reputationLux · let · 04-etat-et-assainissement.js:425
-reputation · const · 04-etat-et-assainissement.js:426
-refreshLuxury · fn · 04-etat-et-assainissement.js:427
-employeeCount · const · 04-etat-et-assainissement.js:428
-hasRole · const · 04-etat-et-assainissement.js:429
-hasManager · const · 04-etat-et-assainissement.js:430
-businessFinance · fn · 04-etat-et-assainissement.js:431
-upgradePrice · const · 04-etat-et-assainissement.js:457
-acquisitionPrice · const · 04-etat-et-assainissement.js:458
-businessValue · const · 04-etat-et-assainissement.js:459
-businessProceeds · const · 04-etat-et-assainissement.js:460
-estateValue · const · 04-etat-et-assainissement.js:461
-estateFinance · fn · 04-etat-et-assainissement.js:462
-positionValue · const · 04-etat-et-assainissement.js:468
-totalDebt · const · 04-etat-et-assainissement.js:469
-worth · fn · 04-etat-et-assainissement.js:470
-rigCost · const · 04-etat-et-assainissement.js:477
-rigCostValue · const · 04-etat-et-assainissement.js:478
-miningFee · const · 04-etat-et-assainissement.js:479
-operating · fn · 04-etat-et-assainissement.js:480
-wealthLevels · const · 04-etat-et-assainissement.js:486
-rivalValue · const · 04-etat-et-assainissement.js:490
-ranking · const · 04-etat-et-assainissement.js:491
-level · fn · 04-etat-et-assainissement.js:492
-firstNames · const · 04-etat-et-assainissement.js:497
-lastNames · const · 04-etat-et-assainissement.js:498
-rivalName · const · 04-etat-et-assainissement.js:499
-goals · const · 04-etat-et-assainissement.js:500
-goalTracks · const · 04-etat-et-assainissement.js:513
-assets · const · 04-etat-et-assainissement.js:528
-tradeFee · const · 04-etat-et-assainissement.js:529
-marketStep · fn · 04-etat-et-assainissement.js:530
-rivalStep · fn · 04-etat-et-assainissement.js:566
-applyOperating · fn · 04-etat-et-assainissement.js:606
-loanPayment · const · 04-etat-et-assainissement.js:674
-bankStep · fn · 04-etat-et-assainissement.js:675
-duration · const · 04-etat-et-assainissement.js:720
-startJob · fn · 04-etat-et-assainissement.js:721
-step · fn · 04-etat-et-assainissement.js:735
-buyBusiness · fn · 04-etat-et-assainissement.js:786
-mortgage · fn · 04-etat-et-assainissement.js:793
-addLoan · fn · 04-etat-et-assainissement.js:802
-loanLimit · fn · 04-etat-et-assainissement.js:805
-marketTrade · fn · 04-etat-et-assainissement.js:806
-validate · fn · 04-etat-et-assainissement.js:837
-freshStats · const · 04-etat-et-assainissement.js:895
-storageOK · let · 04-etat-et-assainissement.js:896
+## core/emplacements-et-themes.js
+LEGACY · const · core/emplacements-et-themes.js:1
+slot · let · core/emplacements-et-themes.js:2
+SAVE_GROUP · const · core/emplacements-et-themes.js:3
+THEME_KEY · const · core/emplacements-et-themes.js:4
+VALID_THEMES · const · core/emplacements-et-themes.js:5
+readThemePreference · fn · core/emplacements-et-themes.js:6
+writeThemePreference · fn · core/emplacements-et-themes.js:14
+applyTheme · fn · core/emplacements-et-themes.js:18
 
-## 05-sauvegarde-indexeddb.js
-idbCache · const · 05-sauvegarde-indexeddb.js:5
-idbOpen · fn · 05-sauvegarde-indexeddb.js:6
-idbInit · fn · 05-sauvegarde-indexeddb.js:15
-idbSettled · let · 05-sauvegarde-indexeddb.js:31
-reconcileIdb · fn · 05-sauvegarde-indexeddb.js:32
-idbFlush · fn · 05-sauvegarde-indexeddb.js:42
-idbPut · fn · 05-sauvegarde-indexeddb.js:52
-newerSave · const · 05-sauvegarde-indexeddb.js:58
-currentRaw · fn · 05-sauvegarde-indexeddb.js:64
-canWrite · fn · 05-sauvegarde-indexeddb.js:68
-save · fn · 05-sauvegarde-indexeddb.js:75
+## data/onglets-pays-regions.js
+tabs · const · data/onglets-pays-regions.js:1
+countries · const · data/onglets-pays-regions.js:4
+regions · const · data/onglets-pays-regions.js:15
+difficulty · const · data/onglets-pays-regions.js:19
+businessGroups · const · data/onglets-pays-regions.js:26
 
-## 06-rattrapage-hors-ligne.js
-CATCHUP_SYNC · const · 06-rattrapage-hors-ligne.js:5
-catchUp · let · 06-rattrapage-hors-ligne.js:6
-catchUpView · fn · 06-rattrapage-hors-ligne.js:7
-catchUpPaint · fn · 06-rattrapage-hors-ligne.js:17
-startCatchUp · fn · 06-rattrapage-hors-ligne.js:24
-catchUpAway · fn · 06-rattrapage-hors-ligne.js:46
-load · fn · 06-rattrapage-hors-ligne.js:62
+## data/catalogues-photos-recherche.js
+companyCatalog · const · data/catalogues-photos-recherche.js:1
+jobTracks · const · data/catalogues-photos-recherche.js:3
+diplomas · const · data/catalogues-photos-recherche.js:18
+careerSkills · const · data/catalogues-photos-recherche.js:19
+prefixes · const · data/catalogues-photos-recherche.js:20
+listedSectors · const · data/catalogues-photos-recherche.js:21
+listedCount · const · data/catalogues-photos-recherche.js:26
+coinNames · const · data/catalogues-photos-recherche.js:32
+customAsset · const · data/catalogues-photos-recherche.js:34
+estateExtras · const · data/catalogues-photos-recherche.js:36
+estateCatalog · const · data/catalogues-photos-recherche.js:46
+estatePhotos · const · data/catalogues-photos-recherche.js:48
+estatePhotoLabels · const · data/catalogues-photos-recherche.js:50
+estateImage · fn · data/catalogues-photos-recherche.js:51
+labTracks · const · data/catalogues-photos-recherche.js:58
+luxuryGroups · const · data/catalogues-photos-recherche.js:78
+editions · const · data/catalogues-photos-recherche.js:82
+nameFields · const · data/catalogues-photos-recherche.js:86
 
-## 07-interface-et-actions.js
-notice · fn · 07-interface-et-actions.js:2
-esc · const · 07-interface-et-actions.js:25
-button · let · 07-interface-et-actions.js:26
-heading · const · 07-interface-et-actions.js:28
-metrics · const · 07-interface-et-actions.js:29
-tile · const · 07-interface-et-actions.js:30
-cards · const · 07-interface-et-actions.js:31
-chart · const · 07-interface-et-actions.js:32
-jobDuration · const · 07-interface-et-actions.js:33
-jobStatus · const · 07-interface-et-actions.js:34
-nextGoal · const · 07-interface-et-actions.js:35
-renoCost · const · 07-interface-et-actions.js:36
-bank · fn · 07-interface-et-actions.js:38
-news · fn · 07-interface-et-actions.js:63
-pages · const · 07-interface-et-actions.js:71
-chartCursor · let · 07-interface-et-actions.js:72
-plot · let · 07-interface-et-actions.js:73
-renderDock · fn · 07-interface-et-actions.js:75
-header · fn · 07-interface-et-actions.js:77
-renderedTab · let · 07-interface-et-actions.js:95
-syncAttrs · fn · 07-interface-et-actions.js:96
-morphChildren · fn · 07-interface-et-actions.js:103
-morphInto · fn · 07-interface-et-actions.js:124
-render · fn · 07-interface-et-actions.js:128
-navigate · fn · 07-interface-et-actions.js:145
-confirmOp · const · 07-interface-et-actions.js:157
-actions · const · 07-interface-et-actions.js:158
-estatePrice · const · 07-interface-et-actions.js:320
-dispatch · fn · 07-interface-et-actions.js:321
-syncTime · fn · 07-interface-et-actions.js:331
-boot · fn · 07-interface-et-actions.js:349
-offlineRunning · let · 07-interface-et-actions.js:394
-newSlot · let · 07-interface-et-actions.js:395
-slotKey · const · 07-interface-et-actions.js:396
-readSlot · const · 07-interface-et-actions.js:397
-gotoSlot · fn · 07-interface-et-actions.js:398
-importSave · fn · 07-interface-et-actions.js:407
-val · const · 07-interface-et-actions.js:415
-numericInput · const · 07-interface-et-actions.js:416
-clean · const · 07-interface-et-actions.js:421
-countryInput · const · 07-interface-et-actions.js:422
-getBusiness · const · 07-interface-et-actions.js:423
-getEstate · const · 07-interface-et-actions.js:424
-reservedUnits · const · 07-interface-et-actions.js:425
-activateSlot · fn · 07-interface-et-actions.js:426
-startNew · fn · 07-interface-et-actions.js:430
-originalHire · const · 07-interface-et-actions.js:443
-closeOffice · const · 07-interface-et-actions.js:444
-order · fn · 07-interface-et-actions.js:453
-setOwnership · fn · 07-interface-et-actions.js:470
-createEstate · fn · 07-interface-et-actions.js:484
-companyDecision · const · 07-interface-et-actions.js:494
-signedTransfer · fn · 07-interface-et-actions.js:498
-periodObjectives · const · 07-interface-et-actions.js:509
-periodProgress · fn · 07-interface-et-actions.js:513
-progressCount · const · 07-interface-et-actions.js:518
-globalItems · const · 07-interface-et-actions.js:736
-$ · const · 07-interface-et-actions.js:775
-entry · const · 07-interface-et-actions.js:776
-opts · const · 07-interface-et-actions.js:777
-select · const · 07-interface-et-actions.js:778
-positionOptions · const · 07-interface-et-actions.js:779
-chooseCountry · const · 07-interface-et-actions.js:780
-countryLabel · const · 07-interface-et-actions.js:781
-logoOptions · const · 07-interface-et-actions.js:782
-tabIndex · const · 07-interface-et-actions.js:783
-jump · const · 07-interface-et-actions.js:784
-checkLabel · const · 07-interface-et-actions.js:785
-newsStamp · const · 07-interface-et-actions.js:786
-filterList · fn · 07-interface-et-actions.js:787
-filters · fn · 07-interface-et-actions.js:796
-homeV2 · fn · 07-interface-et-actions.js:800
-browserSlotLabel · fn · 07-interface-et-actions.js:815
-liveValues · fn · 07-interface-et-actions.js:821
-fiscalCards · fn · 07-interface-et-actions.js:827
-quickStats · fn · 07-interface-et-actions.js:834
-graphTools · const · 07-interface-et-actions.js:842
-reportPanel · fn · 07-interface-et-actions.js:843
+## data/catalogues-revente-projets.js
+resaleCatalog · const · data/catalogues-revente-projets.js:2
+digitalAssetCatalog · const · data/catalogues-revente-projets.js:9
+personalProjectCatalog · const · data/catalogues-revente-projets.js:16
+rentalAssetCatalog · const · data/catalogues-revente-projets.js:22
 
-## 08-tableau-de-bord-classique.js
-dashboardV2 · fn · 08-tableau-de-bord-classique.js:2
+## core/outils-formats.js
+currency · const · core/outils-formats.js:1
+number · const · core/outils-formats.js:2
+money · const · core/outils-formats.js:3
+compact · const · core/outils-formats.js:4
+percent · const · core/outils-formats.js:10
+round · const · core/outils-formats.js:11
+clip · const · core/outils-formats.js:12
+sum · const · core/outils-formats.js:13
+keep · const · core/outils-formats.js:14
 
-## 09-revente-et-projets.js
-sideHustlePage · fn · 09-revente-et-projets.js:2
-workV2 · fn · 09-revente-et-projets.js:41
-officeDetail · fn · 09-revente-et-projets.js:86
-marketV2 · fn · 09-revente-et-projets.js:109
-estateV2 · fn · 09-revente-et-projets.js:146
-oldBank · const · 09-revente-et-projets.js:167
-luxuryV2 · fn · 09-revente-et-projets.js:168
-rankingV2 · fn · 09-revente-et-projets.js:179
-achievementV2 · fn · 09-revente-et-projets.js:190
-settingsV2 · fn · 09-revente-et-projets.js:203
-mapShapes · const · 09-revente-et-projets.js:215
-mapWater · const · 09-revente-et-projets.js:216
-mapGrat · const · 09-revente-et-projets.js:217
-mapH · const · 09-revente-et-projets.js:218
-markerPoints · const · 09-revente-et-projets.js:219
-worldPage · fn · 09-revente-et-projets.js:220
-holdingsPage · fn · 09-revente-et-projets.js:237
-accountingPage · fn · 09-revente-et-projets.js:248
+## core/aides-profil-et-modes.js
+initMarket · const · core/aides-profil-et-modes.js:1
+defaultProfile · const · core/aides-profil-et-modes.js:4
+newOffice · const · core/aides-profil-et-modes.js:5
+newProperty · const · core/aides-profil-et-modes.js:7
+presets · const · core/aides-profil-et-modes.js:8
+modes · const · core/aides-profil-et-modes.js:9
+licensed · const · core/aides-profil-et-modes.js:10
+salary · const · core/aides-profil-et-modes.js:11
+branchFee · const · core/aides-profil-et-modes.js:12
+businessName · const · core/aides-profil-et-modes.js:13
+regionOfCountry · const · core/aides-profil-et-modes.js:14
+lobbyBonus · const · core/aides-profil-et-modes.js:15
+effectiveTax · const · core/aides-profil-et-modes.js:16
+minePower · const · core/aides-profil-et-modes.js:20
+miningDifficulty · const · core/aides-profil-et-modes.js:21
+mineableCoins · const · core/aides-profil-et-modes.js:22
+frCount · const · core/aides-profil-et-modes.js:23
+franchiseCost · const · core/aides-profil-et-modes.js:24
+franchiseRoyalty · const · core/aides-profil-et-modes.js:25
+saasCap · const · core/aides-profil-et-modes.js:26
+saasIncome · const · core/aides-profil-et-modes.js:27
+updateSubs · const · core/aides-profil-et-modes.js:28
+coinHash · const · core/aides-profil-et-modes.js:29
+bestMineCoin · const · core/aides-profil-et-modes.js:30
+mineTarget · const · core/aides-profil-et-modes.js:31
+projectAvailable · const · core/aides-profil-et-modes.js:32
+assetName · const · core/aides-profil-et-modes.js:33
 
-## 10-chaine-logistique.js
-seriesData · fn · 10-chaine-logistique.js:7
-refreshLive · fn · 10-chaine-logistique.js:55
-handleChange · fn · 10-chaine-logistique.js:70
-updateOrderCost · fn · 10-chaine-logistique.js:88
-wireV2 · fn · 10-chaine-logistique.js:93
-exactFmt · const · 10-chaine-logistique.js:120
-exact · const · 10-chaine-logistique.js:122
-marketOrderCost · const · 10-chaine-logistique.js:123
-officeFee · const · 10-chaine-logistique.js:124
-hireCost · const · 10-chaine-logistique.js:125
-decisionCost · const · 10-chaine-logistique.js:126
-alertSeen · let · 10-chaine-logistique.js:127
-v3Owned · const · 10-chaine-logistique.js:128
-navGroups · const · 10-chaine-logistique.js:129
-panelSections · const · 10-chaine-logistique.js:137
-estimateHTML · const · 10-chaine-logistique.js:138
-secondsLabel · const · 10-chaine-logistique.js:141
-canAnimate · const · 10-chaine-logistique.js:142
-counterState · const · 10-chaine-logistique.js:143
-updateCounter · fn · 10-chaine-logistique.js:144
-companyDetailPanel · fn · 10-chaine-logistique.js:165
-alertsPage · fn · 10-chaine-logistique.js:181
-prevNav · const · 10-chaine-logistique.js:221
+## core/etat-v4-et-migration.js
+defaultV4 · fn · core/etat-v4-et-migration.js:2
+ensureV4 · fn · core/etat-v4-et-migration.js:16
+activeDisruption · const · core/etat-v4-et-migration.js:37
+computeESG · fn · core/etat-v4-et-migration.js:38
+sideHustleIncome · fn · core/etat-v4-et-migration.js:51
+newV2State · fn · core/etat-v4-et-migration.js:59
+migrate · fn · core/etat-v4-et-migration.js:68
 
-## 11-vue-empire.js
-_plot · const · 11-vue-empire.js:3
-styleEl · const · 11-vue-empire.js:6
-HEX · const · 11-vue-empire.js:16
-COL · const · 11-vue-empire.js:17
-ESTATE · const · 11-vue-empire.js:18
-STAGES · const · 11-vue-empire.js:19
-ACCENT · const · 11-vue-empire.js:20
-DIST · const · 11-vue-empire.js:21
-TW · const · 11-vue-empire.js:22
-P · const · 11-vue-empire.js:23
-mixC · const · 11-vue-empire.js:24
-rgb · const · 11-vue-empire.js:25
-hash · const · 11-vue-empire.js:26
-poly · const · 11-vue-empire.js:27
-mode · let · 11-vue-empire.js:29
-parts · let · 11-vue-empire.js:30
-view · let · 11-vue-empire.js:31
-accMap · const · 11-vue-empire.js:32
-stars · const · 11-vue-empire.js:33
-build · fn · 11-vue-empire.js:35
-colorOf · fn · 11-vue-empire.js:84
-windows · fn · 11-vue-empire.js:91
-drawNode · fn · 11-vue-empire.js:102
-drawPlates · fn · 11-vue-empire.js:158
-drawLinks · fn · 11-vue-empire.js:194
-expCtrl · const · 11-vue-empire.js:206
-expPoint · fn · 11-vue-empire.js:207
-drawExports · fn · 11-vue-empire.js:211
-drawHub · fn · 11-vue-empire.js:220
-drawParticles · fn · 11-vue-empire.js:232
-update · fn · 11-vue-empire.js:256
-drawSky · fn · 11-vue-empire.js:282
-pick · fn · 11-vue-empire.js:301
-tipHTML · fn · 11-vue-empire.js:307
-LIGHT · let · 11-vue-empire.js:320
-uz · let · 11-vue-empire.js:321
-frame · fn · 11-vue-empire.js:322
-day_ · const · 11-vue-empire.js:393
-loop · fn · 11-vue-empire.js:395
-empirePage · fn · 11-vue-empire.js:405
-franchiseCard · fn · 11-vue-empire.js:430
-_holdingPage · const · 11-vue-empire.js:441
-V · const · 11-vue-empire.js:446
-setMouse · const · 11-vue-empire.js:447
-zoomAt · fn · 11-vue-empire.js:465
-resetView · const · 11-vue-empire.js:471
-touches · const · 11-vue-empire.js:479
-pinchDist · const · 11-vue-empire.js:480
-endTouch · const · 11-vue-empire.js:494
+## core/aides-economie.js
+makeEmployee · fn · core/aides-economie.js:1
+workerRate · const · core/aides-economie.js:5
+staffEfficiency · const · core/aides-economie.js:6
+place · const · core/aides-economie.js:7
+luxValue · const · core/aides-economie.js:8
+rivalProfile · const · core/aides-economie.js:9
+rivalRisk · const · core/aides-economie.js:10
+freeCompany · const · core/aides-economie.js:11
+freeEstate · const · core/aides-economie.js:12
+companyCost · const · core/aides-economie.js:13
+propertyCost · const · core/aides-economie.js:14
+totalOffices · const · core/aides-economie.js:15
+stakeValue · const · core/aides-economie.js:16
+lockedFunds · const · core/aides-economie.js:17
+professionalFunds · const · core/aides-economie.js:18
+industrial · const · core/aides-economie.js:19
+stage · fn · core/aides-economie.js:20
+supplyLink · fn · core/aides-economie.js:27
+techOutput · const · core/aides-economie.js:31
+techCache · let · core/aides-economie.js:32
+technologyBonuses · fn · core/aides-economie.js:33
+journal · fn · core/aides-economie.js:43
 
-## 12-renovation-brevets-investisseurs.js
-extChecked · var · 12-renovation-brevets-investisseurs.js:5
-defaultExt · fn · 12-renovation-brevets-investisseurs.js:6
-ensureExt · fn · 12-renovation-brevets-investisseurs.js:12
-extWorth · const · 12-renovation-brevets-investisseurs.js:47
-hash32 · const · 12-renovation-brevets-investisseurs.js:48
-RENO_BUCKET · const · 12-renovation-brevets-investisseurs.js:53
-PATENT_FEE · const · 12-renovation-brevets-investisseurs.js:54
-ANGEL_BUCKET · const · 12-renovation-brevets-investisseurs.js:55
-licenceTiers · const · 12-renovation-brevets-investisseurs.js:56
-angelPrefix · const · 12-renovation-brevets-investisseurs.js:57
-angelSuffix · const · 12-renovation-brevets-investisseurs.js:58
-angelSpans · const · 12-renovation-brevets-investisseurs.js:59
-extRefresh · fn · 12-renovation-brevets-investisseurs.js:61
-extNotice · const · 12-renovation-brevets-investisseurs.js:67
-renoRef · const · 12-renovation-brevets-investisseurs.js:70
-renoListing · fn · 12-renovation-brevets-investisseurs.js:71
-renoSalePrice · const · 12-renovation-brevets-investisseurs.js:83
-renoNet · const · 12-renovation-brevets-investisseurs.js:84
-patentItem · const · 12-renovation-brevets-investisseurs.js:87
-patentStatus · const · 12-renovation-brevets-investisseurs.js:88
-royaltyDay · const · 12-renovation-brevets-investisseurs.js:89
-patentLeader · const · 12-renovation-brevets-investisseurs.js:90
-licenceActive · const · 12-renovation-brevets-investisseurs.js:95
-patentPerDay · const · 12-renovation-brevets-investisseurs.js:96
-angelFate · fn · 12-renovation-brevets-investisseurs.js:99
-angelPitch · fn · 12-renovation-brevets-investisseurs.js:108
-stars · const · 12-renovation-brevets-investisseurs.js:119
-angelStage · const · 12-renovation-brevets-investisseurs.js:120
-extrasDay · fn · 12-renovation-brevets-investisseurs.js:123
-flipPage · fn · 12-renovation-brevets-investisseurs.js:240
-angelPage · fn · 12-renovation-brevets-investisseurs.js:266
-patentsPage · fn · 12-renovation-brevets-investisseurs.js:284
-lastExtPaint · let · 12-renovation-brevets-investisseurs.js:315
-_refreshLive · const · 12-renovation-brevets-investisseurs.js:316
-NAV_ICONS · const · 12-renovation-brevets-investisseurs.js:323
-svgIcon · const · 12-renovation-brevets-investisseurs.js:352
-navIcon · const · 12-renovation-brevets-investisseurs.js:353
-ICON_PLAY · const · 12-renovation-brevets-investisseurs.js:354
-ICON_PAUSE · const · 12-renovation-brevets-investisseurs.js:355
+## core/simulation-evenements.js
+riskPressure · fn · core/simulation-evenements.js:1
+processOrders · fn · core/simulation-evenements.js:12
+advanceV2 · fn · core/simulation-evenements.js:33
+managementDay · fn · core/simulation-evenements.js:51
 
-## 13-rivaux-marches-publics.js
-x2Checked · var · 13-rivaux-marches-publics.js:4
-defaultX2 · fn · 13-rivaux-marches-publics.js:5
-ensureX2 · fn · 13-rivaux-marches-publics.js:14
-x2Salt · const · 13-rivaux-marches-publics.js:47
-marginMetrics · const · 13-rivaux-marches-publics.js:48
-artValue · const · 13-rivaux-marches-publics.js:53
-artNet · const · 13-rivaux-marches-publics.js:54
-x2Worth · const · 13-rivaux-marches-publics.js:55
-mediaBonus · const · 13-rivaux-marches-publics.js:60
-groupRepBonus · fn · 13-rivaux-marches-publics.js:61
-rivalDemandFactor · fn · 13-rivaux-marches-publics.js:62
-RIVAL_WAR_TIME · const · 13-rivaux-marches-publics.js:71
-rivalRanking · fn · 13-rivaux-marches-publics.js:72
-licensedRivals · const · 13-rivaux-marches-publics.js:75
-rivalSniper · fn · 13-rivaux-marches-publics.js:76
-renoHotSet · fn · 13-rivaux-marches-publics.js:81
-renoHot · const · 13-rivaux-marches-publics.js:86
-renoSniped · fn · 13-rivaux-marches-publics.js:87
-rivalLog · fn · 13-rivaux-marches-publics.js:95
-executePoach · fn · 13-rivaux-marches-publics.js:96
-rivalDaily · fn · 13-rivaux-marches-publics.js:105
-TENDER_BUCKET · const · 13-rivaux-marches-publics.js:149
-tenderTitles · const · 13-rivaux-marches-publics.js:150
-tenderOffer · fn · 13-rivaux-marches-publics.js:151
-tenderEligible · const · 13-rivaux-marches-publics.js:156
-grantStatus · fn · 13-rivaux-marches-publics.js:157
-tendersDaily · fn · 13-rivaux-marches-publics.js:164
-MARGIN_MAX · const · 13-rivaux-marches-publics.js:188
-marginDaily · fn · 13-rivaux-marches-publics.js:189
-ART_BUCKET · const · 13-rivaux-marches-publics.js:209
-artArtists · const · 13-rivaux-marches-publics.js:210
-artTitles · const · 13-rivaux-marches-publics.js:211
-artMedia · const · 13-rivaux-marches-publics.js:212
-artInterest · const · 13-rivaux-marches-publics.js:213
-artLot · fn · 13-rivaux-marches-publics.js:214
-mediaTypes · const · 13-rivaux-marches-publics.js:225
-mediaSponsors · const · 13-rivaux-marches-publics.js:226
-mediaContentLabels · const · 13-rivaux-marches-publics.js:227
-MEDIA_MAX · const · 13-rivaux-marches-publics.js:228
-mediaLaunchCost · const · 13-rivaux-marches-publics.js:229
-mediaUpgradeCost · const · 13-rivaux-marches-publics.js:230
-groupRep · fn · 13-rivaux-marches-publics.js:231
-mediaRevenueDay · fn · 13-rivaux-marches-publics.js:235
-mediaDaily · fn · 13-rivaux-marches-publics.js:239
-extrasDay2 · fn · 13-rivaux-marches-publics.js:269
-x2Refresh · fn · 13-rivaux-marches-publics.js:457
-tleft · const · 13-rivaux-marches-publics.js:466
-rivalryPage · fn · 13-rivaux-marches-publics.js:467
-tendersPage · fn · 13-rivaux-marches-publics.js:490
-marginPage · fn · 13-rivaux-marches-publics.js:514
-auctionPage · fn · 13-rivaux-marches-publics.js:532
-mediaPage · fn · 13-rivaux-marches-publics.js:549
+## core/comptabilite-permis-codage.js
+accountingSnapshot · fn · core/comptabilite-permis-codage.js:1
+walletSnapshot · fn · core/comptabilite-permis-codage.js:5
+offlineDelta · fn · core/comptabilite-permis-codage.js:9
+luxMaintenance · const · core/comptabilite-permis-codage.js:16
+validateExtras · fn · core/comptabilite-permis-codage.js:17
+permitTiers · const · core/comptabilite-permis-codage.js:69
+permitSeconds · fn · core/comptabilite-permis-codage.js:72
+permitLabel · fn · core/comptabilite-permis-codage.js:77
+allowExpansion · fn · core/comptabilite-permis-codage.js:82
+investmentYield · const · core/comptabilite-permis-codage.js:85
+recordFlow · const · core/comptabilite-permis-codage.js:87
+encodeSave · fn · core/comptabilite-permis-codage.js:88
+decodeSave · fn · core/comptabilite-permis-codage.js:110
 
-## 14-navigation.js
-HUBS · const · 14-navigation.js:4
-hubOfTab · const · 14-navigation.js:14
-hubLast · const · 14-navigation.js:15
-newsAll · let · 14-navigation.js:16
-navLayout · fn · 14-navigation.js:17
-hubNav · fn · 14-navigation.js:25
-newsV2 · fn · 14-navigation.js:35
+## core/etat-initial-et-valeurs.js
+fresh · fn · core/etat-initial-et-valeurs.js:1
+s · let · core/etat-initial-et-valeurs.js:16
+day · const · core/etat-initial-et-valeurs.js:17
+macro · const · core/etat-initial-et-valeurs.js:18
+activeEvent · const · core/etat-initial-et-valeurs.js:19
+rng · fn · core/etat-initial-et-valeurs.js:20
+log · fn · core/etat-initial-et-valeurs.js:23
+give · fn · core/etat-initial-et-valeurs.js:29
+spend · fn · core/etat-initial-et-valeurs.js:33
+requireCash · fn · core/etat-initial-et-valeurs.js:38
+transferIn · fn · core/etat-initial-et-valeurs.js:42
+positive · fn · core/etat-initial-et-valeurs.js:43
+maxTeam · const · core/etat-initial-et-valeurs.js:47
+reputationLux · let · core/etat-initial-et-valeurs.js:48
+reputation · const · core/etat-initial-et-valeurs.js:49
+refreshLuxury · fn · core/etat-initial-et-valeurs.js:50
+employeeCount · const · core/etat-initial-et-valeurs.js:51
+hasRole · const · core/etat-initial-et-valeurs.js:52
+hasManager · const · core/etat-initial-et-valeurs.js:53
+businessFinance · fn · core/etat-initial-et-valeurs.js:54
+upgradePrice · const · core/etat-initial-et-valeurs.js:80
+acquisitionPrice · const · core/etat-initial-et-valeurs.js:81
+businessValue · const · core/etat-initial-et-valeurs.js:82
+businessProceeds · const · core/etat-initial-et-valeurs.js:83
+estateValue · const · core/etat-initial-et-valeurs.js:84
+estateFinance · fn · core/etat-initial-et-valeurs.js:85
+positionValue · const · core/etat-initial-et-valeurs.js:91
+totalDebt · const · core/etat-initial-et-valeurs.js:92
+worth · fn · core/etat-initial-et-valeurs.js:93
+rigCost · const · core/etat-initial-et-valeurs.js:100
+rigCostValue · const · core/etat-initial-et-valeurs.js:101
+miningFee · const · core/etat-initial-et-valeurs.js:102
+operating · fn · core/etat-initial-et-valeurs.js:103
+wealthLevels · const · core/etat-initial-et-valeurs.js:109
+rivalValue · const · core/etat-initial-et-valeurs.js:113
+ranking · const · core/etat-initial-et-valeurs.js:114
+level · fn · core/etat-initial-et-valeurs.js:115
+firstNames · const · core/etat-initial-et-valeurs.js:120
+lastNames · const · core/etat-initial-et-valeurs.js:121
+rivalName · const · core/etat-initial-et-valeurs.js:122
 
-## 15-pages-rangees-1.js
-ownedCompaniesPage · fn · 15-pages-rangees-1.js:11
-supplyPage · fn · 15-pages-rangees-1.js:43
-searchCat · let · 15-pages-rangees-1.js:76
-SEARCH_CATS · const · 15-pages-rangees-1.js:77
-searchKind · fn · 15-pages-rangees-1.js:78
-searchCenter · fn · 15-pages-rangees-1.js:89
+## core/objectifs-et-marches.js
+goals · const · core/objectifs-et-marches.js:1
+goalTracks · const · core/objectifs-et-marches.js:14
+assets · const · core/objectifs-et-marches.js:29
+tradeFee · const · core/objectifs-et-marches.js:30
+marketStep · fn · core/objectifs-et-marches.js:31
 
-## 16-pages-rangees-2.js
-tabLabel · const · 16-pages-rangees-2.js:4
-statement · fn · 16-pages-rangees-2.js:5
-employeePageV3 · fn · 16-pages-rangees-2.js:10
-businessCatalogV3 · fn · 16-pages-rangees-2.js:38
-labV2 · fn · 16-pages-rangees-2.js:53
-bankV2 · fn · 16-pages-rangees-2.js:68
+## core/rivaux-exploitation-banque.js
+rivalStep · fn · core/rivaux-exploitation-banque.js:1
+applyOperating · fn · core/rivaux-exploitation-banque.js:41
+loanPayment · const · core/rivaux-exploitation-banque.js:109
+bankStep · fn · core/rivaux-exploitation-banque.js:110
+duration · const · core/rivaux-exploitation-banque.js:155
+startJob · fn · core/rivaux-exploitation-banque.js:156
 
-## 17-actifs-difficulte-commerce-studio.js
-x3Checked · var · 17-actifs-difficulte-commerce-studio.js:4
-TRADE_GOODS · const · 17-actifs-difficulte-commerce-studio.js:5
-studioTypes · const · 17-actifs-difficulte-commerce-studio.js:8
-studioTiers · const · 17-actifs-difficulte-commerce-studio.js:12
-studioClasses · const · 17-actifs-difficulte-commerce-studio.js:13
-studioWordsA · const · 17-actifs-difficulte-commerce-studio.js:14
-studioWordsB · const · 17-actifs-difficulte-commerce-studio.js:15
-TRADE_SLOTS_BASE · const · 17-actifs-difficulte-commerce-studio.js:16
-defaultX3 · fn · 17-actifs-difficulte-commerce-studio.js:17
-ensureX3 · fn · 17-actifs-difficulte-commerce-studio.js:24
-x3Salt · const · 17-actifs-difficulte-commerce-studio.js:54
-x3Worth · const · 17-actifs-difficulte-commerce-studio.js:55
-x3Refresh · fn · 17-actifs-difficulte-commerce-studio.js:59
-DISTRESS_LIFE · const · 17-actifs-difficulte-commerce-studio.js:67
-distressMake · fn · 17-actifs-difficulte-commerce-studio.js:68
-distressName · fn · 17-actifs-difficulte-commerce-studio.js:101
-distressAnnounce · fn · 17-actifs-difficulte-commerce-studio.js:102
-distressDaily · fn · 17-actifs-difficulte-commerce-studio.js:107
-distressFromRival · fn · 17-actifs-difficulte-commerce-studio.js:119
-_rivalStepX3 · const · 17-actifs-difficulte-commerce-studio.js:128
-tradePressure · fn · 17-actifs-difficulte-commerce-studio.js:140
-tradeAddPress · fn · 17-actifs-difficulte-commerce-studio.js:144
-tradePrice · fn · 17-actifs-difficulte-commerce-studio.js:151
-tradeTariff · const · 17-actifs-difficulte-commerce-studio.js:157
-tradeDuration · const · 17-actifs-difficulte-commerce-studio.js:158
-tradeSlots · const · 17-actifs-difficulte-commerce-studio.js:159
-tradeShipCap · const · 17-actifs-difficulte-commerce-studio.js:160
-tradeFleetCost · const · 17-actifs-difficulte-commerce-studio.js:161
-pct1 · const · 17-actifs-difficulte-commerce-studio.js:162
-tradeDraft · let · 17-actifs-difficulte-commerce-studio.js:163
-tradeMargin · fn · 17-actifs-difficulte-commerce-studio.js:164
-tradeBestRoutes · fn · 17-actifs-difficulte-commerce-studio.js:168
-tradeDaily · fn · 17-actifs-difficulte-commerce-studio.js:174
-studioCost · const · 17-actifs-difficulte-commerce-studio.js:198
-studioRelease · fn · 17-actifs-difficulte-commerce-studio.js:199
-studioDaily · fn · 17-actifs-difficulte-commerce-studio.js:208
-extrasDay3 · fn · 17-actifs-difficulte-commerce-studio.js:233
-distressPage · fn · 17-actifs-difficulte-commerce-studio.js:327
-tradePage · fn · 17-actifs-difficulte-commerce-studio.js:344
-studioPage · fn · 17-actifs-difficulte-commerce-studio.js:368
-_handleChangeX3 · const · 17-actifs-difficulte-commerce-studio.js:398
+## core/boucle-de-jeu.js
+step · fn · core/boucle-de-jeu.js:1
 
-## 18-casino.js
-x4Checked · var · 18-casino.js:6
-casinoRand · let · 18-casino.js:7
-CASINO_TABLES · const · 18-casino.js:13
-tblRange · const · 18-casino.js:14
-CASINO_GAMES · const · 18-casino.js:15
-CARD_R · const · 18-casino.js:23
-ROU_RED · const · 18-casino.js:24
-ROU_ORDER · const · 18-casino.js:25
-ROU_OUT · const · 18-casino.js:26
-SLOT_STRIP · const · 18-casino.js:31
-SLOT_SYM · const · 18-casino.js:32
-SLOT_PAY · const · 18-casino.js:33
-SLOT_LINES · const · 18-casino.js:34
-VP_PAYS · const · 18-casino.js:35
-casLast · const · 18-casino.js:36
-casinoBet · let · 18-casino.js:37
-defaultX4 · fn · 18-casino.js:39
-ensureX4 · fn · 18-casino.js:43
-cas · const · 18-casino.js:75
-casTable · const · 18-casino.js:76
-casGate · fn · 18-casino.js:79
-readBet · fn · 18-casino.js:83
-casBet · fn · 18-casino.js:89
-casDebit · fn · 18-casino.js:95
-casCredit · fn · 18-casino.js:101
-casNet · const · 18-casino.js:113
-casCard · const · 18-casino.js:116
-casCards · const · 18-casino.js:117
-bjVal · fn · 18-casino.js:120
-bjPoints · const · 18-casino.js:127
-bjAdvance · fn · 18-casino.js:128
-bjFinish · fn · 18-casino.js:132
-bjActive · fn · 18-casino.js:151
-bacVal · const · 18-casino.js:154
-bacTot · const · 18-casino.js:155
-bacBankerDraws · fn · 18-casino.js:156
-bacPlayRound · fn · 18-casino.js:165
-casStatsCache · let · 18-casino.js:177
-bacStats · fn · 18-casino.js:178
-slotStats · fn · 18-casino.js:198
-bjStats · fn · 18-casino.js:214
-ppct · const · 18-casino.js:234
-probBox · const · 18-casino.js:235
-vpEval · fn · 18-casino.js:239
-casBetBox · fn · 18-casino.js:448
-casBar · fn · 18-casino.js:456
-casinoPage · fn · 18-casino.js:462
-rouCellCls · fn · 18-casino.js:483
-rouAmt · fn · 18-casino.js:484
-rouCell · fn · 18-casino.js:485
-rouWheel · fn · 18-casino.js:489
-roulettePage · fn · 18-casino.js:501
-blackjackPage · fn · 18-casino.js:521
-slotsPage · fn · 18-casino.js:540
-baccaratPage · fn · 18-casino.js:554
-vpokerPage · fn · 18-casino.js:562
-DIE · const · 18-casino.js:578
-crapsPage · fn · 18-casino.js:579
+## core/operations-credit.js
+buyBusiness · fn · core/operations-credit.js:1
+mortgage · fn · core/operations-credit.js:8
+addLoan · fn · core/operations-credit.js:17
+loanLimit · fn · core/operations-credit.js:20
+marketTrade · fn · core/operations-credit.js:21
 
-## 19-casino-holdem.js
-chScore · fn · 19-casino-holdem.js:6
-chCat · const · 19-casino-holdem.js:25
-chPairRank · const · 19-casino-holdem.js:26
-chDealerQ · const · 19-casino-holdem.js:27
-CH_NAMES · const · 19-casino-holdem.js:28
-CH_BONUS · const · 19-casino-holdem.js:29
-CH_FREQ · const · 19-casino-holdem.js:30
-chAdvice · let · 19-casino-holdem.js:31
-chKnownKey · fn · 19-casino-holdem.js:32
-chAdviceText · fn · 19-casino-holdem.js:41
-chPage · fn · 19-casino-holdem.js:80
+## core/validation-sauvegarde.js
+validate · fn · core/validation-sauvegarde.js:1
+freshStats · const · core/validation-sauvegarde.js:59
+storageOK · let · core/validation-sauvegarde.js:60
 
-## 20-casino-succes.js
-CAS_ACH · const · 20-casino-succes.js:2
-casAchUnlock · fn · 20-casino-succes.js:16
-casAchCheck · fn · 20-casino-succes.js:22
-casAchCard · fn · 20-casino-succes.js:30
-_handleChangeX4 · const · 20-casino-succes.js:37
+## core/sauvegarde-indexeddb.js
+idbCache · const · core/sauvegarde-indexeddb.js:5
+idbOpen · fn · core/sauvegarde-indexeddb.js:6
+idbInit · fn · core/sauvegarde-indexeddb.js:15
+idbSettled · let · core/sauvegarde-indexeddb.js:31
+reconcileIdb · fn · core/sauvegarde-indexeddb.js:32
+idbFlush · fn · core/sauvegarde-indexeddb.js:42
+idbPut · fn · core/sauvegarde-indexeddb.js:52
+newerSave · const · core/sauvegarde-indexeddb.js:58
+currentRaw · fn · core/sauvegarde-indexeddb.js:64
+canWrite · fn · core/sauvegarde-indexeddb.js:68
+save · fn · core/sauvegarde-indexeddb.js:75
 
-## 21-ia-laboratoire.js
-x5Checked · var · 21-ia-laboratoire.js:6
-AI_YEAR · const · 21-ia-laboratoire.js:7
-aiSalt · const · 21-ia-laboratoire.js:8
-aiH · const · 21-ia-laboratoire.js:9
-AI_COLORS · const · 21-ia-laboratoire.js:10
-AI_SHAPES · const · 21-ia-laboratoire.js:11
-AI_SHAPE_SVG · const · 21-ia-laboratoire.js:12
-AI_SYMBOLS · const · 21-ia-laboratoire.js:15
-AI_SYM_SVG · const · 21-ia-laboratoire.js:16
-aiClean · const · 21-ia-laboratoire.js:29
-aiLogoSVG · fn · 21-ia-laboratoire.js:30
-aiCode · const · 21-ia-laboratoire.js:36
-aiParseCode · fn · 21-ia-laboratoire.js:37
-AI_RIV · const · 21-ia-laboratoire.js:46
-aiRivCache · let · 21-ia-laboratoire.js:47
-aiRivalQ · fn · 21-ia-laboratoire.js:48
-aiRivals · fn · 21-ia-laboratoire.js:53
-aiFront · const · 21-ia-laboratoire.js:58
-aiRivalLogo · fn · 21-ia-laboratoire.js:59
-AI_CHIPS · const · 21-ia-laboratoire.js:61
-AI_TIERS · const · 21-ia-laboratoire.js:62
-AI_COOL · const · 21-ia-laboratoire.js:63
-AI_THR · const · 21-ia-laboratoire.js:64
-AI_CONTRACT · const · 21-ia-laboratoire.js:65
-AI_CLASSES · const · 21-ia-laboratoire.js:66
-AI_DATA · const · 21-ia-laboratoire.js:67
-AI_NAMES · const · 21-ia-laboratoire.js:68
-AI_REG · const · 21-ia-laboratoire.js:69
-AI_PAY · const · 21-ia-laboratoire.js:70
-AI_SEC · const · 21-ia-laboratoire.js:71
-AI_D0 · const · 21-ia-laboratoire.js:72
-aiDemand · const · 21-ia-laboratoire.js:73
-aiPrice · const · 21-ia-laboratoire.js:74
-aiDuNeed · const · 21-ia-laboratoire.js:75
-defaultX5 · fn · 21-ia-laboratoire.js:77
-ensureX5 · fn · 21-ia-laboratoire.js:83
-aiLab · const · 21-ia-laboratoire.js:132
-aiLog · const · 21-ia-laboratoire.js:133
-aiYears · const · 21-ia-laboratoire.js:136
-aiCloudCap · const · 21-ia-laboratoire.js:138
-aiCloudUC · const · 21-ia-laboratoire.js:139
-aiCloudPrice · const · 21-ia-laboratoire.js:140
-aiCloudBill · const · 21-ia-laboratoire.js:141
-aiSynS · let · 21-ia-laboratoire.js:143
-AI_SYN_SECTOR · const · 21-ia-laboratoire.js:144
-aiSynRefresh · fn · 21-ia-laboratoire.js:145
-aiSectorBoost · fn · 21-ia-laboratoire.js:151
-aiMediaBonus · fn · 21-ia-laboratoire.js:152
-aiCareerBoost · fn · 21-ia-laboratoire.js:153
-aiRegActive · const · 21-ia-laboratoire.js:154
-aiShortage · fn · 21-ia-laboratoire.js:155
-aiChipBase · fn · 21-ia-laboratoire.js:156
-aiChipPrice · fn · 21-ia-laboratoire.js:157
-aiChipCap · fn · 21-ia-laboratoire.js:158
-aiChipAvail · const · 21-ia-laboratoire.js:159
-aiSupplyTick · fn · 21-ia-laboratoire.js:160
-aiHeat · const · 21-ia-laboratoire.js:161
-aiKwh · fn · 21-ia-laboratoire.js:162
-aiSlots · const · 21-ia-laboratoire.js:168
-aiKw · fn · 21-ia-laboratoire.js:169
-aiEng · fn · 21-ia-laboratoire.js:170
-aiCompute · fn · 21-ia-laboratoire.js:171
-aiSalary · const · 21-ia-laboratoire.js:187
-aiMarketPay · const · 21-ia-laboratoire.js:188
-aiSecCost · const · 21-ia-laboratoire.js:189
-aiFacilityUpkeep · fn · 21-ia-laboratoire.js:190
-aiEnergyCost · fn · 21-ia-laboratoire.js:191
-aiDailyCost · fn · 21-ia-laboratoire.js:192
-aiESGPenalty · fn · 21-ia-laboratoire.js:193
-aiWorthNow · const · 21-ia-laboratoire.js:194
-x5Worth · const · 21-ia-laboratoire.js:195
-aiTalentMult · fn · 21-ia-laboratoire.js:198
-aiExpMult · const · 21-ia-laboratoire.js:204
-aiDataStats · fn · 21-ia-laboratoire.js:205
-aiBaseQ · fn · 21-ia-laboratoire.js:213
-aiLive · const · 21-ia-laboratoire.js:218
-aiShare · const · 21-ia-laboratoire.js:219
-aiDaily · fn · 21-ia-laboratoire.js:222
-extrasDay5 · fn · 21-ia-laboratoire.js:318
-aiQty · const · 21-ia-laboratoire.js:321
-aiFind · const · 21-ia-laboratoire.js:322
-aiBuild · let · 21-ia-laboratoire.js:323
-aiIdent · const · 21-ia-laboratoire.js:324
+## core/rattrapage-et-chargement.js
+CATCHUP_SYNC · const · core/rattrapage-et-chargement.js:5
+catchUp · let · core/rattrapage-et-chargement.js:6
+catchUpView · fn · core/rattrapage-et-chargement.js:7
+catchUpPaint · fn · core/rattrapage-et-chargement.js:17
+startCatchUp · fn · core/rattrapage-et-chargement.js:24
+catchUpAway · fn · core/rattrapage-et-chargement.js:46
+load · fn · core/rattrapage-et-chargement.js:62
 
-## 22-ia-extensions-v65.js
-AI_LINES · const · 22-ia-extensions-v65.js:2
-AI_LINE_DQ · const · 22-ia-extensions-v65.js:3
-AI_LINE_SYN · const · 22-ia-extensions-v65.js:4
-AI_LINE_LAW · const · 22-ia-extensions-v65.js:5
-AI_LINE_RISK · const · 22-ia-extensions-v65.js:6
-AI_CLIENTS · const · 22-ia-extensions-v65.js:7
-AI_FIRST · const · 22-ia-extensions-v65.js:8
-AI_SPEC · const · 22-ia-extensions-v65.js:9
-AI_PARTNERS · const · 22-ia-extensions-v65.js:10
-AI_CHIPDEV · const · 22-ia-extensions-v65.js:11
-AI_BUDGET · const · 22-ia-extensions-v65.js:12
-AI_RED · const · 22-ia-extensions-v65.js:13
-aiSel · let · 22-ia-extensions-v65.js:14
-aiSanX · fn · 22-ia-extensions-v65.js:17
-aiX · const · 22-ia-extensions-v65.js:46
-aiNews · const · 22-ia-extensions-v65.js:47
-aiLineLive · const · 22-ia-extensions-v65.js:48
-aiBoost · const · 22-ia-extensions-v65.js:49
-aiTrainEff · const · 22-ia-extensions-v65.js:50
-aiOwnChip · const · 22-ia-extensions-v65.js:51
-aiFabDown · const · 22-ia-extensions-v65.js:52
-aiStarSal · fn · 22-ia-extensions-v65.js:53
-aiStarCost · const · 22-ia-extensions-v65.js:54
-aiStarEq · const · 22-ia-extensions-v65.js:55
-aiInfraValue · fn · 22-ia-extensions-v65.js:56
-aiValuation · fn · 22-ia-extensions-v65.js:57
-aiMood · const · 22-ia-extensions-v65.js:62
-aiMarket · fn · 22-ia-extensions-v65.js:65
-aiShare2 · const · 22-ia-extensions-v65.js:79
-aiB2B · fn · 22-ia-extensions-v65.js:80
-aiGenOffers · fn · 22-ia-extensions-v65.js:94
-aiXDaily · fn · 22-ia-extensions-v65.js:104
-aiMkModel · fn · 22-ia-extensions-v65.js:206
-aiRunQ · fn · 22-ia-extensions-v65.js:209
-aiBuyData · fn · 22-ia-extensions-v65.js:377
-aiStarterCost · fn · 22-ia-extensions-v65.js:385
-aiBuildCost · fn · 22-ia-extensions-v65.js:389
-aiN · const · 22-ia-extensions-v65.js:392
-aiDays · const · 22-ia-extensions-v65.js:393
-aiDraftSelects · const · 22-ia-extensions-v65.js:394
-aiIdentityCard · fn · 22-ia-extensions-v65.js:398
-aiLeague · fn · 22-ia-extensions-v65.js:409
-aiLogHtml · fn · 22-ia-extensions-v65.js:419
-aiFutureFront · fn · 22-ia-extensions-v65.js:424
-aiMarketAt · fn · 22-ia-extensions-v65.js:425
-aiChart · fn · 22-ia-extensions-v65.js:430
-aiChartsCard · fn · 22-ia-extensions-v65.js:449
-aiAlerts · fn · 22-ia-extensions-v65.js:458
-aiAlertsCard · fn · 22-ia-extensions-v65.js:489
-aiGuideSteps · fn · 22-ia-extensions-v65.js:493
-aiGuideCard · fn · 22-ia-extensions-v65.js:505
-aiSynergyCard · fn · 22-ia-extensions-v65.js:514
-aiCloudCard · fn · 22-ia-extensions-v65.js:520
-aiLabPage · fn · 22-ia-extensions-v65.js:529
-aiBuildForm · fn · 22-ia-extensions-v65.js:546
-aiInfraPage · fn · 22-ia-extensions-v65.js:555
-aiModelsPage · fn · 22-ia-extensions-v65.js:579
-aiTalentPage · fn · 22-ia-extensions-v65.js:604
-aiFr · const · 22-ia-extensions-v65.js:629
-aiNeedLab · fn · 22-ia-extensions-v65.js:630
-aiModelBtns · fn · 22-ia-extensions-v65.js:631
-aiLineTable · fn · 22-ia-extensions-v65.js:645
-aiB2B_preview · fn · 22-ia-extensions-v65.js:651
-aiMarketPage · fn · 22-ia-extensions-v65.js:652
-aiNewsCard · fn · 22-ia-extensions-v65.js:672
-aiFundCard · fn · 22-ia-extensions-v65.js:676
-aiChipCard · fn · 22-ia-extensions-v65.js:687
-aiBtCard · fn · 22-ia-extensions-v65.js:698
-aiRansomCard · fn · 22-ia-extensions-v65.js:703
-aiFundPage · fn · 22-ia-extensions-v65.js:708
-aiStarsCard · fn · 22-ia-extensions-v65.js:714
-aiLobbyCard · fn · 22-ia-extensions-v65.js:722
-aiXAlerts · fn · 22-ia-extensions-v65.js:728
-_hc65 · const · 22-ia-extensions-v65.js:744
-aiLineHint · fn · 22-ia-extensions-v65.js:755
-_handleChangeX5 · const · 22-ia-extensions-v65.js:761
-_computeESGX5 · const · 22-ia-extensions-v65.js:785
+## ui/notifications.js
+notice · fn · ui/notifications.js:2
 
-## 23-revenus-carriere.js
-x6Checked · var · 23-revenus-carriere.js:6
-x6Legacy · let · 23-revenus-carriere.js:7
-X6_LV · const · 23-revenus-carriere.js:8
-X6_EXP · const · 23-revenus-carriere.js:9
-X6_CAP · const · 23-revenus-carriere.js:10
-X6_TAX · const · 23-revenus-carriere.js:11
-X6_COST · const · 23-revenus-carriere.js:12
-X6_LIFE · const · 23-revenus-carriere.js:13
-X6_REG · const · 23-revenus-carriere.js:14
-X6_G · const · 23-revenus-carriere.js:15
-X6_TITLES · const · 23-revenus-carriere.js:22
-X6_PRE · const · 23-revenus-carriere.js:29
-X6_SUF · const · 23-revenus-carriere.js:30
-X6_SOURCES · const · 23-revenus-carriere.js:31
-X6_TAXED · const · 23-revenus-carriere.js:32
-X6_BRACKETS · const · 23-revenus-carriere.js:33
-x6D · const · 23-revenus-carriere.js:34
-x6H · const · 23-revenus-carriere.js:35
-x6Lerp · const · 23-revenus-carriere.js:36
-defaultX6 · fn · 23-revenus-carriere.js:38
-ensureX6 · fn · 23-revenus-carriere.js:42
-x6 · const · 23-revenus-carriere.js:81
-x6Log · const · 23-revenus-carriere.js:82
-x6Mult · const · 23-revenus-carriere.js:85
-x6Heat · fn · 23-revenus-carriere.js:86
-x6HeatLabel · const · 23-revenus-carriere.js:90
-x6ValueMult · fn · 23-revenus-carriere.js:91
-x6Offer · fn · 23-revenus-carriere.js:92
-x6Pool · const · 23-revenus-carriere.js:106
-x6Quality · const · 23-revenus-carriere.js:107
-x6LifeCost · const · 23-revenus-carriere.js:108
-x6Receive · fn · 23-revenus-carriere.js:109
-x6Debt · fn · 23-revenus-carriere.js:115
-x6Tax · const · 23-revenus-carriere.js:120
-x6Status · const · 23-revenus-carriere.js:121
-x6Daily · fn · 23-revenus-carriere.js:124
-extrasDay6 · fn · 23-revenus-carriere.js:209
-x6AutoAccept · fn · 23-revenus-carriere.js:210
-x6Accept · fn · 23-revenus-carriere.js:219
-x6Msg · const · 23-revenus-carriere.js:234
-_startJobX6 · const · 23-revenus-carriere.js:235
-x6Days · const · 23-revenus-carriere.js:261
-x6Risk · const · 23-revenus-carriere.js:262
-x6Bar · const · 23-revenus-carriere.js:263
-x6Estimates · fn · 23-revenus-carriere.js:264
-x6Banner · fn · 23-revenus-carriere.js:270
-incomePage · fn · 23-revenus-carriere.js:279
-x6OfferCard · fn · 23-revenus-carriere.js:308
-careerPage · fn · 23-revenus-carriere.js:317
-_handleChangeX6 · const · 23-revenus-carriere.js:355
-_journalX6 · const · 23-revenus-carriere.js:363
+## ui/helpers-html.js
+esc · const · ui/helpers-html.js:1
+button · let · ui/helpers-html.js:2
+heading · const · ui/helpers-html.js:4
+metrics · const · ui/helpers-html.js:5
+tile · const · ui/helpers-html.js:6
+cards · const · ui/helpers-html.js:7
+chart · const · ui/helpers-html.js:8
+jobDuration · const · ui/helpers-html.js:9
+jobStatus · const · ui/helpers-html.js:10
+nextGoal · const · ui/helpers-html.js:11
+renoCost · const · ui/helpers-html.js:12
 
-## 24-biens-d-exception.js
-X7_OLD_TYPES · const · 24-biens-d-exception.js:4
-_migrateX7 · const · 24-biens-d-exception.js:5
+## pages/banque-et-actualites-anciennes.js
+bank · fn · pages/banque-et-actualites-anciennes.js:1
+news · fn · pages/banque-et-actualites-anciennes.js:26
 
-## 25-multijoueur.js
-MP_URL · const · 25-multijoueur.js:2
-MP_KEY · const · 25-multijoueur.js:3
-mp · let · 25-multijoueur.js:4
-mpSave · fn · 25-multijoueur.js:10
-mpStats · fn · 25-multijoueur.js:11
-mpSync · fn · 25-multijoueur.js:15
-mpOthers · const · 25-multijoueur.js:33
-mpLogo · const · 25-multijoueur.js:34
-friendsPage · fn · 25-multijoueur.js:49
-mpAgo · const · 25-multijoueur.js:68
+## ui/rendu-et-navigation.js
+pages · const · ui/rendu-et-navigation.js:1
+chartCursor · let · ui/rendu-et-navigation.js:2
+plot · let · ui/rendu-et-navigation.js:3
+renderDock · fn · ui/rendu-et-navigation.js:5
+header · fn · ui/rendu-et-navigation.js:7
+renderedTab · let · ui/rendu-et-navigation.js:25
+syncAttrs · fn · ui/rendu-et-navigation.js:26
+morphChildren · fn · ui/rendu-et-navigation.js:33
+morphInto · fn · ui/rendu-et-navigation.js:54
+render · fn · ui/rendu-et-navigation.js:58
+navigate · fn · ui/rendu-et-navigation.js:75
 
-## 26-centre-de-commande.js
-DZ_KEY · const · 26-centre-de-commande.js:2
-dz · let · 26-centre-de-commande.js:3
-dzSave · const · 26-centre-de-commande.js:5
-dzFr · const · 26-centre-de-commande.js:6
-dzPct · const · 26-centre-de-commande.js:7
-DZ_MILES · const · 26-centre-de-commande.js:8
-dzMile · fn · 26-centre-de-commande.js:9
-dzCats · fn · 26-centre-de-commande.js:15
-DZ_DESC · const · 26-centre-de-commande.js:34
-dzW · const · 26-centre-de-commande.js:35
-dzGalaxy · fn · 26-centre-de-commande.js:36
-aiHash · const · 26-centre-de-commande.js:59
-dzDetail · fn · 26-centre-de-commande.js:60
-dzChart · fn · 26-centre-de-commande.js:75
-dzAdvice · fn · 26-centre-de-commande.js:93
-dzMovers · fn · 26-centre-de-commande.js:108
-dzTicker · fn · 26-centre-de-commande.js:114
-dzTiles · fn · 26-centre-de-commande.js:118
-dashboardWow · fn · 26-centre-de-commande.js:133
-dashboardPage · fn · 26-centre-de-commande.js:157
-dzLive · fn · 26-centre-de-commande.js:162
-dzPalIdx · let · 26-centre-de-commande.js:212
-dzPalItems · fn · 26-centre-de-commande.js:213
-dzPalDraw · fn · 26-centre-de-commande.js:220
-dzPalOpen · fn · 26-centre-de-commande.js:224
-dzPalClose · fn · 26-centre-de-commande.js:243
+## ui/actions-de-base.js
+confirmOp · const · ui/actions-de-base.js:1
+actions · const · ui/actions-de-base.js:2
 
-## 27-responsable-rh.js
-HR_ROLE · const · 27-responsable-rh.js:2
-hrRH · const · 27-responsable-rh.js:3
-hrNorm · fn · 27-responsable-rh.js:4
-hrMult · const · 27-responsable-rh.js:9
-hrEvery · const · 27-responsable-rh.js:10
-hrTick · fn · 27-responsable-rh.js:11
-hrCard · fn · 27-responsable-rh.js:33
-_hcHR · const · 27-responsable-rh.js:50
+## ui/dispatch-temps-demarrage.js
+estatePrice · const · ui/dispatch-temps-demarrage.js:1
+dispatch · fn · ui/dispatch-temps-demarrage.js:2
+syncTime · fn · ui/dispatch-temps-demarrage.js:12
+boot · fn · ui/dispatch-temps-demarrage.js:30
 
-## 28-parcours-de-demarrage.js
-GD_KEY · const · 28-parcours-de-demarrage.js:2
-gd · let · 28-parcours-de-demarrage.js:3
-gdSave · const · 28-parcours-de-demarrage.js:5
-GD_STEPS · const · 28-parcours-de-demarrage.js:6
-gdDone · const · 28-parcours-de-demarrage.js:18
-gdCard · fn · 28-parcours-de-demarrage.js:19
-gdCheck · fn · 28-parcours-de-demarrage.js:27
+## ui/emplacements-et-operations.js
+offlineRunning · let · ui/emplacements-et-operations.js:1
+newSlot · let · ui/emplacements-et-operations.js:2
+slotKey · const · ui/emplacements-et-operations.js:3
+readSlot · const · ui/emplacements-et-operations.js:4
+gotoSlot · fn · ui/emplacements-et-operations.js:5
+importSave · fn · ui/emplacements-et-operations.js:14
+val · const · ui/emplacements-et-operations.js:22
+numericInput · const · ui/emplacements-et-operations.js:23
+clean · const · ui/emplacements-et-operations.js:28
+countryInput · const · ui/emplacements-et-operations.js:29
+getBusiness · const · ui/emplacements-et-operations.js:30
+getEstate · const · ui/emplacements-et-operations.js:31
+reservedUnits · const · ui/emplacements-et-operations.js:32
+activateSlot · fn · ui/emplacements-et-operations.js:33
+startNew · fn · ui/emplacements-et-operations.js:37
+originalHire · const · ui/emplacements-et-operations.js:50
+closeOffice · const · ui/emplacements-et-operations.js:51
+order · fn · ui/emplacements-et-operations.js:60
+setOwnership · fn · ui/emplacements-et-operations.js:77
+createEstate · fn · ui/emplacements-et-operations.js:91
+companyDecision · const · ui/emplacements-et-operations.js:101
+signedTransfer · fn · ui/emplacements-et-operations.js:105
+periodObjectives · const · ui/emplacements-et-operations.js:116
+periodProgress · fn · ui/emplacements-et-operations.js:120
+progressCount · const · ui/emplacements-et-operations.js:125
 
-## 29-marches-vue-d-ensemble.js
-mk · let · 29-marches-vue-d-ensemble.js:2
-MK_COL · const · 29-marches-vue-d-ensemble.js:3
-mkChg · const · 29-marches-vue-d-ensemble.js:4
-mkBg · const · 29-marches-vue-d-ensemble.js:5
-mkKind · const · 29-marches-vue-d-ensemble.js:6
-mkSpark · fn · 29-marches-vue-d-ensemble.js:7
-mkDonut · fn · 29-marches-vue-d-ensemble.js:13
-mkOverview · fn · 29-marches-vue-d-ensemble.js:18
-mkLive · fn · 29-marches-vue-d-ensemble.js:42
+## ui/actions-etendues.js
+globalItems · const · ui/actions-etendues.js:218
 
-## 30-immobilier-entreprises.js
-OV_YEAR · const · 30-immobilier-entreprises.js:2
-ovYield · const · 30-immobilier-entreprises.js:3
-ovCol · const · 30-immobilier-entreprises.js:4
-estOverview · fn · 30-immobilier-entreprises.js:5
-coOverview · fn · 30-immobilier-entreprises.js:30
+## ui/helpers-formulaires.js
+$ · const · ui/helpers-formulaires.js:1
+entry · const · ui/helpers-formulaires.js:2
+opts · const · ui/helpers-formulaires.js:3
+select · const · ui/helpers-formulaires.js:4
+positionOptions · const · ui/helpers-formulaires.js:5
+chooseCountry · const · ui/helpers-formulaires.js:6
+countryLabel · const · ui/helpers-formulaires.js:7
+logoOptions · const · ui/helpers-formulaires.js:8
+tabIndex · const · ui/helpers-formulaires.js:9
+jump · const · ui/helpers-formulaires.js:10
+checkLabel · const · ui/helpers-formulaires.js:11
+newsStamp · const · ui/helpers-formulaires.js:12
+filterList · fn · ui/helpers-formulaires.js:13
+filters · fn · ui/helpers-formulaires.js:22
 
-## 30-monde-carte-interactive.js
-WM_LAYERS · const · 30-monde-carte-interactive.js:2
-WM_DESC · const · 30-monde-carte-interactive.js:3
-wm · let · 30-monde-carte-interactive.js:4
-wmCount · const · 30-monde-carte-interactive.js:5
-wmStats · fn · 30-monde-carte-interactive.js:6
-wmFmt · const · 30-monde-carte-interactive.js:14
-wmColor · fn · 30-monde-carte-interactive.js:15
-wmRoutes · fn · 30-monde-carte-interactive.js:20
-worldPage2 · fn · 30-monde-carte-interactive.js:25
-wmLive · fn · 30-monde-carte-interactive.js:63
+## pages/accueil-et-indicateurs.js
+homeV2 · fn · pages/accueil-et-indicateurs.js:1
+browserSlotLabel · fn · pages/accueil-et-indicateurs.js:16
+liveValues · fn · pages/accueil-et-indicateurs.js:22
+fiscalCards · fn · pages/accueil-et-indicateurs.js:28
+quickStats · fn · pages/accueil-et-indicateurs.js:35
+graphTools · const · pages/accueil-et-indicateurs.js:43
+reportPanel · fn · pages/accueil-et-indicateurs.js:44
 
-## 30-monde-classement-rivalites.js
-RK_COL · const · 30-monde-classement-rivalites.js:2
-RK_PROFILES · const · 30-monde-classement-rivalites.js:3
-rk · let · 30-monde-classement-rivalites.js:4
-rkWho · const · 30-monde-classement-rivalites.js:5
-rkComposition · fn · 30-monde-classement-rivalites.js:6
-rkDetail · fn · 30-monde-classement-rivalites.js:10
-rkOverview · fn · 30-monde-classement-rivalites.js:21
-rvThreat · fn · 30-monde-classement-rivalites.js:51
-rvOverview · fn · 30-monde-classement-rivalites.js:52
+## pages/tableau-de-bord-classique.js
+dashboardV2 · fn · pages/tableau-de-bord-classique.js:2
 
-## 31-demarrage.js
+## pages/revente-et-projets.js
+sideHustlePage · fn · pages/revente-et-projets.js:2
+
+## pages/travail-v2-ancien.js
+workV2 · fn · pages/travail-v2-ancien.js:1
+officeDetail · fn · pages/travail-v2-ancien.js:46
+
+## pages/marches-et-immobilier.js
+marketV2 · fn · pages/marches-et-immobilier.js:1
+estateV2 · fn · pages/marches-et-immobilier.js:38
+
+## pages/luxe-et-classement.js
+oldBank · const · pages/luxe-et-classement.js:1
+luxuryV2 · fn · pages/luxe-et-classement.js:2
+rankingV2 · fn · pages/luxe-et-classement.js:13
+
+## pages/objectifs-et-parametres.js
+achievementV2 · fn · pages/objectifs-et-parametres.js:1
+settingsV2 · fn · pages/objectifs-et-parametres.js:14
+
+## data/carte-du-monde.js
+mapShapes · const · data/carte-du-monde.js:1
+mapWater · const · data/carte-du-monde.js:2
+mapGrat · const · data/carte-du-monde.js:3
+mapH · const · data/carte-du-monde.js:4
+markerPoints · const · data/carte-du-monde.js:5
+
+## pages/monde-ancien.js
+worldPage · fn · pages/monde-ancien.js:1
+
+## pages/groupe-et-comptabilite.js
+holdingsPage · fn · pages/groupe-et-comptabilite.js:1
+accountingPage · fn · pages/groupe-et-comptabilite.js:12
+
+## ui/logistique-actions-et-series.js
+seriesData · fn · ui/logistique-actions-et-series.js:7
+
+## ui/rafraichissement-et-saisies.js
+refreshLive · fn · ui/rafraichissement-et-saisies.js:1
+handleChange · fn · ui/rafraichissement-et-saisies.js:16
+updateOrderCost · fn · ui/rafraichissement-et-saisies.js:34
+wireV2 · fn · ui/rafraichissement-et-saisies.js:39
+
+## ui/helpers-calculs-affichage.js
+exactFmt · const · ui/helpers-calculs-affichage.js:1
+exact · const · ui/helpers-calculs-affichage.js:3
+marketOrderCost · const · ui/helpers-calculs-affichage.js:4
+officeFee · const · ui/helpers-calculs-affichage.js:5
+hireCost · const · ui/helpers-calculs-affichage.js:6
+decisionCost · const · ui/helpers-calculs-affichage.js:7
+alertSeen · let · ui/helpers-calculs-affichage.js:8
+v3Owned · const · ui/helpers-calculs-affichage.js:9
+navGroups · const · ui/helpers-calculs-affichage.js:10
+panelSections · const · ui/helpers-calculs-affichage.js:18
+estimateHTML · const · ui/helpers-calculs-affichage.js:19
+secondsLabel · const · ui/helpers-calculs-affichage.js:22
+canAnimate · const · ui/helpers-calculs-affichage.js:23
+counterState · const · ui/helpers-calculs-affichage.js:24
+updateCounter · fn · ui/helpers-calculs-affichage.js:25
+
+## pages/societe-detail-et-alertes.js
+companyDetailPanel · fn · pages/societe-detail-et-alertes.js:1
+alertsPage · fn · pages/societe-detail-et-alertes.js:17
+
+## ui/registre-pages-et-actions.js
+prevNav · const · ui/registre-pages-et-actions.js:31
+
+## pages/vue-empire-canvas.js
+_plot · const · pages/vue-empire-canvas.js:3
+styleEl · const · pages/vue-empire-canvas.js:6
+HEX · const · pages/vue-empire-canvas.js:16
+COL · const · pages/vue-empire-canvas.js:17
+ESTATE · const · pages/vue-empire-canvas.js:18
+STAGES · const · pages/vue-empire-canvas.js:19
+ACCENT · const · pages/vue-empire-canvas.js:20
+DIST · const · pages/vue-empire-canvas.js:21
+TW · const · pages/vue-empire-canvas.js:22
+P · const · pages/vue-empire-canvas.js:23
+mixC · const · pages/vue-empire-canvas.js:24
+rgb · const · pages/vue-empire-canvas.js:25
+hash · const · pages/vue-empire-canvas.js:26
+poly · const · pages/vue-empire-canvas.js:27
+mode · let · pages/vue-empire-canvas.js:29
+parts · let · pages/vue-empire-canvas.js:30
+view · let · pages/vue-empire-canvas.js:31
+accMap · const · pages/vue-empire-canvas.js:32
+stars · const · pages/vue-empire-canvas.js:33
+build · fn · pages/vue-empire-canvas.js:35
+colorOf · fn · pages/vue-empire-canvas.js:84
+windows · fn · pages/vue-empire-canvas.js:91
+drawNode · fn · pages/vue-empire-canvas.js:102
+drawPlates · fn · pages/vue-empire-canvas.js:158
+drawLinks · fn · pages/vue-empire-canvas.js:194
+expCtrl · const · pages/vue-empire-canvas.js:206
+expPoint · fn · pages/vue-empire-canvas.js:207
+drawExports · fn · pages/vue-empire-canvas.js:211
+drawHub · fn · pages/vue-empire-canvas.js:220
+drawParticles · fn · pages/vue-empire-canvas.js:232
+update · fn · pages/vue-empire-canvas.js:256
+drawSky · fn · pages/vue-empire-canvas.js:282
+pick · fn · pages/vue-empire-canvas.js:301
+tipHTML · fn · pages/vue-empire-canvas.js:307
+LIGHT · let · pages/vue-empire-canvas.js:320
+uz · let · pages/vue-empire-canvas.js:321
+frame · fn · pages/vue-empire-canvas.js:322
+day_ · const · pages/vue-empire-canvas.js:393
+loop · fn · pages/vue-empire-canvas.js:395
+empirePage · fn · pages/vue-empire-canvas.js:405
+franchiseCard · fn · pages/vue-empire-canvas.js:430
+_holdingPage · const · pages/vue-empire-canvas.js:441
+V · const · pages/vue-empire-canvas.js:446
+setMouse · const · pages/vue-empire-canvas.js:447
+zoomAt · fn · pages/vue-empire-canvas.js:465
+resetView · const · pages/vue-empire-canvas.js:471
+touches · const · pages/vue-empire-canvas.js:479
+pinchDist · const · pages/vue-empire-canvas.js:480
+endTouch · const · pages/vue-empire-canvas.js:494
+
+## modules/ext/etat.js
+extChecked · var · modules/ext/etat.js:5
+defaultExt · fn · modules/ext/etat.js:6
+ensureExt · fn · modules/ext/etat.js:12
+extWorth · const · modules/ext/etat.js:47
+
+## core/hash32.js
+hash32 · const · core/hash32.js:1
+
+## modules/ext/regles.js
+RENO_BUCKET · const · modules/ext/regles.js:1
+PATENT_FEE · const · modules/ext/regles.js:2
+ANGEL_BUCKET · const · modules/ext/regles.js:3
+licenceTiers · const · modules/ext/regles.js:4
+angelPrefix · const · modules/ext/regles.js:5
+angelSuffix · const · modules/ext/regles.js:6
+angelSpans · const · modules/ext/regles.js:7
+extRefresh · fn · modules/ext/regles.js:9
+extNotice · const · modules/ext/regles.js:15
+renoRef · const · modules/ext/regles.js:18
+renoListing · fn · modules/ext/regles.js:19
+renoSalePrice · const · modules/ext/regles.js:31
+renoNet · const · modules/ext/regles.js:32
+patentItem · const · modules/ext/regles.js:35
+patentStatus · const · modules/ext/regles.js:36
+royaltyDay · const · modules/ext/regles.js:37
+patentLeader · const · modules/ext/regles.js:38
+licenceActive · const · modules/ext/regles.js:43
+patentPerDay · const · modules/ext/regles.js:44
+angelFate · fn · modules/ext/regles.js:47
+angelPitch · fn · modules/ext/regles.js:56
+stars · const · modules/ext/regles.js:67
+angelStage · const · modules/ext/regles.js:68
+
+## modules/ext/simulation-quotidienne.js
+extrasDay · fn · modules/ext/simulation-quotidienne.js:2
+
+## modules/ext/actions.js
+
+## modules/ext/pages.js
+flipPage · fn · modules/ext/pages.js:2
+angelPage · fn · modules/ext/pages.js:28
+patentsPage · fn · modules/ext/pages.js:46
+
+## modules/ext/rafraichissement.js
+lastExtPaint · let · modules/ext/rafraichissement.js:2
+_refreshLive · const · modules/ext/rafraichissement.js:3
+
+## ui/icones-navigation.js
+NAV_ICONS · const · ui/icones-navigation.js:2
+svgIcon · const · ui/icones-navigation.js:31
+navIcon · const · ui/icones-navigation.js:32
+ICON_PLAY · const · ui/icones-navigation.js:33
+ICON_PAUSE · const · ui/icones-navigation.js:34
+
+## modules/x2/etat.js
+x2Checked · var · modules/x2/etat.js:4
+defaultX2 · fn · modules/x2/etat.js:5
+ensureX2 · fn · modules/x2/etat.js:14
+x2Salt · const · modules/x2/etat.js:47
+marginMetrics · const · modules/x2/etat.js:48
+artValue · const · modules/x2/etat.js:53
+artNet · const · modules/x2/etat.js:54
+x2Worth · const · modules/x2/etat.js:55
+
+## modules/x2/rivaux-actifs.js
+mediaBonus · const · modules/x2/rivaux-actifs.js:2
+groupRepBonus · fn · modules/x2/rivaux-actifs.js:3
+rivalDemandFactor · fn · modules/x2/rivaux-actifs.js:4
+RIVAL_WAR_TIME · const · modules/x2/rivaux-actifs.js:13
+rivalRanking · fn · modules/x2/rivaux-actifs.js:14
+licensedRivals · const · modules/x2/rivaux-actifs.js:17
+rivalSniper · fn · modules/x2/rivaux-actifs.js:18
+renoHotSet · fn · modules/x2/rivaux-actifs.js:23
+renoHot · const · modules/x2/rivaux-actifs.js:28
+renoSniped · fn · modules/x2/rivaux-actifs.js:29
+rivalLog · fn · modules/x2/rivaux-actifs.js:37
+executePoach · fn · modules/x2/rivaux-actifs.js:38
+rivalDaily · fn · modules/x2/rivaux-actifs.js:47
+
+## modules/x2/marches-publics.js
+TENDER_BUCKET · const · modules/x2/marches-publics.js:2
+tenderTitles · const · modules/x2/marches-publics.js:3
+tenderOffer · fn · modules/x2/marches-publics.js:4
+tenderEligible · const · modules/x2/marches-publics.js:9
+grantStatus · fn · modules/x2/marches-publics.js:10
+tendersDaily · fn · modules/x2/marches-publics.js:17
+
+## modules/x2/decouvert-levier.js
+MARGIN_MAX · const · modules/x2/decouvert-levier.js:2
+marginDaily · fn · modules/x2/decouvert-levier.js:3
+
+## modules/x2/encheres-art.js
+ART_BUCKET · const · modules/x2/encheres-art.js:2
+artArtists · const · modules/x2/encheres-art.js:3
+artTitles · const · modules/x2/encheres-art.js:4
+artMedia · const · modules/x2/encheres-art.js:5
+artInterest · const · modules/x2/encheres-art.js:6
+artLot · fn · modules/x2/encheres-art.js:7
+
+## modules/x2/studio-media.js
+mediaTypes · const · modules/x2/studio-media.js:2
+mediaSponsors · const · modules/x2/studio-media.js:3
+mediaContentLabels · const · modules/x2/studio-media.js:4
+MEDIA_MAX · const · modules/x2/studio-media.js:5
+mediaLaunchCost · const · modules/x2/studio-media.js:6
+mediaUpgradeCost · const · modules/x2/studio-media.js:7
+groupRep · fn · modules/x2/studio-media.js:8
+mediaRevenueDay · fn · modules/x2/studio-media.js:12
+mediaDaily · fn · modules/x2/studio-media.js:16
+extrasDay2 · fn · modules/x2/studio-media.js:46
+
+## modules/x2/actions.js
+
+## modules/x2/pages.js
+x2Refresh · fn · modules/x2/pages.js:1
+tleft · const · modules/x2/pages.js:10
+rivalryPage · fn · modules/x2/pages.js:11
+tendersPage · fn · modules/x2/pages.js:34
+marginPage · fn · modules/x2/pages.js:58
+auctionPage · fn · modules/x2/pages.js:76
+mediaPage · fn · modules/x2/pages.js:93
+
+## ui/navigation-domaines.js
+HUBS · const · ui/navigation-domaines.js:4
+hubOfTab · const · ui/navigation-domaines.js:14
+hubLast · const · ui/navigation-domaines.js:15
+newsAll · let · ui/navigation-domaines.js:16
+navLayout · fn · ui/navigation-domaines.js:17
+hubNav · fn · ui/navigation-domaines.js:25
+newsV2 · fn · ui/navigation-domaines.js:35
+
+## pages/societes-logistique-recherche.js
+ownedCompaniesPage · fn · pages/societes-logistique-recherche.js:11
+supplyPage · fn · pages/societes-logistique-recherche.js:43
+searchCat · let · pages/societes-logistique-recherche.js:76
+SEARCH_CATS · const · pages/societes-logistique-recherche.js:77
+searchKind · fn · pages/societes-logistique-recherche.js:78
+searchCenter · fn · pages/societes-logistique-recherche.js:89
+
+## pages/employes-catalogue-laboratoire-banque.js
+tabLabel · const · pages/employes-catalogue-laboratoire-banque.js:4
+statement · fn · pages/employes-catalogue-laboratoire-banque.js:5
+employeePageV3 · fn · pages/employes-catalogue-laboratoire-banque.js:10
+businessCatalogV3 · fn · pages/employes-catalogue-laboratoire-banque.js:38
+labV2 · fn · pages/employes-catalogue-laboratoire-banque.js:53
+bankV2 · fn · pages/employes-catalogue-laboratoire-banque.js:68
+
+## modules/x3/etat.js
+x3Checked · var · modules/x3/etat.js:4
+TRADE_GOODS · const · modules/x3/etat.js:5
+studioTypes · const · modules/x3/etat.js:8
+studioTiers · const · modules/x3/etat.js:12
+studioClasses · const · modules/x3/etat.js:13
+studioWordsA · const · modules/x3/etat.js:14
+studioWordsB · const · modules/x3/etat.js:15
+TRADE_SLOTS_BASE · const · modules/x3/etat.js:16
+defaultX3 · fn · modules/x3/etat.js:17
+ensureX3 · fn · modules/x3/etat.js:24
+x3Salt · const · modules/x3/etat.js:54
+x3Worth · const · modules/x3/etat.js:55
+x3Refresh · fn · modules/x3/etat.js:59
+
+## modules/x3/actifs-en-difficulte.js
+DISTRESS_LIFE · const · modules/x3/actifs-en-difficulte.js:2
+distressMake · fn · modules/x3/actifs-en-difficulte.js:3
+distressName · fn · modules/x3/actifs-en-difficulte.js:36
+distressAnnounce · fn · modules/x3/actifs-en-difficulte.js:37
+distressDaily · fn · modules/x3/actifs-en-difficulte.js:42
+distressFromRival · fn · modules/x3/actifs-en-difficulte.js:54
+_rivalStepX3 · const · modules/x3/actifs-en-difficulte.js:63
+
+## modules/x3/commerce-international.js
+tradePressure · fn · modules/x3/commerce-international.js:2
+tradeAddPress · fn · modules/x3/commerce-international.js:6
+tradePrice · fn · modules/x3/commerce-international.js:13
+tradeTariff · const · modules/x3/commerce-international.js:19
+tradeDuration · const · modules/x3/commerce-international.js:20
+tradeSlots · const · modules/x3/commerce-international.js:21
+tradeShipCap · const · modules/x3/commerce-international.js:22
+tradeFleetCost · const · modules/x3/commerce-international.js:23
+pct1 · const · modules/x3/commerce-international.js:24
+tradeDraft · let · modules/x3/commerce-international.js:25
+tradeMargin · fn · modules/x3/commerce-international.js:26
+tradeBestRoutes · fn · modules/x3/commerce-international.js:30
+tradeDaily · fn · modules/x3/commerce-international.js:36
+
+## modules/x3/studio-de-production.js
+studioCost · const · modules/x3/studio-de-production.js:2
+studioRelease · fn · modules/x3/studio-de-production.js:3
+studioDaily · fn · modules/x3/studio-de-production.js:12
+extrasDay3 · fn · modules/x3/studio-de-production.js:37
+
+## modules/x3/actions.js
+
+## modules/x3/pages.js
+distressPage · fn · modules/x3/pages.js:2
+tradePage · fn · modules/x3/pages.js:19
+studioPage · fn · modules/x3/pages.js:43
+_handleChangeX3 · const · modules/x3/pages.js:73
+
+## modules/casino/etat-et-donnees.js
+x4Checked · var · modules/casino/etat-et-donnees.js:6
+casinoRand · let · modules/casino/etat-et-donnees.js:7
+CASINO_TABLES · const · modules/casino/etat-et-donnees.js:13
+tblRange · const · modules/casino/etat-et-donnees.js:14
+CASINO_GAMES · const · modules/casino/etat-et-donnees.js:15
+CARD_R · const · modules/casino/etat-et-donnees.js:23
+ROU_RED · const · modules/casino/etat-et-donnees.js:24
+ROU_ORDER · const · modules/casino/etat-et-donnees.js:25
+ROU_OUT · const · modules/casino/etat-et-donnees.js:26
+SLOT_STRIP · const · modules/casino/etat-et-donnees.js:31
+SLOT_SYM · const · modules/casino/etat-et-donnees.js:32
+SLOT_PAY · const · modules/casino/etat-et-donnees.js:33
+SLOT_LINES · const · modules/casino/etat-et-donnees.js:34
+VP_PAYS · const · modules/casino/etat-et-donnees.js:35
+casLast · const · modules/casino/etat-et-donnees.js:36
+casinoBet · let · modules/casino/etat-et-donnees.js:37
+defaultX4 · fn · modules/casino/etat-et-donnees.js:39
+ensureX4 · fn · modules/casino/etat-et-donnees.js:43
+
+## modules/casino/mises-et-paiements.js
+cas · const · modules/casino/mises-et-paiements.js:1
+casTable · const · modules/casino/mises-et-paiements.js:2
+casGate · fn · modules/casino/mises-et-paiements.js:5
+readBet · fn · modules/casino/mises-et-paiements.js:9
+casBet · fn · modules/casino/mises-et-paiements.js:15
+casDebit · fn · modules/casino/mises-et-paiements.js:21
+casCredit · fn · modules/casino/mises-et-paiements.js:27
+casNet · const · modules/casino/mises-et-paiements.js:39
+
+## modules/casino/cartes-et-statistiques.js
+casCard · const · modules/casino/cartes-et-statistiques.js:2
+casCards · const · modules/casino/cartes-et-statistiques.js:3
+bjVal · fn · modules/casino/cartes-et-statistiques.js:6
+bjPoints · const · modules/casino/cartes-et-statistiques.js:13
+bjAdvance · fn · modules/casino/cartes-et-statistiques.js:14
+bjFinish · fn · modules/casino/cartes-et-statistiques.js:18
+bjActive · fn · modules/casino/cartes-et-statistiques.js:37
+bacVal · const · modules/casino/cartes-et-statistiques.js:40
+bacTot · const · modules/casino/cartes-et-statistiques.js:41
+bacBankerDraws · fn · modules/casino/cartes-et-statistiques.js:42
+bacPlayRound · fn · modules/casino/cartes-et-statistiques.js:51
+casStatsCache · let · modules/casino/cartes-et-statistiques.js:63
+bacStats · fn · modules/casino/cartes-et-statistiques.js:64
+slotStats · fn · modules/casino/cartes-et-statistiques.js:84
+bjStats · fn · modules/casino/cartes-et-statistiques.js:100
+ppct · const · modules/casino/cartes-et-statistiques.js:120
+probBox · const · modules/casino/cartes-et-statistiques.js:121
+vpEval · fn · modules/casino/cartes-et-statistiques.js:125
+
+## modules/casino/actions.js
+
+## modules/casino/pages.js
+casBetBox · fn · modules/casino/pages.js:2
+casBar · fn · modules/casino/pages.js:10
+casinoPage · fn · modules/casino/pages.js:16
+rouCellCls · fn · modules/casino/pages.js:37
+rouAmt · fn · modules/casino/pages.js:38
+rouCell · fn · modules/casino/pages.js:39
+rouWheel · fn · modules/casino/pages.js:43
+roulettePage · fn · modules/casino/pages.js:55
+blackjackPage · fn · modules/casino/pages.js:75
+slotsPage · fn · modules/casino/pages.js:94
+baccaratPage · fn · modules/casino/pages.js:108
+vpokerPage · fn · modules/casino/pages.js:116
+DIE · const · modules/casino/pages.js:132
+crapsPage · fn · modules/casino/pages.js:133
+
+## modules/casino/holdem.js
+chScore · fn · modules/casino/holdem.js:6
+chCat · const · modules/casino/holdem.js:25
+chPairRank · const · modules/casino/holdem.js:26
+chDealerQ · const · modules/casino/holdem.js:27
+CH_NAMES · const · modules/casino/holdem.js:28
+CH_BONUS · const · modules/casino/holdem.js:29
+CH_FREQ · const · modules/casino/holdem.js:30
+chAdvice · let · modules/casino/holdem.js:31
+chKnownKey · fn · modules/casino/holdem.js:32
+chAdviceText · fn · modules/casino/holdem.js:41
+chPage · fn · modules/casino/holdem.js:80
+
+## modules/casino/succes.js
+CAS_ACH · const · modules/casino/succes.js:2
+casAchUnlock · fn · modules/casino/succes.js:16
+casAchCheck · fn · modules/casino/succes.js:22
+casAchCard · fn · modules/casino/succes.js:30
+_handleChangeX4 · const · modules/casino/succes.js:37
+
+## modules/ia/identite-et-logo.js
+x5Checked · var · modules/ia/identite-et-logo.js:6
+AI_YEAR · const · modules/ia/identite-et-logo.js:7
+aiSalt · const · modules/ia/identite-et-logo.js:8
+aiH · const · modules/ia/identite-et-logo.js:9
+AI_COLORS · const · modules/ia/identite-et-logo.js:10
+AI_SHAPES · const · modules/ia/identite-et-logo.js:11
+AI_SHAPE_SVG · const · modules/ia/identite-et-logo.js:12
+AI_SYMBOLS · const · modules/ia/identite-et-logo.js:15
+AI_SYM_SVG · const · modules/ia/identite-et-logo.js:16
+aiClean · const · modules/ia/identite-et-logo.js:29
+aiLogoSVG · fn · modules/ia/identite-et-logo.js:30
+aiCode · const · modules/ia/identite-et-logo.js:36
+aiParseCode · fn · modules/ia/identite-et-logo.js:37
+
+## modules/ia/rivaux-niveau-marche.js
+AI_RIV · const · modules/ia/rivaux-niveau-marche.js:2
+aiRivCache · let · modules/ia/rivaux-niveau-marche.js:3
+aiRivalQ · fn · modules/ia/rivaux-niveau-marche.js:4
+aiRivals · fn · modules/ia/rivaux-niveau-marche.js:9
+aiFront · const · modules/ia/rivaux-niveau-marche.js:14
+aiRivalLogo · fn · modules/ia/rivaux-niveau-marche.js:15
+
+## modules/ia/constantes-et-etat.js
+AI_CHIPS · const · modules/ia/constantes-et-etat.js:2
+AI_TIERS · const · modules/ia/constantes-et-etat.js:3
+AI_COOL · const · modules/ia/constantes-et-etat.js:4
+AI_THR · const · modules/ia/constantes-et-etat.js:5
+AI_CONTRACT · const · modules/ia/constantes-et-etat.js:6
+AI_CLASSES · const · modules/ia/constantes-et-etat.js:7
+AI_DATA · const · modules/ia/constantes-et-etat.js:8
+AI_NAMES · const · modules/ia/constantes-et-etat.js:9
+AI_REG · const · modules/ia/constantes-et-etat.js:10
+AI_PAY · const · modules/ia/constantes-et-etat.js:11
+AI_SEC · const · modules/ia/constantes-et-etat.js:12
+AI_D0 · const · modules/ia/constantes-et-etat.js:13
+aiDemand · const · modules/ia/constantes-et-etat.js:14
+aiPrice · const · modules/ia/constantes-et-etat.js:15
+aiDuNeed · const · modules/ia/constantes-et-etat.js:16
+defaultX5 · fn · modules/ia/constantes-et-etat.js:18
+ensureX5 · fn · modules/ia/constantes-et-etat.js:24
+
+## modules/ia/calcul-et-economie.js
+aiLab · const · modules/ia/calcul-et-economie.js:1
+aiLog · const · modules/ia/calcul-et-economie.js:2
+aiYears · const · modules/ia/calcul-et-economie.js:5
+aiCloudCap · const · modules/ia/calcul-et-economie.js:7
+aiCloudUC · const · modules/ia/calcul-et-economie.js:8
+aiCloudPrice · const · modules/ia/calcul-et-economie.js:9
+aiCloudBill · const · modules/ia/calcul-et-economie.js:10
+aiSynS · let · modules/ia/calcul-et-economie.js:12
+AI_SYN_SECTOR · const · modules/ia/calcul-et-economie.js:13
+aiSynRefresh · fn · modules/ia/calcul-et-economie.js:14
+aiSectorBoost · fn · modules/ia/calcul-et-economie.js:20
+aiMediaBonus · fn · modules/ia/calcul-et-economie.js:21
+aiCareerBoost · fn · modules/ia/calcul-et-economie.js:22
+aiRegActive · const · modules/ia/calcul-et-economie.js:23
+aiShortage · fn · modules/ia/calcul-et-economie.js:24
+aiChipBase · fn · modules/ia/calcul-et-economie.js:25
+aiChipPrice · fn · modules/ia/calcul-et-economie.js:26
+aiChipCap · fn · modules/ia/calcul-et-economie.js:27
+aiChipAvail · const · modules/ia/calcul-et-economie.js:28
+aiSupplyTick · fn · modules/ia/calcul-et-economie.js:29
+aiHeat · const · modules/ia/calcul-et-economie.js:30
+aiKwh · fn · modules/ia/calcul-et-economie.js:31
+aiSlots · const · modules/ia/calcul-et-economie.js:37
+aiKw · fn · modules/ia/calcul-et-economie.js:38
+aiEng · fn · modules/ia/calcul-et-economie.js:39
+aiCompute · fn · modules/ia/calcul-et-economie.js:40
+aiSalary · const · modules/ia/calcul-et-economie.js:56
+aiMarketPay · const · modules/ia/calcul-et-economie.js:57
+aiSecCost · const · modules/ia/calcul-et-economie.js:58
+aiFacilityUpkeep · fn · modules/ia/calcul-et-economie.js:59
+aiEnergyCost · fn · modules/ia/calcul-et-economie.js:60
+aiDailyCost · fn · modules/ia/calcul-et-economie.js:61
+aiESGPenalty · fn · modules/ia/calcul-et-economie.js:62
+aiWorthNow · const · modules/ia/calcul-et-economie.js:63
+x5Worth · const · modules/ia/calcul-et-economie.js:64
+aiTalentMult · fn · modules/ia/calcul-et-economie.js:67
+aiExpMult · const · modules/ia/calcul-et-economie.js:73
+aiDataStats · fn · modules/ia/calcul-et-economie.js:74
+aiBaseQ · fn · modules/ia/calcul-et-economie.js:82
+aiLive · const · modules/ia/calcul-et-economie.js:87
+aiShare · const · modules/ia/calcul-et-economie.js:88
+
+## modules/ia/simulation-quotidienne.js
+aiDaily · fn · modules/ia/simulation-quotidienne.js:2
+extrasDay5 · fn · modules/ia/simulation-quotidienne.js:98
+
+## modules/ia/actions-de-base.js
+aiQty · const · modules/ia/actions-de-base.js:2
+aiFind · const · modules/ia/actions-de-base.js:3
+aiBuild · let · modules/ia/actions-de-base.js:4
+aiIdent · const · modules/ia/actions-de-base.js:5
+
+## modules/ia/gammes-donnees-et-etat.js
+AI_LINES · const · modules/ia/gammes-donnees-et-etat.js:2
+AI_LINE_DQ · const · modules/ia/gammes-donnees-et-etat.js:3
+AI_LINE_SYN · const · modules/ia/gammes-donnees-et-etat.js:4
+AI_LINE_LAW · const · modules/ia/gammes-donnees-et-etat.js:5
+AI_LINE_RISK · const · modules/ia/gammes-donnees-et-etat.js:6
+AI_CLIENTS · const · modules/ia/gammes-donnees-et-etat.js:7
+AI_FIRST · const · modules/ia/gammes-donnees-et-etat.js:8
+AI_SPEC · const · modules/ia/gammes-donnees-et-etat.js:9
+AI_PARTNERS · const · modules/ia/gammes-donnees-et-etat.js:10
+AI_CHIPDEV · const · modules/ia/gammes-donnees-et-etat.js:11
+AI_BUDGET · const · modules/ia/gammes-donnees-et-etat.js:12
+AI_RED · const · modules/ia/gammes-donnees-et-etat.js:13
+aiSel · let · modules/ia/gammes-donnees-et-etat.js:14
+aiSanX · fn · modules/ia/gammes-donnees-et-etat.js:17
+
+## modules/ia/gammes-marche-b2b.js
+aiX · const · modules/ia/gammes-marche-b2b.js:1
+aiNews · const · modules/ia/gammes-marche-b2b.js:2
+aiLineLive · const · modules/ia/gammes-marche-b2b.js:3
+aiBoost · const · modules/ia/gammes-marche-b2b.js:4
+aiTrainEff · const · modules/ia/gammes-marche-b2b.js:5
+aiOwnChip · const · modules/ia/gammes-marche-b2b.js:6
+aiFabDown · const · modules/ia/gammes-marche-b2b.js:7
+aiStarSal · fn · modules/ia/gammes-marche-b2b.js:8
+aiStarCost · const · modules/ia/gammes-marche-b2b.js:9
+aiStarEq · const · modules/ia/gammes-marche-b2b.js:10
+aiInfraValue · fn · modules/ia/gammes-marche-b2b.js:11
+aiValuation · fn · modules/ia/gammes-marche-b2b.js:12
+aiMood · const · modules/ia/gammes-marche-b2b.js:17
+aiMarket · fn · modules/ia/gammes-marche-b2b.js:20
+aiShare2 · const · modules/ia/gammes-marche-b2b.js:34
+aiB2B · fn · modules/ia/gammes-marche-b2b.js:35
+aiGenOffers · fn · modules/ia/gammes-marche-b2b.js:49
+
+## modules/ia/extensions-quotidien.js
+aiXDaily · fn · modules/ia/extensions-quotidien.js:2
+
+## modules/ia/actions-extensions.js
+aiMkModel · fn · modules/ia/actions-extensions.js:2
+aiRunQ · fn · modules/ia/actions-extensions.js:5
+
+## modules/ia/pages-base-cartes.js
+aiBuyData · fn · modules/ia/pages-base-cartes.js:1
+aiStarterCost · fn · modules/ia/pages-base-cartes.js:9
+aiBuildCost · fn · modules/ia/pages-base-cartes.js:13
+aiN · const · modules/ia/pages-base-cartes.js:16
+aiDays · const · modules/ia/pages-base-cartes.js:17
+aiDraftSelects · const · modules/ia/pages-base-cartes.js:18
+aiIdentityCard · fn · modules/ia/pages-base-cartes.js:22
+aiLeague · fn · modules/ia/pages-base-cartes.js:33
+aiLogHtml · fn · modules/ia/pages-base-cartes.js:43
+aiFutureFront · fn · modules/ia/pages-base-cartes.js:48
+aiMarketAt · fn · modules/ia/pages-base-cartes.js:49
+aiChart · fn · modules/ia/pages-base-cartes.js:54
+aiChartsCard · fn · modules/ia/pages-base-cartes.js:73
+aiAlerts · fn · modules/ia/pages-base-cartes.js:82
+aiAlertsCard · fn · modules/ia/pages-base-cartes.js:113
+aiGuideSteps · fn · modules/ia/pages-base-cartes.js:117
+aiGuideCard · fn · modules/ia/pages-base-cartes.js:129
+aiSynergyCard · fn · modules/ia/pages-base-cartes.js:138
+aiCloudCard · fn · modules/ia/pages-base-cartes.js:144
+
+## modules/ia/pages-base.js
+aiLabPage · fn · modules/ia/pages-base.js:1
+aiBuildForm · fn · modules/ia/pages-base.js:18
+aiInfraPage · fn · modules/ia/pages-base.js:27
+aiModelsPage · fn · modules/ia/pages-base.js:51
+aiTalentPage · fn · modules/ia/pages-base.js:76
+
+## modules/ia/pages-extensions.js
+aiFr · const · modules/ia/pages-extensions.js:2
+aiNeedLab · fn · modules/ia/pages-extensions.js:3
+aiModelBtns · fn · modules/ia/pages-extensions.js:4
+aiLineTable · fn · modules/ia/pages-extensions.js:18
+aiB2B_preview · fn · modules/ia/pages-extensions.js:24
+aiMarketPage · fn · modules/ia/pages-extensions.js:25
+aiNewsCard · fn · modules/ia/pages-extensions.js:45
+aiFundCard · fn · modules/ia/pages-extensions.js:49
+aiChipCard · fn · modules/ia/pages-extensions.js:60
+aiBtCard · fn · modules/ia/pages-extensions.js:71
+aiRansomCard · fn · modules/ia/pages-extensions.js:76
+aiFundPage · fn · modules/ia/pages-extensions.js:81
+aiStarsCard · fn · modules/ia/pages-extensions.js:87
+aiLobbyCard · fn · modules/ia/pages-extensions.js:95
+aiXAlerts · fn · modules/ia/pages-extensions.js:101
+
+## modules/ia/branchements.js
+_hc65 · const · modules/ia/branchements.js:2
+aiLineHint · fn · modules/ia/branchements.js:13
+_handleChangeX5 · const · modules/ia/branchements.js:19
+_computeESGX5 · const · modules/ia/branchements.js:43
+
+## modules/revenus/etat.js
+x6Checked · var · modules/revenus/etat.js:6
+x6Legacy · let · modules/revenus/etat.js:7
+X6_LV · const · modules/revenus/etat.js:8
+X6_EXP · const · modules/revenus/etat.js:9
+X6_CAP · const · modules/revenus/etat.js:10
+X6_TAX · const · modules/revenus/etat.js:11
+X6_COST · const · modules/revenus/etat.js:12
+X6_LIFE · const · modules/revenus/etat.js:13
+X6_REG · const · modules/revenus/etat.js:14
+X6_G · const · modules/revenus/etat.js:15
+X6_TITLES · const · modules/revenus/etat.js:22
+X6_PRE · const · modules/revenus/etat.js:29
+X6_SUF · const · modules/revenus/etat.js:30
+X6_SOURCES · const · modules/revenus/etat.js:31
+X6_TAXED · const · modules/revenus/etat.js:32
+X6_BRACKETS · const · modules/revenus/etat.js:33
+x6D · const · modules/revenus/etat.js:34
+x6H · const · modules/revenus/etat.js:35
+x6Lerp · const · modules/revenus/etat.js:36
+defaultX6 · fn · modules/revenus/etat.js:38
+ensureX6 · fn · modules/revenus/etat.js:42
+
+## modules/revenus/mecanique.js
+x6 · const · modules/revenus/mecanique.js:1
+x6Log · const · modules/revenus/mecanique.js:2
+x6Mult · const · modules/revenus/mecanique.js:5
+x6Heat · fn · modules/revenus/mecanique.js:6
+x6HeatLabel · const · modules/revenus/mecanique.js:10
+x6ValueMult · fn · modules/revenus/mecanique.js:11
+x6Offer · fn · modules/revenus/mecanique.js:12
+x6Pool · const · modules/revenus/mecanique.js:26
+x6Quality · const · modules/revenus/mecanique.js:27
+x6LifeCost · const · modules/revenus/mecanique.js:28
+x6Receive · fn · modules/revenus/mecanique.js:29
+x6Debt · fn · modules/revenus/mecanique.js:35
+x6Tax · const · modules/revenus/mecanique.js:40
+x6Status · const · modules/revenus/mecanique.js:41
+x6Daily · fn · modules/revenus/mecanique.js:44
+
+## modules/revenus/contrats-et-enveloppes.js
+extrasDay6 · fn · modules/revenus/contrats-et-enveloppes.js:1
+x6AutoAccept · fn · modules/revenus/contrats-et-enveloppes.js:2
+x6Accept · fn · modules/revenus/contrats-et-enveloppes.js:11
+x6Msg · const · modules/revenus/contrats-et-enveloppes.js:26
+_startJobX6 · const · modules/revenus/contrats-et-enveloppes.js:27
+
+## modules/revenus/actions.js
+
+## modules/revenus/pages.js
+x6Days · const · modules/revenus/pages.js:2
+x6Risk · const · modules/revenus/pages.js:3
+x6Bar · const · modules/revenus/pages.js:4
+x6Estimates · fn · modules/revenus/pages.js:5
+x6Banner · fn · modules/revenus/pages.js:11
+incomePage · fn · modules/revenus/pages.js:20
+x6OfferCard · fn · modules/revenus/pages.js:49
+careerPage · fn · modules/revenus/pages.js:58
+_handleChangeX6 · const · modules/revenus/pages.js:96
+_journalX6 · const · modules/revenus/pages.js:104
+
+## modules/biens-d-exception.js
+X7_OLD_TYPES · const · modules/biens-d-exception.js:4
+_migrateX7 · const · modules/biens-d-exception.js:5
+
+## modules/multijoueur.js
+MP_URL · const · modules/multijoueur.js:2
+MP_KEY · const · modules/multijoueur.js:3
+mp · let · modules/multijoueur.js:4
+mpSave · fn · modules/multijoueur.js:10
+mpStats · fn · modules/multijoueur.js:11
+mpSync · fn · modules/multijoueur.js:15
+mpOthers · const · modules/multijoueur.js:33
+mpLogo · const · modules/multijoueur.js:34
+friendsPage · fn · modules/multijoueur.js:49
+mpAgo · const · modules/multijoueur.js:68
+
+## modules/tableau-de-bord.js
+DZ_KEY · const · modules/tableau-de-bord.js:2
+dz · let · modules/tableau-de-bord.js:3
+dzSave · const · modules/tableau-de-bord.js:5
+dzFr · const · modules/tableau-de-bord.js:6
+dzPct · const · modules/tableau-de-bord.js:7
+DZ_MILES · const · modules/tableau-de-bord.js:8
+dzMile · fn · modules/tableau-de-bord.js:9
+dzCats · fn · modules/tableau-de-bord.js:15
+DZ_DESC · const · modules/tableau-de-bord.js:34
+dzW · const · modules/tableau-de-bord.js:35
+dzGalaxy · fn · modules/tableau-de-bord.js:36
+aiHash · const · modules/tableau-de-bord.js:59
+dzDetail · fn · modules/tableau-de-bord.js:60
+dzChart · fn · modules/tableau-de-bord.js:75
+dzAdvice · fn · modules/tableau-de-bord.js:93
+dzMovers · fn · modules/tableau-de-bord.js:108
+dzTicker · fn · modules/tableau-de-bord.js:114
+dzTiles · fn · modules/tableau-de-bord.js:118
+dashboardWow · fn · modules/tableau-de-bord.js:133
+dashboardPage · fn · modules/tableau-de-bord.js:157
+dzLive · fn · modules/tableau-de-bord.js:162
+dzPalIdx · let · modules/tableau-de-bord.js:212
+dzPalItems · fn · modules/tableau-de-bord.js:213
+dzPalDraw · fn · modules/tableau-de-bord.js:220
+dzPalOpen · fn · modules/tableau-de-bord.js:224
+dzPalClose · fn · modules/tableau-de-bord.js:243
+
+## modules/responsable-rh.js
+HR_ROLE · const · modules/responsable-rh.js:2
+hrRH · const · modules/responsable-rh.js:3
+hrNorm · fn · modules/responsable-rh.js:4
+hrMult · const · modules/responsable-rh.js:9
+hrEvery · const · modules/responsable-rh.js:10
+hrTick · fn · modules/responsable-rh.js:11
+hrCard · fn · modules/responsable-rh.js:33
+_hcHR · const · modules/responsable-rh.js:50
+
+## modules/parcours-de-demarrage.js
+GD_KEY · const · modules/parcours-de-demarrage.js:2
+gd · let · modules/parcours-de-demarrage.js:3
+gdSave · const · modules/parcours-de-demarrage.js:5
+GD_STEPS · const · modules/parcours-de-demarrage.js:6
+gdDone · const · modules/parcours-de-demarrage.js:18
+gdCard · fn · modules/parcours-de-demarrage.js:19
+gdCheck · fn · modules/parcours-de-demarrage.js:27
+
+## modules/vues/marches.js
+mk · let · modules/vues/marches.js:2
+MK_COL · const · modules/vues/marches.js:3
+mkChg · const · modules/vues/marches.js:4
+mkBg · const · modules/vues/marches.js:5
+mkKind · const · modules/vues/marches.js:6
+mkSpark · fn · modules/vues/marches.js:7
+mkDonut · fn · modules/vues/marches.js:13
+mkOverview · fn · modules/vues/marches.js:18
+mkLive · fn · modules/vues/marches.js:42
+
+## modules/vues/immobilier-entreprises.js
+OV_YEAR · const · modules/vues/immobilier-entreprises.js:2
+ovYield · const · modules/vues/immobilier-entreprises.js:3
+ovCol · const · modules/vues/immobilier-entreprises.js:4
+estOverview · fn · modules/vues/immobilier-entreprises.js:5
+coOverview · fn · modules/vues/immobilier-entreprises.js:30
+
+## modules/monde/carte.js
+WM_LAYERS · const · modules/monde/carte.js:2
+WM_DESC · const · modules/monde/carte.js:3
+wm · let · modules/monde/carte.js:4
+wmCount · const · modules/monde/carte.js:5
+wmStats · fn · modules/monde/carte.js:6
+wmFmt · const · modules/monde/carte.js:14
+wmColor · fn · modules/monde/carte.js:15
+wmRoutes · fn · modules/monde/carte.js:20
+worldPage2 · fn · modules/monde/carte.js:25
+wmLive · fn · modules/monde/carte.js:63
+
+## modules/monde/classement-rivalites.js
+RK_COL · const · modules/monde/classement-rivalites.js:2
+RK_PROFILES · const · modules/monde/classement-rivalites.js:3
+rk · let · modules/monde/classement-rivalites.js:4
+rkWho · const · modules/monde/classement-rivalites.js:5
+rkComposition · fn · modules/monde/classement-rivalites.js:6
+rkDetail · fn · modules/monde/classement-rivalites.js:10
+rkOverview · fn · modules/monde/classement-rivalites.js:21
+rvThreat · fn · modules/monde/classement-rivalites.js:51
+rvOverview · fn · modules/monde/classement-rivalites.js:52
+
+## core/demarrage.js
 
 # Actions (boutons data-action)
 
 Format : `action · fichier:ligne`
 
-aiBuildDC · 21-ia-laboratoire.js:341
-aiBuyChips · 21-ia-laboratoire.js:362
-aiBuyback · 22-ia-extensions-v65.js:315
-aiBuyoutNo · 22-ia-extensions-v65.js:329
-aiBuyoutOk · 22-ia-extensions-v65.js:321
-aiChipCancel · 22-ia-extensions-v65.js:357
-aiChipStart · 22-ia-extensions-v65.js:346
-aiCodeToggle · 21-ia-laboratoire.js:340
-aiCollect · 21-ia-laboratoire.js:391
-aiComply · 21-ia-laboratoire.js:434
-aiContractEnd · 22-ia-extensions-v65.js:289
-aiCool · 21-ia-laboratoire.js:351
-aiDataBuy · 21-ia-laboratoire.js:378
-aiDistill · 22-ia-extensions-v65.js:241
-aiFire · 21-ia-laboratoire.js:407
-aiFound · 21-ia-laboratoire.js:326
-aiHire · 21-ia-laboratoire.js:401
-aiIPO · 22-ia-extensions-v65.js:306
-aiImport · 21-ia-laboratoire.js:335
-aiLeadFund · 22-ia-extensions-v65.js:358
-aiLobby · 22-ia-extensions-v65.js:369
-aiOfferAccept · 22-ia-extensions-v65.js:278
-aiOpenToggle · 22-ia-extensions-v65.js:263
-aiPriceSet · 22-ia-extensions-v65.js:277
-aiPublish · 21-ia-laboratoire.js:422
-aiPublish · 22-ia-extensions-v65.js:252
-aiRaise · 22-ia-extensions-v65.js:296
-aiRansomPay · 22-ia-extensions-v65.js:363
-aiRed · 22-ia-extensions-v65.js:270
-aiRefine · 22-ia-extensions-v65.js:231
-aiRenew · 21-ia-laboratoire.js:442
-aiRetire · 21-ia-laboratoire.js:433
-aiSecDown · 21-ia-laboratoire.js:409
-aiSecUp · 21-ia-laboratoire.js:408
-aiSellChips · 21-ia-laboratoire.js:373
-aiSellDC · 21-ia-laboratoire.js:357
-aiShelve · 21-ia-laboratoire.js:432
-aiStarCounter · 22-ia-extensions-v65.js:339
-aiStarHire · 22-ia-extensions-v65.js:330
-aiStarRelease · 22-ia-extensions-v65.js:345
-aiStarter · 21-ia-laboratoire.js:379
-aiTrain · 21-ia-laboratoire.js:410
-aiTrain · 22-ia-extensions-v65.js:220
-aiTrainStop · 21-ia-laboratoire.js:421
-angelInvest · 12-renovation-brevets-investisseurs.js:224
-arrears · 07-interface-et-actions.js:295
-artSell · 13-rivaux-marches-publics.js:388
-auctionBid · 13-rivaux-marches-publics.js:366
-auto · 07-interface-et-actions.js:162
-auto · 07-interface-et-actions.js:534
-auto · 23-revenus-carriere.js:239
-bacPlay · 18-casino.js:359
-bizAuto · 07-interface-et-actions.js:171
-bjDeal · 18-casino.js:302
-bjDouble · 18-casino.js:325
-bjHit · 18-casino.js:318
-bjSplit · 18-casino.js:331
-bjStand · 18-casino.js:324
-buy · 07-interface-et-actions.js:181
-buyEstate · 07-interface-et-actions.js:189
-buyRentalAsset · 07-interface-et-actions.js:278
-buyResale · 07-interface-et-actions.js:239
-buyback · 07-interface-et-actions.js:622
-cancelOrder · 07-interface-et-actions.js:659
-candle · 07-interface-et-actions.js:664
-casChip · 18-casino.js:262
-casNewSession · 18-casino.js:263
-catalogItem · 07-interface-et-actions.js:750
-chAdviceToggle · 19-casino-holdem.js:58
-chCall · 19-casino-holdem.js:64
-chDeal · 19-casino-holdem.js:48
-chFold · 19-casino-holdem.js:59
-claim · 07-interface-et-actions.js:303
-closeCompany · 10-chaine-logistique.js:194
-collapseNav · 10-chaine-logistique.js:217
-companyPanel · 10-chaine-logistique.js:193
-companyPanel · 15-pages-rangees-1.js:7
-companyTab · 10-chaine-logistique.js:195
-configure · 07-interface-et-actions.js:546
-continue · 07-interface-et-actions.js:522
-contract · 07-interface-et-actions.js:535
-contract · 23-revenus-carriere.js:240
-country · 10-chaine-logistique.js:4
-crBet · 18-casino.js:397
-crOdds · 18-casino.js:405
-crRoll · 18-casino.js:413
-decision · 07-interface-et-actions.js:555
-department · 07-interface-et-actions.js:701
-deposit · 07-interface-et-actions.js:205
-distressBuy · 17-actifs-difficulte-commerce-studio.js:240
-dzClassic · 26-centre-de-commande.js:171
-dzPalette · 26-centre-de-commande.js:172
-dzRange · 26-centre-de-commande.js:170
-employee · 07-interface-et-actions.js:648
-export · 07-interface-et-actions.js:310
-farm · 07-interface-et-actions.js:667
-filterNext · 07-interface-et-actions.js:729
-filterPrev · 07-interface-et-actions.js:728
-fire · 07-interface-et-actions.js:178
-firm · 07-interface-et-actions.js:538
-focusFirm · 10-chaine-logistique.js:5
-focusFirm · 15-pages-rangees-1.js:6
-franchiseCancel · 07-interface-et-actions.js:187
-franchiseSign · 07-interface-et-actions.js:186
-full · 07-interface-et-actions.js:533
-gdHide · 28-parcours-de-demarrage.js:37
-gdShow · 28-parcours-de-demarrage.js:38
-go · 07-interface-et-actions.js:159
-gotoSlot · 07-interface-et-actions.js:520
-grantClaim · 13-rivaux-marches-publics.js:327
-greenInvest · 07-interface-et-actions.js:566
-groupBudget · 07-interface-et-actions.js:754
-groupManagement · 07-interface-et-actions.js:764
-hire · 07-interface-et-actions.js:172
-hire · 07-interface-et-actions.js:642
-hireGroup · 07-interface-et-actions.js:643
-holding · 07-interface-et-actions.js:598
-hrBatch · 10-chaine-logistique.js:200
-hrClear · 10-chaine-logistique.js:199
-hrClose · 10-chaine-logistique.js:197
-hrFocus · 10-chaine-logistique.js:196
-hrHire · 27-responsable-rh.js:47
-hrSelectAll · 10-chaine-logistique.js:198
-hrToggle · 27-responsable-rh.js:48
-import · 07-interface-et-actions.js:315
-insure · 07-interface-et-actions.js:680
-ipo · 07-interface-et-actions.js:615
-issueCoin · 07-interface-et-actions.js:671
-job · 07-interface-et-actions.js:161
-job · 23-revenus-carriere.js:238
-lean · 07-interface-et-actions.js:561
-lease · 07-interface-et-actions.js:194
-legacyTech · 07-interface-et-actions.js:726
-limit · 07-interface-et-actions.js:658
-livretDeposit · 07-interface-et-actions.js:217
-livretWithdraw · 07-interface-et-actions.js:225
-loan · 07-interface-et-actions.js:289
-lobbyCountry · 07-interface-et-actions.js:572
-luxury · 07-interface-et-actions.js:301
-luxury · 07-interface-et-actions.js:706
-manageProperty · 07-interface-et-actions.js:681
-manualSave · 07-interface-et-actions.js:532
-marginClose · 13-rivaux-marches-publics.js:356
-marginOpen · 13-rivaux-marches-publics.js:336
-markAlerts · 10-chaine-logistique.js:218
-mediaClose · 13-rivaux-marches-publics.js:436
-mediaContent · 13-rivaux-marches-publics.js:417
-mediaCrisis · 13-rivaux-marches-publics.js:446
-mediaLaunch · 13-rivaux-marches-publics.js:398
-mediaSponsor · 13-rivaux-marches-publics.js:423
-mediaUpgrade · 13-rivaux-marches-publics.js:408
-merge · 07-interface-et-actions.js:602
-mpCreate · 25-multijoueur.js:36
-mpJoin · 25-multijoueur.js:41
-mpLeave · 25-multijoueur.js:46
-mpRefresh · 25-multijoueur.js:47
-navigateAsset · 07-interface-et-actions.js:730
-newsMore · 14-navigation.js:33
-officeHR · 07-interface-et-actions.js:657
-officeLoan · 07-interface-et-actions.js:588
-officeRepay · 07-interface-et-actions.js:593
-officeTransfer · 07-interface-et-actions.js:587
-patentFile · 12-renovation-brevets-investisseurs.js:198
-patentLicense · 12-renovation-brevets-investisseurs.js:209
-pause · 07-interface-et-actions.js:308
-period · 07-interface-et-actions.js:727
-periodic · 07-interface-et-actions.js:712
-premium · 07-interface-et-actions.js:177
-prestige · 07-interface-et-actions.js:717
-recover · 07-interface-et-actions.js:524
-recruitQty · 10-chaine-logistique.js:211
-recruitToggle · 10-chaine-logistique.js:212
-refinance · 07-interface-et-actions.js:682
-renoBuy · 12-renovation-brevets-investisseurs.js:172
-renoSell · 12-renovation-brevets-investisseurs.js:186
-renovate · 07-interface-et-actions.js:195
-repay · 07-interface-et-actions.js:294
-reset · 07-interface-et-actions.js:316
-reset · 07-interface-et-actions.js:523
-rig · 07-interface-et-actions.js:185
-rivalAccept · 13-rivaux-marches-publics.js:293
-rivalCounter · 13-rivaux-marches-publics.js:276
-rivalDeal · 07-interface-et-actions.js:623
-rivalDismiss · 13-rivaux-marches-publics.js:308
-rkScale · 30-monde-classement-rivalites.js:49
-rouBet · 18-casino.js:265
-rouClear · 18-casino.js:274
-rouDouble · 18-casino.js:277
-rouRepeat · 18-casino.js:276
-rouSpin · 18-casino.js:282
-rouUndo · 18-casino.js:275
-rvSel · 30-monde-classement-rivalites.js:49
-saasToggle · 07-interface-et-actions.js:188
-save · 07-interface-et-actions.js:309
-searchCat · 15-pages-rangees-1.js:88
-searchPage · 07-interface-et-actions.js:748
-searchPage · 10-chaine-logistique.js:219
-selectAsset · 07-interface-et-actions.js:159
-selectOffice · 07-interface-et-actions.js:545
-sell · 07-interface-et-actions.js:182
-sellBusiness · 07-interface-et-actions.js:165
-sellBusiness · 07-interface-et-actions.js:586
-sellEstate · 07-interface-et-actions.js:196
-sellEstate · 07-interface-et-actions.js:679
-sellLuxury · 07-interface-et-actions.js:302
-sellLuxury · 07-interface-et-actions.js:711
-sellResale · 07-interface-et-actions.js:248
-skill · 07-interface-et-actions.js:537
-slotSpin · 18-casino.js:340
-stake · 07-interface-et-actions.js:183
-stop · 07-interface-et-actions.js:658
-studioCancel · 17-actifs-difficulte-commerce-studio.js:314
-studioLaunch · 17-actifs-difficulte-commerce-studio.js:308
-studioMarket · 17-actifs-difficulte-commerce-studio.js:300
-studioStart · 17-actifs-difficulte-commerce-studio.js:287
-take · 07-interface-et-actions.js:658
-team · 07-interface-et-actions.js:160
-tech · 07-interface-et-actions.js:296
-tech · 07-interface-et-actions.js:693
-tenderSign · 13-rivaux-marches-publics.js:313
-term · 07-interface-et-actions.js:688
-toggleDCA · 07-interface-et-actions.js:231
-toggleWidget · 07-interface-et-actions.js:581
-tradeFleet · 17-actifs-difficulte-commerce-studio.js:265
-tradePick · 17-actifs-difficulte-commerce-studio.js:272
-tradeShip · 17-actifs-difficulte-commerce-studio.js:273
-train · 07-interface-et-actions.js:536
-tutorial · 07-interface-et-actions.js:731
-unstake · 07-interface-et-actions.js:184
-upgrade · 07-interface-et-actions.js:164
-upgradeDigitalAsset · 07-interface-et-actions.js:260
-upgradePersonalProject · 07-interface-et-actions.js:269
-vpDeal · 18-casino.js:371
-vpDraw · 18-casino.js:382
-vpHold · 18-casino.js:381
-watch · 07-interface-et-actions.js:665
-withdraw · 07-interface-et-actions.js:211
-workCategory · 07-interface-et-actions.js:749
-x6Abandon · 23-revenus-carriere.js:242
-x6Accept · 23-revenus-carriere.js:241
-x6Auto · 23-revenus-carriere.js:254
-x6Promote · 23-revenus-carriere.js:249
-x6Rest · 23-revenus-carriere.js:256
-x6Skip · 23-revenus-carriere.js:257
-x6Tab · 23-revenus-carriere.js:255
+aiBuildDC · modules/ia/actions-de-base.js:22
+aiBuyChips · modules/ia/actions-de-base.js:43
+aiBuyback · modules/ia/actions-extensions.js:111
+aiBuyoutNo · modules/ia/actions-extensions.js:125
+aiBuyoutOk · modules/ia/actions-extensions.js:117
+aiChipCancel · modules/ia/actions-extensions.js:153
+aiChipStart · modules/ia/actions-extensions.js:142
+aiCodeToggle · modules/ia/actions-de-base.js:21
+aiCollect · modules/ia/actions-de-base.js:72
+aiComply · modules/ia/actions-de-base.js:115
+aiContractEnd · modules/ia/actions-extensions.js:85
+aiCool · modules/ia/actions-de-base.js:32
+aiDataBuy · modules/ia/actions-de-base.js:59
+aiDistill · modules/ia/actions-extensions.js:37
+aiFire · modules/ia/actions-de-base.js:88
+aiFound · modules/ia/actions-de-base.js:7
+aiHire · modules/ia/actions-de-base.js:82
+aiIPO · modules/ia/actions-extensions.js:102
+aiImport · modules/ia/actions-de-base.js:16
+aiLeadFund · modules/ia/actions-extensions.js:154
+aiLobby · modules/ia/actions-extensions.js:165
+aiOfferAccept · modules/ia/actions-extensions.js:74
+aiOpenToggle · modules/ia/actions-extensions.js:59
+aiPriceSet · modules/ia/actions-extensions.js:73
+aiPublish · modules/ia/actions-de-base.js:103
+aiPublish · modules/ia/actions-extensions.js:48
+aiRaise · modules/ia/actions-extensions.js:92
+aiRansomPay · modules/ia/actions-extensions.js:159
+aiRed · modules/ia/actions-extensions.js:66
+aiRefine · modules/ia/actions-extensions.js:27
+aiRenew · modules/ia/actions-de-base.js:123
+aiRetire · modules/ia/actions-de-base.js:114
+aiSecDown · modules/ia/actions-de-base.js:90
+aiSecUp · modules/ia/actions-de-base.js:89
+aiSellChips · modules/ia/actions-de-base.js:54
+aiSellDC · modules/ia/actions-de-base.js:38
+aiShelve · modules/ia/actions-de-base.js:113
+aiStarCounter · modules/ia/actions-extensions.js:135
+aiStarHire · modules/ia/actions-extensions.js:126
+aiStarRelease · modules/ia/actions-extensions.js:141
+aiStarter · modules/ia/actions-de-base.js:60
+aiTrain · modules/ia/actions-de-base.js:91
+aiTrain · modules/ia/actions-extensions.js:16
+aiTrainStop · modules/ia/actions-de-base.js:102
+angelInvest · modules/ext/actions.js:55
+arrears · ui/actions-de-base.js:139
+artSell · modules/x2/actions.js:115
+auctionBid · modules/x2/actions.js:93
+auto · modules/revenus/actions.js:3
+auto · ui/actions-de-base.js:6
+auto · ui/actions-etendues.js:16
+bacPlay · modules/casino/actions.js:100
+bizAuto · ui/actions-de-base.js:15
+bjDeal · modules/casino/actions.js:43
+bjDouble · modules/casino/actions.js:66
+bjHit · modules/casino/actions.js:59
+bjSplit · modules/casino/actions.js:72
+bjStand · modules/casino/actions.js:65
+buy · ui/actions-de-base.js:25
+buyEstate · ui/actions-de-base.js:33
+buyRentalAsset · ui/actions-de-base.js:122
+buyResale · ui/actions-de-base.js:83
+buyback · ui/actions-etendues.js:104
+cancelOrder · ui/actions-etendues.js:141
+candle · ui/actions-etendues.js:146
+casChip · modules/casino/actions.js:3
+casNewSession · modules/casino/actions.js:4
+catalogItem · ui/actions-etendues.js:232
+chAdviceToggle · modules/casino/holdem.js:58
+chCall · modules/casino/holdem.js:64
+chDeal · modules/casino/holdem.js:48
+chFold · modules/casino/holdem.js:59
+claim · ui/actions-de-base.js:147
+closeCompany · ui/registre-pages-et-actions.js:4
+collapseNav · ui/registre-pages-et-actions.js:27
+companyPanel · pages/societes-logistique-recherche.js:7
+companyPanel · ui/registre-pages-et-actions.js:3
+companyTab · ui/registre-pages-et-actions.js:5
+configure · ui/actions-etendues.js:28
+continue · ui/actions-etendues.js:4
+contract · modules/revenus/actions.js:4
+contract · ui/actions-etendues.js:17
+country · ui/logistique-actions-et-series.js:4
+crBet · modules/casino/actions.js:138
+crOdds · modules/casino/actions.js:146
+crRoll · modules/casino/actions.js:154
+decision · ui/actions-etendues.js:37
+department · ui/actions-etendues.js:183
+deposit · ui/actions-de-base.js:49
+distressBuy · modules/x3/actions.js:3
+dzClassic · modules/tableau-de-bord.js:171
+dzPalette · modules/tableau-de-bord.js:172
+dzRange · modules/tableau-de-bord.js:170
+employee · ui/actions-etendues.js:130
+export · ui/actions-de-base.js:154
+farm · ui/actions-etendues.js:149
+filterNext · ui/actions-etendues.js:211
+filterPrev · ui/actions-etendues.js:210
+fire · ui/actions-de-base.js:22
+firm · ui/actions-etendues.js:20
+focusFirm · pages/societes-logistique-recherche.js:6
+focusFirm · ui/logistique-actions-et-series.js:5
+franchiseCancel · ui/actions-de-base.js:31
+franchiseSign · ui/actions-de-base.js:30
+full · ui/actions-etendues.js:15
+gdHide · modules/parcours-de-demarrage.js:37
+gdShow · modules/parcours-de-demarrage.js:38
+go · ui/actions-de-base.js:3
+gotoSlot · ui/actions-etendues.js:2
+grantClaim · modules/x2/actions.js:54
+greenInvest · ui/actions-etendues.js:48
+groupBudget · ui/actions-etendues.js:236
+groupManagement · ui/actions-etendues.js:246
+hire · ui/actions-de-base.js:16
+hire · ui/actions-etendues.js:124
+hireGroup · ui/actions-etendues.js:125
+holding · ui/actions-etendues.js:80
+hrBatch · ui/registre-pages-et-actions.js:10
+hrClear · ui/registre-pages-et-actions.js:9
+hrClose · ui/registre-pages-et-actions.js:7
+hrFocus · ui/registre-pages-et-actions.js:6
+hrHire · modules/responsable-rh.js:47
+hrSelectAll · ui/registre-pages-et-actions.js:8
+hrToggle · modules/responsable-rh.js:48
+import · ui/actions-de-base.js:159
+insure · ui/actions-etendues.js:162
+ipo · ui/actions-etendues.js:97
+issueCoin · ui/actions-etendues.js:153
+job · modules/revenus/actions.js:2
+job · ui/actions-de-base.js:5
+lean · ui/actions-etendues.js:43
+lease · ui/actions-de-base.js:38
+legacyTech · ui/actions-etendues.js:208
+limit · ui/actions-etendues.js:140
+livretDeposit · ui/actions-de-base.js:61
+livretWithdraw · ui/actions-de-base.js:69
+loan · ui/actions-de-base.js:133
+lobbyCountry · ui/actions-etendues.js:54
+luxury · ui/actions-de-base.js:145
+luxury · ui/actions-etendues.js:188
+manageProperty · ui/actions-etendues.js:163
+manualSave · ui/actions-etendues.js:14
+marginClose · modules/x2/actions.js:83
+marginOpen · modules/x2/actions.js:63
+markAlerts · ui/registre-pages-et-actions.js:28
+mediaClose · modules/x2/actions.js:163
+mediaContent · modules/x2/actions.js:144
+mediaCrisis · modules/x2/actions.js:173
+mediaLaunch · modules/x2/actions.js:125
+mediaSponsor · modules/x2/actions.js:150
+mediaUpgrade · modules/x2/actions.js:135
+merge · ui/actions-etendues.js:84
+mpCreate · modules/multijoueur.js:36
+mpJoin · modules/multijoueur.js:41
+mpLeave · modules/multijoueur.js:46
+mpRefresh · modules/multijoueur.js:47
+navigateAsset · ui/actions-etendues.js:212
+newsMore · ui/navigation-domaines.js:33
+officeHR · ui/actions-etendues.js:139
+officeLoan · ui/actions-etendues.js:70
+officeRepay · ui/actions-etendues.js:75
+officeTransfer · ui/actions-etendues.js:69
+patentFile · modules/ext/actions.js:29
+patentLicense · modules/ext/actions.js:40
+pause · ui/actions-de-base.js:152
+period · ui/actions-etendues.js:209
+periodic · ui/actions-etendues.js:194
+premium · ui/actions-de-base.js:21
+prestige · ui/actions-etendues.js:199
+recover · ui/actions-etendues.js:6
+recruitQty · ui/registre-pages-et-actions.js:21
+recruitToggle · ui/registre-pages-et-actions.js:22
+refinance · ui/actions-etendues.js:164
+renoBuy · modules/ext/actions.js:3
+renoSell · modules/ext/actions.js:17
+renovate · ui/actions-de-base.js:39
+repay · ui/actions-de-base.js:138
+reset · ui/actions-de-base.js:160
+reset · ui/actions-etendues.js:5
+rig · ui/actions-de-base.js:29
+rivalAccept · modules/x2/actions.js:20
+rivalCounter · modules/x2/actions.js:3
+rivalDeal · ui/actions-etendues.js:105
+rivalDismiss · modules/x2/actions.js:35
+rkScale · modules/monde/classement-rivalites.js:49
+rouBet · modules/casino/actions.js:6
+rouClear · modules/casino/actions.js:15
+rouDouble · modules/casino/actions.js:18
+rouRepeat · modules/casino/actions.js:17
+rouSpin · modules/casino/actions.js:23
+rouUndo · modules/casino/actions.js:16
+rvSel · modules/monde/classement-rivalites.js:49
+saasToggle · ui/actions-de-base.js:32
+save · ui/actions-de-base.js:153
+searchCat · pages/societes-logistique-recherche.js:88
+searchPage · ui/actions-etendues.js:230
+searchPage · ui/registre-pages-et-actions.js:29
+selectAsset · ui/actions-de-base.js:3
+selectOffice · ui/actions-etendues.js:27
+sell · ui/actions-de-base.js:26
+sellBusiness · ui/actions-de-base.js:9
+sellBusiness · ui/actions-etendues.js:68
+sellEstate · ui/actions-de-base.js:40
+sellEstate · ui/actions-etendues.js:161
+sellLuxury · ui/actions-de-base.js:146
+sellLuxury · ui/actions-etendues.js:193
+sellResale · ui/actions-de-base.js:92
+skill · ui/actions-etendues.js:19
+slotSpin · modules/casino/actions.js:81
+stake · ui/actions-de-base.js:27
+stop · ui/actions-etendues.js:140
+studioCancel · modules/x3/actions.js:77
+studioLaunch · modules/x3/actions.js:71
+studioMarket · modules/x3/actions.js:63
+studioStart · modules/x3/actions.js:50
+take · ui/actions-etendues.js:140
+team · ui/actions-de-base.js:4
+tech · ui/actions-de-base.js:140
+tech · ui/actions-etendues.js:175
+tenderSign · modules/x2/actions.js:40
+term · ui/actions-etendues.js:170
+toggleDCA · ui/actions-de-base.js:75
+toggleWidget · ui/actions-etendues.js:63
+tradeFleet · modules/x3/actions.js:28
+tradePick · modules/x3/actions.js:35
+tradeShip · modules/x3/actions.js:36
+train · ui/actions-etendues.js:18
+tutorial · ui/actions-etendues.js:213
+unstake · ui/actions-de-base.js:28
+upgrade · ui/actions-de-base.js:8
+upgradeDigitalAsset · ui/actions-de-base.js:104
+upgradePersonalProject · ui/actions-de-base.js:113
+vpDeal · modules/casino/actions.js:112
+vpDraw · modules/casino/actions.js:123
+vpHold · modules/casino/actions.js:122
+watch · ui/actions-etendues.js:147
+withdraw · ui/actions-de-base.js:55
+workCategory · ui/actions-etendues.js:231
+x6Abandon · modules/revenus/actions.js:6
+x6Accept · modules/revenus/actions.js:5
+x6Auto · modules/revenus/actions.js:18
+x6Promote · modules/revenus/actions.js:13
+x6Rest · modules/revenus/actions.js:20
+x6Skip · modules/revenus/actions.js:21
+x6Tab · modules/revenus/actions.js:19

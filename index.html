@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://billionaire-rooms.alebouteillier.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Billionaire Simulator — Édition Empire 7.0</title>
+<title>Billionaire Simulator — Édition Empire 7.1</title>
 <style>
 /* ===== Thèmes : jeu de variables commun. --gold = couleur d'accent (les graphiques la lisent), --accent = même valeur ===== */
 :root,body[data-theme="original"]{
@@ -641,10 +641,22 @@ main,.nav-compact main{max-width:none}
 .dz-axis{font-size:10px}
 
 .dz-next{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel-alt);margin:10px 0}.dz-next h3{margin:2px 0}.dz-next p{margin:0 0 8px}
+
+.mk-heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:8px;max-height:300px;overflow:auto;padding:3px}
+.mk-tile{display:grid;gap:2px;justify-items:center;padding:10px 4px;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer;transition:transform .12s,border-color .15s}
+.mk-tile b{font-size:.82rem}.mk-tile small{font-size:.75rem}
+.mk-tile:hover,.mk-tile:focus-visible{transform:translateY(-2px) scale(1.04);border-color:var(--text)}
+.mk-tile.held{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.mk-tile.cur{outline:2px solid var(--cyan)}
+.mk-mov{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mk-mov h3{margin:0 0 4px}
+.mk-alloc{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.mk-alloc>div:last-child{flex:1;min-width:160px}
+.mk-donut{width:150px;height:150px;flex:0 0 auto}.mk-dn{font-size:13px;font-weight:700;fill:var(--text)}.mk-ds{font-size:9px;fill:var(--muted)}
+.mk-spark{width:100%;height:34px;display:block;margin:6px 0}
+.mk-share{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.mk-share i{display:block;height:100%;background:var(--gold)}
+@media(max-width:560px){.mk-mov{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 7.0</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
+<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 7.1</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
 <main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
@@ -2888,7 +2900,7 @@ function filters(extra=[]){
 function homeV2(){
  const populated=SLOTS.map((key,i)=>[key,browserSlotLabel(key,i)]);
  const guide='<section class="card"><h2>Guide de démarrage</h2><ol><li>Démarre par des <strong>petits contrats clients</strong> dans <em>Revenus › Carrière</em> : surveille ton énergie, tes frais de vie et tes échéances.</li><li>Fais de l’<strong>achat-revente</strong> et crée des <strong>produits numériques & projets personnels</strong> dans <em>Actifs & Revente</em> pour générer tes premiers revenus passifs.</li><li>Place ton épargne sur le <strong>Livret Réglementé</strong> ou active le <strong>DCA sur ETF</strong> dans <em>Banque & Livrets</em>.</li><li>Développe ensuite ton empire industriel, relie tes chaînes de valeur dans <em>Production</em> et gère ton <em>Score ESG</em>.</li></ol><p class="muted">Raccourcis : Espace (Pause) · Alt + 1 (Tableau de bord) · Alt + 2 (Travail) · Alt + R (Recherche).</p></section>';
- return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 7.0</p>'
+ return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 7.1</p>'
   +'<div class="actions">'+button('Continuer','continue',0,0,!session,'primary')+button('Charger une sauvegarde','import')+jump('Statistiques générales','achievements')+jump('Paramètres','settings')+'</div></section>'
   +'<div class="split"><section class="card"><h2>Nouvelle partie</h2><div class="setup">'
   +entry('Nom du joueur','newName','','text','maxlength="32"')+entry('Nom du groupe','newGroup','Groupe Horizon','text','maxlength="45"')
@@ -3082,7 +3094,7 @@ function marketV2(crypto){
  const filter=filters([['watch','À surveiller'],['positions','Positions détenues']]);
  const orders=s.orders.map((o,j)=>[o,j]).filter(([o])=>!!assets[o.i].crypto===crypto);
  const positionList=eligible.filter(k=>s.hold[k].qty+s.hold[k].stake>0);
- return heading(view,track)+'<div class="split"><section class="card"><div class="row"><h2>'+esc(assetName(i))+'</h2><span class="pill">'+d.ticker+'</span>'
+ return heading(view,track)+mkOverview(crypto,eligible)+'<div class="split"><section class="card"><div class="row"><h2>'+esc(assetName(i))+'</h2><span class="pill">'+d.ticker+'</span>'
   +button(s.watch.includes(i)?'Retirer des favoris':'Surveiller','watch',i)+'</div><div class="headline" id="live-quote">'+money(m.price)+'</div>'
   +'<div class="row">'+graphTools()+button(s.candle?'Courbe':'Chandeliers','candle')+'</div>'+chart()
   +metrics([['Capitalisation',compact(m.price*d.supply)],['Dernier volume',c?number.format(c[4]):'Aucune séance'],
@@ -8481,6 +8493,57 @@ Object.assign(actions,{
  gdShow:()=>{gd.hidden=false;gdSave();}
 });
 setInterval(gdCheck,2500);
+
+/* ================= Marchés : vue d'ensemble interactive ================= */
+let mk={mode:0};
+const MK_COL=['var(--gold)','var(--green)','var(--cyan)','#c78ae6','#ff9f43','#9aab81','#7fc9e6','#f06595'];
+const mkChg=i=>{const m=s.market[i];if(!m||!m.history||m.history.length<2)return 0;const p=m.price/(m.history.at(-2)||m.price)-1;return Number.isFinite(p)?p:0;};
+const mkBg=c=>{const a=Math.round(18+62*Math.min(1,Math.abs(c)/.06));return 'color-mix(in srgb,'+(c>=0?'var(--green)':'var(--red)')+' '+a+'%,var(--panel))';};
+const mkKind=d=>d.kind?({etf:'ETF',bond:'Obligations',index:'Indice'}[d.kind]||String(d.kind)):sectors[d.sector];
+function mkSpark(i,w=120,h=34){
+ const hs=s.market[i].history.slice(-40);if(hs.length<2)return '';
+ const lo=Math.min(...hs),hi=Math.max(...hs),sp=hi-lo||1, up=hs.at(-1)>=hs[0];
+ const pts=hs.map((v,k)=>(k/(hs.length-1)*w).toFixed(1)+','+(h-2-(v-lo)/sp*(h-4)).toFixed(1)).join(' ');
+ return '<svg class="mk-spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+(up?'var(--green)':'var(--red)')+'" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+function mkDonut(slices,total){
+ const R=54, C=2*Math.PI*R;let off=0,g='';
+ slices.forEach((x,k)=>{const len=x[1]/total*C;g+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+MK_COL[k%MK_COL.length]+'" stroke-width="20" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)"><title>'+esc(x[0])+' : '+compact(x[1])+' ('+Math.round(x[1]/total*100)+' %)</title></circle>';off+=len;});
+ return '<svg class="mk-donut" viewBox="0 0 140 140" role="img" aria-label="Répartition du portefeuille">'+g+'<text x="70" y="68" text-anchor="middle" class="mk-dn">'+compact(total)+'</text><text x="70" y="84" text-anchor="middle" class="mk-ds">investi</text></svg>';
+}
+function mkOverview(crypto,eligible){
+ const pos=eligible.filter(k=>s.hold[k].qty+s.hold[k].stake>0).map(k=>({k,v:positionValue(s.hold[k],k),b:s.hold[k].basis,chg:mkChg(k)}));
+ const total=sum(pos,x=>x.v), basis=sum(pos,x=>x.b), perf=total-basis;
+ const withPerf=pos.filter(x=>x.b>0).map(x=>({...x,p:(x.v-x.b)/x.b})).sort((a,b)=>b.p-a.p);
+ const list=eligible.filter(k=>mk.mode===0||(mk.mode===1&&s.hold[k].qty+s.hold[k].stake>0)||(mk.mode===2&&s.watch.includes(k)));
+ const heat=list.length?'<div class="mk-heat" id="mkHeat">'+list.map(k=>{const c=mkChg(k),d=assets[k],held=s.hold[k].qty+s.hold[k].stake>0;return '<button class="mk-tile'+(held?' held':'')+(k===marketIndex?' cur':'')+'" data-action="selectAsset" data-i="'+k+'" data-j="0" data-k="'+k+'" style="background:'+mkBg(c)+'" title="'+esc(assetName(k)+' · '+money(s.market[k].price)+' · '+dzPct(c))+'"><b>'+esc(d.ticker)+'</b><small>'+dzPct(c)+'</small></button>';}).join('')+'</div>':'<p class="muted">Rien à afficher pour ce filtre.</p>';
+ const movers=eligible.map(k=>[k,mkChg(k)]).sort((a,b)=>b[1]-a[1]);
+ const mv=(arr,cls)=>arr.map(([k,c])=>'<div class="dz-row"><span>'+button(assetName(k),'selectAsset',k)+'</span><b class="'+cls+'">'+dzPct(c)+'</b></div>').join('');
+ let slices=[];
+ if(crypto)slices=pos.map(x=>[assetName(x.k),x.v]);
+ else{const by={};for(const x of pos){const l=mkKind(assets[x.k]);by[l]=(by[l]||0)+x.v;}slices=Object.entries(by);}
+ slices.sort((a,b)=>b[1]-a[1]);
+ if(slices.length>7){const rest=sum(slices.slice(7),x=>x[1]);slices=slices.slice(0,7).concat([['Autres',rest]]);}
+ const spark=pos.sort((a,b)=>b.v-a.v).slice(0,8).map(x=>'<article class="card mk-pos">'+'<div class="row"><b>'+button(assetName(x.k),'selectAsset',x.k)+'</b><span class="'+((x.v-x.b)>=0?'good':'bad')+'">'+(x.b>0?dzPct((x.v-x.b)/x.b):'—')+'</span></div>'+mkSpark(x.k)
+  +'<div class="row"><small class="muted">Valeur</small><b>'+compact(x.v)+'</b></div><div class="mk-share"><i style="width:'+Math.round(x.v/Math.max(1,total)*100)+'%"></i></div></article>').join('');
+ return '<div class="tiles">'+tile('Valeur du portefeuille',compact(total))+tile('Performance latente',(perf>=0?'+':'−')+compact(Math.abs(perf)),perf<0?'bad':perf>0?'good':'')
+  +tile('Meilleure position',withPerf.length?esc(assetName(withPerf[0].k))+' '+dzPct(withPerf[0].p):'—','good')+tile('Pire position',withPerf.length?esc(assetName(withPerf.at(-1).k))+' '+dzPct(withPerf.at(-1).p):'—',withPerf.length&&withPerf.at(-1).p<0?'bad':'')+'</div>'
+  +'<section class="card section"><div class="row"><h2>Carte du marché</h2><div class="chart-tools">'+[['Tout',0],['Mes positions',1],['Favoris',2]].map(([l,m])=>button(l,'mkMode',m,0,false,mk.mode===m?'primary':'')).join('')+'</div></div>'
+  +'<p class="muted">Chaque case est un actif : vert quand il monte, rouge quand il baisse (variation de la dernière séance), contour doré si tu en détiens. Clique pour ouvrir l’actif et passer un ordre.</p>'+heat+'</section>'
+  +'<div class="split section"><section class="card"><h2>Plus fortes variations</h2><div class="mk-mov"><div><h3 class="good">Hausses</h3>'+mv(movers.slice(0,5),'good')+'</div><div><h3 class="bad">Baisses</h3>'+mv(movers.slice(-5).reverse(),'bad')+'</div></div></section>'
+  +'<section class="card"><h2>Répartition</h2>'+(total>0?'<div class="mk-alloc">'+mkDonut(slices,total)+'<div>'+slices.map((x,k)=>'<div class="dz-row"><span class="dz-dot" style="background:'+MK_COL[k%MK_COL.length]+'"></span><span>'+esc(x[0])+'</span><b>'+Math.round(x[1]/total*100)+' %</b></div>').join('')+'</div></div>':'<div class="dz-empty"><strong>Aucune position pour l’instant.</strong><p class="muted">Choisis un actif sur la carte ci-dessus, puis achète-le : ta répartition apparaîtra ici.</p></div>')+'</section></div>'
+  +(pos.length?'<h2 class="section">Mes positions principales</h2><div class="grid">'+spark+'</div>':'');
+}
+Object.assign(actions,{mkMode:m=>{mk.mode=clip(m|0,0,2);render(true);}});
+function mkLive(){
+ if(tab!=='stock'&&tab!=='crypto')return;
+ const h=byId('mkHeat');if(!h)return;
+ for(const t of h.querySelectorAll('.mk-tile')){
+  const k=Number(t.dataset.k);if(!s.market[k])continue;
+  const c=mkChg(k);t.style.background=mkBg(c);const sm=t.querySelector('small');if(sm)sm.textContent=dzPct(c);
+ }
+}
+setInterval(mkLive,2000);
 
 boot();bootT=s.t;document.documentElement.dataset.ready='1';
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde

@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
   R.hero=!!document.querySelector('.pv-heroline');
   try{validate(migrate(JSON.parse(JSON.stringify(s))));R.save=true;}catch(e){R.save=e.message;}
   s.v4.pv.rev=[[1,NaN],'x',null,[2,'a']];pvChecked=new WeakSet();ensureV4();R.clean=Array.isArray(s.v4.pv.rev)&&s.v4.pv.rev.length===0;
-  const im=e=>e&&/data:image/.test(getComputedStyle(e).backgroundImage);R.themes=VALID_THEMES.filter(th=>{applyTheme(th);render(true);return !(im(document.querySelector('.dz-hero'))&&im(document.querySelector('.pv-biz-art'))&&(th==='slate'||im(document.querySelector('aside'))));});
+  const im=e=>e&&/data:image/.test(getComputedStyle(e).backgroundImage);R.themes=VALID_THEMES.filter(th=>{applyTheme(th);render(true);return !(im(document.querySelector('.dz-hero'))&&im(document.querySelector('.pv-biz-art'))&&im(document.querySelector('aside')));});
   applyTheme('empire');render(true);
   document.querySelector('.pv-biz').click();R.open=tab==='owned';
   return R;

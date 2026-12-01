@@ -25,13 +25,18 @@ body[data-theme="empire"] aside{background:linear-gradient(180deg,rgba(6,13,38,.
 .dz-ring{border-radius:50%;background:radial-gradient(circle,rgba(6,12,34,.82) 0,rgba(6,12,34,.7) 62%,rgba(6,12,34,0) 74%)}
 .dz-ring-t small{text-shadow:0 1px 6px #000}
 /* Menu : skyline aussi dans les thèmes sombres (voile de la couleur du thème) */
-body:is([data-theme="original"],[data-theme="emerald"],[data-theme="terminal"],[data-theme="neon"]) aside{background:linear-gradient(180deg,var(--panel) 0,color-mix(in srgb,var(--panel) 82%,transparent) 45%,color-mix(in srgb,var(--panel) 48%,transparent) 100%),var(--img-menu) center bottom/cover no-repeat,var(--panel)}
-body[data-theme="terminal"] aside{background-blend-mode:normal,luminosity,normal}
+body:is([data-theme="original"],[data-theme="emerald"],[data-theme="terminal"],[data-theme="neon"]) aside{background:linear-gradient(180deg,var(--panel) 0,color-mix(in srgb,var(--panel) 80%,transparent) 42%,color-mix(in srgb,var(--panel) var(--mv,48%),transparent) 100%),var(--img-menu) center bottom/cover no-repeat,var(--panel)}
+/* intensité de la skyline par thème (plus la valeur est basse, plus l'image est visible) */
+body[data-theme="original"] aside{--mv:34%}body[data-theme="neon"] aside{--mv:36%}body[data-theme="emerald"] aside{--mv:44%}body[data-theme="terminal"] aside{--mv:50%}
+/* Terminal : skyline passée en vert monochrome */
+body[data-theme="terminal"] aside{background:linear-gradient(180deg,var(--panel) 0,color-mix(in srgb,var(--panel) 80%,transparent) 42%,color-mix(in srgb,var(--panel) 50%,transparent) 100%),linear-gradient(#0d3d0d,#0d3d0d),var(--img-menu) center bottom/cover no-repeat,var(--panel);background-blend-mode:normal,normal,luminosity,normal}
+/* Galerie (clair) : skyline très atténuée sous un voile blanc */
+body[data-theme="slate"] aside{background:linear-gradient(180deg,#fff 0,rgba(255,255,255,.9) 45%,rgba(255,255,255,.7) 100%),var(--img-menu) center bottom/cover no-repeat,#fff}
 /* Galerie (clair) : photo du bandeau sous un voile blanc, texte sombre lisible */
 body[data-theme="slate"] .dz-hero{background:linear-gradient(90deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.9) 38%,rgba(255,255,255,.4) 66%,rgba(255,255,255,.06) 100%),var(--img-hero) right 58%/clamp(560px,58%,900px) auto no-repeat,#eef0f6}
 body[data-theme="slate"] .dz-ring{background:radial-gradient(circle,rgba(255,255,255,.92) 0,rgba(255,255,255,.8) 62%,rgba(255,255,255,0) 74%)}
 body[data-theme="slate"] .dz-ring-t small{text-shadow:none}
 @media(max-width:700px){
- body:is([data-theme="original"],[data-theme="emerald"],[data-theme="terminal"],[data-theme="neon"],[data-theme="empire"]) aside{background:var(--panel)}
+ body:is([data-theme="original"],[data-theme="emerald"],[data-theme="terminal"],[data-theme="neon"],[data-theme="empire"],[data-theme="slate"]) aside{background:var(--panel)}
  body[data-theme="slate"] .dz-hero{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.75)),var(--img-hero) 70% 60%/cover no-repeat,#eef0f6}
 }

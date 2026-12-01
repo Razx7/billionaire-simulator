@@ -50,6 +50,7 @@ Une feuille ne s'appelle pas entre modules, ne touche pas au noyau en dehors des
 Détail et emplacement de la version effective : `docs/OVERRIDES.md`.
 - **15 actions définies deux fois ou plus** (`hire`, `sellBusiness`, `sellEstate`, `tech`, `luxury`, `sellLuxury`, `reset`, `auto`, `contract`, `job`, `searchPage`, `focusFirm`, `companyPanel`, `aiTrain`, `aiPublish`). Huit (`hire`, `sellBusiness`, `sellEstate`, `tech`, `luxury`, `sellLuxury`, `reset`, `auto`) sont des doublons **dans le même fichier** (07) : la première définition est du code mort. Les sept autres (`job`, `contract`, `searchPage`, `focusFirm`, `companyPanel`, `aiTrain`, `aiPublish`) sont des surcharges voulues entre fichiers (23, 10, 15, 22).
 - **Pages historiques remplacées** : `workV2` (→ `careerPage`), `worldPage` (→ `worldPage2`), `newsV2` (enregistrée deux fois, même fonction), `dashboardV2` (reste utilisée par la « vue classique »).
+  *(workV2 et worldPage supprimées à l'étape E ; newsV2 et dashboardV2 restent utilisées.)*
 - **Fonctions jamais appelées** : `defaultX2`, `defaultX3`, `officeDetail` (aucune référence dans `src/` ni dans les tests). À supprimer **seulement** après vérification et tests (non fait pendant l'audit).
 
 ### 4.2 Duplications de petits utilitaires
@@ -81,13 +82,13 @@ Principe : chaque étape est **réversible**, vérifiée par `build.py --check` 
 | **B — fait** | Manifeste `src/manifest.json` (ordre de chargement explicite, vérifié par `build.py --check` : fichiers listés = fichiers présents) ; 34 fichiers numérotés remplacés par 108 fichiers nommés d'après leur contenu, rangés dans `core/ data/ ui/ pages/ modules/` ; `companies` sorti de l'ancien fichier audio, IA scindée en 11 fichiers | nul | assemblage identique octet pour octet (`index.html` inchangé), chaque fragment valide en `node --check`, suite de tests complète |
 | C | Extraire les **données** (catalogues) dans `src/data/*.js` (littéraux seulement) | faible | rebuild identique |
 | **D — fait (partiel)** | `core/registre.js` : `onChange` (7 enveloppes de `handleChange` supprimées), `onEnsure`, `onDay`, `onWorth` (le noyau n'appelle plus `ensureX2…6`, `extrasDay*`, `xNWorth` en dur). **Non fait** : `registerPage` / `registerAction(…,{ui:true})` (voir G) ; les anciennes API restent valides | moyen | `check.js` (équivalence legacy), `modules/regtest.js`, suite complète |
-| E | Supprimer les doublons §4.1 (actions masquées, fonctions non appelées) après vérification ligne à ligne | faible | `check.js` + `--full` |
+| **E — fait** | Retrait de 13 actions masquées jamais appelées (45 lignes), des pages mortes `workV2`/`officeDetail`/`worldPage` (2 fichiers) ; **conservées volontairement** : `hire` et `sellEstate` de `ui/actions-de-base.js` (appelées via `originalHire`/`originalSale`) | faible | `check.js` + `--full` |
 | F | `san.js` + `fmt.js` partagés ; remplacer les copies dans les modules, un par un | faible | test du module + sauvegardes d'archive rechargées |
 | G | Séparer `dispatch` : actions d'affichage sans sauvegarde (`ui:true`) | faible | `legacy/ui.js`, `idb.js` |
 | H | Envelopper chaque domaine dans une fonction/IIFE exportant un espace de noms (`Casino`, `AI`, `Career`…) **en gardant les globaux** utilisés par les autres fichiers | élevé (portée) | suite complète + sauvegardes réelles |
 | I | CI : workflow GitHub Actions lançant `build.py --check` et `tests/check.js` (nécessite que Claude/GitHub accorde le droit d'écrire `.github/workflows`) | faible | exécution distante |
 
-Ordre conseillé (B et D sont faits) : **E** (la documentation et les index font déjà le gros du travail), puis E/F. Ne faire H qu'en cas de besoin réel.
+Ordre conseillé (B, D, E faits) : **F** (la documentation et les index font déjà le gros du travail), puis E/F. Ne faire H qu'en cas de besoin réel.
 
 ## 6. Consommation de jetons : ce qui coûte, ce qui économise
 

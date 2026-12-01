@@ -88,28 +88,7 @@ Object.assign(actions,{
  aiFire:(kind,n)=>{const e=aiLab(),k=kind===0?'res':'eng';e.talent[k]=Math.max(0,e.talent[k]-n);},
  aiSecUp:()=>{const e=aiLab();if(e.talent.sec>=3)throw Error('Sécurité déjà maximale.');e.talent.sec++;},
  aiSecDown:()=>{const e=aiLab();if(e.talent.sec<=0)throw Error('Aucune sécurité à retirer.');e.talent.sec--;},
- aiTrain:c=>{
-  const e=aiLab(), cl=AI_CLASSES[c], st=aiDataStats(e), cmp=aiCompute();
-  if(!e.id.founded)throw Error('Fonde d’abord ton laboratoire.');
-  if(e.run)throw Error('Un entraînement est déjà en cours.');
-  if(cmp.train<=0)throw Error('Aucune puissance de calcul dédiée à l’entraînement.');
-  if(st.V<aiDuNeed(cl[1])*.25)throw Error('Il manque des données : au moins '+aiDuNeed(cl[1])*.25+' unités pour ce modèle.');
-  const n=e.models.filter(m=>m.cls===c).length+1;
-  const m={id:e.mseq++,name:aiClean(e.id.name,16)+' '+AI_NAMES[(e.mseq*5+c)%12]+'-'+n,cls:c,status:'train',C:cl[1],prog:0,startT:s.t,endT:0,q:0,est:0,dataV:st.V,dataQ:st.Q,synth:st.synth,web:st.web,launchT:0,revenue:0,regress:0,setbacks:0,nextCp:1};
-  e.models.unshift(m);if(e.models.length>40)e.models.length=40;e.run=m.id;
-  aiLog('Entraînement lancé',m.name+' : '+AI_CLASSES[c][0]+', environ '+Math.ceil(cl[1]/cmp.train)+' jours.','info');
- },
  aiTrainStop:()=>{const e=aiLab(),m=e.models.find(x=>x.id===e.run);if(m){m.status='retired';e.run=0;aiLog('Entraînement abandonné',m.name+' : le calcul déjà consommé est perdu.','bad');}},
- aiPublish:id=>{
-  const e=aiLab(), m=e.models.find(x=>x.id===Number(id));
-  if(!m||(m.status!=='eval'&&m.status!=='shelved'))throw Error('Ce modèle ne peut pas être publié.');
-  const cert=aiRegActive(3);
-  if(cert&&!cert.complied&&m.q>70)throw Error('Certification de sécurité requise pour publier un modèle de qualité supérieure à 70.');
-  requireCash(AI_CLASSES[m.cls][2]);
-  const old=aiLive(e);if(old)old.status='retired';
-  m.status='live';m.launchT=s.t;aiSynRefresh();
-  aiLog('Modèle publié',m.name+' est en ligne (qualité réelle '+Math.round(m.q)+').','good');
- },
  aiShelve:id=>{const m=aiLab().models.find(x=>x.id===Number(id));if(m&&m.status==='eval')m.status='shelved';},
  aiRetire:id=>{const m=aiLab().models.find(x=>x.id===Number(id));if(m&&(m.status==='live'||m.status==='shelved'||m.status==='eval'))m.status='retired';aiSynRefresh();},
  aiComply:i=>{

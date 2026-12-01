@@ -337,7 +337,7 @@ periodProgress · fn · ui/emplacements-et-operations.js:120
 progressCount · const · ui/emplacements-et-operations.js:125
 
 ## ui/actions-etendues.js
-globalItems · const · ui/actions-etendues.js:218
+globalItems · const · ui/actions-etendues.js:216
 
 ## ui/helpers-formulaires.js
 $ · const · ui/helpers-formulaires.js:1
@@ -370,10 +370,6 @@ dashboardV2 · fn · pages/tableau-de-bord-classique.js:2
 ## pages/revente-et-projets.js
 sideHustlePage · fn · pages/revente-et-projets.js:2
 
-## pages/travail-v2-ancien.js
-workV2 · fn · pages/travail-v2-ancien.js:1
-officeDetail · fn · pages/travail-v2-ancien.js:46
-
 ## pages/marches-et-immobilier.js
 marketV2 · fn · pages/marches-et-immobilier.js:1
 estateV2 · fn · pages/marches-et-immobilier.js:38
@@ -394,15 +390,12 @@ mapGrat · const · data/carte-du-monde.js:3
 mapH · const · data/carte-du-monde.js:4
 markerPoints · const · data/carte-du-monde.js:5
 
-## pages/monde-ancien.js
-worldPage · fn · pages/monde-ancien.js:1
-
 ## pages/groupe-et-comptabilite.js
 holdingsPage · fn · pages/groupe-et-comptabilite.js:1
 accountingPage · fn · pages/groupe-et-comptabilite.js:12
 
 ## ui/logistique-actions-et-series.js
-seriesData · fn · ui/logistique-actions-et-series.js:7
+seriesData · fn · ui/logistique-actions-et-series.js:6
 
 ## ui/rafraichissement-et-saisies.js
 refreshLive · fn · ui/rafraichissement-et-saisies.js:1
@@ -432,7 +425,7 @@ companyDetailPanel · fn · pages/societe-detail-et-alertes.js:1
 alertsPage · fn · pages/societe-detail-et-alertes.js:17
 
 ## ui/registre-pages-et-actions.js
-prevNav · const · ui/registre-pages-et-actions.js:31
+prevNav · const · ui/registre-pages-et-actions.js:30
 
 ## pages/vue-empire-canvas.js
 _plot · const · pages/vue-empire-canvas.js:3
@@ -1136,7 +1129,7 @@ aiChipCancel · modules/ia/actions-extensions.js:153
 aiChipStart · modules/ia/actions-extensions.js:142
 aiCodeToggle · modules/ia/actions-de-base.js:21
 aiCollect · modules/ia/actions-de-base.js:72
-aiComply · modules/ia/actions-de-base.js:115
+aiComply · modules/ia/actions-de-base.js:94
 aiContractEnd · modules/ia/actions-extensions.js:85
 aiCool · modules/ia/actions-de-base.js:32
 aiDataBuy · modules/ia/actions-de-base.js:59
@@ -1151,165 +1144,155 @@ aiLobby · modules/ia/actions-extensions.js:165
 aiOfferAccept · modules/ia/actions-extensions.js:74
 aiOpenToggle · modules/ia/actions-extensions.js:59
 aiPriceSet · modules/ia/actions-extensions.js:73
-aiPublish · modules/ia/actions-de-base.js:103
 aiPublish · modules/ia/actions-extensions.js:48
 aiRaise · modules/ia/actions-extensions.js:92
 aiRansomPay · modules/ia/actions-extensions.js:159
 aiRed · modules/ia/actions-extensions.js:66
 aiRefine · modules/ia/actions-extensions.js:27
-aiRenew · modules/ia/actions-de-base.js:123
-aiRetire · modules/ia/actions-de-base.js:114
+aiRenew · modules/ia/actions-de-base.js:102
+aiRetire · modules/ia/actions-de-base.js:93
 aiSecDown · modules/ia/actions-de-base.js:90
 aiSecUp · modules/ia/actions-de-base.js:89
 aiSellChips · modules/ia/actions-de-base.js:54
 aiSellDC · modules/ia/actions-de-base.js:38
-aiShelve · modules/ia/actions-de-base.js:113
+aiShelve · modules/ia/actions-de-base.js:92
 aiStarCounter · modules/ia/actions-extensions.js:135
 aiStarHire · modules/ia/actions-extensions.js:126
 aiStarRelease · modules/ia/actions-extensions.js:141
 aiStarter · modules/ia/actions-de-base.js:60
-aiTrain · modules/ia/actions-de-base.js:91
 aiTrain · modules/ia/actions-extensions.js:16
-aiTrainStop · modules/ia/actions-de-base.js:102
+aiTrainStop · modules/ia/actions-de-base.js:91
 angelInvest · modules/ext/actions.js:55
-arrears · ui/actions-de-base.js:139
+arrears · ui/actions-de-base.js:130
 artSell · modules/x2/actions.js:115
 auctionBid · modules/x2/actions.js:93
 auto · modules/revenus/actions.js:3
-auto · ui/actions-de-base.js:6
-auto · ui/actions-etendues.js:16
 bacPlay · modules/casino/actions.js:100
-bizAuto · ui/actions-de-base.js:15
+bizAuto · ui/actions-de-base.js:6
 bjDeal · modules/casino/actions.js:43
 bjDouble · modules/casino/actions.js:66
 bjHit · modules/casino/actions.js:59
 bjSplit · modules/casino/actions.js:72
 bjStand · modules/casino/actions.js:65
-buy · ui/actions-de-base.js:25
-buyEstate · ui/actions-de-base.js:33
-buyRentalAsset · ui/actions-de-base.js:122
-buyResale · ui/actions-de-base.js:83
-buyback · ui/actions-etendues.js:104
-cancelOrder · ui/actions-etendues.js:141
-candle · ui/actions-etendues.js:146
+buy · ui/actions-de-base.js:16
+buyEstate · ui/actions-de-base.js:24
+buyRentalAsset · ui/actions-de-base.js:113
+buyResale · ui/actions-de-base.js:74
+buyback · ui/actions-etendues.js:102
+cancelOrder · ui/actions-etendues.js:139
+candle · ui/actions-etendues.js:144
 casChip · modules/casino/actions.js:3
 casNewSession · modules/casino/actions.js:4
-catalogItem · ui/actions-etendues.js:232
+catalogItem · ui/actions-etendues.js:229
 chAdviceToggle · modules/casino/holdem.js:58
 chCall · modules/casino/holdem.js:64
 chDeal · modules/casino/holdem.js:48
 chFold · modules/casino/holdem.js:59
-claim · ui/actions-de-base.js:147
-closeCompany · ui/registre-pages-et-actions.js:4
-collapseNav · ui/registre-pages-et-actions.js:27
+claim · ui/actions-de-base.js:131
+closeCompany · ui/registre-pages-et-actions.js:3
+collapseNav · ui/registre-pages-et-actions.js:26
 companyPanel · pages/societes-logistique-recherche.js:7
-companyPanel · ui/registre-pages-et-actions.js:3
-companyTab · ui/registre-pages-et-actions.js:5
-configure · ui/actions-etendues.js:28
+companyTab · ui/registre-pages-et-actions.js:4
+configure · ui/actions-etendues.js:26
 continue · ui/actions-etendues.js:4
 contract · modules/revenus/actions.js:4
-contract · ui/actions-etendues.js:17
 country · ui/logistique-actions-et-series.js:4
 crBet · modules/casino/actions.js:138
 crOdds · modules/casino/actions.js:146
 crRoll · modules/casino/actions.js:154
-decision · ui/actions-etendues.js:37
-department · ui/actions-etendues.js:183
-deposit · ui/actions-de-base.js:49
+decision · ui/actions-etendues.js:35
+department · ui/actions-etendues.js:181
+deposit · ui/actions-de-base.js:40
 distressBuy · modules/x3/actions.js:3
 dzClassic · modules/tableau-de-bord.js:171
 dzPalette · modules/tableau-de-bord.js:172
 dzRange · modules/tableau-de-bord.js:170
-employee · ui/actions-etendues.js:130
-export · ui/actions-de-base.js:154
-farm · ui/actions-etendues.js:149
-filterNext · ui/actions-etendues.js:211
-filterPrev · ui/actions-etendues.js:210
-fire · ui/actions-de-base.js:22
-firm · ui/actions-etendues.js:20
+employee · ui/actions-etendues.js:128
+export · ui/actions-de-base.js:138
+farm · ui/actions-etendues.js:147
+filterNext · ui/actions-etendues.js:209
+filterPrev · ui/actions-etendues.js:208
+fire · ui/actions-de-base.js:13
+firm · ui/actions-etendues.js:18
 focusFirm · pages/societes-logistique-recherche.js:6
-focusFirm · ui/logistique-actions-et-series.js:5
-franchiseCancel · ui/actions-de-base.js:31
-franchiseSign · ui/actions-de-base.js:30
+franchiseCancel · ui/actions-de-base.js:22
+franchiseSign · ui/actions-de-base.js:21
 full · ui/actions-etendues.js:15
 gdHide · modules/parcours-de-demarrage.js:37
 gdShow · modules/parcours-de-demarrage.js:38
 go · ui/actions-de-base.js:3
 gotoSlot · ui/actions-etendues.js:2
 grantClaim · modules/x2/actions.js:54
-greenInvest · ui/actions-etendues.js:48
-groupBudget · ui/actions-etendues.js:236
-groupManagement · ui/actions-etendues.js:246
-hire · ui/actions-de-base.js:16
-hire · ui/actions-etendues.js:124
-hireGroup · ui/actions-etendues.js:125
-holding · ui/actions-etendues.js:80
-hrBatch · ui/registre-pages-et-actions.js:10
-hrClear · ui/registre-pages-et-actions.js:9
-hrClose · ui/registre-pages-et-actions.js:7
-hrFocus · ui/registre-pages-et-actions.js:6
+greenInvest · ui/actions-etendues.js:46
+groupBudget · ui/actions-etendues.js:233
+groupManagement · ui/actions-etendues.js:243
+hire · ui/actions-de-base.js:7
+hire · ui/actions-etendues.js:122
+hireGroup · ui/actions-etendues.js:123
+holding · ui/actions-etendues.js:78
+hrBatch · ui/registre-pages-et-actions.js:9
+hrClear · ui/registre-pages-et-actions.js:8
+hrClose · ui/registre-pages-et-actions.js:6
+hrFocus · ui/registre-pages-et-actions.js:5
 hrHire · modules/responsable-rh.js:47
-hrSelectAll · ui/registre-pages-et-actions.js:8
+hrSelectAll · ui/registre-pages-et-actions.js:7
 hrToggle · modules/responsable-rh.js:48
-import · ui/actions-de-base.js:159
-insure · ui/actions-etendues.js:162
-ipo · ui/actions-etendues.js:97
-issueCoin · ui/actions-etendues.js:153
+import · ui/actions-de-base.js:143
+insure · ui/actions-etendues.js:160
+ipo · ui/actions-etendues.js:95
+issueCoin · ui/actions-etendues.js:151
 job · modules/revenus/actions.js:2
-job · ui/actions-de-base.js:5
-lean · ui/actions-etendues.js:43
-lease · ui/actions-de-base.js:38
-legacyTech · ui/actions-etendues.js:208
-limit · ui/actions-etendues.js:140
-livretDeposit · ui/actions-de-base.js:61
-livretWithdraw · ui/actions-de-base.js:69
-loan · ui/actions-de-base.js:133
-lobbyCountry · ui/actions-etendues.js:54
-luxury · ui/actions-de-base.js:145
-luxury · ui/actions-etendues.js:188
-manageProperty · ui/actions-etendues.js:163
+lean · ui/actions-etendues.js:41
+lease · ui/actions-de-base.js:29
+legacyTech · ui/actions-etendues.js:206
+limit · ui/actions-etendues.js:138
+livretDeposit · ui/actions-de-base.js:52
+livretWithdraw · ui/actions-de-base.js:60
+loan · ui/actions-de-base.js:124
+lobbyCountry · ui/actions-etendues.js:52
+luxury · ui/actions-etendues.js:186
+manageProperty · ui/actions-etendues.js:161
 manualSave · ui/actions-etendues.js:14
 marginClose · modules/x2/actions.js:83
 marginOpen · modules/x2/actions.js:63
-markAlerts · ui/registre-pages-et-actions.js:28
+markAlerts · ui/registre-pages-et-actions.js:27
 mediaClose · modules/x2/actions.js:163
 mediaContent · modules/x2/actions.js:144
 mediaCrisis · modules/x2/actions.js:173
 mediaLaunch · modules/x2/actions.js:125
 mediaSponsor · modules/x2/actions.js:150
 mediaUpgrade · modules/x2/actions.js:135
-merge · ui/actions-etendues.js:84
+merge · ui/actions-etendues.js:82
 mpCreate · modules/multijoueur.js:36
 mpJoin · modules/multijoueur.js:41
 mpLeave · modules/multijoueur.js:46
 mpRefresh · modules/multijoueur.js:47
-navigateAsset · ui/actions-etendues.js:212
+navigateAsset · ui/actions-etendues.js:210
 newsMore · ui/navigation-domaines.js:33
-officeHR · ui/actions-etendues.js:139
-officeLoan · ui/actions-etendues.js:70
-officeRepay · ui/actions-etendues.js:75
-officeTransfer · ui/actions-etendues.js:69
+officeHR · ui/actions-etendues.js:137
+officeLoan · ui/actions-etendues.js:68
+officeRepay · ui/actions-etendues.js:73
+officeTransfer · ui/actions-etendues.js:67
 patentFile · modules/ext/actions.js:29
 patentLicense · modules/ext/actions.js:40
-pause · ui/actions-de-base.js:152
-period · ui/actions-etendues.js:209
-periodic · ui/actions-etendues.js:194
-premium · ui/actions-de-base.js:21
-prestige · ui/actions-etendues.js:199
+pause · ui/actions-de-base.js:136
+period · ui/actions-etendues.js:207
+periodic · ui/actions-etendues.js:192
+premium · ui/actions-de-base.js:12
+prestige · ui/actions-etendues.js:197
 recover · ui/actions-etendues.js:6
-recruitQty · ui/registre-pages-et-actions.js:21
-recruitToggle · ui/registre-pages-et-actions.js:22
-refinance · ui/actions-etendues.js:164
+recruitQty · ui/registre-pages-et-actions.js:20
+recruitToggle · ui/registre-pages-et-actions.js:21
+refinance · ui/actions-etendues.js:162
 renoBuy · modules/ext/actions.js:3
 renoSell · modules/ext/actions.js:17
-renovate · ui/actions-de-base.js:39
-repay · ui/actions-de-base.js:138
-reset · ui/actions-de-base.js:160
+renovate · ui/actions-de-base.js:30
+repay · ui/actions-de-base.js:129
 reset · ui/actions-etendues.js:5
-rig · ui/actions-de-base.js:29
+rig · ui/actions-de-base.js:20
 rivalAccept · modules/x2/actions.js:20
 rivalCounter · modules/x2/actions.js:3
-rivalDeal · ui/actions-etendues.js:105
+rivalDeal · ui/actions-etendues.js:103
 rivalDismiss · modules/x2/actions.js:35
 rkScale · modules/monde/classement-rivalites.js:49
 rouBet · modules/casino/actions.js:6
@@ -1319,52 +1302,48 @@ rouRepeat · modules/casino/actions.js:17
 rouSpin · modules/casino/actions.js:23
 rouUndo · modules/casino/actions.js:16
 rvSel · modules/monde/classement-rivalites.js:49
-saasToggle · ui/actions-de-base.js:32
-save · ui/actions-de-base.js:153
+saasToggle · ui/actions-de-base.js:23
+save · ui/actions-de-base.js:137
 searchCat · pages/societes-logistique-recherche.js:88
-searchPage · ui/actions-etendues.js:230
-searchPage · ui/registre-pages-et-actions.js:29
+searchPage · ui/registre-pages-et-actions.js:28
 selectAsset · ui/actions-de-base.js:3
-selectOffice · ui/actions-etendues.js:27
-sell · ui/actions-de-base.js:26
-sellBusiness · ui/actions-de-base.js:9
-sellBusiness · ui/actions-etendues.js:68
-sellEstate · ui/actions-de-base.js:40
-sellEstate · ui/actions-etendues.js:161
-sellLuxury · ui/actions-de-base.js:146
-sellLuxury · ui/actions-etendues.js:193
-sellResale · ui/actions-de-base.js:92
-skill · ui/actions-etendues.js:19
+selectOffice · ui/actions-etendues.js:25
+sell · ui/actions-de-base.js:17
+sellBusiness · ui/actions-etendues.js:66
+sellEstate · ui/actions-de-base.js:31
+sellEstate · ui/actions-etendues.js:159
+sellLuxury · ui/actions-etendues.js:191
+sellResale · ui/actions-de-base.js:83
+skill · ui/actions-etendues.js:17
 slotSpin · modules/casino/actions.js:81
-stake · ui/actions-de-base.js:27
-stop · ui/actions-etendues.js:140
+stake · ui/actions-de-base.js:18
+stop · ui/actions-etendues.js:138
 studioCancel · modules/x3/actions.js:77
 studioLaunch · modules/x3/actions.js:71
 studioMarket · modules/x3/actions.js:63
 studioStart · modules/x3/actions.js:50
-take · ui/actions-etendues.js:140
+take · ui/actions-etendues.js:138
 team · ui/actions-de-base.js:4
-tech · ui/actions-de-base.js:140
-tech · ui/actions-etendues.js:175
+tech · ui/actions-etendues.js:173
 tenderSign · modules/x2/actions.js:40
-term · ui/actions-etendues.js:170
-toggleDCA · ui/actions-de-base.js:75
-toggleWidget · ui/actions-etendues.js:63
+term · ui/actions-etendues.js:168
+toggleDCA · ui/actions-de-base.js:66
+toggleWidget · ui/actions-etendues.js:61
 tradeFleet · modules/x3/actions.js:28
 tradePick · modules/x3/actions.js:35
 tradeShip · modules/x3/actions.js:36
-train · ui/actions-etendues.js:18
-tutorial · ui/actions-etendues.js:213
-unstake · ui/actions-de-base.js:28
-upgrade · ui/actions-de-base.js:8
-upgradeDigitalAsset · ui/actions-de-base.js:104
-upgradePersonalProject · ui/actions-de-base.js:113
+train · ui/actions-etendues.js:16
+tutorial · ui/actions-etendues.js:211
+unstake · ui/actions-de-base.js:19
+upgrade · ui/actions-de-base.js:5
+upgradeDigitalAsset · ui/actions-de-base.js:95
+upgradePersonalProject · ui/actions-de-base.js:104
 vpDeal · modules/casino/actions.js:112
 vpDraw · modules/casino/actions.js:123
 vpHold · modules/casino/actions.js:122
-watch · ui/actions-etendues.js:147
-withdraw · ui/actions-de-base.js:55
-workCategory · ui/actions-etendues.js:231
+watch · ui/actions-etendues.js:145
+withdraw · ui/actions-de-base.js:46
+workCategory · ui/actions-etendues.js:228
 x6Abandon · modules/revenus/actions.js:6
 x6Accept · modules/revenus/actions.js:5
 x6Auto · modules/revenus/actions.js:18

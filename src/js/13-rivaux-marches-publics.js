@@ -482,6 +482,7 @@ function rivalryPage(){
  });
  return heading('Rivalités','Les concurrents proches de ton patrimoine peuvent s’en prendre à toi : guerres des prix, débauchage d’employés, offres de rachat. Ils visent aussi les meilleures affaires de la rénovation-revente. Un rival que tu licencies (brevets) devient plus agressif.')
   +'<div class="tiles">'+tile('Rang mondial','n° '+rank)+tile('Menaces et offres',e.events.length+' / '+RIVAL_MAX_EVENTS,e.events.length?'bad':'')+tile('Attaques repoussées',e.won)+tile('Pertes subies',e.lost,e.lost?'bad':'')+'</div>'
+  +rvOverview()
   +'<h2 class="section">En cours</h2>'+(events.length?cards(events):'<div class="card"><p>Aucune attaque pour le moment. Tes concurrents surveillent ton patrimoine.</p></div>')
   +'<h2 class="section">Concurrents proches</h2><div class="table"><table><thead><tr><th>Concurrent</th><th>Profil</th><th>Patrimoine</th><th>Écart avec toi</th><th>Lien</th></tr></thead><tbody>'
   +near.map(([i,v])=>'<tr><td>'+esc(rivalName(i))+'</td><td>'+esc(rivalProfile(i))+'</td><td>'+compact(v)+'</td><td class="'+(v>w?'bad':'good')+'">'+(v>w?'+':'')+Math.round((v/Math.max(1,w)-1)*100)+' %</td><td>'+(lic.includes(i)?'Licencié (brevet)':'')+'</td></tr>').join('')+'</tbody></table></div>';

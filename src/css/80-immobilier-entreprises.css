@@ -33,3 +33,23 @@
 .wm-rank:hover,.wm-rank.cur{background:var(--panel-alt)}
 .wm-mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 @media(prefers-reduced-motion:reduce){.world-map.wm circle.wm-own,.world-map.wm circle.wm-alert,.world-map.wm path.wm-route{animation:none}}
+
+/* ---- Classement et rivalités ---- */
+.rk-podium{display:flex;gap:10px;align-items:flex-end;justify-content:center;min-height:190px}
+.rk-pod{flex:1;max-width:190px;display:grid;gap:3px;justify-items:center;text-align:center;border:0;background:transparent;color:var(--text);cursor:pointer;padding:0}
+.rk-pod b{font-size:.92rem}.rk-pod small{color:var(--muted)}.rk-medal{font-size:1.6rem}
+.rk-col{width:100%;border-radius:10px 10px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 70%,transparent),color-mix(in srgb,var(--gold) 12%,transparent));border:1px solid var(--gold);transition:height .5s ease}
+.rk-pod.p0 .rk-col{background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 18%,transparent))}.rk-pod.me .rk-col{border-color:var(--cyan);box-shadow:0 0 16px color-mix(in srgb,var(--cyan) 50%,transparent)}
+.rk-pod:hover .rk-col{filter:brightness(1.15)}
+.rk-race{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.rk-race{grid-template-columns:1fr}}
+.rk-row{display:grid;grid-template-columns:28px minmax(90px,1.3fr) 2fr auto;gap:10px;align-items:center;width:100%;padding:7px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;text-align:left}
+.rk-row:hover,.rk-row.cur{background:var(--panel-alt)}.rk-row.me{box-shadow:inset 3px 0 0 var(--gold)}.rk-n{color:var(--muted);font-variant-numeric:tabular-nums}.rk-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk-gap{text-align:center;color:var(--muted);padding:2px}
+.rk-stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0}.rk-stack i{display:block;height:100%}
+.rk-hist{display:flex;gap:6px;align-items:flex-end;min-height:140px;overflow-x:auto;padding-top:8px}
+.rk-bin{display:grid;gap:3px;justify-items:center;flex:1 1 44px;min-width:44px;text-align:center;font-size:.78rem}.rk-bin i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--line);transition:height .4s}.rk-bin.me i{background:var(--gold)}.rk-bin.me b{color:var(--gold)}.rk-bin small{color:var(--muted)}
+.rk-near .dz-row.me{color:var(--gold);font-weight:700}
+.rv-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:14px;align-items:start}@media(max-width:860px){.rv-grid{grid-template-columns:1fr}}
+.rv-svg{width:100%;height:auto;display:block;background:radial-gradient(70% 80% at 50% 50%,color-mix(in srgb,var(--gold) 6%,transparent),transparent);border-radius:12px}
+.rv-svg .rv-me{stroke:var(--gold);stroke-width:1.4;stroke-dasharray:4 4}
+.rv-b{stroke:rgba(255,255,255,.5);stroke-width:.6;cursor:pointer;transition:r .15s}.rv-b:hover,.rv-b:focus-visible,.rv-b.sel{stroke:#fff;stroke-width:1.8;filter:drop-shadow(0 0 4px #fff)}

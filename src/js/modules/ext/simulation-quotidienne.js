@@ -46,3 +46,4 @@ function extrasDay(){
  e.angel.stakes=left;
 }
 
+onDay(extrasDay);

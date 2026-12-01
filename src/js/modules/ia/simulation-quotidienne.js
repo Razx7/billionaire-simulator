@@ -97,3 +97,4 @@ function aiDaily(){
 }
 function extrasDay5(){aiDaily();}
 
+onDay(extrasDay5);

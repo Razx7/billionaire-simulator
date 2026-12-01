@@ -93,14 +93,13 @@ function careerPage(){
   +x6Banner()+header+seg+body;
 }
 
-const _handleChangeX6=handleChange;
-handleChange=function(target){
+onChange(function(target){
  const id=target.id, num=Number(target.value);
- if(id==='x6Regimen'){if(!canWrite())return;x6().regimen=clip(num|0,0,3);save();render(true);return;}
- if(id==='x6Life'){if(!canWrite())return;x6().life=clip(num|0,0,3);save();render(true);return;}
- if(id==='x6Sort'){offerSort=clip(num|0,0,3);render(true);return;}
- _handleChangeX6(target);
-};
+ if(id==='x6Regimen'){if(!canWrite())return true;x6().regimen=clip(num|0,0,3);save();render(true);return true;}
+ if(id==='x6Life'){if(!canWrite())return true;x6().life=clip(num|0,0,3);save();render(true);return true;}
+ if(id==='x6Sort'){offerSort=clip(num|0,0,3);render(true);return true;}
+ return false;
+});
 const _journalX6=journal;
 journal=function(kind,amount,details){
  if(!x6Legacy&&amount>0&&typeof s!=='undefined'&&s&&s.v4&&s.v4.x6){

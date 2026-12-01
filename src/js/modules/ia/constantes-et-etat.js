@@ -70,3 +70,4 @@ function ensureX5(){
  v.x5=e;x5Checked.add(e);
  try{aiSynRefresh();}catch(err){aiSynS=0;}
 }
+onEnsure(ensureX5);

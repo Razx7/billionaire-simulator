@@ -26,3 +26,4 @@ function x6Accept(id,silent){
 const x6Msg='Les missions instantanées ont été remplacées par la Carrière : accepte un contrat client dans Revenus › Carrière.';
 const _startJobX6=startJob;
 startJob=function(i){if(!x6Legacy){s.auto=false;return;}return _startJobX6(i);};
+onDay(extrasDay6);

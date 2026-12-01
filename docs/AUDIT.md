@@ -62,7 +62,7 @@ Détail et emplacement de la version effective : `docs/OVERRIDES.md`.
 ### 4.3 Problèmes d'architecture
 1. **Portée globale unique** : 899 symboles de premier niveau, aucun espace de noms ; risque de collision de noms (déjà évité par préfixes `ai`, `x6`, `dz`, `mk`, `rk`, `wm`, `cas`, `ch`, `mp`, `gd`, `hr`).
 2. **Dépendance à l'ordre et au hoisting** : le noyau (04) appelle des fonctions définies dans 12, 13, 17, 21, 23 ; renommer ou déplacer `ensureXn`/`extrasDayN` casse le démarrage sans message clair.
-3. **Enveloppes de fonctions empilées** (`handleChange` ×8, etc.) : chaque module doit penser à appeler le précédent ; une erreur silencieuse coupe les autres modules. Alternative : registre `onChange(id, fn)`.
+3. **Enveloppes de fonctions empilées** (`handleChange` : résolu par `onChange` ; restent `navigate`, `journal`, `computeESG`, `startJob`…) : chaque module doit penser à appeler le précédent ; une erreur silencieuse coupe les autres modules. Alternative : registre `onChange(id, fn)`.
 4. **`dispatch` impose sauvegarde + rendu complet à toute action non listée `readOnly`** (liste de 33 noms en dur). Les actions d'affichage récentes (`rkSel`, `mkMode`, `dzRange`, `wmLayer`…) provoquent donc une sauvegarde de plus. Solution : drapeau `actions.nom.ui = true` ou registre `uiActions`.
 5. **Deux systèmes de validation** : `validate()` strict pour le noyau (rejette la partie) et `ensureXn()` tolérant pour les modules (corrige). Cohérent mais source d'erreurs : un nouveau champ du noyau sans contrôle `validate()` n'est pas protégé ; un contrôle trop strict supprime la partie (cf. `bool()` vs 0/1 du RH, corrigé pendant le développement).
 6. **Gros fichiers** *(corrigé à l'étape B)* : le fichier de 80 Ko de l'IA et celui de 74 Ko (pages historiques + 32 Ko de tracés) ont été scindés ; les tracés SVG sont isolés dans `data/carte-du-monde.js`.
@@ -80,14 +80,14 @@ Principe : chaque étape est **réversible**, vérifiée par `build.py --check` 
 | **A — fait** | Découpage mécanique en 49 fichiers, `build.py`, tests | nul (octet identique) | empreinte SHA-256 identique |
 | **B — fait** | Manifeste `src/manifest.json` (ordre de chargement explicite, vérifié par `build.py --check` : fichiers listés = fichiers présents) ; 34 fichiers numérotés remplacés par 108 fichiers nommés d'après leur contenu, rangés dans `core/ data/ ui/ pages/ modules/` ; `companies` sorti de l'ancien fichier audio, IA scindée en 11 fichiers | nul | assemblage identique octet pour octet (`index.html` inchangé), chaque fragment valide en `node --check`, suite de tests complète |
 | C | Extraire les **données** (catalogues) dans `src/data/*.js` (littéraux seulement) | faible | rebuild identique |
-| D | Créer `src/js/core/registry.js` : `registerPage`, `registerAction(name, fn, {ui:true})`, `onChange(id, fn)`, `onDay(fn)`, `onWorth(fn)`, `onEnsure(fn)` ; **conserver** les anciennes API (compatibilité) ; migrer un module à la fois en commençant par les plus récents (26–30, puis 18–20) | moyen | `check.js` + tests du module ; comportement strictement identique |
+| **D — fait (partiel)** | `core/registre.js` : `onChange` (7 enveloppes de `handleChange` supprimées), `onEnsure`, `onDay`, `onWorth` (le noyau n'appelle plus `ensureX2…6`, `extrasDay*`, `xNWorth` en dur). **Non fait** : `registerPage` / `registerAction(…,{ui:true})` (voir G) ; les anciennes API restent valides | moyen | `check.js` (équivalence legacy), `modules/regtest.js`, suite complète |
 | E | Supprimer les doublons §4.1 (actions masquées, fonctions non appelées) après vérification ligne à ligne | faible | `check.js` + `--full` |
 | F | `san.js` + `fmt.js` partagés ; remplacer les copies dans les modules, un par un | faible | test du module + sauvegardes d'archive rechargées |
 | G | Séparer `dispatch` : actions d'affichage sans sauvegarde (`ui:true`) | faible | `legacy/ui.js`, `idb.js` |
 | H | Envelopper chaque domaine dans une fonction/IIFE exportant un espace de noms (`Casino`, `AI`, `Career`…) **en gardant les globaux** utilisés par les autres fichiers | élevé (portée) | suite complète + sauvegardes réelles |
 | I | CI : workflow GitHub Actions lançant `build.py --check` et `tests/check.js` (nécessite que Claude/GitHub accorde le droit d'écrire `.github/workflows`) | faible | exécution distante |
 
-Ordre conseillé (B est fait) : **D** (la documentation et les index font déjà le gros du travail), puis E/F. Ne faire H qu'en cas de besoin réel.
+Ordre conseillé (B et D sont faits) : **E** (la documentation et les index font déjà le gros du travail), puis E/F. Ne faire H qu'en cas de besoin réel.
 
 ## 6. Consommation de jetons : ce qui coûte, ce qui économise
 

@@ -56,3 +56,4 @@ const x2Worth=()=>{
  const x=s.v4.x2;
  return sum(x.media.channels,c=>c.invested)+sum(x.art.items,artNet)+sum(x.margin.positions,p=>Math.max(0,marginMetrics(p).equity));
 };
+onEnsure(ensureX2);onWorth(x2Worth);

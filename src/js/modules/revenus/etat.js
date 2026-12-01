@@ -78,3 +78,4 @@ function ensureX6(){
  if(!x6Legacy)s.auto=false;
  if(!e.board.length)for(let k=0;k<5;k++)e.board.push(x6Offer(x6D(),k+1,false,true));
 }
+onEnsure(ensureX6);

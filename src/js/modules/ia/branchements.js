@@ -1,45 +1,43 @@
 /* ---------- Branchements ---------- */
-const _hc65=handleChange;
-handleChange=function(target){
+onChange(function(target){
  const id=target.id, num=Number(target.value);
- if(id==='aiLine'){aiSel.line=clip(num|0,0,4);render(true);return;}
- if(id==='aiChipGen'){aiChipSel.gen=clip(num|0,2,4);render(true);return;}
- if(id==='aiChipPartner'){aiChipSel.partner=clip(num|0,0,2);render(true);return;}
- if(id==='aiChipBudget'){aiChipSel.budget=clip(num|0,0,2);render(true);return;}
- if(id==='aiPriceMul'){if(!canWrite())return;aiLab().x.pricing.mul=Math.round(clip(num,.6,1.6)*10)/10;save();render(true);return;}
- if(id==='aiPriceMode'){if(!canWrite())return;aiLab().x.pricing.mode=clip(num|0,0,1);save();render(true);return;}
- _hc65(target);
-};
+ if(id==='aiLine'){aiSel.line=clip(num|0,0,4);render(true);return true;}
+ if(id==='aiChipGen'){aiChipSel.gen=clip(num|0,2,4);render(true);return true;}
+ if(id==='aiChipPartner'){aiChipSel.partner=clip(num|0,0,2);render(true);return true;}
+ if(id==='aiChipBudget'){aiChipSel.budget=clip(num|0,0,2);render(true);return true;}
+ if(id==='aiPriceMul'){if(!canWrite())return true;aiLab().x.pricing.mul=Math.round(clip(num,.6,1.6)*10)/10;save();render(true);return true;}
+ if(id==='aiPriceMode'){if(!canWrite())return true;aiLab().x.pricing.mode=clip(num|0,0,1);save();render(true);return true;}
+ return false;
+});
 function aiLineHint(){
  const L=aiSel.line, nm=['web','licence','annotation','synthétique','groupe'], up=[],dn=[];
  AI_LINE_DQ[L].forEach((v,k)=>{if(v>1)up.push(nm[k]+' ×'+aiFr(v,2));if(v<1)dn.push(nm[k]+' ×'+aiFr(v,2));});
  return 'Marché ×'+aiFr(AI_LINES[L][1],2)+' · prix ×'+aiFr(AI_LINES[L][2],2)+' · niveau du marché '+(AI_LINES[L][3]>=0?'+':'−')+Math.abs(AI_LINES[L][3])+' pt'+(up.length?' · données favorables : '+up.join(', '):'')+(dn.length?' · défavorables : '+dn.join(', '):'')+(L===2?' · jusqu’à 60 % de synthétique toléré':'')+(L>=3?' · incidents plus coûteux':'')+'.';
 }
 
-const _handleChangeX5=handleChange;
-handleChange=function(target){
+onChange(function(target){
  const id=target.id, num=Number(target.value);
  const ident=k=>{if(!canWrite())return true;aiIdent()[k]=num;save();render(true);return true;};
- if(id==='aiShape'){ident('shape');return;}
- if(id==='aiSym'){ident('sym');return;}
- if(id==='aiBg'){ident('bg');return;}
- if(id==='aiFg'){ident('fg');return;}
- if(id==='aiRing'){ident('ring');return;}
+ if(id==='aiShape'){ident('shape');return true;}
+ if(id==='aiSym'){ident('sym');return true;}
+ if(id==='aiBg'){ident('bg');return true;}
+ if(id==='aiFg'){ident('fg');return true;}
+ if(id==='aiRing'){ident('ring');return true;}
  if(id==='aiName'){
-  if(!canWrite())return;
+  if(!canWrite())return true;
   const e=aiLab(), n=aiClean(target.value);
   if(e.id.founded){if(n.length>=2)e.id.name=n;}else aiDraft.name=n;
-  save();render(true);return;
+  save();render(true);return true;
  }
- if(id==='aiDcCountry'){aiBuild={...aiBuild,country:clip(num|0,0,countries.length-1)};render(true);return;}
- if(id==='aiDcTier'){aiBuild={...aiBuild,tier:clip(num|0,0,3)};render(true);return;}
- if(id==='aiDcCool'){aiBuild={...aiBuild,cool:clip(num|0,0,2)};render(true);return;}
- if(id==='aiDcContract'){aiBuild={...aiBuild,contract:clip(num|0,0,2)};render(true);return;}
- if(id==='aiCloud'){if(!canWrite())return;aiLab().cloud.uc=clip(Math.round(num),0,1e6);save();render(true);return;}
- if(id==='aiAlloc'){if(!canWrite())return;aiLab().alloc=clip(Math.round(num/10)*10,0,100);save();render(true);return;}
- if(id==='aiPay'){if(!canWrite())return;aiLab().talent.pay=clip(num|0,0,3);save();render(true);return;}
- _handleChangeX5(target);
-};
+ if(id==='aiDcCountry'){aiBuild={...aiBuild,country:clip(num|0,0,countries.length-1)};render(true);return true;}
+ if(id==='aiDcTier'){aiBuild={...aiBuild,tier:clip(num|0,0,3)};render(true);return true;}
+ if(id==='aiDcCool'){aiBuild={...aiBuild,cool:clip(num|0,0,2)};render(true);return true;}
+ if(id==='aiDcContract'){aiBuild={...aiBuild,contract:clip(num|0,0,2)};render(true);return true;}
+ if(id==='aiCloud'){if(!canWrite())return true;aiLab().cloud.uc=clip(Math.round(num),0,1e6);save();render(true);return true;}
+ if(id==='aiAlloc'){if(!canWrite())return true;aiLab().alloc=clip(Math.round(num/10)*10,0,100);save();render(true);return true;}
+ if(id==='aiPay'){if(!canWrite())return true;aiLab().talent.pay=clip(num|0,0,3);save();render(true);return true;}
+ return false;
+});
 const _computeESGX5=computeESG;
 computeESG=function(){return Math.round(clip(_computeESGX5()-aiESGPenalty(),0,100));};
 NAV_ICONS.ai='<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>';

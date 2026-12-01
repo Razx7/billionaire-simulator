@@ -72,3 +72,4 @@ function ensureX4(){
  if(Array.isArray(hc.cards)&&hc.cards.length===9&&hc.cards.every(x=>Number.isInteger(x)&&x>=0&&x<52)&&new Set(hc.cards).size===9&&num(hc.ante,0,big,0)>0)e.ch={ante:num(hc.ante,1,big,1),cards:hc.cards.slice()};
  v.x4={casino:e};x4Checked.add(v.x4);
 }
+onEnsure(ensureX4);

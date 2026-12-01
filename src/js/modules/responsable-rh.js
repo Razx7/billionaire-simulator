@@ -47,13 +47,12 @@ Object.assign(actions,{
  hrHire:i=>{const b=getBusiness(i);if(hrRH(b))throw Error('Cette société a déjà un responsable RH.');actions.hire(i,HR_ROLE);hrNorm(b.office);b.office.hrTarget=Math.min(maxTeam(b),Math.max(b.office.hrTarget,b.staff.length+2));},
  hrToggle:(i,k)=>{const b=getBusiness(i);if(!hrRH(b))throw Error('Recrute d’abord un responsable RH.');hrNorm(b.office);if(k===0)b.office.hrAuto=b.office.hrAuto?0:1;else b.office.hrTrain=b.office.hrTrain?0:1;b.office.hrNext=0;}
 });
-const _hcHR=handleChange;
-handleChange=function(target){
+onChange(function(target){
  if(target.id==='hrRole'||target.id==='hrTarget'){
-  const b=s.businesses[staffIndex];if(!b||!canWrite())return;hrNorm(b.office);
+  const b=s.businesses[staffIndex];if(!b||!canWrite())return true;hrNorm(b.office);
   const v=Number(target.value);if(target.id==='hrRole')b.office.hrRole=clip(v|0,0,6);else b.office.hrTarget=clip(v|0,0,25);
-  save();render(true);return;
+  save();render(true);return true;
  }
- _hcHR(target);
-};
+ return false;
+});
 

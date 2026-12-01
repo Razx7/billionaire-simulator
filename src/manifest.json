@@ -15,6 +15,7 @@
   "css/80-immobilier-entreprises.css",
   "html/10-body.html",
   "js/core/00-prelude.js",
+  "js/core/registre.js",
   "js/core/audio.js",
   "js/data/societes.js",
   "js/data/metiers-actifs-evenements.js",

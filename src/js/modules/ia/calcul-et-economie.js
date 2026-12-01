@@ -87,3 +87,4 @@ function aiBaseQ(C,V,Q,e,line=-1){
 const aiLive=e=>e.models.filter(m=>m.status==='live').sort((a,b)=>b.q-a.q)[0];
 const aiShare=(q,F)=>1/(1+Math.exp(-(q-F)/7));
 
+onWorth(x5Worth);

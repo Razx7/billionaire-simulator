@@ -63,3 +63,4 @@ function x3Refresh(){
  x.studio.cap=Math.max(1000,Math.round(w*.01));
 }
 
+onEnsure(ensureX3);onWorth(x3Worth);

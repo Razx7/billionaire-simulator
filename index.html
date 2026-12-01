@@ -720,6 +720,21 @@ main,.nav-compact main{max-width:none}
 'use strict';
 const byId = id => document.getElementById(id);
 
+/* Registre des accroches : les modules s'y inscrivent au lieu d'empiler des enveloppes ou d'être appelés en dur par le noyau.
+   - onChange(fn)  : fn(target) traite un champ de saisie ; renvoie true s'il l'a traité (sinon la saisie passe au suivant).
+                     Le plus récent est interrogé en premier ; le traitement de base de handleChange vient en dernier.
+   - onEnsure(fn)  : assainissement de s.v4 (appelé par ensureV4, dans l'ordre d'inscription)
+   - onDay(fn)     : effet quotidien (appelé par step(), dans l'ordre d'inscription, une fois par jour simulé)
+   - onWorth(fn)   : composante de la fortune (valeur numérique ; ajoutée dans l'ordre d'inscription) */
+const changeHandlers=[], ensureHooks=[], dayHooks=[], worthHooks=[];
+function onChange(fn){changeHandlers.unshift(fn);}
+function onEnsure(fn){ensureHooks.push(fn);}
+function onDay(fn){dayHooks.push(fn);}
+function onWorth(fn){worthHooks.push(fn);}
+function runChange(target){for(const h of changeHandlers)if(h(target)===true)return true;return false;}
+function runEnsure(){for(const h of ensureHooks)h();}
+function runDay(){for(const h of dayHooks)h();}
+function addWorth(total){for(const h of worthHooks)total+=h();return total;}
 /* === WEB AUDIO SYNTHESIZER === */
 const sfx = (() => {
   let ctx = null;
@@ -1088,11 +1103,7 @@ function ensureV4(){
  if(typeof s.v4.livretA!=='number')s.v4.livretA=0;
  if(!s.v4.dca||typeof s.v4.dca!=='object')s.v4.dca={active:false,asset:listedCount,amount:50};
  ensureExt();
- ensureX2();
- ensureX3();
- ensureX4();
- ensureX5();
- ensureX6();
+ runEnsure();
  if(typeof s.sound!=='boolean')s.sound=true;
  if(!VALID_THEMES.includes(s.theme))s.theme='original';
 }
@@ -1533,8 +1544,8 @@ function worth(){
  ensureV4();
  const resaleVal=sum(s.v4.resaleStock,item=>item.buyPrice);
  const rentalVal=sum(s.v4.rentalAssets,(lvl,i)=>lvl*rentalAssetCatalog[i][1]*.72);
- return round(s.cash+s.saving+(s.v4.livretA||0)+resaleVal+rentalVal+professionalFunds()+lockedFunds()+(s.fixedSaving?.amount||0)-s.publicShare+sum(s.businesses,businessValue)+sum(s.estates,(p,i)=>p?estateValue(p,i):0)
-  +sum(s.hold,positionValue)+sum(s.lux,(owned,i)=>owned?luxValue(i):0)+rigCostValue()+extWorth()+x2Worth()+x3Worth()+x5Worth()-totalDebt());
+ return round(addWorth(s.cash+s.saving+(s.v4.livretA||0)+resaleVal+rentalVal+professionalFunds()+lockedFunds()+(s.fixedSaving?.amount||0)-s.publicShare+sum(s.businesses,businessValue)+sum(s.estates,(p,i)=>p?estateValue(p,i):0)
+  +sum(s.hold,positionValue)+sum(s.lux,(owned,i)=>owned?luxValue(i):0)+rigCostValue())-totalDebt());
 }
 const rigCost=()=>round(3500*1.64**s.rig);
 const rigCostValue=()=>s.rig?round(3500*(1.64**s.rig-1)/.64*.42):0;
@@ -1830,11 +1841,7 @@ function step(offline=false){
   });
   bankStep();
   managementDay();
-  extrasDay();
-  extrasDay2();
-  extrasDay3();
-  extrasDay5();
-  extrasDay6();
+  runDay();
   accountingSnapshot();
   keep(s.history,[s.t,worth()],240);
   const net=worth();
@@ -3363,6 +3370,7 @@ function refreshLive(){
  if(tab==='dashboard')dzLive();
 }
 function handleChange(target){
+ if(runChange(target))return;
  if(target.id==='catalogSearch'){catalogFilter=target.value;listingPage=0;render(true);}
  else if(target.id==='listingMode'){listingMode=target.value;listingPage=0;render();}
  else if(target.id==='newSlot'){gotoSlot(SLOTS.indexOf(target.value),false);}
@@ -3513,19 +3521,19 @@ Object.assign(actions,{
  markAlerts:()=>{alertSeen=s.log.length;render();},
  searchPage:d=>{searchPage=Math.max(0,searchPage+d);render();}
 });
-const prevNav=navigate, prevChange=handleChange;
+const prevNav=navigate;
 navigate=function(index){
  if(tabs[index]?.[0]==='alerts')alertSeen=s.log.length;
  {const id=tabs[index]?.[0],h=id&&hubOfTab(id);if(h)hubLast[h[0]]=id;}
  prevNav(index);
  byId('nav').innerHTML=navLayout();
 };
-handleChange=function(target){
- if(target.id==='fleetFilter'){fleetFilter=target.value;render();return;}
- if(target.id==='globalSearchInput'){searchQuery=target.value;searchPage=0;render(true);return;}
- if(target.dataset?.hr!==undefined){const idx=Number(target.dataset.hr);if(target.checked)hrSelection.add(idx);else hrSelection.delete(idx);render();return;}
- prevChange(target);
-};
+onChange(function(target){
+ if(target.id==='fleetFilter'){fleetFilter=target.value;render();return true;}
+ if(target.id==='globalSearchInput'){searchQuery=target.value;searchPage=0;render(true);return true;}
+ if(target.dataset?.hr!==undefined){const idx=Number(target.dataset.hr);if(target.checked)hrSelection.add(idx);else hrSelection.delete(idx);render();return true;}
+ return false;
+});
 $('view').addEventListener('input',e=>{if(e.target.id==='globalSearchInput')handleChange(e.target);});
 /* === V4.6 : VUE EMPIRE ANIMÉE (isométrique, canvas) === */
 (function(){
@@ -4096,6 +4104,7 @@ function ensureExt(){
  v.ext=e;extChecked.add(e);
 }
 const extWorth=()=>{const x=s.v4.ext;return sum(x.reno.projects,p=>p.paid+p.works)+sum(x.angel.stakes,k=>k.amount);};
+onWorth(extWorth);
 const hash32=(a,b,c)=>{
  let h=Math.imul(a|0,0x9E3779B1)^Math.imul((b|0)+0x7F4A7C15,0x85EBCA6B)^Math.imul((c|0)+0x165667B1,0xC2B2AE35);
  h^=h>>>15;h=Math.imul(h,0x2C1B3C6D);h^=h>>>12;h=Math.imul(h,0x297A2D39);h^=h>>>15;
@@ -4218,6 +4227,7 @@ function extrasDay(){
  e.angel.stakes=left;
 }
 
+onDay(extrasDay);
 /* ---------- Actions ---------- */
 Object.assign(actions,{
  renoBuy:(k,bucket)=>{
@@ -4464,6 +4474,7 @@ const x2Worth=()=>{
  const x=s.v4.x2;
  return sum(x.media.channels,c=>c.invested)+sum(x.art.items,artNet)+sum(x.margin.positions,p=>Math.max(0,marginMetrics(p).equity));
 };
+onEnsure(ensureX2);onWorth(x2Worth);
 /* Effets sur le reste du jeu : la guerre des prix réduit la demande d'un secteur, médias et art améliorent la réputation */
 const mediaBonus=()=>{const x=s.v4&&s.v4.x2;return (x?Math.min(10,sum(x.media.channels,c=>Math.min(4,Math.log10(1+c.audience*1000)*.75))):0)+aiMediaBonus();};
 function groupRepBonus(){const x=s.v4&&s.v4.x2;return x?mediaBonus()+Math.min(6,x.art.items.length*.6):0;}
@@ -4679,6 +4690,7 @@ function extrasDay2(){
  rivalDaily();tendersDaily();marginDaily();mediaDaily();
 }
 
+onDay(extrasDay2);
 /* ---------- Actions ---------- */
 Object.assign(actions,{
  rivalCounter:id=>{
@@ -5308,6 +5320,7 @@ function x3Refresh(){
  x.studio.cap=Math.max(1000,Math.round(w*.01));
 }
 
+onEnsure(ensureX3);onWorth(x3Worth);
 /* ---------- 1. Actifs en difficulté ---------- */
 const DISTRESS_LIFE=600, DISTRESS_LIFE_BG=450;
 function distressMake(h,from,why,scale,life){
@@ -5480,6 +5493,7 @@ function extrasDay3(){
  distressDaily();tradeDaily();studioDaily();
 }
 
+onDay(extrasDay3);
 /* ---------- Actions ---------- */
 Object.assign(actions,{
  distressBuy:id=>{
@@ -5640,14 +5654,13 @@ function studioPage(){
   +'<div class="actions">'+button('Lancer la production','studioStart',0,0,e.projects.length>=STUDIO_MAX,'primary')+'</div></section>'
   +hist;
 }
-const _handleChangeX3=handleChange;
-handleChange=function(target){
- if(target.id==='tradeGood'){tradeDraft={...tradeDraft,g:Number(target.value)};render(true);return;}
- if(target.id==='tradeFrom'){tradeDraft={...tradeDraft,from:Number(target.value)};render(true);return;}
- if(target.id==='tradeTo'){tradeDraft={...tradeDraft,to:Number(target.value)};render(true);return;}
- if(target.id==='tradeIns'){tradeDraft={...tradeDraft,ins:target.value};render(true);return;}
- _handleChangeX3(target);
-};
+onChange(function(target){
+ if(target.id==='tradeGood'){tradeDraft={...tradeDraft,g:Number(target.value)};render(true);return true;}
+ if(target.id==='tradeFrom'){tradeDraft={...tradeDraft,from:Number(target.value)};render(true);return true;}
+ if(target.id==='tradeTo'){tradeDraft={...tradeDraft,to:Number(target.value)};render(true);return true;}
+ if(target.id==='tradeIns'){tradeDraft={...tradeDraft,ins:target.value};render(true);return true;}
+ return false;
+});
 tabs.push(['distress','Liquidations','▼'],['trade','Commerce international','⇄'],['studio','Studio de production','▶']);
 pages.distress=distressPage;pages.trade=tradePage;pages.studio=studioPage;
 HUBS[1][3].push(['trade','Commerce international'],['studio','Studio de production']);
@@ -5728,6 +5741,7 @@ function ensureX4(){
  if(Array.isArray(hc.cards)&&hc.cards.length===9&&hc.cards.every(x=>Number.isInteger(x)&&x>=0&&x<52)&&new Set(hc.cards).size===9&&num(hc.ante,0,big,0)>0)e.ch={ante:num(hc.ante,1,big,1),cards:hc.cards.slice()};
  v.x4={casino:e};x4Checked.add(v.x4);
 }
+onEnsure(ensureX4);
 const cas=()=>{ensureX4();return s.v4.x4.casino;};
 const casTable=()=>CASINO_TABLES[cas().table];
 
@@ -6397,20 +6411,19 @@ function casAchCard(){
   +'</div><p class="muted">Ces succès sont honorifiques : le casino ne verse aucune récompense, et à long terme la maison gagne toujours.</p></section>';
 }
 
-const _handleChangeX4=handleChange;
-handleChange=function(target){
+onChange(function(target){
  if(target.id==='casinoTable'){
-  if(!canWrite())return;
-  cas().table=clip(Math.round(Number(target.value))||0,0,CASINO_TABLES.length-1);casinoBet=0;rouBets=[];save();render(true);return;
+  if(!canWrite())return true;
+  cas().table=clip(Math.round(Number(target.value))||0,0,CASINO_TABLES.length-1);casinoBet=0;rouBets=[];save();render(true);return true;
  }
  if(target.id==='casStop'){
-  if(!canWrite())return;
+  if(!canWrite())return true;
   const c=cas().session, pct=Number(target.value);
-  c.pct=[0,.01,.05,.1].includes(pct)?pct:0;c.stop=c.pct?round(Math.max(1000,worth()*c.pct)):0;save();render(true);return;
+  c.pct=[0,.01,.05,.1].includes(pct)?pct:0;c.stop=c.pct?round(Math.max(1000,worth()*c.pct)):0;save();render(true);return true;
  }
- if(target.id==='casinoBet'){casinoBet=Math.max(0,Math.floor(Number(target.value))||0);render(true);return;}
- _handleChangeX4(target);
-};
+ if(target.id==='casinoBet'){casinoBet=Math.max(0,Math.floor(Number(target.value))||0);render(true);return true;}
+ return false;
+});
 NAV_ICONS.casino='<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/>';
 tabs.push(['casino','Salon du casino','♦'],['roulette','Roulette','◎'],['blackjack','Blackjack','♠'],['slots','Machine à sous','7'],['baccarat','Baccara','♥'],['vpoker','Vidéo poker','♣'],['craps','Craps','⚄']);
 pages.casino=casinoPage;pages.roulette=roulettePage;pages.blackjack=blackjackPage;pages.slots=slotsPage;pages.baccarat=baccaratPage;pages.vpoker=vpokerPage;pages.craps=crapsPage;
@@ -6548,6 +6561,7 @@ function ensureX5(){
  v.x5=e;x5Checked.add(e);
  try{aiSynRefresh();}catch(err){aiSynS=0;}
 }
+onEnsure(ensureX5);
 const aiLab=()=>{ensureX5();return s.v4.x5;};
 const aiLog=(title,detail,tone='info')=>{const e=aiLab();e.log.unshift([s.t,aiClean(title,60),aiClean(detail,200),tone]);if(e.log.length>30)e.log.length=30;log(title,detail,tone);};
 
@@ -6637,6 +6651,7 @@ function aiBaseQ(C,V,Q,e,line=-1){
 const aiLive=e=>e.models.filter(m=>m.status==='live').sort((a,b)=>b.q-a.q)[0];
 const aiShare=(q,F)=>1/(1+Math.exp(-(q-F)/7));
 
+onWorth(x5Worth);
 /* ---------- Boucle quotidienne ---------- */
 function aiDaily(){
  ensureX5();
@@ -6736,6 +6751,7 @@ function aiDaily(){
 }
 function extrasDay5(){aiDaily();}
 
+onDay(extrasDay5);
 /* ---------- Actions ---------- */
 const aiQty=()=>clip(Math.floor(Number(byId('aiQty')?.value)||1),1,100000);
 const aiFind=id=>{const d=aiLab().dcs.find(x=>x.id===Number(id));if(!d)throw Error('Data center introuvable.');return d;};
@@ -7607,47 +7623,45 @@ function aiXAlerts(add){
  if(x.chip.phase===2&&aiFabDown())add(2,'Ton partenaire de fabrication est perturbé ce trimestre : capacité réduite.');
 }
 /* ---------- Branchements ---------- */
-const _hc65=handleChange;
-handleChange=function(target){
+onChange(function(target){
  const id=target.id, num=Number(target.value);
- if(id==='aiLine'){aiSel.line=clip(num|0,0,4);render(true);return;}
- if(id==='aiChipGen'){aiChipSel.gen=clip(num|0,2,4);render(true);return;}
- if(id==='aiChipPartner'){aiChipSel.partner=clip(num|0,0,2);render(true);return;}
- if(id==='aiChipBudget'){aiChipSel.budget=clip(num|0,0,2);render(true);return;}
- if(id==='aiPriceMul'){if(!canWrite())return;aiLab().x.pricing.mul=Math.round(clip(num,.6,1.6)*10)/10;save();render(true);return;}
- if(id==='aiPriceMode'){if(!canWrite())return;aiLab().x.pricing.mode=clip(num|0,0,1);save();render(true);return;}
- _hc65(target);
-};
+ if(id==='aiLine'){aiSel.line=clip(num|0,0,4);render(true);return true;}
+ if(id==='aiChipGen'){aiChipSel.gen=clip(num|0,2,4);render(true);return true;}
+ if(id==='aiChipPartner'){aiChipSel.partner=clip(num|0,0,2);render(true);return true;}
+ if(id==='aiChipBudget'){aiChipSel.budget=clip(num|0,0,2);render(true);return true;}
+ if(id==='aiPriceMul'){if(!canWrite())return true;aiLab().x.pricing.mul=Math.round(clip(num,.6,1.6)*10)/10;save();render(true);return true;}
+ if(id==='aiPriceMode'){if(!canWrite())return true;aiLab().x.pricing.mode=clip(num|0,0,1);save();render(true);return true;}
+ return false;
+});
 function aiLineHint(){
  const L=aiSel.line, nm=['web','licence','annotation','synthétique','groupe'], up=[],dn=[];
  AI_LINE_DQ[L].forEach((v,k)=>{if(v>1)up.push(nm[k]+' ×'+aiFr(v,2));if(v<1)dn.push(nm[k]+' ×'+aiFr(v,2));});
  return 'Marché ×'+aiFr(AI_LINES[L][1],2)+' · prix ×'+aiFr(AI_LINES[L][2],2)+' · niveau du marché '+(AI_LINES[L][3]>=0?'+':'−')+Math.abs(AI_LINES[L][3])+' pt'+(up.length?' · données favorables : '+up.join(', '):'')+(dn.length?' · défavorables : '+dn.join(', '):'')+(L===2?' · jusqu’à 60 % de synthétique toléré':'')+(L>=3?' · incidents plus coûteux':'')+'.';
 }
 
-const _handleChangeX5=handleChange;
-handleChange=function(target){
+onChange(function(target){
  const id=target.id, num=Number(target.value);
  const ident=k=>{if(!canWrite())return true;aiIdent()[k]=num;save();render(true);return true;};
- if(id==='aiShape'){ident('shape');return;}
- if(id==='aiSym'){ident('sym');return;}
- if(id==='aiBg'){ident('bg');return;}
- if(id==='aiFg'){ident('fg');return;}
- if(id==='aiRing'){ident('ring');return;}
+ if(id==='aiShape'){ident('shape');return true;}
+ if(id==='aiSym'){ident('sym');return true;}
+ if(id==='aiBg'){ident('bg');return true;}
+ if(id==='aiFg'){ident('fg');return true;}
+ if(id==='aiRing'){ident('ring');return true;}
  if(id==='aiName'){
-  if(!canWrite())return;
+  if(!canWrite())return true;
   const e=aiLab(), n=aiClean(target.value);
   if(e.id.founded){if(n.length>=2)e.id.name=n;}else aiDraft.name=n;
-  save();render(true);return;
+  save();render(true);return true;
  }
- if(id==='aiDcCountry'){aiBuild={...aiBuild,country:clip(num|0,0,countries.length-1)};render(true);return;}
- if(id==='aiDcTier'){aiBuild={...aiBuild,tier:clip(num|0,0,3)};render(true);return;}
- if(id==='aiDcCool'){aiBuild={...aiBuild,cool:clip(num|0,0,2)};render(true);return;}
- if(id==='aiDcContract'){aiBuild={...aiBuild,contract:clip(num|0,0,2)};render(true);return;}
- if(id==='aiCloud'){if(!canWrite())return;aiLab().cloud.uc=clip(Math.round(num),0,1e6);save();render(true);return;}
- if(id==='aiAlloc'){if(!canWrite())return;aiLab().alloc=clip(Math.round(num/10)*10,0,100);save();render(true);return;}
- if(id==='aiPay'){if(!canWrite())return;aiLab().talent.pay=clip(num|0,0,3);save();render(true);return;}
- _handleChangeX5(target);
-};
+ if(id==='aiDcCountry'){aiBuild={...aiBuild,country:clip(num|0,0,countries.length-1)};render(true);return true;}
+ if(id==='aiDcTier'){aiBuild={...aiBuild,tier:clip(num|0,0,3)};render(true);return true;}
+ if(id==='aiDcCool'){aiBuild={...aiBuild,cool:clip(num|0,0,2)};render(true);return true;}
+ if(id==='aiDcContract'){aiBuild={...aiBuild,contract:clip(num|0,0,2)};render(true);return true;}
+ if(id==='aiCloud'){if(!canWrite())return true;aiLab().cloud.uc=clip(Math.round(num),0,1e6);save();render(true);return true;}
+ if(id==='aiAlloc'){if(!canWrite())return true;aiLab().alloc=clip(Math.round(num/10)*10,0,100);save();render(true);return true;}
+ if(id==='aiPay'){if(!canWrite())return true;aiLab().talent.pay=clip(num|0,0,3);save();render(true);return true;}
+ return false;
+});
 const _computeESGX5=computeESG;
 computeESG=function(){return Math.round(clip(_computeESGX5()-aiESGPenalty(),0,100));};
 NAV_ICONS.ai='<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>';
@@ -7754,6 +7768,7 @@ function ensureX6(){
  if(!x6Legacy)s.auto=false;
  if(!e.board.length)for(let k=0;k<5;k++)e.board.push(x6Offer(x6D(),k+1,false,true));
 }
+onEnsure(ensureX6);
 const x6=()=>{ensureX6();return s.v4.x6;};
 const x6Log=(title,detail,tone='info')=>{const x=x6();x.log.unshift([s.t,title,detail,tone]);if(x.log.length>25)x.log.length=25;log(title,detail,tone);};
 
@@ -7910,6 +7925,7 @@ function x6Accept(id,silent){
 const x6Msg='Les missions instantanées ont été remplacées par la Carrière : accepte un contrat client dans Revenus › Carrière.';
 const _startJobX6=startJob;
 startJob=function(i){if(!x6Legacy){s.auto=false;return;}return _startJobX6(i);};
+onDay(extrasDay6);
 Object.assign(actions,{
  job:i=>{if(!x6Legacy)throw Error(x6Msg);return _startJobX6(i);},
  auto:()=>{if(!x6Legacy)throw Error(x6Msg);if(!hasManager()&&!s.auto)throw Error('Il faut recruter un manager ou un directeur général.');s.auto=!s.auto;},
@@ -8028,14 +8044,13 @@ function careerPage(){
   +x6Banner()+header+seg+body;
 }
 
-const _handleChangeX6=handleChange;
-handleChange=function(target){
+onChange(function(target){
  const id=target.id, num=Number(target.value);
- if(id==='x6Regimen'){if(!canWrite())return;x6().regimen=clip(num|0,0,3);save();render(true);return;}
- if(id==='x6Life'){if(!canWrite())return;x6().life=clip(num|0,0,3);save();render(true);return;}
- if(id==='x6Sort'){offerSort=clip(num|0,0,3);render(true);return;}
- _handleChangeX6(target);
-};
+ if(id==='x6Regimen'){if(!canWrite())return true;x6().regimen=clip(num|0,0,3);save();render(true);return true;}
+ if(id==='x6Life'){if(!canWrite())return true;x6().life=clip(num|0,0,3);save();render(true);return true;}
+ if(id==='x6Sort'){offerSort=clip(num|0,0,3);render(true);return true;}
+ return false;
+});
 const _journalX6=journal;
 journal=function(kind,amount,details){
  if(!x6Legacy&&amount>0&&typeof s!=='undefined'&&s&&s.v4&&s.v4.x6){
@@ -8501,15 +8516,14 @@ Object.assign(actions,{
  hrHire:i=>{const b=getBusiness(i);if(hrRH(b))throw Error('Cette société a déjà un responsable RH.');actions.hire(i,HR_ROLE);hrNorm(b.office);b.office.hrTarget=Math.min(maxTeam(b),Math.max(b.office.hrTarget,b.staff.length+2));},
  hrToggle:(i,k)=>{const b=getBusiness(i);if(!hrRH(b))throw Error('Recrute d’abord un responsable RH.');hrNorm(b.office);if(k===0)b.office.hrAuto=b.office.hrAuto?0:1;else b.office.hrTrain=b.office.hrTrain?0:1;b.office.hrNext=0;}
 });
-const _hcHR=handleChange;
-handleChange=function(target){
+onChange(function(target){
  if(target.id==='hrRole'||target.id==='hrTarget'){
-  const b=s.businesses[staffIndex];if(!b||!canWrite())return;hrNorm(b.office);
+  const b=s.businesses[staffIndex];if(!b||!canWrite())return true;hrNorm(b.office);
   const v=Number(target.value);if(target.id==='hrRole')b.office.hrRole=clip(v|0,0,6);else b.office.hrTarget=clip(v|0,0,25);
-  save();render(true);return;
+  save();render(true);return true;
  }
- _hcHR(target);
-};
+ return false;
+});
 
 /* ================= Parcours de démarrage général ================= */
 const GD_KEY='billionaire-guide-v1';

@@ -48,3 +48,4 @@ function extrasDay2(){
  rivalDaily();tendersDaily();marginDaily();mediaDaily();
 }
 
+onDay(extrasDay2);

@@ -70,14 +70,13 @@ function studioPage(){
   +'<div class="actions">'+button('Lancer la production','studioStart',0,0,e.projects.length>=STUDIO_MAX,'primary')+'</div></section>'
   +hist;
 }
-const _handleChangeX3=handleChange;
-handleChange=function(target){
- if(target.id==='tradeGood'){tradeDraft={...tradeDraft,g:Number(target.value)};render(true);return;}
- if(target.id==='tradeFrom'){tradeDraft={...tradeDraft,from:Number(target.value)};render(true);return;}
- if(target.id==='tradeTo'){tradeDraft={...tradeDraft,to:Number(target.value)};render(true);return;}
- if(target.id==='tradeIns'){tradeDraft={...tradeDraft,ins:target.value};render(true);return;}
- _handleChangeX3(target);
-};
+onChange(function(target){
+ if(target.id==='tradeGood'){tradeDraft={...tradeDraft,g:Number(target.value)};render(true);return true;}
+ if(target.id==='tradeFrom'){tradeDraft={...tradeDraft,from:Number(target.value)};render(true);return true;}
+ if(target.id==='tradeTo'){tradeDraft={...tradeDraft,to:Number(target.value)};render(true);return true;}
+ if(target.id==='tradeIns'){tradeDraft={...tradeDraft,ins:target.value};render(true);return true;}
+ return false;
+});
 tabs.push(['distress','Liquidations','▼'],['trade','Commerce international','⇄'],['studio','Studio de production','▶']);
 pages.distress=distressPage;pages.trade=tradePage;pages.studio=studioPage;
 HUBS[1][3].push(['trade','Commerce international'],['studio','Studio de production']);

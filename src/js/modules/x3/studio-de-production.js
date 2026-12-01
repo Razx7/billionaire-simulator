@@ -39,3 +39,4 @@ function extrasDay3(){
  distressDaily();tradeDaily();studioDaily();
 }
 
+onDay(extrasDay3);

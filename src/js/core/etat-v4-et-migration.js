@@ -26,11 +26,7 @@ function ensureV4(){
  if(typeof s.v4.livretA!=='number')s.v4.livretA=0;
  if(!s.v4.dca||typeof s.v4.dca!=='object')s.v4.dca={active:false,asset:listedCount,amount:50};
  ensureExt();
- ensureX2();
- ensureX3();
- ensureX4();
- ensureX5();
- ensureX6();
+ runEnsure();
  if(typeof s.sound!=='boolean')s.sound=true;
  if(!VALID_THEMES.includes(s.theme))s.theme='original';
 }

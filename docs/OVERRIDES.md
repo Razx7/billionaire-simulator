@@ -25,16 +25,15 @@ Le jeu est assemblé par couches : une action, une page ou une fonction peut êt
 
 - page `dashboard` : effective **modules/tableau-de-bord.js:161 → dashboardPage** · masquée(s) : ui/registre-pages-et-actions.js:1 → dashboardV2
 - page `news` : effective **ui/navigation-domaines.js:48 → newsV2** · masquée(s) : ui/registre-pages-et-actions.js:1 → newsV2
-- page `work` : effective **modules/revenus/pages.js:115 → careerPage** · masquée(s) : ui/registre-pages-et-actions.js:1 → workV2
+- page `work` : effective **modules/revenus/pages.js:114 → careerPage** · masquée(s) : ui/registre-pages-et-actions.js:1 → workV2
 - page `world` : effective **modules/monde/carte.js:62 → worldPage2** · masquée(s) : ui/registre-pages-et-actions.js:1 → worldPage
 
 ## Chaînes d'enveloppes (une fonction réaffectée appelle l'ancienne)
 
 Ordre d'exécution : la **dernière** enveloppe est appelée en premier, puis elle délègue à la précédente.
 
-- `computeESG` : modules/ia/branchements.js:44
-- `handleChange` : ui/registre-pages-et-actions.js:38 → modules/x3/pages.js:74 → modules/casino/succes.js:38 → modules/ia/branchements.js:3 → modules/ia/branchements.js:20 → modules/revenus/pages.js:97 → modules/responsable-rh.js:51
-- `journal` : modules/revenus/pages.js:105
+- `computeESG` : modules/ia/branchements.js:42
+- `journal` : modules/revenus/pages.js:104
 - `migrate` : modules/biens-d-exception.js:6
 - `navigate` : ui/registre-pages-et-actions.js:32
 - `plot` : ui/logistique-actions-et-series.js:16 → pages/vue-empire-canvas.js:4

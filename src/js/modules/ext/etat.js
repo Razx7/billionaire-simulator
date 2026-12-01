@@ -45,3 +45,4 @@ function ensureExt(){
  v.ext=e;extChecked.add(e);
 }
 const extWorth=()=>{const x=s.v4.ext;return sum(x.reno.projects,p=>p.paid+p.works)+sum(x.angel.stakes,k=>k.amount);};
+onWorth(extWorth);

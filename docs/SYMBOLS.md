@@ -6,6 +6,17 @@ Format : `nom · genre · fichier:ligne`
 ## core/00-prelude.js
 byId · const · core/00-prelude.js:2
 
+## core/registre.js
+changeHandlers · const · core/registre.js:7
+onChange · fn · core/registre.js:8
+onEnsure · fn · core/registre.js:9
+onDay · fn · core/registre.js:10
+onWorth · fn · core/registre.js:11
+runChange · fn · core/registre.js:12
+runEnsure · fn · core/registre.js:13
+runDay · fn · core/registre.js:14
+addWorth · fn · core/registre.js:15
+
 ## core/audio.js
 sfx · const · core/audio.js:2
 
@@ -110,11 +121,11 @@ assetName · const · core/aides-profil-et-modes.js:33
 ## core/etat-v4-et-migration.js
 defaultV4 · fn · core/etat-v4-et-migration.js:2
 ensureV4 · fn · core/etat-v4-et-migration.js:16
-activeDisruption · const · core/etat-v4-et-migration.js:37
-computeESG · fn · core/etat-v4-et-migration.js:38
-sideHustleIncome · fn · core/etat-v4-et-migration.js:51
-newV2State · fn · core/etat-v4-et-migration.js:59
-migrate · fn · core/etat-v4-et-migration.js:68
+activeDisruption · const · core/etat-v4-et-migration.js:33
+computeESG · fn · core/etat-v4-et-migration.js:34
+sideHustleIncome · fn · core/etat-v4-et-migration.js:47
+newV2State · fn · core/etat-v4-et-migration.js:55
+migrate · fn · core/etat-v4-et-migration.js:64
 
 ## core/aides-economie.js
 makeEmployee · fn · core/aides-economie.js:1
@@ -396,8 +407,8 @@ seriesData · fn · ui/logistique-actions-et-series.js:7
 ## ui/rafraichissement-et-saisies.js
 refreshLive · fn · ui/rafraichissement-et-saisies.js:1
 handleChange · fn · ui/rafraichissement-et-saisies.js:16
-updateOrderCost · fn · ui/rafraichissement-et-saisies.js:34
-wireV2 · fn · ui/rafraichissement-et-saisies.js:39
+updateOrderCost · fn · ui/rafraichissement-et-saisies.js:35
+wireV2 · fn · ui/rafraichissement-et-saisies.js:40
 
 ## ui/helpers-calculs-affichage.js
 exactFmt · const · ui/helpers-calculs-affichage.js:1
@@ -673,7 +684,6 @@ extrasDay3 · fn · modules/x3/studio-de-production.js:37
 distressPage · fn · modules/x3/pages.js:2
 tradePage · fn · modules/x3/pages.js:19
 studioPage · fn · modules/x3/pages.js:43
-_handleChangeX3 · const · modules/x3/pages.js:73
 
 ## modules/casino/etat-et-donnees.js
 x4Checked · var · modules/casino/etat-et-donnees.js:6
@@ -761,7 +771,6 @@ CAS_ACH · const · modules/casino/succes.js:2
 casAchUnlock · fn · modules/casino/succes.js:16
 casAchCheck · fn · modules/casino/succes.js:22
 casAchCard · fn · modules/casino/succes.js:30
-_handleChangeX4 · const · modules/casino/succes.js:37
 
 ## modules/ia/identite-et-logo.js
 x5Checked · var · modules/ia/identite-et-logo.js:6
@@ -946,10 +955,8 @@ aiLobbyCard · fn · modules/ia/pages-extensions.js:95
 aiXAlerts · fn · modules/ia/pages-extensions.js:101
 
 ## modules/ia/branchements.js
-_hc65 · const · modules/ia/branchements.js:2
-aiLineHint · fn · modules/ia/branchements.js:13
-_handleChangeX5 · const · modules/ia/branchements.js:19
-_computeESGX5 · const · modules/ia/branchements.js:43
+aiLineHint · fn · modules/ia/branchements.js:12
+_computeESGX5 · const · modules/ia/branchements.js:41
 
 ## modules/revenus/etat.js
 x6Checked · var · modules/revenus/etat.js:6
@@ -1009,8 +1016,7 @@ x6Banner · fn · modules/revenus/pages.js:11
 incomePage · fn · modules/revenus/pages.js:20
 x6OfferCard · fn · modules/revenus/pages.js:49
 careerPage · fn · modules/revenus/pages.js:58
-_handleChangeX6 · const · modules/revenus/pages.js:96
-_journalX6 · const · modules/revenus/pages.js:104
+_journalX6 · const · modules/revenus/pages.js:103
 
 ## modules/biens-d-exception.js
 X7_OLD_TYPES · const · modules/biens-d-exception.js:4
@@ -1064,7 +1070,6 @@ hrMult · const · modules/responsable-rh.js:9
 hrEvery · const · modules/responsable-rh.js:10
 hrTick · fn · modules/responsable-rh.js:11
 hrCard · fn · modules/responsable-rh.js:33
-_hcHR · const · modules/responsable-rh.js:50
 
 ## modules/parcours-de-demarrage.js
 GD_KEY · const · modules/parcours-de-demarrage.js:2

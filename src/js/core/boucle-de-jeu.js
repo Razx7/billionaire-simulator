@@ -34,11 +34,7 @@ function step(offline=false){
   });
   bankStep();
   managementDay();
-  extrasDay();
-  extrasDay2();
-  extrasDay3();
-  extrasDay5();
-  extrasDay6();
+  runDay();
   accountingSnapshot();
   keep(s.history,[s.t,worth()],240);
   const net=worth();

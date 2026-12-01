@@ -94,8 +94,8 @@ function worth(){
  ensureV4();
  const resaleVal=sum(s.v4.resaleStock,item=>item.buyPrice);
  const rentalVal=sum(s.v4.rentalAssets,(lvl,i)=>lvl*rentalAssetCatalog[i][1]*.72);
- return round(s.cash+s.saving+(s.v4.livretA||0)+resaleVal+rentalVal+professionalFunds()+lockedFunds()+(s.fixedSaving?.amount||0)-s.publicShare+sum(s.businesses,businessValue)+sum(s.estates,(p,i)=>p?estateValue(p,i):0)
-  +sum(s.hold,positionValue)+sum(s.lux,(owned,i)=>owned?luxValue(i):0)+rigCostValue()+extWorth()+x2Worth()+x3Worth()+x5Worth()-totalDebt());
+ return round(addWorth(s.cash+s.saving+(s.v4.livretA||0)+resaleVal+rentalVal+professionalFunds()+lockedFunds()+(s.fixedSaving?.amount||0)-s.publicShare+sum(s.businesses,businessValue)+sum(s.estates,(p,i)=>p?estateValue(p,i):0)
+  +sum(s.hold,positionValue)+sum(s.lux,(owned,i)=>owned?luxValue(i):0)+rigCostValue())-totalDebt());
 }
 const rigCost=()=>round(3500*1.64**s.rig);
 const rigCostValue=()=>s.rig?round(3500*(1.64**s.rig-1)/.64*.42):0;

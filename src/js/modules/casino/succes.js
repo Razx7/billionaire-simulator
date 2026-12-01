@@ -34,20 +34,19 @@ function casAchCard(){
   +'</div><p class="muted">Ces succès sont honorifiques : le casino ne verse aucune récompense, et à long terme la maison gagne toujours.</p></section>';
 }
 
-const _handleChangeX4=handleChange;
-handleChange=function(target){
+onChange(function(target){
  if(target.id==='casinoTable'){
-  if(!canWrite())return;
-  cas().table=clip(Math.round(Number(target.value))||0,0,CASINO_TABLES.length-1);casinoBet=0;rouBets=[];save();render(true);return;
+  if(!canWrite())return true;
+  cas().table=clip(Math.round(Number(target.value))||0,0,CASINO_TABLES.length-1);casinoBet=0;rouBets=[];save();render(true);return true;
  }
  if(target.id==='casStop'){
-  if(!canWrite())return;
+  if(!canWrite())return true;
   const c=cas().session, pct=Number(target.value);
-  c.pct=[0,.01,.05,.1].includes(pct)?pct:0;c.stop=c.pct?round(Math.max(1000,worth()*c.pct)):0;save();render(true);return;
+  c.pct=[0,.01,.05,.1].includes(pct)?pct:0;c.stop=c.pct?round(Math.max(1000,worth()*c.pct)):0;save();render(true);return true;
  }
- if(target.id==='casinoBet'){casinoBet=Math.max(0,Math.floor(Number(target.value))||0);render(true);return;}
- _handleChangeX4(target);
-};
+ if(target.id==='casinoBet'){casinoBet=Math.max(0,Math.floor(Number(target.value))||0);render(true);return true;}
+ return false;
+});
 NAV_ICONS.casino='<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/>';
 tabs.push(['casino','Salon du casino','♦'],['roulette','Roulette','◎'],['blackjack','Blackjack','♠'],['slots','Machine à sous','7'],['baccarat','Baccara','♥'],['vpoker','Vidéo poker','♣'],['craps','Craps','⚄']);
 pages.casino=casinoPage;pages.roulette=roulettePage;pages.blackjack=blackjackPage;pages.slots=slotsPage;pages.baccarat=baccaratPage;pages.vpoker=vpokerPage;pages.craps=crapsPage;

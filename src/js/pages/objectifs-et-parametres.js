@@ -14,7 +14,7 @@ function achievementV2(){
 function settingsV2(){
  return heading('Paramètres','Personnalise la vitesse, le thème visuel, les effets sonores et tes sauvegardes.')
   +'<div class="grid"><section class="card"><h2>Affichage, Thème & Audio</h2>'+select('Vitesse','speed',[[.5,'×0,5'],[1,'×1'],[2,'×2'],[4,'×4']],s.speed)
-  +'<div class="section">'+select('Thème visuel','themeSelect',[['original','Original (vert & or)'],['slate','Galerie (clair)'],['emerald','Nuit (bleu)'],['terminal','Terminal'],['neon','Néon']],s.theme||'original')+'</div>'
+  +'<div class="section">'+select('Thème visuel','themeSelect',[['empire','Empire (nuit vitrée)'],['original','Original (vert & or)'],['slate','Galerie (clair)'],['emerald','Nuit (bleu)'],['terminal','Terminal'],['neon','Néon']],s.theme||'original')+'</div>'
   +'<div class="form-row section">'+checkLabel('Animations','motion',s.motion)+checkLabel('Affichage compact','compactUI',s.compactUI)+checkLabel('Notifications empilables','notifications',s.notifications)+checkLabel('Audio génératif (Web Audio)','sound',s.sound)+'</div>'
   +'<div class="actions">'+button(s.paused?'Reprendre':'Mettre en pause','pause',0,0,!session)+button('Plein écran','full')+'</div></section>'
   +'<section class="card"><h2>Sauvegarde</h2><p>'+esc(browserSlotLabel(slot,SLOTS.indexOf(slot)))+' · Révision '+s.revision+'</p><p class="muted">Copie IndexedDB : '+(idbOK?'active':'indisponible')+'</p>'

@@ -43,8 +43,8 @@ SAVE_GROUP · const · core/emplacements-et-themes.js:3
 THEME_KEY · const · core/emplacements-et-themes.js:4
 VALID_THEMES · const · core/emplacements-et-themes.js:5
 readThemePreference · fn · core/emplacements-et-themes.js:6
-writeThemePreference · fn · core/emplacements-et-themes.js:14
-applyTheme · fn · core/emplacements-et-themes.js:18
+writeThemePreference · fn · core/emplacements-et-themes.js:16
+applyTheme · fn · core/emplacements-et-themes.js:20
 
 ## data/onglets-pays-regions.js
 tabs · const · data/onglets-pays-regions.js:1

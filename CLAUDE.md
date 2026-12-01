@@ -71,7 +71,7 @@ Le serveur multijoueur (`server/worker.js`) est collé **à la main** dans Cloud
 | `modules/` (fichiers seuls) | `biens-d-exception`, `multijoueur` (+ `server/worker.js`), `tableau-de-bord` (centre de commande), `pilotage-visuel` (scène SVG du bandeau, chiffres clés, portefeuille, actualités, actions rapides ; injecté dans `dashboardWow` par `pvScene()` et `pvBlocks()`), `responsable-rh`, `parcours-de-demarrage` | **oui** |
 | `modules/vues/`, `modules/monde/` | vues d'ensemble Marchés, Immobilier+Entreprises ; carte du monde ; classement+rivalités | **oui** (une injection chacune) |
 
-CSS : `src/css/*.css` par domaine (thèmes = variables `--gold`, `--green`, `--panel`…). `src/html/` : début, corps, fermeture. `src/assets/` : photos immobilières (base64, chargées en dernier pour survivre à une troncature).
+CSS : `src/css/*.css` par domaine (thèmes = variables `--gold`, `--green`, `--panel`…). Le thème par défaut est **« Empire »** (`css/90-theme-empire.css` : variables + habillage vitré, scopé `body[data-theme="empire"]`) ; les autres thèmes sont dans `00-themes.css`. Un nouveau thème = entrée dans `VALID_THEMES` (`core/emplacements-et-themes.js`) + les deux listes `themeSelect`. `src/html/` : début, corps, fermeture. `src/assets/` : photos immobilières (base64, chargées en dernier pour survivre à une troncature).
 
 ## Recettes (fichiers à toucher, rien d'autre)
 

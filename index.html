@@ -757,6 +757,15 @@ main,.nav-compact main{max-width:none}
 .pv-q.violet{background:linear-gradient(130deg,#7b4dff,#5b2fe0);border-color:#8f6bff;color:#fff;font-weight:700}
 .pv-q.main:hover:not(:disabled),.pv-q.violet:hover:not(:disabled){color:#fff;filter:brightness(1.12)}
 @media (max-width:1100px){.pv-split2{grid-template-columns:1fr}}
+/* barre du haut : vitesse ; menu : encart profil */
+#speedTop{padding:4px 8px;font-size:.85rem;border-radius:999px;min-width:0;width:auto;cursor:pointer}
+#sideProfile{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;width:100%;margin-top:18px;padding:10px 12px;text-align:left;border-radius:12px;background:color-mix(in srgb,var(--panel-alt) 88%,transparent);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px)}
+#sideProfile[hidden]{display:none}
+.sp-crown{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.sp-crown svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.sp-txt{display:grid;min-width:0}.sp-txt strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}.sp-txt small{color:var(--muted);font-size:.74rem}
+.nav-compact #sideProfile{justify-content:center;padding:8px 4px}.nav-compact .sp-txt{display:none}
+@media(max-width:700px){#sideProfile{display:none}}
 /* ===== Thème « Empire » : nuit bleue, cartes vitrées, accent bleu (habillage global) ===== */
 body[data-theme="empire"]{
   color-scheme:dark;
@@ -8639,6 +8648,41 @@ function pvNewsKind(t){
  return ['globe',190];
 }
 function pvAgo(t0){const d=Math.floor((s.t-t0)/DAY);return d<=0?'Aujourd’hui':d===1?'Hier':'Il y a '+d+' jours';}
+/* ---------- Barre du haut : sélecteur de vitesse ; menu : encart profil ----------
+   Éléments créés au chargement, tenus à jour 1×/s (léger : ne touche le DOM que si le texte change). Aucune donnée de sauvegarde. */
+const SPEED_OPTS=[[.5,'×0,5'],[1,'×1'],[2,'×2'],[4,'×4']];
+(function chromeInit(){
+ const clock=byId('clock'), sidebar=byId('sidebar'), nav=byId('nav');
+ if(clock&&!byId('speedTop')){
+  const sel=document.createElement('select');sel.id='speedTop';sel.setAttribute('aria-label','Vitesse du jeu');sel.title='Vitesse du jeu';
+  sel.innerHTML=SPEED_OPTS.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+  clock.after(sel);
+ }
+ if(sidebar&&nav&&!byId('sideProfile')){
+  const b=document.createElement('button');b.id='sideProfile';b.type='button';b.dataset.action='go';b.hidden=true;
+  b.innerHTML='<span class="sp-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><span class="sp-txt"><strong id="spName"></strong><small id="spLvl"></small></span>';
+  nav.after(b);
+ }
+})();
+onChange(function(target){
+ if(target.id!=='speedTop')return false;
+ if(canWrite()){s.speed=Number(target.value);save();}
+ return true;
+});
+function chromeTick(){
+ if(!session||!s||!s.profile)return;
+ const sp=byId('speedTop');
+ if(sp&&sp!==document.activeElement&&sp.value!==String(s.speed))sp.value=String(s.speed);
+ const p=byId('sideProfile');
+ if(p){
+  p.hidden=false;
+  const i=tabIndex('settings');if(i>=0&&p.dataset.i!==String(i))p.dataset.i=String(i);
+  const n=byId('spName'),l=byId('spLvl'),name=s.profile.group||'Mon groupe',lvl=level()+' · v7.4';
+  if(n&&n.textContent!==name)n.textContent=name;
+  if(l&&l.textContent!==lvl)l.textContent=lvl;
+ }
+}
+setInterval(chromeTick,1000);
 /* ================= Responsable RH : recrute et forme les équipes à ta place ================= */
 const HR_ROLE=7;
 const hrRH=b=>b.staff.filter(e=>e.role===HR_ROLE).sort((a,c)=>c.skill-a.skill)[0];

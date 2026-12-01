@@ -1091,6 +1091,10 @@ pvI · const · modules/pilotage-courbes.js:93
 pvNewsKind · fn · modules/pilotage-courbes.js:94
 pvAgo · fn · modules/pilotage-courbes.js:103
 
+## modules/barre-et-menu.js
+SPEED_OPTS · const · modules/barre-et-menu.js:3
+chromeTick · fn · modules/barre-et-menu.js:22
+
 ## modules/responsable-rh.js
 HR_ROLE · const · modules/responsable-rh.js:2
 hrRH · const · modules/responsable-rh.js:3

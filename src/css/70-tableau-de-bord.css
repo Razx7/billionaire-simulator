@@ -1,0 +1,83 @@
+/* ---- Centre de commande ---- */
+.dz{display:grid;gap:14px}
+.dz-hero{position:relative;overflow:hidden;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.dz-aurora{position:absolute;inset:-40%;background:radial-gradient(40% 40% at 25% 30%,color-mix(in srgb,var(--gold) 30%,transparent),transparent 70%),radial-gradient(35% 40% at 75% 60%,color-mix(in srgb,var(--green) 26%,transparent),transparent 70%),radial-gradient(30% 35% at 55% 15%,color-mix(in srgb,var(--cyan) 22%,transparent),transparent 70%);filter:blur(30px);animation:dzAur 22s ease-in-out infinite alternate;pointer-events:none}
+@keyframes dzAur{to{transform:translate(6%,4%) rotate(8deg) scale(1.08)}}
+.dz-hero-main{position:relative;display:grid;gap:8px;min-width:0}
+.dz-lbl{margin-top:6px}
+.dz-net{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.dz-sub{display:flex;gap:10px;flex-wrap:wrap;font-size:1rem}
+.dz-ring{position:relative;width:132px;height:132px;flex:0 0 auto}
+.dz-ring svg{width:100%;height:100%}
+.dz-ring-bg{fill:none;stroke:var(--line);stroke-width:9}
+.dz-ring-fg{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .8s ease;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--gold) 60%,transparent))}
+.dz-ring-t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dz-ring-t b{font-size:1.5rem}.dz-ring-t small{max-width:92px;color:var(--muted);line-height:1.15}
+.dz-ticker{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.dz-chip{flex:0 0 auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-alt);font-size:.88rem;white-space:nowrap}
+.dz-chip.up{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.dz-chip.down{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.dz-chip.news{color:var(--text);max-width:520px;overflow:hidden;text-overflow:ellipsis}
+.dz-eta{margin:0}
+.dz-card h2{margin:0}
+.dz-gal{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:14px;align-items:stretch}
+@media(max-width:860px){.dz-gal{grid-template-columns:1fr}}
+#dzGalaxy{width:100%;height:auto;display:block;background:radial-gradient(70% 70% at 50% 50%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 75%);border-radius:14px}
+.dz-star{fill:var(--text);opacity:.5;animation:dzTw 4s ease-in-out infinite}
+@keyframes dzTw{50%{opacity:.08}}
+.dz-orbit{fill:none;stroke:var(--line);stroke-dasharray:3 6}
+.dz-link{stroke:var(--line);stroke-width:1}
+.dz-sun{animation:dzPulse 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes dzPulse{50%{transform:scale(1.14)}}
+.dz-sun-t{font-size:11px;font-weight:700;fill:#2a1d00}
+.dz-planet{cursor:pointer;outline:none}
+.dz-planet .dz-body{transition:transform .25s ease,filter .25s;transform-box:fill-box;transform-origin:center}
+.dz-planet:hover .dz-body,.dz-planet.sel .dz-body,.dz-planet:focus-visible .dz-body{transform:scale(1.12);filter:drop-shadow(0 0 10px currentColor) brightness(1.1)}
+.dz-planet:focus-visible .dz-halo,.dz-planet.sel .dz-halo{opacity:.4}
+.dz-sat{animation:dzOrb linear infinite}
+@keyframes dzOrb{to{transform:rotate(360deg)}}
+.dz-lab{font-size:12px;font-weight:700;fill:var(--text)}.dz-val{font-size:11px;fill:var(--muted)}
+.dz-detail{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel-alt);display:grid;gap:6px;align-content:start}
+.dz-detail h3{margin:0}.dz-big{font-size:1.9rem;font-weight:800}
+.dz-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.dz-row span:first-of-type{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+#dzChart{width:100%;height:auto;display:block;cursor:crosshair}
+.dz-grid{stroke:var(--line);stroke-width:1}.dz-axis{font-size:10px;fill:var(--muted)}.dz-cur{stroke:var(--gold);stroke-width:1.2}
+.dz-line{filter:drop-shadow(0 2px 6px color-mix(in srgb,currentColor 40%,transparent))}
+.dz-tip{min-height:1.4em;margin-top:4px}
+.dz-chartinfo{margin:4px 0}
+.dz-adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.dz-a{border-left:4px solid var(--line)}.dz-a.p0{border-left-color:var(--red)}.dz-a.p1{border-left-color:var(--gold)}.dz-a.p2{border-left-color:var(--cyan)}.dz-a.p3,.dz-a.p4{border-left-color:var(--green)}
+.dz-a h3{margin:0 0 4px}
+.dz-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dz-tile{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);cursor:pointer;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease,border-color .2s,box-shadow .2s}
+.dz-tile:hover,.dz-tile:focus-visible{border-color:var(--gold);box-shadow:0 10px 28px -12px color-mix(in srgb,var(--gold) 60%,transparent)}
+.dz-tile svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dz-tile small{color:var(--muted)}
+.dz-pal{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.dz-pal-box{width:min(560px,92vw);display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dz-pal-box input{width:100%;font-size:1.1rem;padding:12px 14px}
+.dz-pal-box ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dz-pal-box li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.dz-pal-box li.on,.dz-pal-box li:hover{background:var(--panel-alt);outline:1px solid var(--gold)}
+.dz-pal-box li small{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.dz-aurora,.dz-star,.dz-sun,.dz-sat{animation:none}.dz-tile{transform:none}.dz-ring-fg{transition:none}}
+
+.dz-gal{align-items:start}
+#dzGalaxy{margin:0 auto}
+.dz-lab{font-size:12px}.dz-val{font-size:11px}
+.dz-plus{font-size:18px;font-weight:700}
+.dz-planet.ghost .dz-body{opacity:.75}
+.dz-planet.ghost:hover .dz-body,.dz-planet.ghost.sel .dz-body{opacity:1;transform:scale(1.15);filter:none}
+.dz-h4{margin:10px 0 2px;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.dz-ghost{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--text);cursor:pointer;text-align:left}
+.dz-ghost span:nth-of-type(2){flex:1}.dz-ghost small{color:var(--muted)}
+.dz-ghost:hover{border-color:var(--gold);background:var(--panel)}
+.dz-empty{display:grid;gap:6px;justify-items:start;padding:22px;border:1px dashed var(--line);border-radius:14px;background:var(--panel-alt)}
+.dz-empty p{margin:0}
+#dzChart{max-height:300px}
+.dz-axis{font-size:10px}
+
+.dz-next{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel-alt);margin:10px 0}.dz-next h3{margin:2px 0}.dz-next p{margin:0 0 8px}
+

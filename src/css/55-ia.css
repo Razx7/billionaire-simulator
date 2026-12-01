@@ -1,0 +1,11 @@
+/* === Laboratoire d'IA === */
+.ailogo{flex:none;display:block}
+.ai-head{display:flex;align-items:center;gap:16px}
+.ai-ident{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.ai-ident>div{min-width:220px;flex:1}
+.ai-row{display:inline-flex;align-items:center;gap:8px}
+.table tr.you td{background:var(--accent-glow)}
+.ai-dc .table{margin:8px 0}
+.ai-dc h3{margin:0}
+.ai-dc .row{justify-content:space-between}
+

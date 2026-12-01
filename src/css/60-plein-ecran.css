@@ -1,0 +1,10 @@
+/* === Plein écran : le jeu occupe toute la fenêtre, quelle que soit sa taille === */
+html,body{min-height:100vh;min-height:100dvh}
+body{padding-bottom:0}
+main,.nav-compact main{max-width:none}
+#view{max-width:none;width:100%}
+.heading p{max-width:80ch}
+#fs{white-space:nowrap}
+@media(min-width:1600px){main{padding-inline:clamp(28px,3vw,72px)}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}}
+:fullscreen body,:fullscreen{background:var(--base)}
+

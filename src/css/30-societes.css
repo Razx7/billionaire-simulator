@@ -1,0 +1,39 @@
+/* ================= Mes sociétés (liste + détail), Production (sections), Recherche (filtres) ================= */
+.master-detail{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}
+.md-list{padding:6px;max-height:calc(100vh - 160px);overflow:auto;position:sticky;top:78px}
+.md-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:6px;background:transparent;text-align:left}
+.md-row:last-child{border-bottom-color:transparent}
+.md-row:hover:not(:disabled){background:var(--panel-alt);border-color:transparent;border-bottom-color:var(--line);color:var(--ink)}
+.md-row.selected{background:var(--panel-alt);box-shadow:inset 3px 0 var(--accent);border-bottom-color:transparent}
+.md-name{display:flex;flex-direction:column;min-width:0}
+.md-name strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-name small{font-size:12px}
+.md-fig{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start}
+.md-row progress{grid-column:1/-1;height:4px;margin-top:2px}
+.md-detail .card.section{margin-top:0}
+.md-detail #company-panel>.row button[data-action="closeCompany"]{display:none}
+.flow-stages{display:grid;gap:26px}
+.flow-stage-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.flow-stage-head h2{margin:0;font-size:18px}
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.flow-node-head{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.flow-node{border-radius:8px}
+.flow-node .detail{margin-top:4px}
+.pill.bad{color:var(--red)}
+.search-box{margin-bottom:12px}
+.search-box label{display:grid;gap:6px;width:100%}
+.search-box input{width:100%;padding:11px 14px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;font-size:13.5px}
+.chip small{font-variant-numeric:tabular-nums;color:var(--muted)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--base)}
+.chip.on:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--base)}
+.chip.on small{color:inherit;opacity:.75}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.result-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px;text-align:left;border-radius:8px}
+.result-row strong{font-weight:600}
+@media(max-width:950px){
+  .master-detail{grid-template-columns:1fr}
+  .md-list{position:static;max-height:340px}
+}
+

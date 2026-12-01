@@ -1,0 +1,26 @@
+/* ================= Rangement : menu par domaines, onglets de page, largeur de lecture ================= */
+.hubs{display:grid;gap:2px;margin-top:8px}
+.hubs button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:8px 10px;border-radius:6px;border-color:transparent;background:transparent;color:var(--ink);font-size:14.5px;text-align:left;box-shadow:none}
+.hubs button:hover:not(:disabled){background:var(--panel-alt);border-color:transparent;color:var(--ink)}
+.hubs button[aria-current]{background:var(--panel-alt);box-shadow:inset 3px 0 var(--accent);font-weight:600;border-color:transparent;color:var(--ink)}
+.hubs .ico{display:grid;place-items:center;width:20px;height:20px;flex:none;color:var(--muted)}
+.hubs .ico svg{width:19px;height:19px}
+.hubs button[aria-current] .ico{color:var(--accent)}
+.hubs b{font-weight:inherit}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 11.5px/1 var(--font-ui);font-style:normal;margin-left:auto}
+.subnav{display:flex;gap:2px;margin:0 0 24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.subtab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap}
+.subtab:hover:not(:disabled){background:transparent;border-color:transparent;border-bottom-color:var(--line);color:var(--ink)}
+.subtab[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.subtab .badge{margin-left:0}
+#view{max-width:1320px}
+.event h3{font-size:15px;margin:2px 0 3px}
+@media(min-width:701px){
+  .nav-compact .hubs button{justify-content:center;padding-inline:0}
+  .nav-compact .hubs b,.nav-compact .hubs .badge{display:none}
+}
+@media(max-width:700px){
+  .hubs{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subnav{margin-bottom:18px}
+}
+

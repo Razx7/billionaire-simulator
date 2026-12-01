@@ -1154,6 +1154,17 @@ rkOverview · fn · modules/monde/classement-rivalites.js:21
 rvThreat · fn · modules/monde/classement-rivalites.js:51
 rvOverview · fn · modules/monde/classement-rivalites.js:52
 
+## modules/ecran-titre.js
+TI_TIPS · const · modules/ecran-titre.js:5
+tiOpen · let · modules/ecran-titre.js:14
+tiSlotName · const · modules/ecran-titre.js:15
+tiSet · fn · modules/ecran-titre.js:16
+tiRefresh · fn · modules/ecran-titre.js:23
+tiClose · fn · modules/ecran-titre.js:33
+tiMenuReady · fn · modules/ecran-titre.js:41
+tiAct · fn · modules/ecran-titre.js:46
+titleStart · fn · modules/ecran-titre.js:52
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

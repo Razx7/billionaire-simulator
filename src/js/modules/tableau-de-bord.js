@@ -136,14 +136,14 @@ function dashboardWow(){
  const circ=2*Math.PI*52, eta=f.net>0&&ms.p<1?(ms.next-v.net)/f.net:0;
  const hs=s.history.slice(-dz.range).filter(r=>r[1]>1e3), first=hs.length?hs[0][1]:0, last=hs.length?hs.at(-1)[1]:0, ch=hs.length>1?(last-first)/first:0;
  return '<div class="dz">'
-  +'<section class="dz-hero"><div class="dz-aurora" aria-hidden="true"></div>'
+  +'<section class="dz-hero"><div class="dz-aurora" aria-hidden="true"></div>'+pvScene()
   +'<div class="dz-hero-main"><div class="row"><span class="hero-mark">'+esc(s.profile.logo)+'</span><span><strong>'+esc(s.profile.group)+'</strong></span><span class="pill">'+level()+'</span><small class="muted">'+countryLabel(s.profile.country)+' · '+modes().name+'</small></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'
   +'<div class="dz-sub"><span class="'+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s</span><span class="muted">· rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span><span class="muted">· liquidités <b data-live="cash">'+compact(v.cash)+'</b></span></div>'
   +'<div class="actions">'+button('Palette de commandes · Ctrl K','dzPalette',0,0,false,'primary')+jump('Carrière','work')+jump('Mes entreprises','owned')+jump('Vue empire','empire')+'</div></div>'
   +'<div class="dz-ring" title="Progression vers le prochain palier"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dz-ring-bg"/><circle id="dzRingC" cx="60" cy="60" r="52" class="dz-ring-fg" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-ms.p)).toFixed(1)+'" transform="rotate(-90 60 60)"/></svg>'
   +'<div class="dz-ring-t"><b id="dzRingP">'+Math.round(ms.p*100)+' %</b><small>vers '+esc(ms.name)+'</small></div></div></section>'
-  +gdCard()
+  +gdCard()+pvBlocks()
   +'<div class="dz-ticker" id="dzTicker" aria-label="Marchés et actualité">'+dzTicker()+'</div>'
   +(eta>0?'<p class="muted dz-eta">'+(eta/10800<=60?'Au rythme actuel, le palier « '+esc(ms.name)+' » ('+compact(ms.next)+') arrive dans environ '+aiDays(eta)+' de jeu.':'Au rythme actuel, le palier « '+esc(ms.name)+' » ('+compact(ms.next)+') est hors de portée : développe tes revenus passifs pour l’atteindre.')+'</p>':'')
   +fiscalCards()
@@ -161,6 +161,7 @@ function dashboardPage(){
 pages.dashboard=dashboardPage;
 function dzLive(){
  if(tab!=='dashboard'||dz.classic)return;
+ pvLive();
  const t=byId('dzTicker');if(t)t.innerHTML=dzTicker();
  const ms=dzMile(liveValues().net), c=byId('dzRingC'), p=byId('dzRingP');
  if(c){const circ=2*Math.PI*52;c.setAttribute('stroke-dashoffset',(circ*(1-ms.p)).toFixed(1));}

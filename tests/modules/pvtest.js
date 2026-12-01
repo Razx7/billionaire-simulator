@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+(async()=>{
+ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1400,height:900}});
+ const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('file://'+(process.argv[2]||require('path').resolve(__dirname,'..','..','index.html'))); await p.waitForSelector('html[data-ready]'); await p.waitForTimeout(300);
+ const R=await p.evaluate(()=>{
+  offlineRunning=true;s=fresh();s.seed=9;s.cash=3e8;session=true;s.paused=true;ensureV4();
+  const R={};
+  navigate(tabIndex('dashboard'));render(true);
+  R.empty=!!document.querySelector('.pv-scene')&&document.querySelectorAll('.pv-kpi').length===4&&/Aucune société/.test(document.querySelector('.pv-split').innerText);
+  [0,1,2,3,4].forEach(i=>{try{buyBusiness(i)}catch(e){}});for(let k=0;k<3000;k++)step();offlineRunning=false;
+  render(true);
+  R.biz=document.querySelectorAll('.pv-biz').length;R.news=document.querySelectorAll('.pv-news li').length;
+  R.bad=/undefined|NaN|Infinity/.test(document.querySelector('.dz').innerText);
+  const before=document.getElementById('pvK0').textContent;s.cash+=5e7;pvLive();R.live=document.getElementById('pvK0').textContent!==before;
+  document.querySelector('.pv-biz').click();R.open=tab==='owned';
+  return R;
+ }).catch(e=>({ERR:e.message}));
+ await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{navigate(tabIndex('dashboard'));render(true);});
+ R.overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+ console.log(JSON.stringify(R),errs);
+ const ok=!R.ERR&&R.empty&&R.biz===4&&R.news>0&&!R.bad&&R.live&&R.open&&!R.overflow&&!errs.length;
+ console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);
+})();

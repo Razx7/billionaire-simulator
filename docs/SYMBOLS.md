@@ -7,7 +7,7 @@ Format : `nom · genre · fichier:ligne`
 byId · const · core/00-prelude.js:2
 
 ## core/registre.js
-changeHandlers · const · core/registre.js:7
+uiOnly · const · core/registre.js:7
 onChange · fn · core/registre.js:8
 onEnsure · fn · core/registre.js:9
 onDay · fn · core/registre.js:10
@@ -16,6 +16,7 @@ runChange · fn · core/registre.js:12
 runEnsure · fn · core/registre.js:13
 runDay · fn · core/registre.js:14
 addWorth · fn · core/registre.js:15
+uiActions · fn · core/registre.js:17
 
 ## core/audio.js
 sfx · const · core/audio.js:2
@@ -1053,11 +1054,26 @@ dzTiles · fn · modules/tableau-de-bord.js:118
 dashboardWow · fn · modules/tableau-de-bord.js:133
 dashboardPage · fn · modules/tableau-de-bord.js:157
 dzLive · fn · modules/tableau-de-bord.js:162
-dzPalIdx · let · modules/tableau-de-bord.js:212
-dzPalItems · fn · modules/tableau-de-bord.js:213
-dzPalDraw · fn · modules/tableau-de-bord.js:220
-dzPalOpen · fn · modules/tableau-de-bord.js:224
-dzPalClose · fn · modules/tableau-de-bord.js:243
+dzPalIdx · let · modules/tableau-de-bord.js:213
+dzPalItems · fn · modules/tableau-de-bord.js:214
+dzPalDraw · fn · modules/tableau-de-bord.js:221
+dzPalOpen · fn · modules/tableau-de-bord.js:225
+dzPalClose · fn · modules/tableau-de-bord.js:244
+
+## modules/pilotage-visuel.js
+PV_MONTH · const · modules/pilotage-visuel.js:3
+pvH · const · modules/pilotage-visuel.js:4
+pvScene · fn · modules/pilotage-visuel.js:5
+pvSpark · fn · modules/pilotage-visuel.js:35
+PV_ICO · const · modules/pilotage-visuel.js:41
+pvIco · const · modules/pilotage-visuel.js:47
+pvKpiData · fn · modules/pilotage-visuel.js:48
+pvKpis · fn · modules/pilotage-visuel.js:52
+pvBiz · fn · modules/pilotage-visuel.js:63
+pvNews · fn · modules/pilotage-visuel.js:74
+pvActions · fn · modules/pilotage-visuel.js:79
+pvBlocks · fn · modules/pilotage-visuel.js:83
+pvLive · fn · modules/pilotage-visuel.js:84
 
 ## modules/responsable-rh.js
 HR_ROLE · const · modules/responsable-rh.js:2
@@ -1208,9 +1224,9 @@ decision · ui/actions-etendues.js:35
 department · ui/actions-etendues.js:181
 deposit · ui/actions-de-base.js:40
 distressBuy · modules/x3/actions.js:3
-dzClassic · modules/tableau-de-bord.js:171
-dzPalette · modules/tableau-de-bord.js:172
-dzRange · modules/tableau-de-bord.js:170
+dzClassic · modules/tableau-de-bord.js:172
+dzPalette · modules/tableau-de-bord.js:173
+dzRange · modules/tableau-de-bord.js:171
 employee · ui/actions-etendues.js:128
 export · ui/actions-de-base.js:138
 farm · ui/actions-etendues.js:147

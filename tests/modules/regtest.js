@@ -26,6 +26,6 @@ const { chromium } = require('playwright');
   return R;
  }).catch(e=>({ERR:e.message}));
  console.log(JSON.stringify(R),errs);
- const ok=!R.ERR&&R.hooks.join()==='7,5,5,4'&&R.unknown&&R.handled.length===0&&R.speed&&R.worth&&R.ens&&R.uiSaves===0&&R.uiSet&&R.gameSaves>=1&&!errs.length;
+ const ok=!R.ERR&&R.hooks.join()==='7,6,6,4'&&R.unknown&&R.handled.length===0&&R.speed&&R.worth&&R.ens&&R.uiSaves===0&&R.uiSet&&R.gameSaves>=1&&!errs.length;
  console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);
 })();

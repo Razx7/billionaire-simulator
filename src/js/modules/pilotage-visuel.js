@@ -55,15 +55,16 @@ function pvBiz(){
   }).join('')+'</div>'+(all.length>4?'<p class="muted pv-more">+ '+(all.length-4)+' autre'+(all.length>5?'s':'')+' société'+(all.length>5?'s':'')+' dans « Mes entreprises ».</p>':'')+'</section>';
 }
 function pvNews(){
- const items=s.log.slice(-4).reverse(), dots=['#4da3ff','#3ddc97','#ffcf70','#c77dff'];
- return '<section class="card pv-card"><div class="row"><h2>Actualités récentes</h2>'+jump('Voir tout','news')+'</div>'
-  +(items.length?'<ul class="pv-news">'+items.map((e,i)=>'<li><span class="pv-dot" style="background:'+dots[i%4]+'"></span><div><small class="muted">Jour '+Math.floor(e[0]/DAY)+'</small><p>'+esc(e[1])+(e[2]?' <span class="muted">'+esc(e[2])+'</span>':'')+'</p></div></li>').join('')+'</ul>':'<p class="muted">Rien à signaler pour le moment.</p>')+'</section>';
+ const items=s.log.slice(-4).reverse();
+ return '<section class="card pv-card"><div class="row"><h2>Actualités récentes</h2>'+jump('Voir tout →','news')+'</div>'
+  +(items.length?'<ul class="pv-news">'+items.map(e=>{const [ic,h]=pvNewsKind(e[1]);return '<li style="--h:'+h+'"><span class="pv-thumb" aria-hidden="true">'+pvI(ic)+'</span><div><small class="muted">'+pvAgo(e[0])+'</small><p>'+esc(e[1])+(e[2]?' <span class="muted">'+esc(e[2])+'</span>':'')+'</p></div></li>';}).join('')+'</ul>':'<p class="muted">Rien à signaler pour le moment.</p>')+'</section>';
 }
 function pvActions(){
+ const q=(label,k,ic,cls)=>'<button class="pv-q '+(cls||'')+'" data-action="go" data-i="'+tabIndex(k)+'">'+pvI(ic)+'<span>'+label+'</span></button>';
  return '<section class="card pv-card"><h2>Actions rapides</h2><div class="pv-quick">'
-  +jump('Investir en Bourse','stock',true)+jump('Créer une entreprise','business')+jump('Recruter du personnel','staff')+jump('Emprunter à la banque','bank')+jump('Lancer une recherche','research')+'</div></section>';
+  +q('Investir en Bourse','stock','chart','main')+q('Créer une entreprise','business','building')+q('Recruter du personnel','staff','users')+q('Emprunter à la banque','bank','bank')+q('Lancer une recherche','research','rocket','violet')+'</div></section>';
 }
-function pvBlocks(){return pvKpis()+pvBiz()+'<div class="pv-split">'+pvNews()+pvActions()+'</div>';}
+function pvBlocks(){return pvKpis()+'<div class="pv-split">'+pvChart()+pvNews()+'</div><div class="pv-split pv-split2">'+pvBiz()+pvActions()+'</div>';}
 function pvLive(){
  const {v}=pvKpiData(), set=(id,x)=>{const e=byId(id);if(e&&e.textContent!==x)e.textContent=x;};
  set('pvK0',compact(v.net));set('pvK1',compact(v.revenue*PV_MONTH));set('pvK2',compact(v.expense*PV_MONTH));set('pvK3',compact(v.business));

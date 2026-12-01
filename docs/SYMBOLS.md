@@ -1072,8 +1072,24 @@ PV_SECT · const · modules/pilotage-visuel.js:33
 pvBiz · fn · modules/pilotage-visuel.js:43
 pvNews · fn · modules/pilotage-visuel.js:57
 pvActions · fn · modules/pilotage-visuel.js:62
-pvBlocks · fn · modules/pilotage-visuel.js:66
-pvLive · fn · modules/pilotage-visuel.js:67
+pvBlocks · fn · modules/pilotage-visuel.js:67
+pvLive · fn · modules/pilotage-visuel.js:68
+
+## modules/pilotage-courbes.js
+pvChecked · let · modules/pilotage-courbes.js:3
+PV_KEY · const · modules/pilotage-courbes.js:4
+pvPref · const · modules/pilotage-courbes.js:5
+ensurePv · fn · modules/pilotage-courbes.js:6
+pvDay · fn · modules/pilotage-courbes.js:14
+PV_C · const · modules/pilotage-courbes.js:20
+pvSeries · fn · modules/pilotage-courbes.js:21
+pvChart · fn · modules/pilotage-courbes.js:26
+pvHeroLine · fn · modules/pilotage-courbes.js:69
+pvTop · fn · modules/pilotage-courbes.js:74
+PV_ICO2 · const · modules/pilotage-courbes.js:82
+pvI · const · modules/pilotage-courbes.js:93
+pvNewsKind · fn · modules/pilotage-courbes.js:94
+pvAgo · fn · modules/pilotage-courbes.js:103
 
 ## modules/responsable-rh.js
 HR_ROLE · const · modules/responsable-rh.js:2

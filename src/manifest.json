@@ -119,6 +119,7 @@
   "js/modules/multijoueur.js",
   "js/modules/tableau-de-bord.js",
   "js/modules/pilotage-visuel.js",
+  "js/modules/pilotage-courbes.js",
   "js/modules/responsable-rh.js",
   "js/modules/parcours-de-demarrage.js",
   "js/modules/vues/marches.js",

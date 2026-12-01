@@ -138,7 +138,7 @@ function dashboardWow(){
  return '<div class="dz">'
   +'<section class="dz-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="dz-hero-main"><div class="row"><span class="hero-mark">'+esc(s.profile.logo)+'</span><span><strong>'+esc(s.profile.group)+'</strong></span><span class="pill">'+level()+'</span><small class="muted">'+countryLabel(s.profile.country)+' · '+modes().name+'</small></div>'
-  +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'
+  +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'+pvHeroLine()
   +'<div class="dz-sub"><span class="'+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s</span><span class="muted">· rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span><span class="muted">· liquidités <b data-live="cash">'+compact(v.cash)+'</b></span></div>'
   +'<div class="actions">'+button('Palette de commandes · Ctrl K','dzPalette',0,0,false,'primary')+jump('Carrière','work')+jump('Mes entreprises','owned')+jump('Vue empire','empire')+'</div></div>'
   +'<div class="dz-ring" title="Progression vers le prochain palier"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dz-ring-bg"/><circle id="dzRingC" cx="60" cy="60" r="52" class="dz-ring-fg" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-ms.p)).toFixed(1)+'" transform="rotate(-90 60 60)"/></svg>'

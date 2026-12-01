@@ -29,3 +29,20 @@
 .pv-bar{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
 .pv-bar i{display:block;height:100%;background:linear-gradient(90deg,#2d8cff,var(--green));border-radius:99px}
 .pv-more{margin:10px 0 0;font-size:.85rem}
+.pv-split2{grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr)}
+.pv-biz-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.pv-chartcard .row{justify-content:space-between}.pv-legend{display:flex;gap:14px;font-size:.85rem;color:var(--muted)}.pv-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.pv-ax{fill:var(--muted);font-size:10px}.pv-chartcard svg{width:100%;height:auto;display:block;overflow:visible}
+.pv-ranges button{padding:5px 11px;font-size:.82rem}
+.pv-heroline{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.pv-heroline b{font-size:1.15rem}.pv-heroline em{flex-basis:100%;font-style:italic;color:var(--muted)}
+#balance-delta{margin-left:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.pv-news li{align-items:center}
+.pv-thumb{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,hsl(var(--h) 70% 42%/.35),hsl(var(--h) 60% 18%/.7));color:hsl(var(--h) 90% 75%)}
+.pv-thumb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv-dot{display:none}
+.pv-q{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;padding:10px 14px}
+.pv-q svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.pv-q.main{background:linear-gradient(130deg,#2d8cff,#1f5fe0);border-color:#4da3ff;color:#fff;font-weight:700}
+.pv-q.violet{background:linear-gradient(130deg,#7b4dff,#5b2fe0);border-color:#8f6bff;color:#fff;font-weight:700}
+.pv-q.main:hover:not(:disabled),.pv-q.violet:hover:not(:disabled){color:#fff;filter:brightness(1.12)}
+@media (max-width:1100px){.pv-split2{grid-template-columns:1fr}}

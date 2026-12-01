@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://billionaire-rooms.alebouteillier.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Billionaire Simulator — Édition Empire 6.7</title>
+<title>Billionaire Simulator — Édition Empire 6.8</title>
 <style>
 /* ===== Thèmes : jeu de variables commun. --gold = couleur d'accent (les graphiques la lisent), --accent = même valeur ===== */
 :root,body[data-theme="original"]{
@@ -642,7 +642,7 @@ main,.nav-compact main{max-width:none}
 </style>
 </head>
 <body>
-<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 6.7</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
+<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 6.8</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
 <main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
@@ -709,7 +709,7 @@ const jobs = [
 ];
 
 const roles = [
- ['Employé classique',.12,.07,0],['Commercial',.22,.12,0],['Développeur',.28,.15,1],['Ingénieur',.36,.20,2],['Manager',.42,.16,3],['Directeur financier',.54,.15,5],['Directeur général',.65,.21,7]
+ ['Employé classique',.12,.07,0],['Commercial',.22,.12,0],['Développeur',.28,.15,1],['Ingénieur',.36,.20,2],['Manager',.42,.16,3],['Directeur financier',.54,.15,5],['Directeur général',.65,.21,7],['Responsable RH',.46,.12,3]
 ];
 const stocks = 'Orme Marchés|Clairrive Hôtellerie|Méridien Forges|Novaxis Cloud|Sillage Capital|Héliandre Énergie|Quartz Fret|Valériane Santé|Verte Ligne Distribution|Belvédère Loisirs|Alliage Motors|Cobalt Logiciels|Solstice Banque|Boréale Réseaux|Estuaire Air|Médinova Laboratoires|Nacre Mode|Horizon Services|Stratech Matériaux|Prisme Jeux|Ambre Assurance|Zénith Solaire|Arc Transit|Opale Diagnostics|Mosaïque Alimentaire|Rivage Immobilier|Atlas Machines|Saphir Données|Falconis Finance|Fluviance Énergie|Nordlys Orbital|Gentiane Médicale'.split('|').map((name,i)=>({
  name,ticker:name.split(/\s+/)[0].slice(0,4).toUpperCase()+String(i+1).padStart(2,'0'),sector:i%8,base:18+(i*37)%220,vol:.012+(i*7%10)*.003,div:i%4===1?0:.00035+(i%5)*.00015,supply:2e6+i*740000
@@ -1080,7 +1080,7 @@ function migrate(data){
 }
 function makeEmployee(role,i,j,old={}){
  return {role,xp:0,happy:73,premium:false,name:firstNames[(i+j)%firstNames.length]+' '+lastNames[(i*3+j)%lastNames.length],
-  skill:1,joined:old.joined??(typeof s!=='undefined'?s.t:0),raise:0,division:presets[role],...old};
+  skill:1,joined:old.joined??(typeof s!=='undefined'?s.t:0),raise:0,division:presets[role]||'Ressources humaines',...old};
 }
 const workerRate=e=>1+e.raise*.1+e.skill*.027;
 const staffEfficiency=e=>(.55+e.happy/190+Math.min(e.xp,1000)/5000)*(1+(e.skill-1)*.08);
@@ -1224,6 +1224,7 @@ function managementDay(){
    const lower=b.staff.filter(e=>e.happy<58&&!e.premium);
    lower.forEach(e=>e.premium=true);
   }
+  hrTick(b,i);
  }
  if(s.publicShare&&s.cash>=100){
   const pay=Math.min(s.cash*.0012,s.publicShare*.0014);
@@ -1292,6 +1293,7 @@ function validateExtras(data,{ensure,numeric,integer,bool,obj,list}){
   integer(o.supplier,-1,companies.length-1);integer(o.exportTo,-1,countries.length-1);integer(o.inventory,0,6000);
   integer(o.production,0,8);integer(o.marketing,0,6);integer(o.product,0,8);integer(o.branches,0,12);
   ensure(presets.includes(o.division));bool(o.efficient);bool(o.autoHR);
+  if(o.hrTarget!==undefined){integer(o.hrTarget,0,25);integer(o.hrRole,0,6);integer(o.hrAuto,0,1);integer(o.hrTrain,0,1);numeric(o.hrNext,0,1e12);integer(o.hrHired,0,1e7);integer(o.hrTrained,0,1e7);}
   if(o.green!==undefined)bool(o.green);
   b.staff.forEach(e=>{str(e.name,80);integer(e.skill,1,5);integer(e.joined,0,data.t);integer(e.raise,0,5);ensure(presets.includes(e.division));});
  });
@@ -2734,7 +2736,7 @@ Object.assign(actions,{
   const operation=val('employeeOp'), base=companies[i].price;
   if(operation==='train'&&e.skill<5){requireCash(base*.085*e.skill);e.skill++;e.happy=Math.min(100,e.happy+7);}
   else if(operation==='raise'&&e.raise<5){e.raise++;e.happy=Math.min(100,e.happy+10);}
-  else if(operation==='promote'&&e.role<roles.length-1&&b.level>=roles[e.role+1].level){
+  else if(operation==='promote'&&e.role<6&&b.level>=roles[e.role+1].level){
    requireCash(base*.07);e.role++;e.division=presets[e.role];e.happy=Math.min(100,e.happy+8);
   }else throw Error('Niveau, poste ou plafond atteint.');
  },
@@ -2884,7 +2886,7 @@ function filters(extra=[]){
 function homeV2(){
  const populated=SLOTS.map((key,i)=>[key,browserSlotLabel(key,i)]);
  const guide='<section class="card"><h2>Guide de démarrage</h2><ol><li>Démarre par des <strong>petits contrats clients</strong> dans <em>Revenus › Carrière</em> : surveille ton énergie, tes frais de vie et tes échéances.</li><li>Fais de l’<strong>achat-revente</strong> et crée des <strong>produits numériques & projets personnels</strong> dans <em>Actifs & Revente</em> pour générer tes premiers revenus passifs.</li><li>Place ton épargne sur le <strong>Livret Réglementé</strong> ou active le <strong>DCA sur ETF</strong> dans <em>Banque & Livrets</em>.</li><li>Développe ensuite ton empire industriel, relie tes chaînes de valeur dans <em>Production</em> et gère ton <em>Score ESG</em>.</li></ol><p class="muted">Raccourcis : Espace (Pause) · Alt + 1 (Tableau de bord) · Alt + 2 (Travail) · Alt + R (Recherche).</p></section>';
- return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 6.7</p>'
+ return '<section class="hero"><div class="hero-mark">'+esc(s.profile.logo)+'</div><h1 class="hero-title">Billionaire Simulator</h1><p class="muted">Édition Empire · version 6.8</p>'
   +'<div class="actions">'+button('Continuer','continue',0,0,!session,'primary')+button('Charger une sauvegarde','import')+jump('Statistiques générales','achievements')+jump('Paramètres','settings')+'</div></section>'
   +'<div class="split"><section class="card"><h2>Nouvelle partie</h2><div class="setup">'
   +entry('Nom du joueur','newName','','text','maxlength="32"')+entry('Nom du groupe','newGroup','Groupe Horizon','text','maxlength="45"')
@@ -5094,6 +5096,7 @@ function employeePageV3(){
  return heading('Ressources humaines','Gère l’équipe de chaque société, puis recrute pour la renforcer.')
   +'<div class="tiles">'+tile('Effectif',n+' / '+maxTeam(b))+tile('Masse salariale / s',exact(payroll))+tile('Productivité moyenne',n?percent(sum(b.staff,staffEfficiency)/n):'—')+tile('Moral moyen',n?Math.round(sum(b.staff,e=>e.happy)/n)+' / 100':'—')+'</div>'
   +'<section class="card row section">'+select('Société','staffIndex',owned.map(k=>[k,businessName(s.businesses[k],k)]),i)+select('Département principal','division',presets.map(x=>[x,x]),o.division)+button('Affecter','department',i)+button(o.autoHR?'Primes automatiques actives':'Automatiser les primes','officeHR',i,0,!hasRole(b,4))+'</section>'
+  +hrCard(i,b)
   +(active?'<section class="card section panel-v3"><div class="row"><h2>'+esc(active.name)+' · '+roles[active.role].name+'</h2>'+button('Fermer','hrClose')+'</div>'+metrics([['Salaire / s',exact(salaryFor(active))],['Productivité',percent(staffEfficiency(active))],['Qualification',active.skill+' / 5'],['Augmentations',active.raise+' / 5']])+select('Action individuelle','employeeOp',[['train','Former'],['raise','Augmenter'],['promote','Promouvoir']],'train')+'<div class="actions">'+button('Appliquer','employee',i,hrOpen,'primary')+button(active.premium?'Retirer la prime':'Accorder une prime','premium',i,hrOpen)+button('Licencier','fire',i,hrOpen)+'</div></section>':'')
   +'<section class="card section"><div class="row"><h2>Équipe ('+n+' / '+maxTeam(b)+')</h2>'+(n?entry('Filtrer','catalogSearch',catalogFilter,'search')+button('Tout sélectionner','hrSelectAll')+button('Vider la sélection','hrClear'):'')+'</div>'
   +(n?'<div class="actions"><small>Sélection : '+hrSelection.size+'</small>'+button('Former la sélection','hrBatch',i,0,!hrSelection.size)+button('Augmenter la sélection','hrBatch',i,1,!hrSelection.size)+button('Licencier la sélection','hrBatch',i,2,!hrSelection.size)+'</div>'
@@ -8222,6 +8225,65 @@ window.addEventListener('keydown',e=>{
 });
 
 (function dzResize(){let h=0;window.addEventListener('resize',()=>{clearTimeout(h);h=setTimeout(()=>{if(tab==='dashboard'&&!dz.classic&&session)render(true);},250);});})();
+
+/* ================= Responsable RH : recrute et forme les équipes à ta place ================= */
+const HR_ROLE=7;
+const hrRH=b=>b.staff.filter(e=>e.role===HR_ROLE).sort((a,c)=>c.skill-a.skill)[0];
+function hrNorm(o){
+ if(!Number.isFinite(o.hrTarget)||!Number.isFinite(o.hrRole)||!Number.isFinite(o.hrNext))Object.assign(o,{hrAuto:0,hrTarget:0,hrRole:0,hrTrain:0,hrNext:0,hrHired:0,hrTrained:0});
+ o.hrTarget=clip(Math.round(o.hrTarget),0,25);o.hrRole=clip(Math.round(o.hrRole),0,6);o.hrAuto=o.hrAuto?1:0;o.hrTrain=o.hrTrain?1:0;
+ o.hrHired=clip(Math.round(Number(o.hrHired)||0),0,1e7);o.hrTrained=clip(Math.round(Number(o.hrTrained)||0),0,1e7);
+}
+const hrMult=rh=>.9-.04*(rh.skill-1);          /* remise sur l'embauche et la formation : −10 % à −26 % */
+const hrEvery=rh=>Math.max(15,45-6*rh.skill);   /* une opération toutes les 15 à 39 secondes */
+function hrTick(b,i){
+ const rh=hrRH(b);if(!rh)return;
+ const o=b.office;hrNorm(o);
+ for(const e of b.staff)e.happy=Math.min(100,e.happy+.25);   /* culture d'entreprise */
+ if(s.t<o.hrNext||(!o.hrAuto&&!o.hrTrain))return;
+ o.hrNext=s.t+hrEvery(rh);
+ let net=0;try{net=businessFinance(b,i).net;}catch(err){net=0;}
+ if(net<0)return;                                            /* jamais dans le rouge */
+ const m=hrMult(rh), base=companies[i].price;
+ if(o.hrAuto&&b.staff.length<Math.min(o.hrTarget,maxTeam(b))&&b.level>=roles[o.hrRole].level){
+  const cost=round(hireCost(i,o.hrRole)*m);
+  if(s.cash>=cost*8&&spend(cost)){
+   b.staff.push(makeEmployee(o.hrRole,i,b.staff.length,{skill:rh.skill>=3?2:1}));o.hrHired++;
+   journal('Recrutement (RH)',-cost,businessName(b,i));return;
+  }
+ }
+ if(o.hrTrain){
+  const e=b.staff.filter(x=>x.skill<5&&x!==rh).sort((a,c)=>a.skill-c.skill)[0];
+  if(e){const cost=round(base*.085*e.skill*m);
+   if(s.cash>=cost*8&&spend(cost)){e.skill++;e.happy=Math.min(100,e.happy+7);o.hrTrained++;journal('Formation (RH)',-cost,businessName(b,i));}}
+ }
+}
+function hrCard(i,b){
+ const o=b.office, rh=hrRH(b), cost=hireCost(i,HR_ROLE), r=roles[HR_ROLE];
+ if(!rh)return '<section class="card section"><h2>Responsable RH</h2><p class="muted">Un responsable RH recrute et forme tes équipes à ta place : tu fixes l’effectif cible et le poste, il s’occupe du reste, avec une remise sur l’embauche et la formation (de −10 % à −26 % selon sa qualification). Il ne dépense jamais si la société perd de l’argent ou si ta trésorerie est juste.</p>'
+  +'<div class="actions">'+button('Recruter un responsable RH · '+exact(cost),'hrHire',i,0,b.level<r.level||b.staff.length>=maxTeam(b)||s.cash<cost,'primary')+'</div>'
+  +(b.level<r.level?'<p class="muted">Niveau de société requis : '+r.level+'.</p>':'')+'</section>';
+ hrNorm(o);
+ const m=hrMult(rh), left=Math.max(0,o.hrNext-s.t);
+ return '<section class="card section"><div class="row"><h2>Responsable RH · '+esc(rh.name)+'</h2><span class="pill">qualification '+rh.skill+' / 5</span></div>'
+  +metrics([['Remise sur embauche et formation','−'+Math.round((1-m)*100)+' %'],['Rythme','une opération toutes les '+hrEvery(rh)+' s'],['Recrutés par le RH',o.hrHired],['Formations réalisées',o.hrTrained],['Prochaine opération',(o.hrAuto||o.hrTrain)?(left>0?'dans '+left+' s':'imminente'):'désactivée'],['Effet sur l’équipe','+moral continu']])
+  +'<div class="form-row">'+select('Poste à recruter','hrRole',roles.slice(0,7).map((x,j)=>[j,x.name]),o.hrRole)+select('Effectif cible','hrTarget',Array.from({length:maxTeam(b)+1},(_,k)=>[k,k===0?'Aucun':k+' salarié'+(k>1?'s':'')]),Math.min(o.hrTarget,maxTeam(b)))+'</div>'
+  +'<div class="actions">'+button(o.hrAuto?'Recrutement automatique : activé':'Recrutement automatique : désactivé','hrToggle',i,0,false,o.hrAuto?'primary':'')+button(o.hrTrain?'Formation automatique : activée':'Formation automatique : désactivée','hrToggle',i,1,false,o.hrTrain?'primary':'')+'</div>'
+  +'<p class="muted">Effectif actuel '+b.staff.length+' / '+maxTeam(b)+'. Chaque embauche automatique coûte '+exact(hireCost(i,o.hrRole)*m)+'. Le RH ne dépense que si ta trésorerie couvre huit fois l’opération.</p></section>';
+}
+Object.assign(actions,{
+ hrHire:i=>{const b=getBusiness(i);if(hrRH(b))throw Error('Cette société a déjà un responsable RH.');actions.hire(i,HR_ROLE);hrNorm(b.office);b.office.hrTarget=Math.min(maxTeam(b),Math.max(b.office.hrTarget,b.staff.length+2));},
+ hrToggle:(i,k)=>{const b=getBusiness(i);if(!hrRH(b))throw Error('Recrute d’abord un responsable RH.');hrNorm(b.office);if(k===0)b.office.hrAuto=b.office.hrAuto?0:1;else b.office.hrTrain=b.office.hrTrain?0:1;b.office.hrNext=0;}
+});
+const _hcHR=handleChange;
+handleChange=function(target){
+ if(target.id==='hrRole'||target.id==='hrTarget'){
+  const b=s.businesses[staffIndex];if(!b||!canWrite())return;hrNorm(b.office);
+  const v=Number(target.value);if(target.id==='hrRole')b.office.hrRole=clip(v|0,0,6);else b.office.hrTarget=clip(v|0,0,25);
+  save();render(true);return;
+ }
+ _hcHR(target);
+};
 
 boot();bootT=s.t;document.documentElement.dataset.ready='1';
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde

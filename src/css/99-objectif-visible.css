@@ -1,3 +1,4 @@
 #goal-chip{cursor:pointer;white-space:nowrap;border:1px solid color-mix(in srgb,var(--gold,#f2b84b) 45%,transparent);color:var(--gold,#f2b84b);background:color-mix(in srgb,var(--gold,#f2b84b) 10%,transparent)}
 #goal-chip:hover{background:color-mix(in srgb,var(--gold,#f2b84b) 22%,transparent)}
-@media(max-width:1100px){#goal-chip{display:none}}
+@media(max-width:1400px){#goal-chip{display:none}}
+@media(max-width:1500px){#goal-chip .gc-l,#goal-chip .gc-a{display:none}}

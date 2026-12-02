@@ -9,9 +9,9 @@ function goalNext(w){
 }
 function goalText(){
  const w=worth(),g=goalNext(w);
- if(!g)return 'Objectif : tu as tout conquis';
+ if(!g)return '<span class="gc-l">Objectif : </span>tout conquis';
  const net=operating().net,eta=net>0?(g.at-w)/net:0;
- return 'Objectif : '+g.name+' · '+compact(g.at)+(eta>0&&eta<DAY*360*60?' · ~'+aiDays(eta):'');
+ return '<span class="gc-l">Objectif : </span>'+esc(g.name)+'<span class="gc-a"> · '+compact(g.at)+'</span>'+(eta>0&&eta<DAY*360*60?' · ~'+aiDays(eta):'');
 }
 function goalTick(){
  const bar=document.querySelector('header.bar');if(!bar||typeof session==='undefined'||!session||!s.v4)return;
@@ -19,6 +19,6 @@ function goalTick(){
  if(!c){c=document.createElement('button');c.id='goal-chip';c.type='button';c.className='pill';c.title='Ouvrir le tableau de bord';
   c.addEventListener('click',()=>{navigate(tabIndex('dashboard'));});
   const clk=byId('clock');if(clk)clk.after(c);else bar.prepend(c);}
- const t=goalText();if(c.textContent!==t)c.textContent=t;
+ const t=goalText();if(c.dataset.k!==t){c.dataset.k=t;c.innerHTML=t;}
 }
 setInterval(goalTick,1000);

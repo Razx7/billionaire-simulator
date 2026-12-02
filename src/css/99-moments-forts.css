@@ -24,3 +24,4 @@
 .dl-btn{display:grid;gap:4px;min-width:220px;padding:14px 18px;border-radius:14px;text-align:left;border:1.5px solid color-mix(in srgb,var(--m) 55%,transparent);background:color-mix(in srgb,var(--m) 12%,rgba(8,12,24,.9));color:#fff}
 .dl-btn strong{font-size:1.05rem}.dl-btn small{color:#c3cbdb}
 .dl-btn:hover:not(:disabled){background:color-mix(in srgb,var(--m) 26%,rgba(8,12,24,.9))}
+.evt-fx p{margin:6px 0 0}.evt-fx.good{border-color:color-mix(in srgb,var(--green) 50%,transparent)}.evt-fx.bad{border-color:color-mix(in srgb,var(--red) 55%,transparent)}.evt-fx.bad strong{color:var(--red)}.evt-fx.good strong{color:var(--green)}

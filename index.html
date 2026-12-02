@@ -1220,6 +1220,7 @@ table.cards td.c-title:has(>.sec-ico){display:flex;align-items:center;gap:12px}
 .dl-btn{display:grid;gap:4px;min-width:220px;padding:14px 18px;border-radius:14px;text-align:left;border:1.5px solid color-mix(in srgb,var(--m) 55%,transparent);background:color-mix(in srgb,var(--m) 12%,rgba(8,12,24,.9));color:#fff}
 .dl-btn strong{font-size:1.05rem}.dl-btn small{color:#c3cbdb}
 .dl-btn:hover:not(:disabled){background:color-mix(in srgb,var(--m) 26%,rgba(8,12,24,.9))}
+.evt-fx p{margin:6px 0 0}.evt-fx.good{border-color:color-mix(in srgb,var(--green) 50%,transparent)}.evt-fx.bad{border-color:color-mix(in srgb,var(--red) 55%,transparent)}.evt-fx.bad strong{color:var(--red)}.evt-fx.good strong{color:var(--green)}
 /* Ambiance par palier de fortune : body[data-tier="0…5"] (voir modules/ambiance-richesse.js). */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2.4s ease;
  background:radial-gradient(ellipse 70% 45% at 78% -8%,color-mix(in srgb,var(--tier-c,#f2b84b) 26%,transparent),transparent 70%),radial-gradient(ellipse 60% 40% at 8% 108%,color-mix(in srgb,var(--tier-c,#f2b84b) 16%,transparent),transparent 70%)}
@@ -2154,7 +2155,7 @@ function businessFinance(b,i){
  const supply=industrial(i)?linked?1.08:1-(s.macroData.materials-1)*.31:1;
  const esgBoost=1+((s.v4?.esg??60)-60)*.0015;
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
-  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*elanBoost()*esgBoost;
+  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*evtBoost()*elanBoost()*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
  const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy)
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)
@@ -8908,7 +8909,7 @@ function dashboardWow(){
   +'<div class="actions">'+button('Palette de commandes · Ctrl K','dzPalette',0,0,false,'primary')+jump('Carrière','work')+jump('Mes entreprises','owned')+jump('Vue empire','empire')+'</div></div>'
   +'<div class="dz-ring" title="Progression vers le prochain palier"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dz-ring-bg"/><circle id="dzRingC" cx="60" cy="60" r="52" class="dz-ring-fg" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-ms.p)).toFixed(1)+'" transform="rotate(-90 60 60)"/></svg>'
   +'<div class="dz-ring-t"><b id="dzRingP">'+Math.round(ms.p*100)+' %</b><small>vers '+esc(ms.name)+'</small></div></div></section>'
-  +gdCard()+pvBlocks()+questCard()
+  +gdCard()+pvBlocks()+questCard()+evtFxCard()
   +'<div class="dz-ticker" id="dzTicker" aria-label="Marchés et actualité">'+dzTicker()+'</div>'
   +(eta>0?'<p class="muted dz-eta">'+(eta/10800<=60?'Au rythme actuel, le palier « '+esc(ms.name)+' » ('+compact(ms.next)+') arrive dans environ '+aiDays(eta)+' de jeu.':'Au rythme actuel, le palier « '+esc(ms.name)+' » ('+compact(ms.next)+') est hors de portée : développe tes revenus passifs pour l’atteindre.')+'</p>':'')
   +fiscalCards()
@@ -10144,24 +10145,47 @@ setInterval(gainTick,1000);
 /* ===== Événements à enjeu : scandale, OPA hostile, tuyau en or =====
    Tous les 40 à 70 jours de jeu (fortune ≥ 1 M€), un dilemme plein cadre à 2 choix attend le joueur (il reste en attente, même après rechargement).
    Les issues sont des fonctions pures de (graine, jour, choix) : hash32, jamais rng(). Inactif en x6Legacy.
-   État : s.v4.evt={pending:null|{k,day},last,n}, assaini par ensureEvt. Effets en liquidités seulement (give/spend). */
+   État : s.v4.evt={pending:null|{k,day},last,n,fx:null|{pct,until,label}} (fx = effet durable sur le CA, via evtBoost() dans businessFinance), assaini par ensureEvt. Effets en liquidités seulement (give/spend). */
 const EVT_MIN=1e6;
 const EVT=[
  {cls:'red',tag:'Scandale',title:'Un journaliste enquête',text:'Un grand quotidien prépare un dossier sur les pratiques de ton groupe. Publication prévue demain.',choices:[
   {label:'Acheter son silence',hint:'Coûte 1,5 % de ta fortune',need:w=>.015*w,run:(w,r)=>({d:-.015*w,msg:'L’affaire est enterrée. Pour l’instant.'})},
-  {label:'Assumer publiquement',hint:'Risqué : ça passe ou ça coûte cher',run:(w,r)=>r<.5?{d:.003*w,msg:'La franchise paie : les marchés applaudissent.'}:{d:-.03*w,msg:'Le dossier fait mal : amendes et clients perdus.'}}]},
+  {label:'Assumer publiquement',hint:'Risqué : ça passe ou ça coûte cher',run:(w,r)=>r<.5?{d:.003*w,msg:'La franchise paie : les marchés applaudissent.',fx:{pct:.03,days:30,label:'Image de transparence'}}:{d:-.03*w,msg:'Le dossier fait mal : amendes et clients perdus.',fx:{pct:-.05,days:30,label:'Réputation ternie'}}}]},
  {cls:'cyan',tag:'OPA hostile',title:'Un rival attaque',text:'Un fonds rival rachète discrètement tes actions et menace de prendre le contrôle de ton groupe.',choices:[
   {label:'Contre-attaquer',hint:'Coûte 2 % de ta fortune',need:w=>.02*w,run:(w,r)=>({d:-.02*w,msg:'Tu rachètes les parts en circulation. L’attaque échoue.'})},
-  {label:'Négocier un pacte',hint:'Risqué : prime ou concession',run:(w,r)=>r<.55?{d:.025*w,msg:'Le rival se retire avec une belle prime pour toi.'}:{d:-.025*w,msg:'Tu cèdes des actifs pour garder la main.'}}]},
+  {label:'Négocier un pacte',hint:'Risqué : prime ou concession',run:(w,r)=>r<.55?{d:.025*w,msg:'Le rival se retire avec une belle prime pour toi.'}:{d:-.025*w,msg:'Tu cèdes des actifs pour garder la main.',fx:{pct:-.04,days:30,label:'Actifs cédés'}}}]},
  {cls:'jade',tag:'Opportunité',title:'Un tuyau en or',text:'Un initié te propose d’entrer dans une opération confidentielle avant l’annonce officielle.',choices:[
   {label:'Investir à fond',hint:'Mise : 2 % de ta fortune',need:w=>.02*w,run:(w,r)=>r<.45?{d:.04*w,msg:'L’annonce tombe, le titre s’envole : gros gain.'}:{d:-.02*w,msg:'L’opération capote : la mise est perdue.'}},
-  {label:'Passer son tour',hint:'Aucun risque',run:(w,r)=>({d:0,msg:'Tu laisses passer. La prudence a aussi du bon.'})}]}
+  {label:'Passer son tour',hint:'Aucun risque',run:(w,r)=>({d:0,msg:'Tu laisses passer. La prudence a aussi du bon.'})}]},
+ {cls:'red',tag:'Grève',title:'Tes équipes débrayent',text:'Les salariés de ton groupe réclament de meilleures conditions et bloquent l’activité.',when:()=>s.businesses.some(Boolean),choices:[
+  {label:'Céder aux revendications',hint:'Coûte 1 % · équipes motivées 30 j',need:w=>.01*w,run:(w,r)=>({d:-.01*w,msg:'Accord signé : le climat social s’apaise.',fx:{pct:.04,days:30,label:'Équipes motivées'}})},
+  {label:'Tenir bon',hint:'Risqué : la grève peut durer',run:(w,r)=>r<.5?{d:0,msg:'Le mouvement s’essouffle de lui-même.'}:{d:0,msg:'La grève s’éternise : la production tourne au ralenti.',fx:{pct:-.08,days:20,label:'Production perturbée'}}}]},
+ {cls:'red',tag:'Cyberattaque',title:'Fuite de données',text:'Des pirates ont copié les données de tes clients et exigent une rançon avant de les publier.',when:()=>s.businesses.some(Boolean),choices:[
+  {label:'Payer la rançon',hint:'Coûte 1,2 % de ta fortune',need:w=>.012*w,run:(w,r)=>({d:-.012*w,msg:'Les données sont effacées… du moins, on te l’affirme.'})},
+  {label:'Tout révéler aux clients',hint:'Coûte 0,5 % · confiance 30 j',need:w=>.005*w,run:(w,r)=>({d:-.005*w,msg:'Ta transparence rassure : les clients restent fidèles.',fx:{pct:.03,days:30,label:'Clients rassurés'}})}]},
+ {cls:'cyan',tag:'Fisc',title:'Contrôle fiscal',text:'L’administration épluche tes comptes et soupçonne des écarts sur plusieurs exercices.',choices:[
+  {label:'Régulariser à l’amiable',hint:'Coûte 2 % de ta fortune',need:w=>.02*w,run:(w,r)=>({d:-.02*w,msg:'Dossier clos. Les relations avec le fisc sont apaisées.'})},
+  {label:'Contester',hint:'Risqué : relaxe ou redressement',run:(w,r)=>r<.4?{d:0,msg:'Relaxe : l’administration abandonne les poursuites.'}:{d:-.04*w,msg:'Redressement lourd, pénalités comprises.',fx:{pct:-.05,days:30,label:'Contrôle en cours'}}}]},
+ {cls:'jade',tag:'Offre',title:'Un fonds veut entrer au capital',text:'Un grand fonds propose d’acheter une part de ton groupe contre un chèque immédiat.',choices:[
+  {label:'Accepter l’offre',hint:'+3 % de ta fortune · pouvoir dilué 60 j',run:(w,r)=>({d:.03*w,msg:'Le chèque est encaissé. Tu partages désormais les décisions.',fx:{pct:-.03,days:60,label:'Capital dilué'}})},
+  {label:'Refuser',hint:'Aucun risque',run:(w,r)=>({d:0,msg:'Tu gardes la main sur ton groupe.'})}]},
+ {cls:'jade',tag:'Rachat',title:'Un rival est en difficulté',text:'Un concurrent endetté est prêt à vendre ses actifs à prix cassé.',choices:[
+  {label:'Racheter à bas prix',hint:'Mise : 3 % · gain ou perte',need:w=>.03*w,run:(w,r)=>r<.6?{d:.06*w,msg:'Les actifs rachetés valent bien plus que leur prix.',fx:{pct:.03,days:30,label:'Synergies'}}:{d:-.01*w,msg:'Les actifs étaient moins sains que prévu.'}},
+  {label:'Laisser couler',hint:'Aucun risque',run:(w,r)=>({d:0,msg:'Tu laisses le marché trancher.'})}]},
+ {cls:'jade',tag:'Partenariat',title:'Une marque prestigieuse te courtise',text:'Un groupe de luxe propose d’associer son nom au tien pour une série de lancements.',choices:[
+  {label:'Signer le partenariat',hint:'Coûte 1 % · visibilité 30 j',need:w=>.01*w,run:(w,r)=>({d:-.01*w,msg:'La campagne fait parler de toi dans tous les magazines.',fx:{pct:.06,days:30,label:'Visibilité accrue'}})},
+  {label:'Décliner poliment',hint:'Aucun risque',run:(w,r)=>({d:0,msg:'Tu préfères rester indépendant.'})}]},
+ {cls:'red',tag:'Catastrophe',title:'Tempête sur tes biens',text:'Une tempête exceptionnelle endommage plusieurs de tes propriétés.',when:()=>s.estates.some(Boolean),choices:[
+  {label:'Réparer avec la meilleure assurance',hint:'Coûte 0,8 % de ta fortune',need:w=>.008*w,run:(w,r)=>({d:-.008*w,msg:'Tout est remis en état en quelques jours.'})},
+  {label:'Assumer les dégâts',hint:'Risqué : léger ou grave',run:(w,r)=>r<.6?{d:0,msg:'Les dégâts sont limités, tu t’en tires bien.'}:{d:-.03*w,msg:'Les réparations coûtent cher et immobilisent tes biens.',fx:{pct:-.03,days:20,label:'Biens immobilisés'}}}]}
 ];
 function ensureEvt(){
  const e=s.v4.evt&&typeof s.v4.evt==='object'?s.v4.evt:(s.v4.evt={});   /* sur place : worth() rappelle ensureV4 */
  const p=e.pending;
  e.pending=p&&typeof p==='object'?{k:SAN.int(p.k,0,EVT.length-1,0),day:SAN.int(p.day,0,1e9,0)}:null;
  e.last=SAN.int(e.last,0,1e9,0);e.n=SAN.int(e.n,0,1e9,0);
+ const f=e.fx;
+ e.fx=f&&typeof f==='object'&&f.pct!==0?{pct:SAN.num(f.pct,-.5,.5,0),until:SAN.int(f.until,0,1e9,0),label:SAN.txt(f.label,60,'')}:null;
 }
 function evtDay(){
  if(x6Legacy)return;
@@ -10170,7 +10194,8 @@ function evtDay(){
  const salt=s.v4.ext.salt+1500;
  if(day-e.last<40+Math.floor(hash32(salt,e.n,1)*30))return;
  if(worth()<EVT_MIN)return;
- e.pending={k:Math.floor(hash32(salt,day,2)*EVT.length),day};e.last=day;
+ const ok=EVT.map((v,i)=>i).filter(i=>!EVT[i].when||EVT[i].when());
+ e.pending={k:ok[Math.floor(hash32(salt,day,2)*ok.length)],day};e.last=day;
 }
 function evtShow(){
  if(x6Legacy||typeof session==='undefined'||!session||offlineRunning||document.hidden||s.notifications===false)return;
@@ -10191,13 +10216,25 @@ Object.assign(actions,{evtChoose:i=>{
  if(s.cash<need)throw Error('Liquidités insuffisantes pour ce choix.');
  const out=c.run(w,hash32(s.v4.ext.salt+1500,p.day,10+i)),d=round(out.d);
  if(d>0)give(d);else if(d<0)spend(Math.min(s.cash,-d));
+ if(out.fx)e.fx={pct:out.fx.pct,until:Math.floor(s.t/DAY)+out.fx.days,label:out.fx.label};
  e.pending=null;e.n++;
  byId('dilemme')?.remove();
  log(ev.title,out.msg+(d?' ('+(d>0?'+':'−')+compact(Math.abs(d))+')':''),d>=0?'good':'bad');
- moment({kind:d>=0?'deal':'crash',title:d>0?'Bien joué':d<0?'Coup dur':ev.title,value:d?(d>0?'+':'−')+compact(Math.abs(d)):'',text:out.msg});
+ moment({kind:d>=0?'deal':'crash',title:d>0?'Bien joué':d<0?'Coup dur':ev.title,value:d?(d>0?'+':'−')+compact(Math.abs(d)):'',text:out.msg+(out.fx?' Effet : '+out.fx.label+' ('+(out.fx.pct>0?'+':'−')+Math.round(Math.abs(out.fx.pct)*100)+' % de CA pendant '+out.fx.days+' j).':'')});
 }});
 setInterval(evtShow,2000);
 onEnsure(ensureEvt);onDay(evtDay);
+
+/* effet durable : facteur sur le chiffre d'affaires (1 hors effet et en x6Legacy) */
+function evtBoost(){
+ if(x6Legacy||!s.v4||!s.v4.evt||!s.v4.evt.fx)return 1;
+ const f=s.v4.evt.fx;return Math.floor(s.t/DAY)<f.until?1+f.pct:1;
+}
+function evtFxCard(){
+ if(x6Legacy||!s.v4||!s.v4.evt||!s.v4.evt.fx)return '';
+ const f=s.v4.evt.fx,left=f.until-Math.floor(s.t/DAY);if(left<=0)return '';
+ return '<section class="card evt-fx '+(f.pct>0?'good':'bad')+'"><div class="row"><h3>Effet en cours</h3><small class="muted">il reste '+left+' j</small></div><p><strong>'+esc(f.label)+'</strong> · '+(f.pct>0?'+':'−')+Math.round(Math.abs(f.pct)*100)+' % de chiffre d’affaires</p></section>';
+}
 /* ===== Prochain objectif toujours visible dans la barre du haut =====
    Palier de fortune suivant (DZ_MILES) ou prochain rang de Dynastie, avec le temps estimé au rythme actuel (revenu net).
    Texte mis à jour 1×/s, DOM touché seulement si la valeur change. Rien n'est sauvegardé, aucun rng(). */

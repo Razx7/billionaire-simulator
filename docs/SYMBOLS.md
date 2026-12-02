@@ -1227,9 +1227,11 @@ gainTick · fn · modules/gains-flottants.js:15
 ## modules/evenements-enjeux.js
 EVT_MIN · const · modules/evenements-enjeux.js:5
 EVT · const · modules/evenements-enjeux.js:6
-ensureEvt · fn · modules/evenements-enjeux.js:17
-evtDay · fn · modules/evenements-enjeux.js:23
-evtShow · fn · modules/evenements-enjeux.js:32
+ensureEvt · fn · modules/evenements-enjeux.js:38
+evtDay · fn · modules/evenements-enjeux.js:46
+evtShow · fn · modules/evenements-enjeux.js:56
+evtBoost · fn · modules/evenements-enjeux.js:85
+evtFxCard · fn · modules/evenements-enjeux.js:89
 
 ## modules/objectif-visible.js
 goalNext · fn · modules/objectif-visible.js:4

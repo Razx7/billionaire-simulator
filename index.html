@@ -766,6 +766,9 @@ main,.nav-compact main{max-width:none}
 .sp-txt{display:grid;min-width:0}.sp-txt strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}.sp-txt small{color:var(--muted);font-size:.74rem}
 .nav-compact #sideProfile{justify-content:center;padding:8px 4px}.nav-compact .sp-txt{display:none}
 @media(max-width:700px){#sideProfile{display:none}}
+#balance-flow{margin-left:8px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.85rem}
+#balance.bad{color:var(--red,#ff5d5d)}
+#balance-flow.bad{color:var(--red,#ff5d5d)}
 /* ===== Thème « Empire » : nuit bleue, cartes vitrées, accent bleu (habillage global) ===== */
 body[data-theme="empire"]{
   color-scheme:dark;
@@ -9118,6 +9121,10 @@ function pvTop(){
  let d=byId('balance-delta');if(!d){d=document.createElement('small');d.id='balance-delta';b.after(d);}
  const {ch}=pvKpiData(), t=ch==null?'':(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'');
  if(d.textContent!==t){d.textContent=t;d.className=ch>=0?'good':'bad';}
+ b.classList.toggle('bad',s.cash<0);
+ let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.after(f);}
+ const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
+ if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
 }
 setInterval(pvTop,1000);
 /* ----- actualités illustrées ----- */

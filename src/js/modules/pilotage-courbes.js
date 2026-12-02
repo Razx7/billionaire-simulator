@@ -76,6 +76,10 @@ function pvTop(){
  let d=byId('balance-delta');if(!d){d=document.createElement('small');d.id='balance-delta';b.after(d);}
  const {ch}=pvKpiData(), t=ch==null?'':(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'');
  if(d.textContent!==t){d.textContent=t;d.className=ch>=0?'good':'bad';}
+ b.classList.toggle('bad',s.cash<0);
+ let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.after(f);}
+ const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
+ if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
 }
 setInterval(pvTop,1000);
 /* ----- actualités illustrées ----- */

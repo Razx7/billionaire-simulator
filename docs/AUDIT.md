@@ -52,6 +52,7 @@ Détail et emplacement de la version effective : `docs/OVERRIDES.md`.
 - **Pages historiques remplacées** : `workV2` (→ `careerPage`), `worldPage` (→ `worldPage2`), `newsV2` (enregistrée deux fois, même fonction), `dashboardV2` (reste utilisée par la « vue classique »).
   *(workV2 et worldPage supprimées à l'étape E ; newsV2 et dashboardV2 restent utilisées.)*
 - **Fonctions jamais appelées** : `defaultX2`, `defaultX3`, `officeDetail` (aucune référence dans `src/` ni dans les tests). À supprimer **seulement** après vérification et tests (non fait pendant l'audit).
+  *(Supprimées, avec `aiMarketPay`, `pvH`, `oldBank` et une variable locale inutilisée de la carte du monde ; vignettes de secteurs ramenées de 1280 à 640 px : −700 Ko sur `index.html`.)*
 
 ### 4.2 Duplications de petits utilitaires
 - **Assainissement** : les helpers `num/int/obj/arr` sont **redéfinis dans 7 modules** (`ensureExt, X2, X3, X4, X5, X6` + `aiSanX`). Un module commun `san.js` (num, int, obj, arr, txt) réduirait ≈ 40 lignes et un risque d'incohérence de bornes.

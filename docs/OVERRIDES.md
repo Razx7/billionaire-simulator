@@ -18,7 +18,7 @@ Le jeu est assemblé par couches : une action, une page ou une fonction peut êt
 Ordre d'exécution : la **dernière** enveloppe est appelée en premier, puis elle délègue à la précédente.
 
 - `computeESG` : modules/ia/branchements.js:42
-- `journal` : modules/revenus/pages.js:104
+- `journal` : modules/revenus/pages.js:105
 - `migrate` : modules/biens-d-exception.js:6
 - `navigate` : ui/registre-pages-et-actions.js:31
 - `plot` : ui/logistique-actions-et-series.js:15 → pages/vue-empire-canvas.js:4

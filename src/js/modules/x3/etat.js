@@ -14,13 +14,6 @@ const studioClasses=['Flop','Accueil correct','Succès','Carton'];
 const studioWordsA=['Les Ombres','La Dernière','Un Été','Minuit','Horizon','Le Grand','Fragments','Retour','Les Étoiles','Nuit'];
 const studioWordsB=['du Nord','de Verre','Écarlate','Perdu','Sans Fin','Lointain','d’Argent','Infini','Oublié','Sauvage'];
 const TRADE_SLOTS_BASE=2, TRADE_FEE=.02, TRADE_INSURANCE=.03, DISTRESS_MAX=4, STUDIO_MAX=3;
-function defaultX3(){
- return {
-  distress:{day:-1,seq:1,lots:[],bought:0,gain:0},
-  trade:{cap:1000,fleet:1,shipments:[],press:[],done:0,lost:0,profit:0},
-  studio:{cap:1000,seq:1,projects:[],history:[],hits:0,flops:0,profit:0}
- };
-}
 function ensureX3(){
  if(!x3Checked)x3Checked=new WeakSet();
  const v=s.v4;

@@ -306,12 +306,12 @@ chartCursor · let · ui/rendu-et-navigation.js:2
 plot · let · ui/rendu-et-navigation.js:3
 renderDock · fn · ui/rendu-et-navigation.js:5
 header · fn · ui/rendu-et-navigation.js:7
-renderedTab · let · ui/rendu-et-navigation.js:25
-syncAttrs · fn · ui/rendu-et-navigation.js:26
-morphChildren · fn · ui/rendu-et-navigation.js:33
-morphInto · fn · ui/rendu-et-navigation.js:54
-render · fn · ui/rendu-et-navigation.js:58
-navigate · fn · ui/rendu-et-navigation.js:75
+renderedTab · let · ui/rendu-et-navigation.js:26
+syncAttrs · fn · ui/rendu-et-navigation.js:27
+morphChildren · fn · ui/rendu-et-navigation.js:34
+morphInto · fn · ui/rendu-et-navigation.js:55
+render · fn · ui/rendu-et-navigation.js:59
+navigate · fn · ui/rendu-et-navigation.js:76
 
 ## ui/actions-de-base.js
 confirmOp · const · ui/actions-de-base.js:1
@@ -389,7 +389,7 @@ marketV2 · fn · pages/marches-et-immobilier.js:1
 estateV2 · fn · pages/marches-et-immobilier.js:38
 
 ## pages/luxe-et-classement.js
-oldBank · const · pages/luxe-et-classement.js:1
+oldNews · const · pages/luxe-et-classement.js:1
 luxuryV2 · fn · pages/luxe-et-classement.js:2
 rankingV2 · fn · pages/luxe-et-classement.js:13
 
@@ -480,17 +480,19 @@ LIGHT · let · pages/vue-empire-canvas.js:353
 uz · let · pages/vue-empire-canvas.js:354
 frame · fn · pages/vue-empire-canvas.js:355
 day_ · const · pages/vue-empire-canvas.js:426
-loop · fn · pages/vue-empire-canvas.js:428
-empirePage · fn · pages/vue-empire-canvas.js:438
-franchiseCard · fn · pages/vue-empire-canvas.js:463
-_holdingPage · const · pages/vue-empire-canvas.js:474
-V · const · pages/vue-empire-canvas.js:479
-setMouse · const · pages/vue-empire-canvas.js:480
-zoomAt · fn · pages/vue-empire-canvas.js:498
-resetView · const · pages/vue-empire-canvas.js:504
-touches · const · pages/vue-empire-canvas.js:512
-pinchDist · const · pages/vue-empire-canvas.js:513
-endTouch · const · pages/vue-empire-canvas.js:527
+looping · let · pages/vue-empire-canvas.js:429
+wake · fn · pages/vue-empire-canvas.js:430
+loop · fn · pages/vue-empire-canvas.js:431
+empirePage · fn · pages/vue-empire-canvas.js:442
+franchiseCard · fn · pages/vue-empire-canvas.js:467
+_holdingPage · const · pages/vue-empire-canvas.js:478
+V · const · pages/vue-empire-canvas.js:483
+setMouse · const · pages/vue-empire-canvas.js:484
+zoomAt · fn · pages/vue-empire-canvas.js:502
+resetView · const · pages/vue-empire-canvas.js:508
+touches · const · pages/vue-empire-canvas.js:516
+pinchDist · const · pages/vue-empire-canvas.js:517
+endTouch · const · pages/vue-empire-canvas.js:531
 
 ## modules/ext/etat.js
 extChecked · var · modules/ext/etat.js:5
@@ -549,13 +551,12 @@ ICON_PAUSE · const · ui/icones-navigation.js:34
 
 ## modules/x2/etat.js
 x2Checked · var · modules/x2/etat.js:4
-defaultX2 · fn · modules/x2/etat.js:5
-ensureX2 · fn · modules/x2/etat.js:14
-x2Salt · const · modules/x2/etat.js:43
-marginMetrics · const · modules/x2/etat.js:44
-artValue · const · modules/x2/etat.js:49
-artNet · const · modules/x2/etat.js:50
-x2Worth · const · modules/x2/etat.js:51
+ensureX2 · fn · modules/x2/etat.js:5
+x2Salt · const · modules/x2/etat.js:34
+marginMetrics · const · modules/x2/etat.js:35
+artValue · const · modules/x2/etat.js:40
+artNet · const · modules/x2/etat.js:41
+x2Worth · const · modules/x2/etat.js:42
 
 ## modules/x2/rivaux-actifs.js
 mediaBonus · const · modules/x2/rivaux-actifs.js:2
@@ -649,11 +650,10 @@ studioClasses · const · modules/x3/etat.js:13
 studioWordsA · const · modules/x3/etat.js:14
 studioWordsB · const · modules/x3/etat.js:15
 TRADE_SLOTS_BASE · const · modules/x3/etat.js:16
-defaultX3 · fn · modules/x3/etat.js:17
-ensureX3 · fn · modules/x3/etat.js:24
-x3Salt · const · modules/x3/etat.js:50
-x3Worth · const · modules/x3/etat.js:51
-x3Refresh · fn · modules/x3/etat.js:55
+ensureX3 · fn · modules/x3/etat.js:17
+x3Salt · const · modules/x3/etat.js:43
+x3Worth · const · modules/x3/etat.js:44
+x3Refresh · fn · modules/x3/etat.js:48
 
 ## modules/x3/actifs-en-difficulte.js
 DISTRESS_LIFE · const · modules/x3/actifs-en-difficulte.js:2
@@ -849,20 +849,19 @@ aiKw · fn · modules/ia/calcul-et-economie.js:38
 aiEng · fn · modules/ia/calcul-et-economie.js:39
 aiCompute · fn · modules/ia/calcul-et-economie.js:40
 aiSalary · const · modules/ia/calcul-et-economie.js:56
-aiMarketPay · const · modules/ia/calcul-et-economie.js:57
-aiSecCost · const · modules/ia/calcul-et-economie.js:58
-aiFacilityUpkeep · fn · modules/ia/calcul-et-economie.js:59
-aiEnergyCost · fn · modules/ia/calcul-et-economie.js:60
-aiDailyCost · fn · modules/ia/calcul-et-economie.js:61
-aiESGPenalty · fn · modules/ia/calcul-et-economie.js:62
-aiWorthNow · const · modules/ia/calcul-et-economie.js:63
-x5Worth · const · modules/ia/calcul-et-economie.js:64
-aiTalentMult · fn · modules/ia/calcul-et-economie.js:67
-aiExpMult · const · modules/ia/calcul-et-economie.js:73
-aiDataStats · fn · modules/ia/calcul-et-economie.js:74
-aiBaseQ · fn · modules/ia/calcul-et-economie.js:82
-aiLive · const · modules/ia/calcul-et-economie.js:87
-aiShare · const · modules/ia/calcul-et-economie.js:88
+aiSecCost · const · modules/ia/calcul-et-economie.js:57
+aiFacilityUpkeep · fn · modules/ia/calcul-et-economie.js:58
+aiEnergyCost · fn · modules/ia/calcul-et-economie.js:59
+aiDailyCost · fn · modules/ia/calcul-et-economie.js:60
+aiESGPenalty · fn · modules/ia/calcul-et-economie.js:61
+aiWorthNow · const · modules/ia/calcul-et-economie.js:62
+x5Worth · const · modules/ia/calcul-et-economie.js:63
+aiTalentMult · fn · modules/ia/calcul-et-economie.js:66
+aiExpMult · const · modules/ia/calcul-et-economie.js:72
+aiDataStats · fn · modules/ia/calcul-et-economie.js:73
+aiBaseQ · fn · modules/ia/calcul-et-economie.js:81
+aiLive · const · modules/ia/calcul-et-economie.js:86
+aiShare · const · modules/ia/calcul-et-economie.js:87
 
 ## modules/ia/simulation-quotidienne.js
 aiDaily · fn · modules/ia/simulation-quotidienne.js:2
@@ -1020,10 +1019,10 @@ x6Risk · const · modules/revenus/pages.js:3
 x6Bar · const · modules/revenus/pages.js:4
 x6Estimates · fn · modules/revenus/pages.js:5
 x6Banner · fn · modules/revenus/pages.js:11
-incomePage · fn · modules/revenus/pages.js:20
-x6OfferCard · fn · modules/revenus/pages.js:49
-careerPage · fn · modules/revenus/pages.js:58
-_journalX6 · const · modules/revenus/pages.js:103
+incomePage · fn · modules/revenus/pages.js:21
+x6OfferCard · fn · modules/revenus/pages.js:50
+careerPage · fn · modules/revenus/pages.js:59
+_journalX6 · const · modules/revenus/pages.js:104
 
 ## modules/biens-d-exception.js
 X7_OLD_TYPES · const · modules/biens-d-exception.js:4
@@ -1071,18 +1070,17 @@ dzPalClose · fn · modules/tableau-de-bord.js:244
 
 ## modules/pilotage-visuel.js
 PV_MONTH · const · modules/pilotage-visuel.js:3
-pvH · const · modules/pilotage-visuel.js:4
-pvSpark · fn · modules/pilotage-visuel.js:5
-PV_ICO · const · modules/pilotage-visuel.js:11
-pvIco · const · modules/pilotage-visuel.js:17
-pvKpiData · fn · modules/pilotage-visuel.js:18
-pvKpis · fn · modules/pilotage-visuel.js:22
-PV_SECT · const · modules/pilotage-visuel.js:33
-pvBiz · fn · modules/pilotage-visuel.js:43
-pvNews · fn · modules/pilotage-visuel.js:57
-pvActions · fn · modules/pilotage-visuel.js:62
-pvBlocks · fn · modules/pilotage-visuel.js:67
-pvLive · fn · modules/pilotage-visuel.js:68
+pvSpark · fn · modules/pilotage-visuel.js:4
+PV_ICO · const · modules/pilotage-visuel.js:10
+pvIco · const · modules/pilotage-visuel.js:16
+pvKpiData · fn · modules/pilotage-visuel.js:17
+pvKpis · fn · modules/pilotage-visuel.js:21
+PV_SECT · const · modules/pilotage-visuel.js:32
+pvBiz · fn · modules/pilotage-visuel.js:42
+pvNews · fn · modules/pilotage-visuel.js:56
+pvActions · fn · modules/pilotage-visuel.js:61
+pvBlocks · fn · modules/pilotage-visuel.js:66
+pvLive · fn · modules/pilotage-visuel.js:67
 
 ## modules/pilotage-courbes.js
 pvChecked · let · modules/pilotage-courbes.js:3
@@ -1094,11 +1092,12 @@ PV_C · const · modules/pilotage-courbes.js:20
 pvSeries · fn · modules/pilotage-courbes.js:21
 pvChart · fn · modules/pilotage-courbes.js:26
 pvHeroLine · fn · modules/pilotage-courbes.js:69
-pvTop · fn · modules/pilotage-courbes.js:74
-PV_ICO2 · const · modules/pilotage-courbes.js:82
-pvI · const · modules/pilotage-courbes.js:93
-pvNewsKind · fn · modules/pilotage-courbes.js:94
-pvAgo · fn · modules/pilotage-courbes.js:103
+lifeArrears · const · modules/pilotage-courbes.js:74
+pvTop · fn · modules/pilotage-courbes.js:75
+PV_ICO2 · const · modules/pilotage-courbes.js:89
+pvI · const · modules/pilotage-courbes.js:100
+pvNewsKind · fn · modules/pilotage-courbes.js:101
+pvAgo · fn · modules/pilotage-courbes.js:110
 
 ## modules/barre-et-menu.js
 SPEED_OPTS · const · modules/barre-et-menu.js:3
@@ -1242,6 +1241,12 @@ elanCache · let · modules/elan-depart.js:9
 elanBoost · fn · modules/elan-depart.js:10
 elanDay · fn · modules/elan-depart.js:16
 permitEarly · const · modules/elan-depart.js:19
+
+## modules/fluidite.js
+FL_TARGETS · const · modules/fluidite.js:5
+flKey · const · modules/fluidite.js:6
+flIO · const · modules/fluidite.js:7
+flScan · fn · modules/fluidite.js:10
 
 ## core/demarrage.js
 

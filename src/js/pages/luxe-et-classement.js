@@ -1,4 +1,4 @@
-const oldBank=pages.bank, oldNews=pages.news;
+const oldNews=pages.news;
 function luxuryV2(){
  const own=listingMode==='owned', [rows,pager]=filterList(luxuries.map((_,i)=>i).filter(i=>!own||s.lux[i]),i=>luxuries[i].name);
  return heading('Marché du luxe',luxuries.length+' objets de prestige. Les œuvres et collections peuvent s’apprécier avec le temps.')

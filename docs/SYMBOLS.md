@@ -465,32 +465,32 @@ build · fn · pages/vue-empire-canvas.js:35
 colorOf · fn · pages/vue-empire-canvas.js:84
 windows · fn · pages/vue-empire-canvas.js:91
 drawNode · fn · pages/vue-empire-canvas.js:102
-drawPlates · fn · pages/vue-empire-canvas.js:158
-drawLinks · fn · pages/vue-empire-canvas.js:194
-expCtrl · const · pages/vue-empire-canvas.js:206
-expPoint · fn · pages/vue-empire-canvas.js:207
-drawExports · fn · pages/vue-empire-canvas.js:211
-drawHub · fn · pages/vue-empire-canvas.js:220
-drawParticles · fn · pages/vue-empire-canvas.js:232
-update · fn · pages/vue-empire-canvas.js:256
-drawSky · fn · pages/vue-empire-canvas.js:282
-pick · fn · pages/vue-empire-canvas.js:301
-tipHTML · fn · pages/vue-empire-canvas.js:307
-LIGHT · let · pages/vue-empire-canvas.js:320
-uz · let · pages/vue-empire-canvas.js:321
-frame · fn · pages/vue-empire-canvas.js:322
-day_ · const · pages/vue-empire-canvas.js:393
-loop · fn · pages/vue-empire-canvas.js:395
-empirePage · fn · pages/vue-empire-canvas.js:405
-franchiseCard · fn · pages/vue-empire-canvas.js:430
-_holdingPage · const · pages/vue-empire-canvas.js:441
-V · const · pages/vue-empire-canvas.js:446
-setMouse · const · pages/vue-empire-canvas.js:447
-zoomAt · fn · pages/vue-empire-canvas.js:465
-resetView · const · pages/vue-empire-canvas.js:471
-touches · const · pages/vue-empire-canvas.js:479
-pinchDist · const · pages/vue-empire-canvas.js:480
-endTouch · const · pages/vue-empire-canvas.js:494
+drawPlates · fn · pages/vue-empire-canvas.js:166
+drawLinks · fn · pages/vue-empire-canvas.js:213
+expCtrl · const · pages/vue-empire-canvas.js:225
+expPoint · fn · pages/vue-empire-canvas.js:226
+drawExports · fn · pages/vue-empire-canvas.js:230
+drawHub · fn · pages/vue-empire-canvas.js:239
+drawParticles · fn · pages/vue-empire-canvas.js:252
+update · fn · pages/vue-empire-canvas.js:276
+drawSky · fn · pages/vue-empire-canvas.js:302
+pick · fn · pages/vue-empire-canvas.js:334
+tipHTML · fn · pages/vue-empire-canvas.js:340
+LIGHT · let · pages/vue-empire-canvas.js:353
+uz · let · pages/vue-empire-canvas.js:354
+frame · fn · pages/vue-empire-canvas.js:355
+day_ · const · pages/vue-empire-canvas.js:426
+loop · fn · pages/vue-empire-canvas.js:428
+empirePage · fn · pages/vue-empire-canvas.js:438
+franchiseCard · fn · pages/vue-empire-canvas.js:463
+_holdingPage · const · pages/vue-empire-canvas.js:474
+V · const · pages/vue-empire-canvas.js:479
+setMouse · const · pages/vue-empire-canvas.js:480
+zoomAt · fn · pages/vue-empire-canvas.js:498
+resetView · const · pages/vue-empire-canvas.js:504
+touches · const · pages/vue-empire-canvas.js:512
+pinchDist · const · pages/vue-empire-canvas.js:513
+endTouch · const · pages/vue-empire-canvas.js:527
 
 ## modules/ext/etat.js
 extChecked · var · modules/ext/etat.js:5
@@ -1184,6 +1184,22 @@ tabIco · fn · modules/icones-et-animations.js:36
 ico · const · modules/icones-et-animations.js:41
 celebrate · fn · modules/icones-et-animations.js:44
 celebMag · let · modules/icones-et-animations.js:62
+BAN_TAB · const · modules/icones-et-animations.js:72
+BAN_HUB · const · modules/icones-et-animations.js:73
+banCls · fn · modules/icones-et-animations.js:74
+
+## modules/ambiance-sonore.js
+AMB · const · modules/ambiance-sonore.js:7
+ambBlock · fn · modules/ambiance-sonore.js:145
+
+## modules/cartes-tableaux.js
+CARD_SKIP · const · modules/cartes-tableaux.js:6
+CARD_SECT · const · modules/cartes-tableaux.js:7
+cardifyTables · fn · modules/cartes-tableaux.js:8
+
+## modules/icones-secteurs.js
+SECTOR_ICONS · const · modules/icones-secteurs.js:4
+sectorIco · fn · modules/icones-secteurs.js:15
 
 ## core/demarrage.js
 

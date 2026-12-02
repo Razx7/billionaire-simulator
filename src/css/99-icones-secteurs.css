@@ -1,0 +1,6 @@
+/* Pastille d'icône de secteur (catalogue) : la couleur vient de --cc posée sur la carte. */
+.sec-ico{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--cc,var(--gold));background:color-mix(in srgb,var(--cc,var(--gold)) 14%,transparent);border:1px solid color-mix(in srgb,var(--cc,var(--gold)) 38%,transparent)}
+.sec-ico svg{width:22px;height:22px}
+.sec-txt{min-width:0;text-align:left}
+table.cards td.c-title:has(>.sec-ico){display:flex;align-items:center;gap:12px}
+@media(hover:hover){table.cards tr:hover .sec-ico{background:color-mix(in srgb,var(--cc,var(--gold)) 24%,transparent)}}

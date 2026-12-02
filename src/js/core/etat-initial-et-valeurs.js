@@ -66,7 +66,7 @@ function businessFinance(b,i){
  const supply=industrial(i)?linked?1.08:1-(s.macroData.materials-1)*.31:1;
  const esgBoost=1+((s.v4?.esg??60)-60)*.0015;
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
-  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*elanBoost()*esgBoost;
+  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*dynThemeBoost(sector,b)*elanBoost()*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
  const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy)
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)

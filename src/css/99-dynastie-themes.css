@@ -1,0 +1,9 @@
+/* Thèmes de dynastie (modules/dynastie-themes.js) : carte de la page Succès et rappel du tableau de bord. */
+.dth-name{color:var(--gold,#f2b84b)}
+.dth-obj{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}
+.dth-obj li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline}
+.dth-obj li .qst-bar{grid-column:1/-1;height:7px}
+.dth-obj li small{color:var(--muted);font-variant-numeric:tabular-nums}
+.dth-obj li.done span,.dth-obj li.done small{color:var(--gold,#f2b84b)}
+.dyn-jalon.cur{border-color:color-mix(in srgb,var(--gold,#f2b84b) 80%,transparent);color:var(--text,#fff)}
+.dth-hint p{margin:4px 0 8px}

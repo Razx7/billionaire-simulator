@@ -1252,10 +1252,10 @@ retourDuree · fn · modules/retour-session.js:5
 ## modules/trophees.js
 TROPHEE_CATS · const · modules/trophees.js:6
 TROPHEES · const · modules/trophees.js:11
-ensureTrp · fn · modules/trophees.js:30
-trophyCtx · fn · modules/trophees.js:36
-trophyCheck · fn · modules/trophees.js:42
-trophyWall · fn · modules/trophees.js:52
+ensureTrp · fn · modules/trophees.js:35
+trophyCtx · fn · modules/trophees.js:41
+trophyCheck · fn · modules/trophees.js:47
+trophyWall · fn · modules/trophees.js:57
 
 ## modules/trophees-3d.js
 TRP_MATS · const · modules/trophees-3d.js:8
@@ -1289,10 +1289,33 @@ dynJalon · const · modules/dynastie.js:12
 dynMarks · const · modules/dynastie.js:13
 dynJalonBoost · const · modules/dynastie.js:14
 ensureDyn · fn · modules/dynastie.js:15
-dynamieDay · fn · modules/dynastie.js:19
-prestigeReady · const · modules/dynastie.js:26
-prestigeCard · fn · modules/dynastie.js:27
-dynNotified · let · modules/dynastie.js:40
+dynamieDay · fn · modules/dynastie.js:20
+prestigeReady · const · modules/dynastie.js:27
+prestigeCard · fn · modules/dynastie.js:28
+dynNotified · let · modules/dynastie.js:41
+
+## modules/dynastie-themes.js
+DYN_THEME_BONUS · const · modules/dynastie-themes.js:11
+dtCount · const · modules/dynastie-themes.js:12
+dtRevShare · const · modules/dynastie-themes.js:13
+dtWorthShare · const · modules/dynastie-themes.js:14
+dtSect · const · modules/dynastie-themes.js:15
+dtExport · const · modules/dynastie-themes.js:16
+DYN_THEMES · const · modules/dynastie-themes.js:18
+DYN_SECTORS_TXT · const · modules/dynastie-themes.js:44
+dynThemeOrder · fn · modules/dynastie-themes.js:46
+dynThemeSan · fn · modules/dynastie-themes.js:51
+dynThemeOn · const · modules/dynastie-themes.js:57
+dynThemeOf · const · modules/dynastie-themes.js:59
+dynThemeIdx · const · modules/dynastie-themes.js:60
+dynThemeLinked · fn · modules/dynastie-themes.js:61
+dynThemeBoost · fn · modules/dynastie-themes.js:62
+dynThemeDone · const · modules/dynastie-themes.js:66
+dynThemeProgress · fn · modules/dynastie-themes.js:67
+dynThemeDay · fn · modules/dynastie-themes.js:72
+dtFmt · const · modules/dynastie-themes.js:85
+dynThemeCard · fn · modules/dynastie-themes.js:87
+dynThemeHint · fn · modules/dynastie-themes.js:105
 
 ## modules/badge-prestige.js
 PRESTIGE_ROMAN · const · modules/badge-prestige.js:4

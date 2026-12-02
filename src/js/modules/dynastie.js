@@ -15,6 +15,7 @@ const dynJalonBoost=()=>1+JALON_BONUS*dynMarks();
 function ensureDyn(){
  const d=s.v4.dyn&&typeof s.v4.dyn==='object'?s.v4.dyn:(s.v4.dyn={});   /* sur place : worth() peut rappeler ensureV4 */
  d.marks=SAN.int(d.marks,0,JALON_N,0);
+ if(typeof dynThemeSan==='function')dynThemeSan(d);   /* thèmes de dynastie (modules/dynastie-themes.js) */
 }
 function dynamieDay(){
  if(x6Legacy||s.prestige>=PRESTIGE_MAX||s.profile.mode==='sandbox')return;

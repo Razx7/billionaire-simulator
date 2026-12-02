@@ -20,8 +20,13 @@ const TROPHEES=[
  ['m1','marches','Investisseur','Détenir un actif coté',c=>c.hold>=1],['m2','marches','Diversifié','Détenir 5 actifs cotés',c=>c.hold>=5],
  ['c1','carriere','Premier salaire','Terminer un contrat client',c=>c.jobs>=1],['c2','carriere','Indépendant','Terminer 25 contrats',c=>c.jobs>=25],
  ['t1','savoir','Curieux','Débloquer 4 technologies',c=>c.tech>=4],['t2','savoir','Laboratoire de pointe','Débloquer 10 technologies',c=>c.tech>=10],
- ['d1','dynastie','Première dynastie','Atteindre le rang 1 de Dynastie',c=>c.prestige>=1],['d2','dynastie','Maison régnante','Atteindre le rang 3',c=>c.prestige>=3],
- ['d3','dynastie','Empire éternel','Atteindre le rang 6',c=>c.prestige>=6],['d4','dynastie','Trois jalons','Valider les 3 jalons d’un rang',c=>c.marks>=3],
+ /* dynastie : du plus courant au plus rare (le dernier de la catégorie est en platine) ; un trophée par thème accompli (modules/dynastie-themes.js) */
+ ['d1','dynastie','Première dynastie','Atteindre le rang 1 de Dynastie',c=>c.prestige>=1],['d4','dynastie','Trois jalons','Valider les 3 jalons d’un rang',c=>c.marks>=3],
+ ['d2','dynastie','Maison régnante','Atteindre le rang 3',c=>c.prestige>=3],
+ ['dt0','dynastie','Dynastie industrielle','Accomplir le thème Industriel',c=>c.themes>>0&1],['dt1','dynastie','Dynastie financière','Accomplir le thème Financier',c=>c.themes>>1&1],
+ ['dt2','dynastie','Dynastie immobilière','Accomplir le thème Immobilier',c=>c.themes>>2&1],['dt3','dynastie','Dynastie technologique','Accomplir le thème Technologique',c=>c.themes>>3&1],
+ ['dt4','dynastie','Dynastie médiatique','Accomplir le thème Médiatique',c=>c.themes>>4&1],['dt5','dynastie','Dynastie mondiale','Accomplir le thème Mondial',c=>c.themes>>5&1],
+ ['d3','dynastie','Empire éternel','Atteindre le rang 6',c=>c.prestige>=6],
  ['q1','defis','Relevé','Réussir un défi',c=>c.won>=1],['q2','defis','Régulier','Réussir 5 défis',c=>c.won>=5],['q3','defis','Imbattable','Réussir 15 défis',c=>c.won>=15],
  ['v1','evenements','Sang-froid','Trancher un événement à enjeu',c=>c.evt>=1],['v2','evenements','Homme de crise','Trancher 10 événements',c=>c.evt>=10],
  ['a1','achats','Coup d’éclat','Faire un achat de 1 M€ ou plus',c=>c.buys>=1],['a2','achats','Gros acheteur','Faire 10 achats majeurs',c=>c.buys>=10],
@@ -37,7 +42,7 @@ function trophyCtx(){
  const q=s.v4.qst||{},e=s.v4.evt||{},t=s.v4.trp||{},d=s.v4.dyn||{};
  return {w:worth(),biz:s.businesses.filter(Boolean).length,staff:employeeCount(),estates:s.estates.filter(Boolean).length,lux:s.lux.filter(Boolean).length,
   hold:s.hold.filter(p=>p.qty+p.stake>0).length,jobs:s.stats.jobs,tech:s.tech.filter(Boolean).length,prestige:s.prestige,marks:d.marks||0,
-  won:q.won||0,evt:e.n||0,buys:t.buys||0,claimed:s.claimed.length};
+  won:q.won||0,evt:e.n||0,themes:d.done|0,buys:t.buys||0,claimed:s.claimed.length};
 }
 function trophyCheck(){
  if(typeof session==='undefined'||!session||!s.v4)return;

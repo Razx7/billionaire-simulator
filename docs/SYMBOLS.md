@@ -1218,6 +1218,11 @@ ACHAT_MIN · const · modules/moments-achats.js:4
 achatMoment · fn · modules/moments-achats.js:6
 achatWrap · fn · modules/moments-achats.js:10
 
+## modules/gains-flottants.js
+gfPrev · let · modules/gains-flottants.js:4
+gainFloat · fn · modules/gains-flottants.js:5
+gainTick · fn · modules/gains-flottants.js:15
+
 ## modules/ambiance-richesse.js
 WEALTH_TIERS · const · modules/ambiance-richesse.js:5
 wealthTier · fn · modules/ambiance-richesse.js:6

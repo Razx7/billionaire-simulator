@@ -19,7 +19,7 @@ const fs=require('fs'),path=require('path');
   // 2. lecture tolérante
   R.txtOld=mpDynTxt({name:'Ancien'})==='—'&&mpTrpTxt({name:'Ancien'})==='—';
   R.txtNew=mpDynTxt({dyn:3,theme:1})==='Rang 3 · '+DYN_THEMES[1][0]&&mpDynTxt({dyn:1,theme:-1})==='Rang 1'&&mpTrpTxt({trp:21})==='21 / '+TROPHEES.length
-   &&mpDynTxt({dyn:'x'})==='—'&&mpDynTxt({dyn:99,theme:42})==='Rang 12';
+   &&mpDynTxt({dyn:0,theme:-1})==='Aucun rang'&&mpDynTxt({dyn:'x'})==='—'&&mpDynTxt({dyn:99,theme:42})==='Rang 12';
   // 3. salle simulée
   const now=Date.now(),w=worth();
   mp.id='me1';mp.room='BS-TEST1';mp.last=now;

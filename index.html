@@ -11092,7 +11092,7 @@ const mpInt=(v,lo,hi)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,
 const mpDyn=p=>mpInt(p.dyn,0,12);
 const mpTheme=p=>{const t=p.theme;return Number.isInteger(t)&&t>=0&&t<6&&typeof DYN_THEMES!=='undefined'?DYN_THEMES[t][0]:'';};   /* hors bornes : pas de thème */
 const mpTrp=p=>mpInt(p.trp,0,999);
-const mpDynTxt=p=>{const r=mpDyn(p);if(r==null)return '—';const th=mpTheme(p);return 'Rang '+r+(th?' · '+th:'');};
+const mpDynTxt=p=>{const r=mpDyn(p);if(r==null)return '—';if(r===0)return 'Aucun rang';const th=mpTheme(p);return 'Rang '+r+(th?' · '+th:'');};
 const mpTrpTxt=p=>{const n=mpTrp(p);return n==null?'—':n+' / '+TROPHEES.length;};
 const mpFresh=p=>p&&(!p.ts||Date.now()-p.ts<MP_FRESH);
 /* classement : toi + les autres, par fortune ; ta fortune est lue en direct */

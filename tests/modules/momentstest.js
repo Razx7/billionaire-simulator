@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
  const R=await p.evaluate(async()=>{
   const R={},wait=ms=>new Promise(r=>setTimeout(r,ms)),has=()=>!!document.getElementById('moment');
   offlineRunning=true;s=fresh();s.seed=9;s.cash=3e9;session=true;s.paused=true;ensureV4();for(let k=0;k<50;k++)step();offlineRunning=false;
+  s.v4.trp.init=false;trophyCheck();   // trophées déjà acquis : accordés sans écran
   // rachat : passe par le journal
   log('Rachat finalisé','Boulangerie entre dans le groupe.','good');
   R.deal=has()&&document.querySelector('#moment').classList.contains('m-cyan')&&/Boulangerie/.test(document.getElementById('moment').textContent);

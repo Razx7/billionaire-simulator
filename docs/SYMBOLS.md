@@ -1231,6 +1231,24 @@ ensureEvt · fn · modules/evenements-enjeux.js:17
 evtDay · fn · modules/evenements-enjeux.js:23
 evtShow · fn · modules/evenements-enjeux.js:32
 
+## modules/objectif-visible.js
+goalNext · fn · modules/objectif-visible.js:4
+goalText · fn · modules/objectif-visible.js:10
+goalTick · fn · modules/objectif-visible.js:16
+
+## modules/quetes-courtes.js
+QST_KINDS · const · modules/quetes-courtes.js:4
+QST_MIN · const · modules/quetes-courtes.js:5
+ensureQst · fn · modules/quetes-courtes.js:6
+qstText · fn · modules/quetes-courtes.js:13
+qstDay · fn · modules/quetes-courtes.js:14
+qstProgress · fn · modules/quetes-courtes.js:30
+questCard · fn · modules/quetes-courtes.js:35
+
+## modules/retour-session.js
+retourPending · let · modules/retour-session.js:4
+retourDuree · fn · modules/retour-session.js:5
+
 ## modules/ambiance-richesse.js
 WEALTH_TIERS · const · modules/ambiance-richesse.js:5
 wealthTier · fn · modules/ambiance-richesse.js:6

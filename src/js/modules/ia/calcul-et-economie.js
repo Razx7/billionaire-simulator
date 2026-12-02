@@ -54,7 +54,6 @@ function aiCompute(){
  return {uc,own,cloud,train,infer:uc-train,kw,chips,up,dirty,eng,util};
 }
 const aiSalary=kind=>{const e=aiLab(),w=countries[s.profile.country]?.wage||1;return (kind==='res'?280000:160000)*(.7+.3*w)*AI_PAY[e.talent.pay][1]*Math.pow(1.08,aiYears())/360;};
-const aiMarketPay=kind=>(kind==='res'?280000:160000)*Math.pow(1.08,aiYears())/360;
 const aiSecCost=()=>{const e=aiLab();return e.talent.sec*(2000+5*sum(e.dcs,d=>aiReady(d)?aiUsed(d):0));};
 function aiFacilityUpkeep(e){return sum(e.dcs,d=>d.cost*.06/360);}
 function aiEnergyCost(e){return sum(e.dcs,d=>aiReady(d)?aiKw(d)*24*aiKwh(d)*(d.down>s.t?.3:1):0);}

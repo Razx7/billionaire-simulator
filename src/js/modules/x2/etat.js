@@ -2,15 +2,6 @@
    État dans s.v4.x2 (non validé par validate(), assaini par ensureX2() à chaque chargement). Comme pour s.v4.ext, les tirages
    (attaques de rivaux, annonces, lots) sont des fonctions pures de (graine, période, rang) : rng() n'est jamais appelé. */
 var x2Checked;
-function defaultX2(){
- return {
-  rivalry:{day:-1,seq:1,events:[],won:0,lost:0},
-  tenders:{bucket:-1,pool:[],taken:[],contracts:[],grants:[-99999,-99999,-99999],done:0,failed:0,earned:0},
-  margin:{positions:[],realized:0,closed:0,calls:0},
-  art:{bucket:-1,cap:1500,taken:[],items:[],realized:0},
-  media:{cap:300,channels:[],scandals:0,crisis:null}
- };
-}
 function ensureX2(){
  if(!x2Checked)x2Checked=new WeakSet();
  const v=s.v4;

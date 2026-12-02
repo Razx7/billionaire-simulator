@@ -1,7 +1,6 @@
 /* ---------- Pilotage visuel : chiffres clés, portefeuille, actualités, actions rapides ----------
    Illustrations : variables --img-* de css/95-images-pilotage.css (WebP intégrés). Injecté dans dashboardWow() par +pvBlocks(). */
 const PV_MONTH=DAY*30;
-const pvH=(a,b)=>hash32(311,a,b);
 function pvSpark(vals,col){
  if(vals.length<2)return '';
  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+1;

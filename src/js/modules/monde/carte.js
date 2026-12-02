@@ -8,7 +8,7 @@ function wmStats(){
  const rng=k=>{const v=raw.map(r=>r[k]),lo=Math.min(...v),hi=Math.max(...v);return x=>hi>lo?(x-lo)/(hi-lo):.5;};
  const nd=rng('demand'),ng=rng('growth'),nt=rng('tax'),ne=rng('energy'),ns=rng('stable');
  for(const r of raw)r.score=.32*nd(r.demand)+.22*ns(r.stable)+.16*ng(r.growth)+.18*(1-nt(r.tax))+.12*(1-ne(r.energy));
- const nrm={};for(const k of ['score','demand','growth','tax','energy','stable','presence']){const f=rng(k);for(const r of raw)(r.n=r.n||{})[k]=f(r[k]);}
+ for(const k of ['score','demand','growth','tax','energy','stable','presence']){const f=rng(k);for(const r of raw)(r.n=r.n||{})[k]=f(r[k]);}
  return raw;
 }
 const wmFmt=(k,r)=>k==='score'?Math.round(r.score*100)+' / 100':k==='presence'?(r.presence?r.presence+' implantation'+(r.presence>1?'s':''):'aucune'):percent(r[k]);

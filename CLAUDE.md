@@ -1,6 +1,6 @@
 # CLAUDE.md — Billionaire Simulator (Édition Empire, v7.4)
 
-Jeu de gestion « idle » en français, livré en **un seul fichier** `index.html` (≈1,35 Mo, sans dépendance, hors connexion).
+Jeu de gestion « idle » en français, livré en **un seul fichier** `index.html` (≈2,6 Mo, sans dépendance, hors connexion).
 `index.html` est **généré** depuis `src/` par `python3 build.py`. Servi par GitHub Pages : https://razx7.github.io/billionaire-simulator/
 
 ## RÈGLES POUR ÉCONOMISER DES JETONS (à suivre à chaque tâche)

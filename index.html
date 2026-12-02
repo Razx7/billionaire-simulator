@@ -1199,6 +1199,20 @@ table.cards td.c-title:has(>.sec-ico){display:flex;align-items:center;gap:12px}
 @keyframes momPulse{50%{opacity:.45}}
 @keyframes momShake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){.moment,.moment.out,.m-card,.moment.m-red,.moment.m-red::before,.m-hint{animation:none}}
+/* Ambiance par palier de fortune : body[data-tier="0…5"] (voir modules/ambiance-richesse.js). */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2.4s ease;
+ background:radial-gradient(ellipse 70% 45% at 78% -8%,color-mix(in srgb,var(--tier-c,#f2b84b) 26%,transparent),transparent 70%),radial-gradient(ellipse 60% 40% at 8% 108%,color-mix(in srgb,var(--tier-c,#f2b84b) 16%,transparent),transparent 70%)}
+body[data-tier="1"]{--tier-c:#e8a33d}body[data-tier="2"]{--tier-c:#f2b84b}body[data-tier="3"]{--tier-c:#ffd88a}body[data-tier="4"]{--tier-c:#ffe9b5}body[data-tier="5"]{--tier-c:#fff3d6}
+body[data-tier="1"]::before{opacity:.35}body[data-tier="2"]::before{opacity:.55}body[data-tier="3"]::before{opacity:.75}body[data-tier="4"]::before{opacity:.9}body[data-tier="5"]::before{opacity:1}
+/* bannières : liseré doré puis reflet */
+body[data-tier="2"] #view .heading.ban,body[data-tier="3"] #view .heading.ban,body[data-tier="4"] #view .heading.ban,body[data-tier="5"] #view .heading.ban{border-color:color-mix(in srgb,var(--tier-c) 38%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--tier-c) 10%,transparent),0 14px 44px -18px color-mix(in srgb,var(--tier-c) 45%,transparent)}
+body[data-tier="3"] #view .heading.ban::after,body[data-tier="4"] #view .heading.ban::after,body[data-tier="5"] #view .heading.ban::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,color-mix(in srgb,var(--tier-c) 20%,transparent) 50%,transparent 62%) -140% 0/260% 100% no-repeat;animation:tierSweep 7s ease-in-out infinite}
+body[data-tier="5"] #view .heading.ban{border-image:linear-gradient(120deg,var(--tier-c),transparent 40%,var(--tier-c)) 1}
+body[data-tier="3"] #view .heading.ban h1,body[data-tier="4"] #view .heading.ban h1,body[data-tier="5"] #view .heading.ban h1{background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--tier-c) 80%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+/* tuiles : fin liseré doré à partir de Milliardaire */
+body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,body[data-tier="5"] #view .tiles>.card{border-top:2px solid color-mix(in srgb,var(--tier-c) 55%,transparent)}
+@keyframes tierSweep{0%,55%{background-position:-140% 0}100%{background-position:240% 0}}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}body[data-tier] #view .heading.ban::after{animation:none}}
 </style>
 </head>
 <body>
@@ -10012,6 +10026,20 @@ function momentDay(){
  momCycle=c;
 }
 onDay(momentDay);
+/* ===== Ambiance selon la richesse =====
+   `body[data-tier]` (0 à 5) suit la fortune : Départ < 1 M€ · Millionnaire · Fortuné (≥ 100 M€) · Milliardaire · Magnat (≥ 10 Md€) · Empire (≥ 1 000 Md€).
+   Le décor (halo du fond), les bannières de page (liseré, reflet) et les titres s'enrichissent par palier : css/99-ambiance-richesse.css.
+   Purement visuel : rien n'est sauvegardé, aucun rng(), recalculé toutes les 1,5 s (jamais au rattrapage hors connexion). */
+const WEALTH_TIERS=[[0,'Départ'],[1e6,'Millionnaire'],[1e8,'Fortuné'],[1e9,'Milliardaire'],[1e10,'Magnat'],[1e12,'Empire']];
+function wealthTier(w){let t=0;for(let i=1;i<WEALTH_TIERS.length;i++)if(w>=WEALTH_TIERS[i][0])t=i;return t;}
+function applyWealthTier(){
+ const b=document.body;if(!b)return;
+ if(typeof session==='undefined'||!session){delete b.dataset.tier;return;}
+ if(offlineRunning)return;
+ const w=worth(),t=wealthTier(Number.isFinite(w)?w:0);
+ if(b.dataset.tier!==String(t))b.dataset.tier=String(t);
+}
+setInterval(()=>{try{applyWealthTier();}catch(e){}},1500);
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

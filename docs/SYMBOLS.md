@@ -1214,6 +1214,11 @@ momMag · let · modules/moments-forts.js:38
 momCycle · let · modules/moments-forts.js:60
 momentDay · fn · modules/moments-forts.js:61
 
+## modules/ambiance-richesse.js
+WEALTH_TIERS · const · modules/ambiance-richesse.js:5
+wealthTier · fn · modules/ambiance-richesse.js:6
+applyWealthTier · fn · modules/ambiance-richesse.js:7
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

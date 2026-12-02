@@ -1,0 +1,9 @@
+/* Retours visibles sur les cartes des entreprises (modules/retours-entreprises.js) : encart de 1,5 s, sans boucle. */
+.fb-on{position:relative;animation:fbGlow 1.5s ease-out both}
+.fb-on.fb-record{--fb:#58d38c}.fb-on.fb-level{--fb:#f2b84b}.fb-on.fb-buy{--fb:#4da3ff}
+.fb-pop{position:absolute;top:8px;left:8px;z-index:3;pointer-events:none;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;
+ color:#0b0f19;background:var(--fb,#f2b84b);box-shadow:0 4px 14px color-mix(in srgb,var(--fb,#f2b84b) 45%,transparent);animation:fbPop 1.5s cubic-bezier(.2,.8,.2,1) both}
+.md-row>.fb-pop{top:-9px;left:auto;right:14px}
+@keyframes fbPop{0%{opacity:0;transform:translateY(8px) scale(.8)}14%{opacity:1;transform:translateY(0) scale(1.06)}24%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes fbGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fb,#f2b84b) 0%,transparent)}20%{box-shadow:0 0 0 2px var(--fb,#f2b84b),0 0 22px color-mix(in srgb,var(--fb,#f2b84b) 40%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.fb-on,.fb-pop{animation:none}.fb-on{box-shadow:0 0 0 2px var(--fb,#f2b84b)}}

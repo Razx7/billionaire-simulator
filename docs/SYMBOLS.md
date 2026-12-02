@@ -1319,6 +1319,46 @@ dtFmt · const · modules/dynastie-themes.js:85
 dynThemeCard · fn · modules/dynastie-themes.js:87
 dynThemeHint · fn · modules/dynastie-themes.js:105
 
+## modules/scene-empire.js
+EM_SECT · const · modules/scene-empire.js:7
+EM_MAX · const · modules/scene-empire.js:8
+EM_FLAGS · const · modules/scene-empire.js:10
+emFlag · fn · modules/scene-empire.js:21
+emP · const · modules/scene-empire.js:35
+emF · const · modules/scene-empire.js:36
+emPts · const · modules/scene-empire.js:37
+emShade · const · modules/scene-empire.js:38
+emBox · fn · modules/scene-empire.js:40
+emBuilding · fn · modules/scene-empire.js:46
+emHouse · fn · modules/scene-empire.js:54
+emLux · fn · modules/scene-empire.js:60
+emCells · fn · modules/scene-empire.js:71
+emCacheKey · let · modules/scene-empire.js:76
+emScene · fn · modules/scene-empire.js:77
+
+## modules/retours-entreprises.js
+FB_MS · const · modules/retours-entreprises.js:8
+FB_TXT · const · modules/retours-entreprises.js:9
+fbState · let · modules/retours-entreprises.js:10
+fbAllowed · const · modules/retours-entreprises.js:11
+fbSnap · fn · modules/retours-entreprises.js:12
+fbFlash · fn · modules/retours-entreprises.js:24
+fbApply · fn · modules/retours-entreprises.js:31
+fbDay · fn · modules/retours-entreprises.js:49
+
+## modules/decisions-rapides.js
+QD_LIFE · const · modules/decisions-rapides.js:8
+QD · const · modules/decisions-rapides.js:10
+ensureQd · fn · modules/decisions-rapides.js:22
+qdBoost · fn · modules/decisions-rapides.js:29
+qdUnit · const · modules/decisions-rapides.js:34
+qdSalt · const · modules/decisions-rapides.js:35
+qdDay · fn · modules/decisions-rapides.js:36
+qdEffect · fn · modules/decisions-rapides.js:46
+qdTxt · fn · modules/decisions-rapides.js:47
+qdCard · fn · modules/decisions-rapides.js:53
+qdFxCard · fn · modules/decisions-rapides.js:64
+
 ## modules/badge-prestige.js
 PRESTIGE_ROMAN · const · modules/badge-prestige.js:4
 prestigeBadgeTick · fn · modules/badge-prestige.js:5
@@ -1502,6 +1542,7 @@ period · ui/actions-etendues.js:209
 periodic · ui/actions-etendues.js:192
 premium · ui/actions-de-base.js:12
 prestige · ui/actions-etendues.js:197
+qdChoose · modules/decisions-rapides.js:70
 recover · ui/actions-etendues.js:6
 recruitQty · ui/registre-pages-et-actions.js:20
 recruitToggle · ui/registre-pages-et-actions.js:21

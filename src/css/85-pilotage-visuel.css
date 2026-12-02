@@ -60,3 +60,13 @@
 #balance-flow.bad{color:var(--red,#ff5d5d)}
 #balance.right{margin-left:8px}
 @media(min-width:701px){.bar #balance-flow{order:1}.bar #balance{order:2}.bar #pause{order:3}}
+/* barre du haut : une seule ligne sur ordinateur ; les éléments secondaires s'effacent quand la place manque */
+@media(min-width:701px){
+ .bar{flex-wrap:nowrap}.bar>*{flex:0 0 auto}
+ .bar #clock{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(min-width:701px) and (max-width:1400px){.bar #fs{display:none}}
+@media(min-width:701px) and (max-width:1150px){.bar #clock{display:none}}
+@media(min-width:701px) and (max-width:1050px){.bar #esg-badge{display:none}}
+@media(min-width:701px) and (max-width:850px){.bar #cycle,.bar #balance-delta{display:none}}
+@media(min-width:701px) and (max-width:780px){.bar #balance-flow{display:none}}

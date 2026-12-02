@@ -38,3 +38,4 @@ html,body{overflow-x:clip}
 /* cases à cocher : la case à gauche de son texte (et non au-dessus), zone de toucher confortable */
 label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-height:36px;cursor:pointer}
 label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+@media(max-width:700px){.bar #balance-flow{display:none}}

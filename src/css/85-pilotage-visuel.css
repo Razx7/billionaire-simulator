@@ -59,4 +59,4 @@
 #balance.bad{color:var(--red,#ff5d5d)}
 #balance-flow.bad{color:var(--red,#ff5d5d)}
 #balance.right{margin-left:8px}
-.bar #balance-flow{order:1}.bar #balance{order:2}.bar #pause{order:3}
+@media(min-width:701px){.bar #balance-flow{order:1}.bar #balance{order:2}.bar #pause{order:3}}

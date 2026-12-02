@@ -770,7 +770,7 @@ main,.nav-compact main{max-width:none}
 #balance.bad{color:var(--red,#ff5d5d)}
 #balance-flow.bad{color:var(--red,#ff5d5d)}
 #balance.right{margin-left:8px}
-.bar #balance-flow{order:1}.bar #balance{order:2}.bar #pause{order:3}
+@media(min-width:701px){.bar #balance-flow{order:1}.bar #balance{order:2}.bar #pause{order:3}}
 /* ===== Thème « Empire » : nuit bleue, cartes vitrées, accent bleu (habillage global) ===== */
 body[data-theme="empire"]{
   color-scheme:dark;
@@ -1135,6 +1135,7 @@ html,body{overflow-x:clip}
 /* cases à cocher : la case à gauche de son texte (et non au-dessus), zone de toucher confortable */
 label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-height:36px;cursor:pointer}
 label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+@media(max-width:700px){.bar #balance-flow{display:none}}
 /* ===== Tableaux présentés en cartes (voir modules/cartes-tableaux.js) ===== */
 .table:has(>table.cards){border:0;background:transparent;overflow:visible}
 table.cards,table.cards tbody{display:block;width:100%}

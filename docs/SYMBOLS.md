@@ -1178,6 +1178,13 @@ tiLaunch · fn · modules/ecran-titre.js:76
 tiAct · fn · modules/ecran-titre.js:89
 titleStart · fn · modules/ecran-titre.js:96
 
+## modules/icones-et-animations.js
+TAB_ICON · const · modules/icones-et-animations.js:30
+tabIco · fn · modules/icones-et-animations.js:36
+ico · const · modules/icones-et-animations.js:41
+celebrate · fn · modules/icones-et-animations.js:44
+celebMag · let · modules/icones-et-animations.js:62
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

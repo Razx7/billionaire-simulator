@@ -1,0 +1,35 @@
+/* ===== Icônes de page, animations d'entrée, de survol et d'appui ===== */
+.h-ico{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-right:.32em;vertical-align:-.1em;border-radius:.3em;color:var(--accent);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 0 18px -6px var(--accent)}
+.h-ico svg{width:.62em;height:.62em;stroke-width:1.8}
+.st-ico{display:inline-grid;place-items:center;width:16px;height:16px;opacity:.75;transition:opacity .2s,transform .25s}
+.st-ico svg{width:16px;height:16px}
+.subtab:hover .st-ico,.subtab[aria-current] .st-ico{opacity:1;transform:scale(1.1)}
+.subtab[aria-current] .st-ico{color:var(--accent)}
+.ico-i{display:inline-block;vertical-align:-.15em;margin-right:.25em}
+.ico-i svg{display:block}
+.hubs .ico svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1),filter .25s}
+.hubs button:hover .ico svg{transform:scale(1.15) rotate(-4deg)}
+.hubs button[aria-current] .ico svg{filter:drop-shadow(0 0 5px var(--accent))}
+
+@keyframes axRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes axFade{from{opacity:0}to{opacity:1}}
+#view .heading{animation:axRise .45s cubic-bezier(.2,.7,.2,1) backwards}
+#view .tiles>.card,#view .cards>.card,#view .pv-card,#view .dz-tile{animation:axRise .5s cubic-bezier(.2,.7,.2,1) backwards}
+#view .tiles>.card:nth-child(2),#view .cards>.card:nth-child(2){animation-delay:.04s}
+#view .tiles>.card:nth-child(3),#view .cards>.card:nth-child(3){animation-delay:.08s}
+#view .tiles>.card:nth-child(4),#view .cards>.card:nth-child(4){animation-delay:.12s}
+#view .tiles>.card:nth-child(5),#view .cards>.card:nth-child(5){animation-delay:.16s}
+#view .tiles>.card:nth-child(6),#view .cards>.card:nth-child(6){animation-delay:.2s}
+#view .tiles>.card:nth-child(n+7),#view .cards>.card:nth-child(n+7){animation-delay:.24s}
+#view .subnav{animation:axFade .4s backwards}
+
+@media(hover:hover){
+ #view .tiles>.card,#view .cards>.card,#view .pv-card{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
+ #view .tiles>.card:hover,#view .cards>.card:hover,#view .pv-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,.55),0 0 0 1px var(--accent) inset;border-color:var(--accent)}
+}
+button:not(:disabled){transition:transform .12s,background-color .2s,border-color .2s,box-shadow .2s,color .2s}
+button:active:not(:disabled){transform:scale(.96)}
+button.primary:hover:not(:disabled){box-shadow:0 0 22px -4px var(--accent)}
+
+#fx-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+@media(prefers-reduced-motion:reduce){#view .heading,#view .tiles>.card,#view .cards>.card,#view .pv-card,#view .dz-tile,#view .subnav{animation:none}}

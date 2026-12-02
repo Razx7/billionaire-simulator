@@ -54,7 +54,7 @@ function supplyPage(){
   const {b,i,f}=n;
   return '<article class="flow-node '+(n.bottleneck?'bottleneck':n.linked?'healthy':'')+'"><div class="flow-node-head"><strong>'+esc(businessName(b,i))+'</strong><small>'+countryLabel(b.office.country)+' · niveau '+b.level+'</small></div>'
    +metrics([['Stock',b.office.inventory+' / 5000'],['Débit / s',compact(f.revenue)]])
-   +'<div class="flow-pipe">'+(n.linked?'✓ Alimenté par '+esc(businessName(s.businesses[b.office.supplier],b.office.supplier)):n.hasSupplier?'⚠ Rupture de stock amont':industrial(i)?'⚡ Approvisionnement externe (+coût)':'✓ Flux autonome')+'</div>'
+   +'<div class="flow-pipe">'+(n.linked?ico('ok')+'Alimenté par '+esc(businessName(s.businesses[b.office.supplier],b.office.supplier)):n.hasSupplier?ico('distress')+'Rupture de stock amont':industrial(i)?ico('bolt')+'Approvisionnement externe (+coût)':ico('ok')+'Flux autonome')+'</div>'
    +(f.blockedSupply?'<div class="flow-pipe bad">⛔ Blocus régional</div>':'')
    +'<div class="actions">'+button('Configurer','focusFirm',i)+'</div></article>';
  };

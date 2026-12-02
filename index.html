@@ -10042,11 +10042,11 @@ function applyWealthTier(){
 }
 setInterval(()=>{try{applyWealthTier();}catch(e){}},1500);
 /* ===== Dynastie (prestige) : échelle de seuils =====
-   Le 1er prestige s'ouvre à 1 Md € ; chaque rang suivant demande ×3 (rang 12 : ≈ 177 000 Md €, sous LIMIT = 1e15).
+   Le 1er prestige s'ouvre à 1 Md € ; chaque rang suivant demande ×10 (rang 6 : 100 000 Md €, sous LIMIT = 1e15). Progression volontairement lente : le jeu doit durer.
    Bonus par rang : +500 € de départ, +2,5 % de rémunération, −6,5 % de délai de permis, +4 % de chiffre d’affaires des sociétés
    (facteur `1+.04*s.prestige` dans businessFinance : exactement 1 au rang 0, la simulation d'origine est inchangée).
    Les parties déjà prestigiées gardent leur rang ; seul le seuil du rang suivant change. Aucune donnée ajoutée à la sauvegarde. */
-const PRESTIGE_MAX=12, PRESTIGE_BASE=1e9, PRESTIGE_STEP=3;
+const PRESTIGE_MAX=6, PRESTIGE_BASE=1e9, PRESTIGE_STEP=10;   /* validate() accepte toujours les rangs 0 à 12 des anciennes sauvegardes */
 const prestigeNeed=(rank=s.prestige)=>PRESTIGE_BASE*PRESTIGE_STEP**Math.max(0,rank);
 const prestigeReady=()=>s.profile.mode!=='sandbox'&&s.prestige<PRESTIGE_MAX&&worth()>=prestigeNeed();
 function prestigeCard(){

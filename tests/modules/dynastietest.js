@@ -1,4 +1,4 @@
-/* Dynastie (prestige) : 1er rang à 1 Md €, seuils ×3, bonus, écran de moment fort. */
+/* Dynastie (prestige) : 1er rang à 1 Md €, seuils ×10, bonus, écran de moment fort. */
 const { chromium } = require('playwright');
 (async()=>{
  const url=(process.argv[2]||require('path').resolve(__dirname,'..','..','index.html'));
@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
  await p.goto('file://'+url); await p.waitForSelector('html[data-ready]'); await p.waitForTimeout(300);
  const R=await p.evaluate(async()=>{
   const R={},wait=ms=>new Promise(r=>setTimeout(r,ms));
-  R.ladder=prestigeNeed(0)===1e9&&prestigeNeed(1)===3e9&&prestigeNeed(11)<1e15&&prestigeNeed(11)>1e14;
+  R.ladder=prestigeNeed(0)===1e9&&prestigeNeed(1)===1e10&&prestigeNeed(PRESTIGE_MAX-1)===1e14&&prestigeNeed(PRESTIGE_MAX-1)<1e15;
   offlineRunning=true;s=fresh();s.seed=9;s.cash=5e8;session=true;s.paused=true;ensureV4();offlineRunning=false;
   R.notReady=!prestigeReady();
   let err='';try{actions.prestige();}catch(e){err=e.message;}R.refused=/1 Md/.test(err)&&s.prestige===0;
@@ -23,11 +23,11 @@ const { chromium } = require('playwright');
   window.confirm=()=>true;
   actions.prestige();
   R.rank=s.prestige===1&&s.cash===500&&s.businesses.every(x=>!x);
-  R.next=prestigeNeed()===3e9&&!prestigeReady();
+  R.next=prestigeNeed()===1e10&&!prestigeReady();
   const m=document.getElementById('moment');R.moment=!!m&&/Nouvelle dynastie/.test(m.textContent)&&/Rang 1/.test(m.textContent);
   // sandbox bloqué ; rang maximal bloqué
-  s.cash=1e14;s.profile.mode='sandbox';R.sandbox=!prestigeReady();s.profile.mode='normal';
-  s.prestige=PRESTIGE_MAX;R.max=!prestigeReady();
+  s.cash=9e14;s.profile.mode='sandbox';R.sandbox=!prestigeReady();s.profile.mode='normal';
+  s.prestige=PRESTIGE_MAX;R.max=!prestigeReady()&&PRESTIGE_MAX===6;
   // sauvegarde : aller-retour valide
   s.prestige=2;R.save=!!validate(migrate(JSON.parse(JSON.stringify(s))));
   return R;

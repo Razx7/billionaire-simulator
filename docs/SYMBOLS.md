@@ -93,6 +93,7 @@ keep · const · core/outils-formats.js:14
 ## core/assainissement-et-formats.js
 SAN · const · core/assainissement-et-formats.js:4
 fmtFr · const · core/assainissement-et-formats.js:11
+LOGOS · const · core/assainissement-et-formats.js:13
 
 ## core/aides-profil-et-modes.js
 initMarket · const · core/aides-profil-et-modes.js:1
@@ -1162,8 +1163,12 @@ tiSet · fn · modules/ecran-titre.js:16
 tiRefresh · fn · modules/ecran-titre.js:23
 tiClose · fn · modules/ecran-titre.js:33
 tiMenuReady · fn · modules/ecran-titre.js:41
-tiAct · fn · modules/ecran-titre.js:46
-titleStart · fn · modules/ecran-titre.js:52
+TI_DIFF · const · modules/ecran-titre.js:46
+tiNewOpen · fn · modules/ecran-titre.js:47
+tiNewClose · fn · modules/ecran-titre.js:71
+tiLaunch · fn · modules/ecran-titre.js:76
+tiAct · fn · modules/ecran-titre.js:89
+titleStart · fn · modules/ecran-titre.js:96
 
 ## core/demarrage.js
 

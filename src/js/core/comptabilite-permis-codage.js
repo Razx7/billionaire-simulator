@@ -18,7 +18,7 @@ function validateExtras(data,{ensure,numeric,integer,bool,obj,list}){
  const str=(x,max)=>ensure(typeof x==='string'&&x.length<=max);
  const country=i=>integer(i,0,countries.length-1);
  const arr=(a,n)=>ensure(Array.isArray(a)&&a.length<=n);
- const p=data.profile;obj(p);str(p.name,32);str(p.group,45);ensure(['◆','✦','△','◈','⬡','●'].includes(p.logo));
+ const p=data.profile;obj(p);str(p.name,32);str(p.group,45);ensure(LOGOS.includes(p.logo));
  country(p.country);ensure(Object.hasOwn(difficulty,p.mode));ensure([.5,1,2,4].includes(data.speed));
  for(const key of ['motion','compactUI','notifications','candle','holding','prestigeTech'])bool(data[key]);
  list(data.diplomas,diplomas.length);data.diplomas.forEach(bool);

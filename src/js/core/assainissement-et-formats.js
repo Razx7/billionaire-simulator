@@ -9,3 +9,5 @@ const SAN={
  txt:(x,n,def)=>String(x??def).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def
 };
 const fmtFr=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
+/* Logos de groupe autorisés (validate, création de partie, écran titre). Les 6 premiers sont les logos historiques : ne jamais en retirer. */
+const LOGOS=['◆','✦','△','◈','⬡','●','★','✪','✶','❖','♛','♞','♜','♠','♦','▲','■','⬢','⬟','◉','☾','✺','⌘','⚑'];

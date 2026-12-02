@@ -29,13 +29,13 @@ const { chromium } = require('playwright');
  await p.goto('file://'+url+'?titre=1'); await p.waitForSelector('#title.ti-ready',{timeout:9000});
  p.on('dialog',d=>d.accept());
  await p.click('[data-ti="new"]'); await p.waitForSelector('#tiForm');
- R.form=await p.evaluate(()=>document.querySelectorAll('#tiForm input[name=tiLogo]').length===6&&document.querySelectorAll('#tiForm input[name=tiMode]').length===5&&document.querySelector('#tiForm .ti-cash').hidden===true);
+ R.form=await p.evaluate(()=>document.querySelectorAll('#tiForm input[name=tiLogo]').length===LOGOS.length&&LOGOS.length>=24&&document.querySelectorAll('#tiForm input[name=tiMode]').length===5&&document.querySelector('#tiForm .ti-cash').hidden===true);
  await p.fill('#tiForm [name=tiName]','Alex'); await p.fill('#tiForm [name=tiGroup]','Empire Nova'); await p.check('#tiForm input[name=tiLogo][value="✦"]'); await p.check('#tiForm input[name=tiMode][value="expert"]'); await p.check('#tiForm input[name=tiSlot][value="2"]');
  await p.keyboard.press('Escape'); R.back=await p.evaluate(()=>!document.getElementById('title').classList.contains('ti-newmode'));
  await p.click('[data-ti="new"]'); await p.waitForSelector('#tiForm');
- await p.fill('#tiForm [name=tiGroup]','Empire Nova'); await p.check('#tiForm input[name=tiMode][value="hardcore"]'); await p.check('#tiForm input[name=tiSlot][value="2"]'); await p.check('#tiForm input[name=tiLogo][value="✦"]');
+ await p.fill('#tiForm [name=tiGroup]','Empire Nova'); await p.check('#tiForm input[name=tiMode][value="hardcore"]'); await p.check('#tiForm input[name=tiSlot][value="2"]'); await p.check('#tiForm input[name=tiLogo][value="♛"]');
  await p.click('#tiForm button[type=submit]'); await p.waitForFunction(()=>!document.getElementById('title'),null,{timeout:4000});
- R.created=await p.evaluate(()=>s.profile.group==='Empire Nova'&&s.profile.logo==='✦'&&s.profile.mode==='hardcore'&&slot==='2'&&session===true);
+ R.created=await p.evaluate(()=>s.profile.group==='Empire Nova'&&s.profile.logo==='♛'&&s.profile.mode==='hardcore'&&slot==='2'&&session===true&&(()=>{try{validate(migrate(JSON.parse(JSON.stringify(s))));return true;}catch(e){return false;}})());
  // 6) petit écran : pas de débordement horizontal
  await p.setViewportSize({width:390,height:844}); await p.goto('file://'+url+'?titre=1'); await p.waitForSelector('#title.ti-ready',{timeout:9000});
  R.mobile=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById('tiContinue').getBoundingClientRect().right<=innerWidth);

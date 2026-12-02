@@ -14,9 +14,9 @@ const TI_TIPS=[
 let tiOpen=false;
 const tiSlotName=(key,i)=>{try{return browserSlotLabel(key,i).replace(/^Partie \d+ · /,'').replace(/^Sandbox · /,'');}catch{return 'libre';}};
 function tiSet(p,label){
- const lit=byId('tiLit');if(!lit)return;
- if(lit.style.animation!=='none'){const cur=getComputedStyle(lit).clipPath;lit.style.animation='none';lit.style.clipPath=cur;void lit.offsetWidth;lit.style.transition='clip-path .7s cubic-bezier(.2,.7,.2,1)';}
- lit.style.clipPath='inset(0 '+(100-Math.round(p*100))+'% 0 0)';
+ const bar=byId('tiLit');if(!bar)return;
+ if(bar.style.animation!=='none'){const w=getComputedStyle(bar).width;bar.style.animation='none';bar.style.width=w;void bar.offsetWidth;bar.style.transition='width .7s cubic-bezier(.2,.7,.2,1)';}
+ bar.style.width=Math.round(p*100)+'%';
  if(label)byId('tiLabel').textContent=label;
  byId('tiPct').textContent=Math.round(p*100)+' %';
 }
@@ -46,11 +46,11 @@ function tiMenuReady(){
 const TI_DIFF=[['relax','Détente','Revenus généreux, chocs atténués'],['normal','Normal','Expérience de référence'],['expert','Expert','Revenus réduits, chocs plus forts'],['hardcore','Hardcore','Très peu de revenus, chocs violents'],['sandbox','Sandbox','Budget libre pour tester']];
 function tiNewOpen(){
  const el=byId('title'),box=byId('tiNew');if(!box)return;
- const logos=['◆','✦','△','◈','⬡','●'];
+ const logos=LOGOS;
  box.innerHTML='<form id="tiForm" autocomplete="off"><h2>Nouvelle partie</h2>'
   +'<div class="ti-row"><label class="ti-f"><span>Nom du joueur</span><input name="tiName" maxlength="32" placeholder="Facultatif"></label>'
   +'<label class="ti-f"><span>Nom du groupe</span><input name="tiGroup" maxlength="45" value="Groupe Horizon"></label></div>'
-  +'<fieldset class="ti-f"><legend>Logo</legend><div class="ti-chips">'+logos.map((l,i)=>'<label class="ti-chip ti-logo"><input type="radio" name="tiLogo" value="'+l+'"'+(i===0?' checked':'')+'><span>'+l+'</span></label>').join('')+'</div></fieldset>'
+  +'<fieldset class="ti-f"><legend>Logo</legend><div class="ti-chips ti-logos">'+logos.map((l,i)=>'<label class="ti-chip ti-logo"><input type="radio" name="tiLogo" value="'+l+'"'+(i===0?' checked':'')+'><span>'+l+'</span></label>').join('')+'</div></fieldset>'
   +'<label class="ti-f"><span>Pays de départ</span><select name="tiCountry">'+positionOptions.map(([i,n])=>'<option value="'+i+'"'+(i===selectedCountry?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'
   +'<fieldset class="ti-f"><legend>Difficulté</legend><div class="ti-diff">'+TI_DIFF.map(([k,n,d])=>'<label class="ti-card"><input type="radio" name="tiMode" value="'+k+'"'+(k==='normal'?' checked':'')+'><span><strong>'+n+'</strong><small>'+d+'</small></span></label>').join('')+'</div></fieldset>'
   +'<label class="ti-f ti-cash" hidden><span>Budget de départ (€)</span><input name="tiCash" type="number" min="0" max="10000000000000" step="1" value="25000"></label>'

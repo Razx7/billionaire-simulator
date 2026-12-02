@@ -1174,7 +1174,7 @@ table.cards td.c-title:has(>.sec-ico){display:flex;align-items:center;gap:12px}
 .chart.sk-empty::after{content:"Les données arrivent…";position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12.5px;color:var(--muted)}
 :root{--sk-curve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 48C25 46 35 30 60 32S95 50 120 34 165 8 200 14' fill='none' stroke='%238a96a8' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
 /* vue Empire : fond animé fixe tant que le premier tracé n'a pas eu lieu (le canvas, une fois peint, le recouvre ; pas d'animation derrière un canvas opaque) */
-.empire-wrap{background-image:linear-gradient(100deg,transparent 25%,color-mix(in srgb,var(--text,#fff) 7%,transparent) 50%,transparent 75%)}
+#view .empire-wrap{background-image:linear-gradient(100deg,transparent 25%,color-mix(in srgb,var(--text,#fff) 7%,transparent) 50%,transparent 75%)}
 /* encarts vides : trois barres fantômes sous le texte */
 .dz-empty::after{content:"";display:block;width:100%;height:46px;margin-top:8px;border-radius:10px;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--text,#fff) 8%,transparent) 50%,transparent 70%) 100% 0/200% 100%,repeating-linear-gradient(0deg,color-mix(in srgb,var(--line) 70%,transparent) 0 10px,transparent 10px 18px);animation:skShimmer 2s linear infinite;opacity:.6}
 @media(prefers-reduced-motion:reduce){.sk,.sk-line,.sk-block,.chart.sk-empty,.dz-empty::after{animation:none}}

@@ -17,7 +17,8 @@ const { chromium } = require('playwright');
   s.cash=2e9;c=html();R.enabled=!!c&&!c.querySelector('button').disabled&&/atteinte/.test(c.textContent);
   // bonus de résultat : +4 % par rang (rang 0 = facteur 1)
   s.businesses[0]={level:1,rep:10,stress:0,staff:[],automation:false,office:{...newOffice(0),cost:1000}};
-  const net0=businessFinance(s.businesses[0],0).net;s.prestige=1;const net1=businessFinance(s.businesses[0],0).net;s.prestige=0;
+  const _th=dynThemeBoost;dynThemeBoost=()=>1;   /* bonus de rang seul : le thème de dynastie (±) est testé dans dynthemetest.js */
+  const net0=businessFinance(s.businesses[0],0).net;s.prestige=1;const net1=businessFinance(s.businesses[0],0).net;s.prestige=0;dynThemeBoost=_th;
   R.bonus=net1>net0*1.04&&net1<net0*1.12;
   // prestige : confirmation, remise à zéro, rang +1, seuil suivant ×3, écran plein cadre
   window.confirm=()=>true;

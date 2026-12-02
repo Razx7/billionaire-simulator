@@ -11,6 +11,7 @@ function x6Estimates(){
 function x6Banner(){
  const x=x6(), e=x6Estimates();
  return '<div class="x6strip" role="region" aria-label="Situation financière"><div><small>Trésorerie</small><strong>'+compact(s.cash)+'</strong></div>'
+  +(x.arrears>0?'<div><small>Solde net</small><strong class="'+(s.cash-x.arrears<0?'bad':'')+'">'+compact(s.cash-x.arrears)+'</strong></div>':'')
   +'<div><small>Frais de vie / jour</small><strong class="bad">'+compact(e.cost)+'</strong></div>'
   +'<div><small>Autonomie</small><strong class="'+(e.cover<10?'bad':e.cover<30?'':'good')+'">'+(e.cover>=999?'∞':x6Days(e.cover))+'</strong></div>'
   +'<div><small>Impôt d’activité estimé</small><strong>'+compact(e.tax)+'</strong></div>'

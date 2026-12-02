@@ -135,6 +135,7 @@
   "js/modules/monde/classement-rivalites.js",
   "js/modules/ecran-titre.js",
   "js/modules/icones-et-animations.js",
+  "js/modules/ambiance-sonore.js",
   "js/core/demarrage.js",
   "html/20-polices-et-fermeture.html",
   "assets/photos-immobilier.html",

@@ -33,3 +33,9 @@ button.primary:hover:not(:disabled){box-shadow:0 0 22px -4px var(--accent)}
 
 #fx-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 @media(prefers-reduced-motion:reduce){#view .heading,#view .tiles>.card,#view .cards>.card,#view .pv-card,#view .dz-tile,#view .subnav{animation:none}}
+
+/* bouton musique (barre du haut) et réglages sonores */
+#musicBtn{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:999px;flex:none}
+#musicBtn svg{width:18px;height:18px}
+#musicBtn[aria-pressed="false"]{opacity:.6}
+.amb-card input[type=range]{width:100%;accent-color:var(--accent)}

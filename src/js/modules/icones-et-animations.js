@@ -65,7 +65,7 @@ setInterval(()=>{
  const w=worth();if(!(w>=1))return;
  const m=Math.floor(Math.log10(w));
  if(celebMag===null||m<celebMag){celebMag=m;return;}
- if(m>celebMag){celebMag=m;if(m>=4){notice('Cap franchi : fortune de '+compact(Math.pow(10,m))+' !','good');celebrate(m);}}
+ if(m>celebMag){celebMag=m;if(m>=4){notice('Cap franchi : fortune de '+compact(Math.pow(10,m))+' !','good');sfx.play('fanfare');celebrate(m);}}
 },2000);
 
 /* bannière illustrée : variable --ban-<clé> dans css/96-bannieres.css ; clé par page, sinon par domaine */

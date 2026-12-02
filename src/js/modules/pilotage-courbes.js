@@ -31,7 +31,7 @@ function pvChart(){
  const W=Math.round(clip(((byId('view')&&byId('view').clientWidth)||900)*.6-60,320,1000)), H=clip(Math.round(W*.36),190,300), L=46, R=12, T=14, B=26;
  const scale=(vals)=>{let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+Math.abs(lo)*.05+1;const p=(hi-lo)*.1;return [lo-p,hi+p];};
  const fv=f.map(x=>x[1]), [flo,fhi]=scale(fv), X=(i,n)=>L+(W-L-R)*i/Math.max(1,n-1), Y=(v,lo,hi)=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
- const path=(vals,lo,hi)=>vals.map((v,i)=>(i?'L':'M')+X(i,vals.length).toFixed(1)+' '+Y(v,lo,hi).toFixed(1)).join('');
+ const path=(vals,lo,hi)=>chPath(vals.map((v,i)=>[X(i,vals.length),Y(v,lo,hi)]));
  let grid='';for(let k=0;k<=3;k++){const v=flo+(fhi-flo)*k/3,y=Y(v,flo,fhi);grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="dz-grid"/><text x="'+(L-6)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" class="pv-ax">'+compact(v)+'</text>';}
  let xl='';for(let k=0;k<=4;k++){const i=Math.round((f.length-1)*k/4);xl+='<text x="'+X(i,f.length).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="pv-ax">J'+(Math.floor(f[i][0]/DAY)+1)+'</text>';}
  const dots=vals=>{let d='';const step=Math.max(1,Math.round(vals.length/9));for(let i=0;i<vals.length;i+=step)d+='<circle cx="'+X(i,vals.length).toFixed(1)+'" cy="'+Y(vals[i],...(vals===fv?[flo,fhi]:rs)).toFixed(1)+'" r="3" />';return d;};

@@ -1,0 +1,30 @@
+/* ===== Graphiques : langage commun (courbes lissées, aires dégradées, lueur discrète, info-bulles en verre, barres arrondies) ===== */
+.hint{background:rgba(8,16,44,.9);color:var(--ink);border:1px solid var(--glass-line,var(--line));border-radius:10px;padding:6px 11px;font-size:12.5px;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.4);backdrop-filter:blur(6px);transition:left .06s linear;white-space:nowrap}
+body[data-theme="slate"] .hint{background:rgba(255,255,255,.95);color:#0a0e2a;box-shadow:0 8px 24px rgba(10,14,42,.18)}
+/* SVG du centre de commande, du pilotage et de l'IA */
+.dz-grid{stroke-dasharray:2 6;opacity:.8}
+.dz-line,.ailine{filter:drop-shadow(0 0 5px rgba(110,170,255,.45))}
+#pvChart path[style*="stroke"]{filter:drop-shadow(0 0 5px rgba(110,170,255,.4))}
+.dz-cur{stroke-dasharray:4 4}
+.aichart{overflow:visible}
+.aichart text{font-variant-numeric:tabular-nums}
+/* marchés : mini-courbes et anneau */
+.mk-spark{overflow:visible}
+.mk-seg{transition:stroke-width .15s,opacity .15s}.mk-donut:hover .mk-seg{opacity:.55}.mk-donut .mk-seg:hover{opacity:1;stroke-width:19}
+.mk-dn{font-size:15px;font-variant-numeric:tabular-nums}
+/* barres revenus / charges */
+.x6chart{height:170px;gap:16px;border-bottom:1px dashed var(--line)}
+.x6pair{height:140px}
+.x6pair i{width:min(30px,42%);border-radius:8px 8px 3px 3px;transition:filter .15s,transform .15s;transform-origin:bottom}
+.x6pair .inc{background:linear-gradient(180deg,var(--green),color-mix(in srgb,var(--green) 28%,transparent));box-shadow:0 0 14px color-mix(in srgb,var(--green) 22%,transparent)}
+.x6pair .out{background:linear-gradient(180deg,var(--red),color-mix(in srgb,var(--red) 28%,transparent));box-shadow:0 0 14px color-mix(in srgb,var(--red) 20%,transparent)}
+.x6col:hover .x6pair i{filter:brightness(1.25)}.x6col.cur .x6pair i{opacity:.8;outline:1px dashed var(--muted);outline-offset:2px}
+/* toutes les jauges : arrondies, dégradé, lueur */
+progress{appearance:none;-webkit-appearance:none;height:8px;border:0;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--line) 70%,transparent)}
+progress::-webkit-progress-bar{background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:99px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px;transition:width .3s}
+progress::-moz-progress-bar{background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px}
+.x6bar,.esg-bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);border:0;overflow:hidden}
+.x6bar i,.esg-bar i{border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--green));box-shadow:0 0 10px color-mix(in srgb,var(--accent) 45%,transparent)}
+.x6bar.good i{background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 60%,#fff))}.x6bar.bad i{background:linear-gradient(90deg,var(--red),color-mix(in srgb,var(--red) 60%,#fff))}
+.breakdown{height:14px;border-radius:99px;gap:2px;background:color-mix(in srgb,var(--line) 60%,transparent)}.breakdown i{border-radius:99px}

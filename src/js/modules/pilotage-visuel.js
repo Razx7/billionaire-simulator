@@ -5,7 +5,7 @@ const pvH=(a,b)=>hash32(311,a,b);
 function pvSpark(vals,col){
  if(vals.length<2)return '';
  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+1;
- const W=96,H=34,d=vals.map((v,i)=>(i?'L':'M')+(i/(vals.length-1)*W).toFixed(1)+' '+(H-3-(H-6)*(v-lo)/(hi-lo)).toFixed(1)).join('');
+ const W=96,H=34,pts=vals.map((v,i)=>[i/(vals.length-1)*W,H-3-(H-6)*(v-lo)/(hi-lo)]),d=chPath(pts);
  return '<svg class="pv-spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+d+'L'+W+' '+H+'L0 '+H+'Z" style="fill:'+col+';opacity:.16"/><path d="'+d+'" style="fill:none;stroke:'+col+';stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>';
 }
 const PV_ICO={

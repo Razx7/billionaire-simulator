@@ -7,12 +7,12 @@ const mkKind=d=>d.kind?({etf:'ETF',bond:'Obligations',index:'Indice'}[d.kind]||S
 function mkSpark(i,w=120,h=34){
  const hs=s.market[i].history.slice(-40);if(hs.length<2)return '';
  const lo=Math.min(...hs),hi=Math.max(...hs),sp=hi-lo||1, up=hs.at(-1)>=hs[0];
- const pts=hs.map((v,k)=>(k/(hs.length-1)*w).toFixed(1)+','+(h-2-(v-lo)/sp*(h-4)).toFixed(1)).join(' ');
- return '<svg class="mk-spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+(up?'var(--green)':'var(--red)')+'" stroke-width="2" stroke-linejoin="round"/></svg>';
+ const pts=hs.map((v,k)=>[k/(hs.length-1)*w,h-3-(v-lo)/sp*(h-7)]), e=pts.at(-1);
+ return '<svg class="mk-spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true" style="color:'+(up?'var(--green)':'var(--red)')+'"><path d="'+chArea(pts,h)+'" fill="currentColor" opacity=".14"/><path d="'+chPath(pts)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+chF(e[0])+'" cy="'+chF(e[1])+'" r="2.6" fill="currentColor"/></svg>';
 }
 function mkDonut(slices,total,label='investi'){
- const R=54, C=2*Math.PI*R;let off=0,g='';
- slices.forEach((x,k)=>{const len=x[1]/total*C;g+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+MK_COL[k%MK_COL.length]+'" stroke-width="20" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)"><title>'+esc(x[0])+' : '+compact(x[1])+' ('+Math.round(x[1]/total*100)+' %)</title></circle>';off+=len;});
+ const R=55, C=2*Math.PI*R, gap=slices.length>1?3:0;let off=0,g='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="15" opacity=".45"/>';
+ slices.forEach((x,k)=>{const len=x[1]/total*C, vis=Math.max(.5,len-gap);g+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+MK_COL[k%MK_COL.length]+'" stroke-width="15" stroke-linecap="butt" class="mk-seg" stroke-dasharray="'+vis.toFixed(2)+' '+(C-vis).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)"><title>'+esc(x[0])+' : '+compact(x[1])+' ('+Math.round(x[1]/total*100)+' %)</title></circle>';off+=len;});
  return '<svg class="mk-donut" viewBox="0 0 140 140" role="img" aria-label="Répartition du portefeuille">'+g+'<text x="70" y="68" text-anchor="middle" class="mk-dn">'+compact(total)+'</text><text x="70" y="84" text-anchor="middle" class="mk-ds">'+esc(label)+'</text></svg>';
 }
 function mkOverview(crypto,eligible){

@@ -64,9 +64,10 @@ function aiChart(title,series,fmt){
  for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,y=Y(v);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+fmt(v)+'</text>';}
  for(const k of [0,Math.floor((n-1)/2),n-1])g+='<text x="'+X(k).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="var(--muted)">an '+(e.hist[k][0]/AI_YEAR).toFixed(1).replace('.',',')+'</text>';
  for(const sr of series){
-  let d='',pen=false;
-  sr.v.forEach((v,i)=>{if(v===null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;});
-  if(d)g+='<path d="'+d+'" fill="none" stroke="'+sr.color+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  for(const run of chRuns(sr.v,X,Y)){
+   g+='<path d="'+chArea(run,H-B)+'" style="fill:'+sr.color+';opacity:'+(series.length>1?.07:.14)+'"/><path d="'+chPath(run)+'" fill="none" stroke="'+sr.color+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" class="ailine"/>';
+   const e=run.at(-1);g+='<circle cx="'+chF(e[0])+'" cy="'+chF(e[1])+'" r="3.2" style="fill:'+sr.color+'"/>';
+  }
  }
  return '<section class="card"><h3>'+esc(title)+'</h3><svg class="aichart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'">'+g+'</svg><p class="muted">'+series.map(sr=>'<span class="x6key" style="background:'+sr.color+'"></span>'+esc(sr.name)).join(' ')+'</p></section>';
 }

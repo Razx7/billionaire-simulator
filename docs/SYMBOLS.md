@@ -95,6 +95,14 @@ SAN · const · core/assainissement-et-formats.js:4
 fmtFr · const · core/assainissement-et-formats.js:11
 LOGOS · const · core/assainissement-et-formats.js:13
 
+## core/graphiques-communs.js
+chSegs · fn · core/graphiques-communs.js:4
+chF · const · core/graphiques-communs.js:19
+chPath · fn · core/graphiques-communs.js:20
+chArea · fn · core/graphiques-communs.js:24
+chCanvas · fn · core/graphiques-communs.js:28
+chRuns · fn · core/graphiques-communs.js:33
+
 ## core/aides-profil-et-modes.js
 initMarket · const · core/aides-profil-et-modes.js:1
 defaultProfile · const · core/aides-profil-et-modes.js:4
@@ -921,13 +929,13 @@ aiLogHtml · fn · modules/ia/pages-base-cartes.js:43
 aiFutureFront · fn · modules/ia/pages-base-cartes.js:48
 aiMarketAt · fn · modules/ia/pages-base-cartes.js:49
 aiChart · fn · modules/ia/pages-base-cartes.js:54
-aiChartsCard · fn · modules/ia/pages-base-cartes.js:73
-aiAlerts · fn · modules/ia/pages-base-cartes.js:82
-aiAlertsCard · fn · modules/ia/pages-base-cartes.js:113
-aiGuideSteps · fn · modules/ia/pages-base-cartes.js:117
-aiGuideCard · fn · modules/ia/pages-base-cartes.js:129
-aiSynergyCard · fn · modules/ia/pages-base-cartes.js:138
-aiCloudCard · fn · modules/ia/pages-base-cartes.js:144
+aiChartsCard · fn · modules/ia/pages-base-cartes.js:74
+aiAlerts · fn · modules/ia/pages-base-cartes.js:83
+aiAlertsCard · fn · modules/ia/pages-base-cartes.js:114
+aiGuideSteps · fn · modules/ia/pages-base-cartes.js:118
+aiGuideCard · fn · modules/ia/pages-base-cartes.js:130
+aiSynergyCard · fn · modules/ia/pages-base-cartes.js:139
+aiCloudCard · fn · modules/ia/pages-base-cartes.js:145
 
 ## modules/ia/pages-base.js
 aiLabPage · fn · modules/ia/pages-base.js:1

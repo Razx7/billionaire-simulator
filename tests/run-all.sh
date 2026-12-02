@@ -14,7 +14,7 @@ echo "== suite historique"
 for t in tabs navtest final ui pagestest pages2test feat feat2 feat3 e2e idb xss touch; do run "legacy/$t" "tests/legacy/$t.js"; done
 if [ "$1" = "--full" ]; then
   echo "== tests des modules (casino, IA, RH, marchés…)"
-  for t in ct ct3 ct4 chtest achtest aismoke ai65smoke ai65rules hrtest gdtest mktest ovtest wmtest rktest regtest pvtest titretest; do run "modules/$t" "tests/modules/$t.js" 300; done
+  for t in ct ct3 ct4 chtest achtest aismoke ai65smoke ai65rules hrtest gdtest mktest ovtest wmtest rktest regtest pvtest titretest graphtest; do run "modules/$t" "tests/modules/$t.js" 300; done
   for t in ct2 ct5; do run "modules/$t (probabilités)" "tests/modules/$t.js" 560; done
 fi
 [ $fail -eq 0 ] && echo "TOUT EST VERT" || echo "IL Y A DES ÉCHECS"

@@ -79,8 +79,8 @@ function dzChart(){
  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+1;const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
  const X=i=>L+(W-L-R)*i/(src.length-1), Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
  const up=vals.at(-1)>=vals[0], col=up?'var(--green)':'var(--red)';
- let d='';src.forEach((r,i)=>{d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(r[1]).toFixed(1);});
- const area=d+'L'+X(src.length-1).toFixed(1)+' '+(H-B)+'L'+L+' '+(H-B)+'Z';
+ const pts=src.map((r,i)=>[X(i),Y(r[1])]), d=chPath(pts);
+ const area=chArea(pts,H-B);
  let grid='';for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,y=Y(v);grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="dz-grid"/><text x="'+(L+2)+'" y="'+(y-3).toFixed(1)+'" class="dz-axis">'+compact(v)+'</text>';}
  const imax=vals.indexOf(Math.max(...vals));
  return '<svg id="dzChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe de ta fortune nette" data-n="'+src.length+'" data-lo="'+lo+'" data-hi="'+hi+'" data-w="'+W+'" data-h="'+H+'">'

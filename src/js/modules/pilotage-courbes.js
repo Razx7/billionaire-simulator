@@ -77,10 +77,9 @@ function pvTop(){
  let d=byId('balance-delta');if(!d){d=document.createElement('small');d.id='balance-delta';b.after(d);}
  const {ch}=pvKpiData(), t=ch==null?'':(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'');
  if(d.textContent!==t){d.textContent=t;d.className=ch>=0?'good':'bad';}
- const ar=lifeArrears();b.classList.toggle('bad',s.cash<0||ar>0);
- let a=byId('balance-debt');if(!a){a=document.createElement('small');a.id='balance-debt';a.className='bad';b.after(a);}
- const at=ar>0?'Dette de vie −'+compact(ar):'';if(a.textContent!==at)a.textContent=at;
- let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.after(f);}
+ b.classList.toggle('bad',s.cash-lifeArrears()<0);
+ document.getElementById('balance-debt')?.remove();
+ let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.before(f);}
  const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
 }

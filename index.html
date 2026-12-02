@@ -766,10 +766,10 @@ main,.nav-compact main{max-width:none}
 .sp-txt{display:grid;min-width:0}.sp-txt strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}.sp-txt small{color:var(--muted);font-size:.74rem}
 .nav-compact #sideProfile{justify-content:center;padding:8px 4px}.nav-compact .sp-txt{display:none}
 @media(max-width:700px){#sideProfile{display:none}}
-#balance-flow{margin-left:8px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.85rem}
+#balance-flow{margin-left:auto;margin-right:4px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.85rem}
 #balance.bad{color:var(--red,#ff5d5d)}
 #balance-flow.bad{color:var(--red,#ff5d5d)}
-#balance-debt{margin-left:8px;font-weight:700;font-size:.85rem;color:var(--red,#ff5d5d)}
+#balance.right{margin-left:8px}
 /* ===== Thème « Empire » : nuit bleue, cartes vitrées, accent bleu (habillage global) ===== */
 body[data-theme="empire"]{
   color-scheme:dark;
@@ -2835,8 +2835,9 @@ function header(){
   esgBadge.className='pill '+(s.v4.esg>=65?'good':s.v4.esg<35?'bad':'cyan');
  }
  byId('clock').textContent='Jour '+day()+' · '+(s.t%DAY)+' / 30 s';
- updateCounter(byId('balance'),s.cash);
- byId('balance').title=money(s.cash);
+ const netCash=s.cash-(typeof lifeArrears==='function'?lifeArrears():0);
+ updateCounter(byId('balance'),netCash);
+ byId('balance').title=money(netCash)+(netCash!==s.cash?' (liquidités '+money(s.cash)+' − dette de vie)':'');
  byId('pause').disabled=!session;
  byId('pause').innerHTML=(s.paused?ICON_PLAY:ICON_PAUSE)+(s.paused?'Reprendre':'Pause');
  renderDock();
@@ -9124,10 +9125,9 @@ function pvTop(){
  let d=byId('balance-delta');if(!d){d=document.createElement('small');d.id='balance-delta';b.after(d);}
  const {ch}=pvKpiData(), t=ch==null?'':(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'');
  if(d.textContent!==t){d.textContent=t;d.className=ch>=0?'good':'bad';}
- const ar=lifeArrears();b.classList.toggle('bad',s.cash<0||ar>0);
- let a=byId('balance-debt');if(!a){a=document.createElement('small');a.id='balance-debt';a.className='bad';b.after(a);}
- const at=ar>0?'Dette de vie −'+compact(ar):'';if(a.textContent!==at)a.textContent=at;
- let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.after(f);}
+ b.classList.toggle('bad',s.cash-lifeArrears()<0);
+ document.getElementById('balance-debt')?.remove();
+ let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.before(f);}
  const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
 }

@@ -14,8 +14,9 @@ function header(){
   esgBadge.className='pill '+(s.v4.esg>=65?'good':s.v4.esg<35?'bad':'cyan');
  }
  byId('clock').textContent='Jour '+day()+' · '+(s.t%DAY)+' / 30 s';
- updateCounter(byId('balance'),s.cash);
- byId('balance').title=money(s.cash);
+ const netCash=s.cash-(typeof lifeArrears==='function'?lifeArrears():0);
+ updateCounter(byId('balance'),netCash);
+ byId('balance').title=money(netCash)+(netCash!==s.cash?' (liquidités '+money(s.cash)+' − dette de vie)':'');
  byId('pause').disabled=!session;
  byId('pause').innerHTML=(s.paused?ICON_PLAY:ICON_PAUSE)+(s.paused?'Reprendre':'Pause');
  renderDock();

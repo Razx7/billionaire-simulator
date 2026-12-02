@@ -1223,6 +1223,13 @@ gfPrev · let · modules/gains-flottants.js:4
 gainFloat · fn · modules/gains-flottants.js:5
 gainTick · fn · modules/gains-flottants.js:15
 
+## modules/evenements-enjeux.js
+EVT_MIN · const · modules/evenements-enjeux.js:5
+EVT · const · modules/evenements-enjeux.js:6
+ensureEvt · fn · modules/evenements-enjeux.js:17
+evtDay · fn · modules/evenements-enjeux.js:23
+evtShow · fn · modules/evenements-enjeux.js:32
+
 ## modules/ambiance-richesse.js
 WEALTH_TIERS · const · modules/ambiance-richesse.js:5
 wealthTier · fn · modules/ambiance-richesse.js:6

@@ -19,3 +19,8 @@
 @keyframes momPulse{50%{opacity:.45}}
 @keyframes momShake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){.moment,.moment.out,.m-card,.moment.m-red,.moment.m-red::before,.m-hint{animation:none}}
+#dilemme{cursor:default}
+.dl-choices{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.dl-btn{display:grid;gap:4px;min-width:220px;padding:14px 18px;border-radius:14px;text-align:left;border:1.5px solid color-mix(in srgb,var(--m) 55%,transparent);background:color-mix(in srgb,var(--m) 12%,rgba(8,12,24,.9));color:#fff}
+.dl-btn strong{font-size:1.05rem}.dl-btn small{color:#c3cbdb}
+.dl-btn:hover:not(:disabled){background:color-mix(in srgb,var(--m) 26%,rgba(8,12,24,.9))}

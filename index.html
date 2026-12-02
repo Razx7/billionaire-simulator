@@ -769,6 +769,7 @@ main,.nav-compact main{max-width:none}
 #balance-flow{margin-left:8px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.85rem}
 #balance.bad{color:var(--red,#ff5d5d)}
 #balance-flow.bad{color:var(--red,#ff5d5d)}
+#balance-debt{margin-left:8px;font-weight:700;font-size:.85rem;color:var(--red,#ff5d5d)}
 /* ===== Thème « Empire » : nuit bleue, cartes vitrées, accent bleu (habillage global) ===== */
 body[data-theme="empire"]{
   color-scheme:dark;
@@ -5767,7 +5768,7 @@ function bankV2(){
  const debts=s.debt.map((d,i)=>'<tr><td><strong>'+(d.collateral<0?'Prêt professionnel':esc(properties[d.collateral][0])+' · crédit immobilier')+'</strong></td><td>'+compact(d.balance)+'</td><td>'+compact(loanPayment(d))+'</td><td>'+Math.max(0,d.due-s.t)+' s</td><td class="'+(d.missed?'bad':'')+'">'+d.missed+' / 4</td><td>'+button('Rembourser','repay',i,0,s.cash<d.balance)+'</td></tr>');
  if(s.taxDue)debts.push('<tr><td><strong>Frais d’exploitation impayés</strong></td><td class="bad">'+compact(s.taxDue)+'</td><td>—</td><td>Immédiate</td><td>—</td><td>'+button('Régulariser','arrears',0,0,s.cash<=0,'primary')+'</td></tr>');
  return heading('Banque & livrets','Un jour bancaire dure 30 secondes de simulation. Place ton épargne, programme tes investissements et gère tes crédits.')
-  +'<div class="tiles">'+tile('Compte courant',compact(s.cash))+tile('Livret réglementé',compact(s.v4.livretA)+' / 22 950 €')+tile('Épargne libre',compact(s.saving))+tile('Dette totale',compact(totalDebt()),totalDebt()>0?'bad':'')+tile('Score de solvabilité',s.credit+' / 900')+'</div>'
+  +'<div class="tiles">'+tile('Compte courant',compact(s.cash-lifeArrears()),s.cash-lifeArrears()<0?'bad':'')+(lifeArrears()>0?tile('Dette de vie',compact(lifeArrears()),'bad'):'')+tile('Livret réglementé',compact(s.v4.livretA)+' / 22 950 €')+tile('Épargne libre',compact(s.saving))+tile('Dette totale',compact(totalDebt()),totalDebt()>0?'bad':'')+tile('Score de solvabilité',s.credit+' / 900')+'</div>'
   +'<h2 class="section">Épargne et placements</h2><div class="grid two">'
   +'<section class="card"><h3>Livret réglementé</h3><p class="muted">Intérêts garantis de 0,045 % par jour bancaire, plafond 22 950 €.</p><label>Montant en € <input id="livretAmount" type="number" min="1" step="1" value="100"></label>'
   +'<div class="actions">'+button('Déposer','livretDeposit',0,0,s.v4.livretA>=22950,'primary')+button('Retirer','livretWithdraw',0,0,s.v4.livretA<=0)+'</div></section>'
@@ -9116,12 +9117,15 @@ function pvHeroLine(){
  const up=ch!=null&&ch>=0, txt=ch==null?'Ton empire se construit jour après jour…':ch>0.0005?'Ton empire ne cesse de grandir…':ch<-0.0005?'Les marchés sont difficiles : garde le cap.':'Ton empire est stable ce mois-ci.';
  return '<div class="pv-heroline">'+(ch==null?'':'<b class="'+(up?'good':'bad')+'" id="pvHeroDelta">'+(up?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'')+'</b> <span class="muted">ce mois-ci</span>')+'<em>'+txt+'</em></div>';
 }
+const lifeArrears=()=>{try{return x6Legacy?0:Math.max(0,s.v4.x6.arrears||0)}catch(e){return 0}};
 function pvTop(){
  const b=byId('balance');if(!b||!session||!s.v4)return;
  let d=byId('balance-delta');if(!d){d=document.createElement('small');d.id='balance-delta';b.after(d);}
  const {ch}=pvKpiData(), t=ch==null?'':(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'');
  if(d.textContent!==t){d.textContent=t;d.className=ch>=0?'good':'bad';}
- b.classList.toggle('bad',s.cash<0);
+ const ar=lifeArrears();b.classList.toggle('bad',s.cash<0||ar>0);
+ let a=byId('balance-debt');if(!a){a=document.createElement('small');a.id='balance-debt';a.className='bad';b.after(a);}
+ const at=ar>0?'Dette de vie −'+compact(ar):'';if(a.textContent!==at)a.textContent=at;
  let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.after(f);}
  const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}

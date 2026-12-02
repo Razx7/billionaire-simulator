@@ -71,12 +71,15 @@ function pvHeroLine(){
  const up=ch!=null&&ch>=0, txt=ch==null?'Ton empire se construit jour après jour…':ch>0.0005?'Ton empire ne cesse de grandir…':ch<-0.0005?'Les marchés sont difficiles : garde le cap.':'Ton empire est stable ce mois-ci.';
  return '<div class="pv-heroline">'+(ch==null?'':'<b class="'+(up?'good':'bad')+'" id="pvHeroDelta">'+(up?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'')+'</b> <span class="muted">ce mois-ci</span>')+'<em>'+txt+'</em></div>';
 }
+const lifeArrears=()=>{try{return x6Legacy?0:Math.max(0,s.v4.x6.arrears||0)}catch(e){return 0}};
 function pvTop(){
  const b=byId('balance');if(!b||!session||!s.v4)return;
  let d=byId('balance-delta');if(!d){d=document.createElement('small');d.id='balance-delta';b.after(d);}
  const {ch}=pvKpiData(), t=ch==null?'':(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'');
  if(d.textContent!==t){d.textContent=t;d.className=ch>=0?'good':'bad';}
- b.classList.toggle('bad',s.cash<0);
+ const ar=lifeArrears();b.classList.toggle('bad',s.cash<0||ar>0);
+ let a=byId('balance-debt');if(!a){a=document.createElement('small');a.id='balance-debt';a.className='bad';b.after(a);}
+ const at=ar>0?'Dette de vie −'+compact(ar):'';if(a.textContent!==at)a.textContent=at;
  let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.after(f);}
  const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}

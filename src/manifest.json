@@ -21,6 +21,7 @@
   "css/97-ecran-titre.css",
   "css/98-graphiques.css",
   "css/99-animations.css",
+  "css/99-mobile.css",
   "html/10-body.html",
   "js/core/00-prelude.js",
   "js/core/registre.js",

@@ -72,3 +72,11 @@ setInterval(()=>{
 const BAN_TAB={achievements:'succes',rank:'succes',news:'actualites'};
 const BAN_HUB={income:'income',firms:'firms',markets:'markets',wealth:'wealth',bank:'bank',world:'world',ai:'ai',casino:'casino'};
 function banCls(){if(!session)return '';const h=hubOfTab(tab),k=BAN_TAB[tab]||(h&&BAN_HUB[h[0]]);return k?' ban ban-'+k:'';}
+
+/* mobile : l'onglet de page actif est recentré dans la rangée défilante (une fois par changement de page) */
+setInterval(()=>{
+ if(!session||innerWidth>700)return;
+ const sn=document.querySelector('.subnav'),a=sn&&sn.querySelector('[aria-current]');
+ if(!sn||!a||sn.dataset.sc===tab)return;
+ sn.dataset.sc=tab;sn.scrollLeft=Math.max(0,a.offsetLeft-(sn.clientWidth-a.offsetWidth)/2);
+},300);

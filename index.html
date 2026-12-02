@@ -1090,6 +1090,46 @@ button.primary:hover:not(:disabled){box-shadow:0 0 22px -4px var(--accent)}
 #musicBtn svg{width:18px;height:18px}
 #musicBtn[aria-pressed="false"]{opacity:.6}
 .amb-card input[type=range]{width:100%;accent-color:var(--accent)}
+/* ===== Passe mobile (≤ 700 px) : en-tête compact, onglets défilants, cibles tactiles, graphiques lisibles ===== */
+@media(max-width:700px){
+ /* menu du haut : une seule ligne, titre sur une ligne */
+ .brand>div{font-size:14px;line-height:1.1;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+ .brand br,.brand small{display:none}
+ aside{padding:7px 12px}
+ .brand button.mobile{min-height:38px;padding:6px 16px}
+ /* barre d'état : fortune, vitesse, musique, pause — le reste est sur le tableau de bord */
+ .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 14px;margin-bottom:12px}
+ .bar #cycle,.bar #esg-badge,.bar #clock,.bar #fs{display:none}
+ .bar #balance-delta{order:1;justify-self:start;font-size:12px}
+ .bar strong{order:0;grid-column:1;text-align:left;min-width:0;margin:0;padding:0;font-size:24px}
+ .bar #speedTop{order:2;min-height:40px}
+ .bar #musicBtn{order:3;width:40px;height:40px}
+ .bar #pause{order:4;width:44px;min-height:40px;padding:0;justify-content:center;font-size:0;gap:0}
+ .bar #pause svg{width:16px;height:16px}
+ /* onglets de page : une rangée qui défile, l'onglet actif est recentré */
+ .subnav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:0 14px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+ .subnav::-webkit-scrollbar{display:none}
+ .subtab{flex:none;white-space:nowrap;min-height:44px}
+ /* cibles tactiles : au moins 40 px de haut, sauf les cases de jeu volontairement petites */
+ #view :is(button,select):not(.rc):not(.rk-bin):not(.pcard):not(.sw):not(.subtab):not(.chip){min-height:40px}
+ #view .chip,#view .chip-btn{min-height:38px;display:inline-flex;align-items:center}
+ #view .rk-row{min-height:44px}
+ #view input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:42px;font-size:16px}
+ /* graphiques : les étiquettes des axes restent lisibles une fois l'image réduite */
+ .dz-axis,.pv-ax,.mk-ds{font-size:13px}
+ /* bannières et cartes : espacements plus serrés */
+ #view .heading h1{font-size:clamp(26px,8vw,34px)}
+ #view .heading.ban h1{font-size:clamp(25px,7.5vw,32px)}
+ .card{padding:14px}
+ .pv-card{padding:14px}
+ table{font-size:13px}
+ .table-wrap,.scroll{-webkit-overflow-scrolling:touch}
+}
+/* sûreté : aucun écran ne doit scroller horizontalement */
+html,body{overflow-x:clip}
+/* cases à cocher : la case à gauche de son texte (et non au-dessus), zone de toucher confortable */
+label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-height:36px;cursor:pointer}
+label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1108,7 +1148,7 @@ button.primary:hover:not(:disabled){box-shadow:0 0 22px -4px var(--accent)}
 <div class="ti-load"><div class="ti-status" aria-live="polite"><span id="tiLabel">Ouverture du jeu…</span><b id="tiPct"></b></div><p class="ti-tip" id="tiTip"></p>
 <div class="ti-bar" aria-hidden="true"><i id="tiLit"></i></div></div>
 </div>
-<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE<br>SIMULATOR<small>Édition Empire 7.4</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
+<aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE <br>SIMULATOR<small>Édition Empire 7.4</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
 <main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
@@ -9613,6 +9653,14 @@ setInterval(()=>{
 const BAN_TAB={achievements:'succes',rank:'succes',news:'actualites'};
 const BAN_HUB={income:'income',firms:'firms',markets:'markets',wealth:'wealth',bank:'bank',world:'world',ai:'ai',casino:'casino'};
 function banCls(){if(!session)return '';const h=hubOfTab(tab),k=BAN_TAB[tab]||(h&&BAN_HUB[h[0]]);return k?' ban ban-'+k:'';}
+
+/* mobile : l'onglet de page actif est recentré dans la rangée défilante (une fois par changement de page) */
+setInterval(()=>{
+ if(!session||innerWidth>700)return;
+ const sn=document.querySelector('.subnav'),a=sn&&sn.querySelector('[aria-current]');
+ if(!sn||!a||sn.dataset.sc===tab)return;
+ sn.dataset.sc=tab;sn.scrollLeft=Math.max(0,a.offsetLeft-(sn.clientWidth-a.offsetWidth)/2);
+},300);
 /* ===== Ambiance sonore : effets enrichis + musique d'ambiance générative (Web Audio, aucun fichier audio) =====
    - sfx.play(type) est remplacé ici : click, cash, alert (comme avant) + tab, buy, win, error, fanfare.
    - Musique : nappes d'accords + notes pincées, qui changent selon le cycle économique (crise = sombre, croissance = clair)

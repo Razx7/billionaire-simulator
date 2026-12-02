@@ -5,6 +5,7 @@ const ACHAT_MIN=1e6;
 MOMENT_KINDS.purchase={cls:'gold',icon:'business',tag:'Achat majeur'};
 function achatMoment(title,cost,text){
  if(!(cost>=ACHAT_MIN))return;
+ try{ensureTrp();s.v4.trp.buys++;}catch(e){}
  if(moment({kind:'purchase',title,value:compact(cost),text}))sfx.play('buy');
 }
 function achatWrap(name,info){

@@ -1246,6 +1246,13 @@ body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-ma
 .qst p{margin:6px 0 10px}
 .qst-bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--gold,#f2b84b) 14%,transparent);overflow:hidden}
 .qst-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold,#f2b84b),var(--green,#58d38c));transition:width .6s ease}
+.trp-wall .qst-bar{margin:6px 0 14px}
+.trp-cat h3{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:1rem;color:var(--muted)}
+.trp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.trp{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.1));background:rgba(255,255,255,.03);opacity:.5;filter:grayscale(.7)}
+.trp.on{opacity:1;filter:none;border-color:color-mix(in srgb,var(--gold,#f2b84b) 60%,transparent);background:color-mix(in srgb,var(--gold,#f2b84b) 9%,transparent)}
+.trp-ico{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;color:var(--gold,#f2b84b);background:color-mix(in srgb,var(--gold,#f2b84b) 14%,transparent)}
+.trp strong{display:block;font-size:.98rem}.trp small{display:block;color:var(--muted);margin-top:2px}.trp em{display:block;margin-top:4px;font-size:.78rem;font-style:normal;color:var(--gold,#f2b84b)}
 </style>
 </head>
 <body>
@@ -3759,7 +3766,7 @@ function achievementV2(){
   +tile('Dividendes',compact(s.stats.dividends))+tile('Intérêts',compact(s.stats.interest))+tile('Liquidations et saisies',s.defaults)+'</div>'
   +filters([['ready','Récompenses disponibles']])+cards(rows.map(i=>'<article class="card catalog-card"><h3>'+goals[i][0]+'</h3><p>'+goals[i][1]+'</p><p class="gold">'+compact(goals[i][2])+'</p>'
    +'<div class="actions">'+button(s.claimed.includes(i)?'Récompense récupérée':s.marks.includes(i)?'Récupérer':'Objectif en cours','claim',i,0,s.claimed.includes(i)||!s.marks.includes(i),'primary')+'</div></article>'))+pager
-  +prestigeCard();
+  +trophyWall()+prestigeCard();
 }
 function settingsV2(){
  return heading('Paramètres','Personnalise la vitesse, le thème visuel, les effets sonores et tes sauvegardes.')
@@ -10075,6 +10082,7 @@ const ACHAT_MIN=1e6;
 MOMENT_KINDS.purchase={cls:'gold',icon:'business',tag:'Achat majeur'};
 function achatMoment(title,cost,text){
  if(!(cost>=ACHAT_MIN))return;
+ try{ensureTrp();s.v4.trp.buys++;}catch(e){}
  if(moment({kind:'purchase',title,value:compact(cost),text}))sfx.play('buy');
 }
 function achatWrap(name,info){
@@ -10254,6 +10262,72 @@ setInterval(()=>{
  const r=retourPending;
  if(moment({kind:'fortune',level:4,title:'Pendant ton absence',value:r.cash,text:'En '+retourDuree(r.elapsed)+', ta fortune a varié de '+r.net+'.'}))retourPending=null;
 },1500);
+/* ===== Trophées : mur de succès illustré (page « Succès ») =====
+   TROPHEES : {id, cat, name, desc, ok(c)} ; c = {w:fortune, …}. État : s.v4.trp = {got:{id:jour}, buys, init}, assaini par ensureTrp.
+   Détection : chaque jour de jeu (onDay) + toutes les 3 s en session. À la première détection sur une partie existante, les trophées
+   déjà acquis sont accordés sans écran (init). Aucune incidence sur l'économie, aucun rng(). */
+MOMENT_KINDS.trophy={cls:'gold',icon:'achievements',tag:'Trophée'};
+const TROPHEE_CATS={
+ fortune:['Fortune','stock'],entreprises:['Entreprises','business'],patrimoine:['Patrimoine','estate'],marches:['Marchés','crypto'],
+ carriere:['Carrière','work'],savoir:['Savoir','research'],dynastie:['Dynastie','rank'],defis:['Défis','achievements'],
+ evenements:['Événements','alerts'],achats:['Achats','owned']
+};
+const TROPHEES=[
+ ['f1','fortune','Aisance','Posséder 10 k€',c=>c.w>=1e4],['f2','fortune','Premier million','Posséder 1 M€',c=>c.w>=1e6],
+ ['f3','fortune','Décamillionnaire','Posséder 10 M€',c=>c.w>=1e7],['f4','fortune','Centimillionnaire','Posséder 100 M€',c=>c.w>=1e8],
+ ['f5','fortune','Le milliard','Posséder 1 Md€',c=>c.w>=1e9],['f6','fortune','Décamilliardaire','Posséder 10 Md€',c=>c.w>=1e10],
+ ['f7','fortune','Billionnaire','Posséder 1 000 Md€',c=>c.w>=1e12],
+ ['e1','entreprises','Entrepreneur','Posséder une entreprise',c=>c.biz>=1],['e2','entreprises','Groupe naissant','Posséder 3 entreprises',c=>c.biz>=3],
+ ['e3','entreprises','Conglomérat','Posséder 10 entreprises',c=>c.biz>=10],['e4','entreprises','Grand employeur','Employer 20 personnes',c=>c.staff>=20],
+ ['p1','patrimoine','Propriétaire','Acquérir un bien immobilier',c=>c.estates>=1],['p2','patrimoine','Foncière','Posséder 5 biens immobiliers',c=>c.estates>=5],
+ ['p3','patrimoine','Collectionneur','Posséder un objet de luxe',c=>c.lux>=1],['p4','patrimoine','Cabinet de curiosités','Posséder 5 objets de luxe',c=>c.lux>=5],
+ ['m1','marches','Investisseur','Détenir un actif coté',c=>c.hold>=1],['m2','marches','Diversifié','Détenir 5 actifs cotés',c=>c.hold>=5],
+ ['c1','carriere','Premier salaire','Terminer un contrat client',c=>c.jobs>=1],['c2','carriere','Indépendant','Terminer 25 contrats',c=>c.jobs>=25],
+ ['t1','savoir','Curieux','Débloquer 4 technologies',c=>c.tech>=4],['t2','savoir','Laboratoire de pointe','Débloquer 10 technologies',c=>c.tech>=10],
+ ['d1','dynastie','Première dynastie','Atteindre le rang 1 de Dynastie',c=>c.prestige>=1],['d2','dynastie','Maison régnante','Atteindre le rang 3',c=>c.prestige>=3],
+ ['d3','dynastie','Empire éternel','Atteindre le rang 6',c=>c.prestige>=6],['d4','dynastie','Trois jalons','Valider les 3 jalons d’un rang',c=>c.marks>=3],
+ ['q1','defis','Relevé','Réussir un défi',c=>c.won>=1],['q2','defis','Régulier','Réussir 5 défis',c=>c.won>=5],['q3','defis','Imbattable','Réussir 15 défis',c=>c.won>=15],
+ ['v1','evenements','Sang-froid','Trancher un événement à enjeu',c=>c.evt>=1],['v2','evenements','Homme de crise','Trancher 10 événements',c=>c.evt>=10],
+ ['a1','achats','Coup d’éclat','Faire un achat de 1 M€ ou plus',c=>c.buys>=1],['a2','achats','Gros acheteur','Faire 10 achats majeurs',c=>c.buys>=10],
+ ['o1','achats','Récompensé','Récupérer 5 récompenses d’objectifs',c=>c.claimed>=5],['o2','achats','Complétiste','Récupérer toutes les récompenses',c=>c.claimed>=goals.length]
+].map(([id,cat,name,desc,ok])=>({id,cat,name,desc,ok}));
+function ensureTrp(){
+ const t=s.v4.trp&&typeof s.v4.trp==='object'?s.v4.trp:(s.v4.trp={});   /* sur place : worth() rappelle ensureV4 */
+ const g=t.got&&typeof t.got==='object'?t.got:{},got={};
+ TROPHEES.forEach(x=>{const d=g[x.id];if(typeof d==='number'&&isFinite(d))got[x.id]=Math.max(0,Math.min(1e9,Math.floor(d)));});
+ t.got=got;t.buys=SAN.int(t.buys,0,1e9,0);t.init=t.init===true;
+}
+function trophyCtx(){
+ const q=s.v4.qst||{},e=s.v4.evt||{},t=s.v4.trp||{},d=s.v4.dyn||{};
+ return {w:worth(),biz:s.businesses.filter(Boolean).length,staff:employeeCount(),estates:s.estates.filter(Boolean).length,lux:s.lux.filter(Boolean).length,
+  hold:s.hold.filter(p=>p.qty+p.stake>0).length,jobs:s.stats.jobs,tech:s.tech.filter(Boolean).length,prestige:s.prestige,marks:d.marks||0,
+  won:q.won||0,evt:e.n||0,buys:t.buys||0,claimed:s.claimed.length};
+}
+function trophyCheck(){
+ if(typeof session==='undefined'||!session||!s.v4)return;
+ ensureTrp();const t=s.v4.trp,c=trophyCtx(),day=Math.floor(s.t/DAY),fresh=[];
+ TROPHEES.forEach(x=>{if(t.got[x.id]===undefined&&x.ok(c)){t.got[x.id]=day;fresh.push(x);}});
+ const silent=!t.init;t.init=true;
+ if(silent||!fresh.length)return;
+ fresh.forEach(x=>log('Trophée débloqué',x.name+' — '+x.desc,'good'));
+ const x=fresh[0];
+ if(typeof moment==='function'&&moment({kind:'trophy',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
+}
+function trophyWall(){
+ if(!s.v4)return '';
+ ensureTrp();const t=s.v4.trp,n=TROPHEES.filter(x=>t.got[x.id]!==undefined).length;
+ const cards=Object.keys(TROPHEE_CATS).map(k=>{
+  const [lab,ic]=TROPHEE_CATS[k];
+  return '<div class="trp-cat"><h3>'+svgIcon(NAV_ICONS[ic]||'',18)+lab+'</h3><div class="trp-grid">'
+   +TROPHEES.filter(x=>x.cat===k).map(x=>{const d=t.got[x.id],on=d!==undefined;
+    return '<article class="trp'+(on?' on':'')+'"><span class="trp-ico">'+svgIcon(NAV_ICONS[ic]||'',22)+'</span><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small>'
+     +'<em>'+(on?'Jour '+(d+1):'Verrouillé')+'</em></div></article>';}).join('')+'</div></div>';
+ }).join('');
+ return '<section class="card trp-wall"><div class="row"><h2>Trophées</h2><small class="muted">'+n+' / '+TROPHEES.length+'</small></div>'
+  +'<div class="qst-bar"><i style="width:'+Math.round(100*n/TROPHEES.length)+'%"></i></div>'+cards+'</section>';
+}
+setInterval(trophyCheck,3000);
+onEnsure(ensureTrp);onDay(trophyCheck);
 /* ===== Ambiance selon la richesse =====
    `body[data-tier]` (0 à 5) suit la fortune : Départ < 1 M€ · Millionnaire · Fortuné (≥ 100 M€) · Milliardaire · Magnat (≥ 10 Md€) · Empire (≥ 1 000 Md€).
    Le décor (halo du fond), les bannières de page (liseré, reflet) et les titres s'enrichissent par palier : css/99-ambiance-richesse.css.

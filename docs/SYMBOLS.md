@@ -1217,7 +1217,7 @@ momentDay · fn · modules/moments-forts.js:73
 ## modules/moments-achats.js
 ACHAT_MIN · const · modules/moments-achats.js:4
 achatMoment · fn · modules/moments-achats.js:6
-achatWrap · fn · modules/moments-achats.js:10
+achatWrap · fn · modules/moments-achats.js:11
 
 ## modules/gains-flottants.js
 gfPrev · let · modules/gains-flottants.js:4
@@ -1248,6 +1248,14 @@ questCard · fn · modules/quetes-courtes.js:35
 ## modules/retour-session.js
 retourPending · let · modules/retour-session.js:4
 retourDuree · fn · modules/retour-session.js:5
+
+## modules/trophees.js
+TROPHEE_CATS · const · modules/trophees.js:6
+TROPHEES · const · modules/trophees.js:11
+ensureTrp · fn · modules/trophees.js:30
+trophyCtx · fn · modules/trophees.js:36
+trophyCheck · fn · modules/trophees.js:42
+trophyWall · fn · modules/trophees.js:52
 
 ## modules/ambiance-richesse.js
 WEALTH_TIERS · const · modules/ambiance-richesse.js:5

@@ -1,0 +1,7 @@
+.trp-wall .qst-bar{margin:6px 0 14px}
+.trp-cat h3{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:1rem;color:var(--muted)}
+.trp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.trp{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.1));background:rgba(255,255,255,.03);opacity:.5;filter:grayscale(.7)}
+.trp.on{opacity:1;filter:none;border-color:color-mix(in srgb,var(--gold,#f2b84b) 60%,transparent);background:color-mix(in srgb,var(--gold,#f2b84b) 9%,transparent)}
+.trp-ico{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;color:var(--gold,#f2b84b);background:color-mix(in srgb,var(--gold,#f2b84b) 14%,transparent)}
+.trp strong{display:block;font-size:.98rem}.trp small{display:block;color:var(--muted);margin-top:2px}.trp em{display:block;margin-top:4px;font-size:.78rem;font-style:normal;color:var(--gold,#f2b84b)}

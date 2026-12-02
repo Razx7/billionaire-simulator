@@ -1204,6 +1204,16 @@ sectorIco · fn · modules/icones-secteurs.js:15
 ## modules/squelettes.js
 skeletonPage · fn · modules/squelettes.js:5
 
+## modules/moments-forts.js
+MOMENT_KINDS · const · modules/moments-forts.js:6
+momentQueue · let · modules/moments-forts.js:12
+momentOn · fn · modules/moments-forts.js:13
+moment · fn · modules/moments-forts.js:14
+momentClose · fn · modules/moments-forts.js:30
+momMag · let · modules/moments-forts.js:38
+momCycle · let · modules/moments-forts.js:60
+momentDay · fn · modules/moments-forts.js:61
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

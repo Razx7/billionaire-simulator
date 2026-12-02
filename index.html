@@ -1130,6 +1130,28 @@ html,body{overflow-x:clip}
 /* cases à cocher : la case à gauche de son texte (et non au-dessus), zone de toucher confortable */
 label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-height:36px;cursor:pointer}
 label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+/* ===== Tableaux présentés en cartes (voir modules/cartes-tableaux.js) ===== */
+.table:has(>table.cards){border:0;background:transparent;overflow:visible}
+table.cards,table.cards tbody{display:block;width:100%}
+table.cards thead{display:none}
+table.cards tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:2px 0}
+table.cards tr{display:flex;flex-direction:column;gap:7px;padding:15px 16px;border-radius:14px;border:1px solid var(--line);border-top:3px solid var(--cc,var(--accent));background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),var(--panel);box-shadow:0 10px 24px -16px rgba(0,0,0,.7);min-width:0}
+table.cards tr.c-wide{grid-column:1/-1;border-top-width:1px}
+table.cards tr.c-wide td{display:block;padding:0}
+table.cards td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:0;border:0;font-size:13.5px;text-align:right;min-width:0;font-variant-numeric:tabular-nums}
+table.cards td::before{content:attr(data-label);flex:none;color:var(--muted);font-size:12px;text-align:left}
+table.cards td.c-title{display:block;text-align:left;font:700 16.5px/1.25 var(--font-display);letter-spacing:-.01em;margin-bottom:3px}
+table.cards td.c-title::before,table.cards td.c-act::before{content:none}
+table.cards td.c-title small,table.cards td.c-title .muted{display:block;font:400 12.5px var(--font-ui);margin-top:2px}
+table.cards td.c-act{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
+table.cards td:empty{display:none}
+table.cards td .actions{margin:0;justify-content:flex-end}
+@media(hover:hover){table.cards tr{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s}table.cards tr:not(.c-wide):hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px rgba(0,0,0,.75);border-color:var(--accent)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+table.cards tr{animation:cardIn .4s cubic-bezier(.2,.7,.2,1) backwards}
+table.cards tr:nth-child(2){animation-delay:.03s}table.cards tr:nth-child(3){animation-delay:.06s}table.cards tr:nth-child(4){animation-delay:.09s}table.cards tr:nth-child(n+5){animation-delay:.12s}
+@media(max-width:700px){table.cards tbody{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){table.cards tr{animation:none}}
 </style>
 </head>
 <body>
@@ -9814,6 +9836,35 @@ function ambBlock(){
   +'<label>Volume des effets<input type="range" id="ambSfxVol" min="0" max="100" value="'+Math.round(p.sv*100)+'"></label></div></section>';
 }
 {const _stP=pages.settings;pages.settings=()=>_stP()+ambBlock();}
+/* ===== Tableaux de données → cartes =====
+   Après chaque rendu, les tableaux « à actions » (≥ 4 colonnes et au moins un bouton ; sur téléphone : tous les tableaux ≥ 4 colonnes) : catalogue, employés, recherche,
+   rivalités, production, commerce, groupe…) sont présentés en grille de cartes : première cellule = titre, autres = « libellé : valeur »,
+   boutons = pied de carte. Le HTML des pages ne change pas (les tests et les modules continuent de voir un <table>).
+   Les listes de cours, journaux, classements et tableaux de paiement du casino restent des tableaux (voir CARD_SKIP). */
+const CARD_SKIP=['stock','crypto','accounts','rank','casino','roulette','blackjack','slots','baccarat','vpoker','craps','chold'];
+const CARD_SECT={Commerce:'#e8a33d',Services:'#3fc1b0',Industrie:'#8b97ab',Technologie:'#5aa0ff',Finance:'#b48af2','Énergie':'#f1cf3a',Transport:'#ff7a59','Santé':'#58d38c'};
+function cardifyTables(){
+ if(!session||CARD_SKIP.includes(tab))return;
+ const view=byId('view');if(!view)return;
+ view.querySelectorAll('table').forEach(t=>{
+  if(t.classList.contains('cards')||t.dataset.plain!==undefined)return;
+  const heads=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());
+  const mob=innerWidth<=700;   // sur téléphone, tout tableau de 4 colonnes ou plus devient cartes (plus de défilement latéral)
+  if(heads.length<4||!(mob||t.querySelector('tbody button')))return;
+  t.classList.add('cards');
+  t.querySelectorAll('tbody tr').forEach(tr=>{
+   const tds=[...tr.children].filter(c=>c.tagName==='TD');
+   if(tds.length!==heads.length){tr.classList.add('c-wide');return;}
+   tds.forEach((td,i)=>{
+    if(i===0){td.classList.add('c-title');const sec=(td.querySelector('small,.muted')||{}).textContent;const col=sec&&CARD_SECT[sec.trim()];if(col)tr.style.setProperty('--cc',col);}
+    else if(td.querySelector('button')&&!heads[i])td.classList.add('c-act');
+    else td.dataset.label=heads[i]||'';
+   });
+  });
+ });
+}
+{const _render=render;render=function(...a){const r=_render.apply(this,a);try{cardifyTables();}catch(e){}return r;};}
+matchMedia('(max-width:700px)').addEventListener('change',()=>{if(session)render(true);});
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

@@ -23,9 +23,21 @@ function moment(o){
  el.addEventListener('click',momentClose);
  document.body.appendChild(el);el.focus({preventScroll:true});
  clearTimeout(momentTimer);momentTimer=setTimeout(momentClose,6000);
+ if(o.num>0)momentCount(el.querySelector('.m-val'),o.num,o.value);
  if(o.kind==='crash')sfx.play('alert');else if(o.kind==='jackpot')sfx.play('fanfare');
  if((o.kind==='fortune'||o.kind==='jackpot')&&typeof celebrate==='function')celebrate(o.level||6);
  return true;
+}
+/* le montant défile de 0 à `num` en 1,3 s (frames finies, pas de boucle permanente) ; la valeur finale est celle de `value` */
+function momentCount(el,num,final){
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const t0=performance.now(),D=1300;el.textContent=compact(0);
+ (function f(now){
+  if(!el.isConnected)return;
+  const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+  el.textContent=k>=1?final:compact(num*e);
+  if(k<1)requestAnimationFrame(f);
+ })(t0);
 }
 function momentClose(){
  const el=byId('moment');if(!el)return;
@@ -41,7 +53,7 @@ setInterval(()=>{
  const w=worth();if(!(w>=1))return;
  const m=Math.floor(Math.log10(w));
  if(momMag===null||m<momMag){momMag=m;return;}
- if(m>momMag){momMag=m;if(m>=6&&m%3===0)moment({kind:'fortune',level:m,title:m===6?'Premier million':m===9?'Le milliard':'Nouveau palier',value:compact(Math.pow(10,m)),text:'Ta fortune franchit un nouveau cap : '+compact(w)+'.'});}
+ if(m>momMag){momMag=m;if(m>=6&&m%3===0)moment({kind:'fortune',level:m,title:m===6?'Premier million':m===9?'Le milliard':'Nouveau palier',value:compact(Math.pow(10,m)),num:Math.pow(10,m),text:'Ta fortune franchit un nouveau cap : '+compact(w)+'.'});}
 },2000);
 
 /* rachat finalisé, gros gain au casino : à partir du journal */

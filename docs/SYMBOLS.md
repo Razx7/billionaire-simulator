@@ -1208,10 +1208,11 @@ MOMENT_KINDS · const · modules/moments-forts.js:6
 momentQueue · let · modules/moments-forts.js:12
 momentOn · fn · modules/moments-forts.js:13
 moment · fn · modules/moments-forts.js:14
-momentClose · fn · modules/moments-forts.js:30
-momMag · let · modules/moments-forts.js:38
-momCycle · let · modules/moments-forts.js:60
-momentDay · fn · modules/moments-forts.js:61
+momentCount · fn · modules/moments-forts.js:32
+momentClose · fn · modules/moments-forts.js:42
+momMag · let · modules/moments-forts.js:50
+momCycle · let · modules/moments-forts.js:72
+momentDay · fn · modules/moments-forts.js:73
 
 ## modules/moments-achats.js
 ACHAT_MIN · const · modules/moments-achats.js:4

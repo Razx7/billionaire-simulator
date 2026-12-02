@@ -27,6 +27,12 @@ const { chromium } = require('playwright');
   offlineRunning=true;R.offline=moment({kind:'deal',title:'x'})===false&&!has();offlineRunning=false;
   s.notifications=false;R.muted=moment({kind:'deal',title:'x'})===false;s.notifications=true;
   R.unknown=moment({kind:'zzz',title:'x'})===false;
+  // le montant défile (0 → valeur finale)
+  moment({kind:'fortune',title:'Test',value:'1 Md €',num:1e9});
+  await wait(120);const mid=document.querySelector('#moment .m-val').textContent;
+  await wait(1500);const fin=document.querySelector('#moment .m-val').textContent;
+  R.count=mid!=='1 Md €'&&fin==='1 Md €';
+  document.getElementById('moment').click();await wait(450);
   // échappement du texte
   moment({kind:'deal',title:'<img src=x onerror=1>',text:'<b>t</b>'});R.xss=!document.querySelector('#moment img')&&!document.querySelector('#moment b');
   document.getElementById('moment').click();await wait(450);

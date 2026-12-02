@@ -17,7 +17,7 @@ function moment(o){
  if(byId('moment')){if(momentQueue.length<2)momentQueue.push(o);return true;}
  const el=document.createElement('div');
  el.id='moment';el.className='moment m-'+k.cls;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.title);el.tabIndex=-1;
- el.innerHTML='<div class="m-card"><span class="m-ico">'+svgIcon(NAV_ICONS[k.icon]||'',44)+'</span><small class="m-tag">'+esc(k.tag)+'</small>'
+ el.innerHTML='<div class="m-card">'+(o.img?'<img class="m-trp'+(o.plat?' plat':'')+'" src="'+esc(o.img)+'" alt="">':'<span class="m-ico">'+svgIcon(NAV_ICONS[k.icon]||'',44)+'</span>')+'<small class="m-tag">'+esc(k.tag)+'</small>'
   +'<h2>'+esc(o.title)+'</h2>'+(o.value?'<strong class="m-val">'+esc(o.value)+'</strong>':'')+(o.text?'<p>'+esc(o.text)+'</p>':'')
   +'<span class="m-hint">Touche ou clique pour continuer</span></div>';
  el.addEventListener('click',momentClose);

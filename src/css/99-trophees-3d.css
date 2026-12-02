@@ -1,0 +1,14 @@
+/* Trophées 3D (modules/trophees-3d.js) : vignettes WebGL mises en image, silhouette si verrouillé, inclinaison au survol, liseré platine. */
+.trp-ico.t3{width:64px;height:64px;border-radius:0;background:none;perspective:320px}
+.trp-3d{display:block;width:64px;height:64px;object-fit:contain;transform:rotateY(0);transform-origin:50% 70%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.trp:not(.on) .trp-3d{filter:brightness(0) drop-shadow(0 0 1px rgba(255,255,255,.28));opacity:.75}
+.trp.mt-platine{position:relative}
+.trp.mt-platine::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;border:1px solid rgba(186,214,255,.38)}
+.trp.mt-platine.on::after{border-color:rgba(200,225,255,.75);box-shadow:0 0 14px rgba(150,195,255,.28),inset 0 0 10px rgba(170,205,255,.12)}
+.trp.mt-platine.on .trp-3d{filter:drop-shadow(0 0 7px rgba(170,208,255,.6)) drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .trp-3d{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .trp:hover .trp-3d{transform:rotateY(22deg) rotateX(6deg) scale(1.07)}
+}
+.m-trp{display:block;width:min(240px,52vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55)) drop-shadow(0 0 26px color-mix(in srgb,var(--m) 45%,transparent))}
+.m-trp.plat{filter:drop-shadow(0 10px 30px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(170,208,255,.75))}

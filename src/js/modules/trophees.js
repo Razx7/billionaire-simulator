@@ -47,7 +47,7 @@ function trophyCheck(){
  if(silent||!fresh.length)return;
  fresh.forEach(x=>log('Trophée débloqué',x.name+' — '+x.desc,'good'));
  const x=fresh[0];
- if(typeof moment==='function'&&moment({kind:'trophy',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
+ if(typeof moment==='function'&&moment({kind:'trophy',img:typeof trophyImg==='function'?trophyImg(x):null,plat:typeof trpMat==='function'&&trpMat(x)==='platine',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
 }
 function trophyWall(){
  if(!s.v4)return '';
@@ -56,7 +56,8 @@ function trophyWall(){
   const [lab,ic]=TROPHEE_CATS[k];
   return '<div class="trp-cat"><h3>'+svgIcon(NAV_ICONS[ic]||'',18)+lab+'</h3><div class="trp-grid">'
    +TROPHEES.filter(x=>x.cat===k).map(x=>{const d=t.got[x.id],on=d!==undefined;
-    return '<article class="trp'+(on?' on':'')+'"><span class="trp-ico">'+svgIcon(NAV_ICONS[ic]||'',22)+'</span><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small>'
+    const mt=typeof trpMat==='function'?trpMat(x):'';
+    return '<article class="trp'+(on?' on':'')+(mt?' mt-'+mt:'')+'">'+(mt?trophyIco(x):'<span class="trp-ico">'+svgIcon(NAV_ICONS[ic]||'',22)+'</span>')+'<div><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small>'
      +'<em>'+(on?'Jour '+(d+1):'Verrouillé')+'</em></div></article>';}).join('')+'</div></div>';
  }).join('');
  return '<section class="card trp-wall"><div class="row"><h2>Trophées</h2><small class="muted">'+n+' / '+TROPHEES.length+'</small></div>'

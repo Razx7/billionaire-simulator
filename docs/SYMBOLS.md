@@ -1257,6 +1257,25 @@ trophyCtx · fn · modules/trophees.js:36
 trophyCheck · fn · modules/trophees.js:42
 trophyWall · fn · modules/trophees.js:52
 
+## modules/trophees-3d.js
+TRP_MATS · const · modules/trophees-3d.js:8
+trpMat · fn · modules/trophees-3d.js:9
+T3 · const · modules/trophees-3d.js:17
+trpPlinth · fn · modules/trophees-3d.js:112
+TRP_SHAPES · const · modules/trophees-3d.js:117
+TRP_ALB · const · modules/trophees-3d.js:221
+trp3dGL · let · modules/trophees-3d.js:222
+trp3dCache · const · modules/trophees-3d.js:223
+trp3dInit · fn · modules/trophees-3d.js:224
+trp3dMesh · fn · modules/trophees-3d.js:262
+trp3dMat · fn · modules/trophees-3d.js:271
+trp3dRender · fn · modules/trophees-3d.js:279
+trp3dGet · fn · modules/trophees-3d.js:300
+trp3dPump · fn · modules/trophees-3d.js:308
+trpImg · fn · modules/trophees-3d.js:315
+trophyIco · fn · modules/trophees-3d.js:317
+trophyImg · fn · modules/trophees-3d.js:321
+
 ## modules/ambiance-richesse.js
 WEALTH_TIERS · const · modules/ambiance-richesse.js:5
 wealthTier · fn · modules/ambiance-richesse.js:6

@@ -31,9 +31,12 @@ const { chromium } = require('playwright');
   // 4) confettis : se créent, se retirent, n'empêchent pas les clics
   celebrate(6);const cv=document.getElementById('fx-confetti');R.cv=!!cv&&getComputedStyle(cv).pointerEvents==='none';
   await new Promise(r=>setTimeout(r,2900));R.gone=!document.getElementById('fx-confetti');
+  // 5) bannières : présentes sur les pages des domaines illustrés, avec une vraie image
+  R.ban=['work','owned','stock','estate','bank'].every(id=>{navigate(tabIndex(id));render(true);const h=document.querySelector('#view .heading.ban');return h&&/url\(/.test(getComputedStyle(h).backgroundImage);});
+  navigate(tabIndex('settings'));render(true);R.noban=!document.querySelector('#view .heading.ban');
   return R;
  }).catch(e=>({ERR:e.message}));
  console.log(JSON.stringify(R),errs);
- const ok=!R.ERR&&!R.miss.length&&!R.bad.length&&R.icons&&R.ico&&R.replay<=2&&R.cv&&R.gone&&!errs.length;
+ const ok=!R.ERR&&!R.miss.length&&!R.bad.length&&R.icons&&R.ico&&R.replay<=2&&R.cv&&R.gone&&R.ban&&R.noban&&!errs.length;
  console.log(ok?'OK':'ECHEC'); await b.close(); process.exit(ok?0:1);
 })();

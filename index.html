@@ -1968,7 +1968,7 @@ const permitTiers=[
 function permitSeconds(price){
  const tier=permitTiers.find(([limit])=>price<=limit);
  const scale={normal:1,relax:.48,expert:1.12,hardcore:1.22,sandbox:0}[s.profile.mode];
- return Math.round(tier[1]*scale/(1+s.prestige*.065));
+ return Math.round(tier[1]*scale*permitEarly(tier[0])/(1+s.prestige*.065));
 }
 function permitLabel(price){
  const remaining=Math.max(0,permitSeconds(price)-s.t);
@@ -2093,7 +2093,7 @@ function businessFinance(b,i){
  const supply=industrial(i)?linked?1.08:1-(s.macroData.materials-1)*.31:1;
  const esgBoost=1+((s.v4?.esg??60)-60)*.0015;
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
-  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*esgBoost;
+  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*elanBoost()*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
  const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy)
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)
@@ -10091,6 +10091,25 @@ onDay(()=>{
 });
 onEnsure(ensureDyn);
 onDay(dynamieDay);
+/* ===== Élan de départ =====
+   Bonus de chiffre d'affaires des sociétés qui s'estompe avec la fortune : maximal sous ELAN_LOW (1 000 €), nul à partir de ELAN_HIGH (10 M€),
+   interpolé en échelle logarithmique entre les deux (continu, sans à-coup). But : atteindre 10 M€ en 2 à 3 h de jeu (mesure : tools/mesure-rythme.js).
+   PERMIS : les délais de permis des sociétés jusqu'à 6,7 M€ de création sont multipliés par PERMIT_EARLY (les paliers supérieurs ne changent pas), sinon le délai
+   de permis (jusqu'à 14 h) empêche d'atteindre 10 M€ en 2 à 3 h.
+   La fortune est lue dans un cache mis à jour chaque jour (worth() appelle businessFinance : pas de lecture directe) ; le cache est lié à l'objet `s`
+   (nouvelle partie / prestige : pas de bonus tant qu'il n'est pas recalculé, soit au plus 30 s). Désactivé en mode de test `x6Legacy`. Aucun rng(), rien de sauvegardé. */
+let PERMIT_EARLY=.25, ELAN_MAX=1.5, ELAN_LOW=1e3, ELAN_HIGH=1e7;
+let elanCache={ref:null,w:Infinity};
+function elanBoost(){
+ if(x6Legacy||elanCache.ref!==s)return 1;
+ const w=elanCache.w;if(!(w<ELAN_HIGH))return 1;
+ const f=clip((Math.log10(ELAN_HIGH)-Math.log10(Math.max(w,ELAN_LOW)))/(Math.log10(ELAN_HIGH)-Math.log10(ELAN_LOW)),0,1);
+ return 1+ELAN_MAX*f;
+}
+function elanDay(){const w=worth();elanCache={ref:s,w:Number.isFinite(w)?w:Infinity};}
+onDay(elanDay);
+
+const permitEarly=limit=>(x6Legacy||limit>6700000)?1:PERMIT_EARLY;
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

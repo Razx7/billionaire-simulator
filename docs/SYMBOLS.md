@@ -1232,6 +1232,13 @@ prestigeReady · const · modules/dynastie.js:26
 prestigeCard · fn · modules/dynastie.js:27
 dynNotified · let · modules/dynastie.js:40
 
+## modules/elan-depart.js
+PERMIT_EARLY · let · modules/elan-depart.js:8
+elanCache · let · modules/elan-depart.js:9
+elanBoost · fn · modules/elan-depart.js:10
+elanDay · fn · modules/elan-depart.js:16
+permitEarly · const · modules/elan-depart.js:19
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

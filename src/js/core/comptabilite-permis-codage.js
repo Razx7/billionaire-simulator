@@ -72,7 +72,7 @@ const permitTiers=[
 function permitSeconds(price){
  const tier=permitTiers.find(([limit])=>price<=limit);
  const scale={normal:1,relax:.48,expert:1.12,hardcore:1.22,sandbox:0}[s.profile.mode];
- return Math.round(tier[1]*scale/(1+s.prestige*.065));
+ return Math.round(tier[1]*scale*permitEarly(tier[0])/(1+s.prestige*.065));
 }
 function permitLabel(price){
  const remaining=Math.max(0,permitSeconds(price)-s.t);

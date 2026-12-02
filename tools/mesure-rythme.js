@@ -1,11 +1,11 @@
 /* Mesure du rythme : un « robot » réinvestit tout dans la société au meilleur retour (sans salariés, sans bourse ni immobilier : borne basse).
-   Affiche les heures de jeu (vitesse ×1) pour atteindre chaque fortune. Usage : node tools/mesure-rythme.js [index.html] ; ≈ 2,5 min. */
+   Affiche les heures de jeu (vitesse ×1) pour atteindre chaque fortune. Usage : node tools/mesure-rythme.js [index.html] [paliers, ex. 1e7,1e9,1e10] ; ≈ 2,5 min. */
 const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
-await p.goto('file://'+(process.argv[2]||require('path').resolve(__dirname,'..','index.html')));await p.waitForSelector('html[data-ready]');
-const R=await p.evaluate(()=>{
+await p.goto('file://'+(require('path').resolve(process.argv[2]||require('path').join(__dirname,'..','index.html'))));await p.waitForSelector('html[data-ready]');
+const R=await p.evaluate(TG=>{
  offlineRunning=true;s=fresh();s.seed=123;s.cash=1000;session=true;s.paused=true;s.profile.mode='normal';ensureV4();
- const marks={},targets=[1e9,1e10,1e11,1e12,1e13,1e14],t0=performance.now();let nb=0;
+ const marks={},targets=TG,t0=performance.now();let nb=0;
  const best=()=>{let bi=-1,bs=0;
   for(let i=0;i<companyCatalog.length;i++){const k=freeCompany(i);if(k===undefined)continue;if(companyCatalog[i][3]!==undefined&&!s.tech[companyCatalog[i][3]])continue;
    if(s.t<permitSeconds(companyCatalog[i][1]))continue;
@@ -19,5 +19,5 @@ const R=await p.evaluate(()=>{
   if(performance.now()-t0>150000)break;
  }
  return {marksHeures:marks,t:s.t,nb,worth:worth(),ms:Math.round(performance.now()-t0)};
-});
+},(process.argv[3]||'1e7,1e9,1e10,1e11,1e12').split(',').map(Number));
 console.log(JSON.stringify(R));await b.close();})();

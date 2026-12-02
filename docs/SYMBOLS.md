@@ -1232,6 +1232,10 @@ prestigeReady · const · modules/dynastie.js:26
 prestigeCard · fn · modules/dynastie.js:27
 dynNotified · let · modules/dynastie.js:40
 
+## modules/badge-prestige.js
+PRESTIGE_ROMAN · const · modules/badge-prestige.js:4
+prestigeBadgeTick · fn · modules/badge-prestige.js:5
+
 ## modules/elan-depart.js
 PERMIT_EARLY · let · modules/elan-depart.js:8
 elanCache · let · modules/elan-depart.js:9

@@ -1,0 +1,7 @@
+/* Badge de prestige sur la couronne du profil (modules/badge-prestige.js) */
+#sideProfile .sp-crown{position:relative;overflow:visible}
+.sp-rank{position:absolute;right:-7px;bottom:-7px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:999px;font:800 10.5px/1 var(--font-ui,inherit);letter-spacing:.02em;color:#1d1405;background:linear-gradient(145deg,#ffe9b5,#e8a33d);border:2px solid var(--panel,#0b1220);box-shadow:0 2px 8px rgba(0,0,0,.45);animation:spRankIn .5s cubic-bezier(.2,.9,.25,1.3) both}
+#sideProfile[data-rank="4"] .sp-rank,#sideProfile[data-rank="5"] .sp-rank,#sideProfile[data-rank="6"] .sp-rank{box-shadow:0 0 0 1px rgba(255,216,138,.5),0 0 14px rgba(255,216,138,.7)}
+#sideProfile[data-rank="6"] .sp-crown{box-shadow:0 0 18px rgba(255,216,138,.55)}
+@keyframes spRankIn{from{transform:scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sp-rank{animation:none}}

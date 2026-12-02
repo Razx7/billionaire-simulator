@@ -195,13 +195,15 @@ Object.assign(actions,{
   s.periodClaims[g.key]=period;give(g.reward);
  },
  prestige:()=>{
-  if(s.profile.mode==='sandbox'||worth()<1e12||s.prestige>=12)throw Error('Une fortune de 1 000 Md € est requise.');
+  if(s.profile.mode==='sandbox'||s.prestige>=PRESTIGE_MAX)throw Error('Prestige indisponible.');
+  if(worth()<prestigeNeed())throw Error('Une fortune de '+compact(prestigeNeed())+' est requise.');
   if(!confirmOp('Recommencer avec un rang de prestige supplémentaire ? Les actifs et contrats actuels seront abandonnés.'))return;
   const old=s, wealth=worth();
   s=fresh();s.profile={...old.profile};s.prestige=old.prestige+1;s.lifetimeJobs=old.lifetimeJobs;
   s.legacyWorth=Math.max(old.legacyWorth,wealth);s.cash=500*s.prestige;s.prestigeTech=old.prestigeTech;
   s.motion=old.motion;s.compactUI=old.compactUI;s.notifications=old.notifications;s.sound=old.sound;s.theme=old.theme;lastSavedTick=0;
-  refreshLuxury();technologyBonuses();riskPressure();manualBackup=true;log('Nouvelle dynastie','Rang '+s.prestige+' · bonus de rémunération et budget de départ.','good');
+  refreshLuxury();technologyBonuses();riskPressure();manualBackup=true;log('Nouvelle dynastie','Rang '+s.prestige+' · bonus de rémunération, de chiffre d’affaires et budget de départ.','good');
+  if(typeof moment==='function')moment({kind:'fortune',level:6+s.prestige,title:'Nouvelle dynastie',value:'Rang '+s.prestige,text:'Ta fortune de '+compact(wealth)+' fonde une nouvelle dynastie. Tout repart de zéro, en plus fort.'});
  },
  legacyTech:()=>{if(!s.prestige||s.prestigeTech)throw Error('Technologie de dynastie indisponible.');requireCash(2500);s.prestigeTech=true;},
  period:i=>{periodLength=[15,30,90,240][i]||30;plot();},

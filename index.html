@@ -2090,7 +2090,7 @@ function businessFinance(b,i){
  const supply=industrial(i)?linked?1.08:1-(s.macroData.materials-1)*.31:1;
  const esgBoost=1+((s.v4?.esg??60)-60)*.0015;
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
-  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*esgBoost;
+  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
  const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy)
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)
@@ -3431,13 +3431,15 @@ Object.assign(actions,{
   s.periodClaims[g.key]=period;give(g.reward);
  },
  prestige:()=>{
-  if(s.profile.mode==='sandbox'||worth()<1e12||s.prestige>=12)throw Error('Une fortune de 1 000 Md € est requise.');
+  if(s.profile.mode==='sandbox'||s.prestige>=PRESTIGE_MAX)throw Error('Prestige indisponible.');
+  if(worth()<prestigeNeed())throw Error('Une fortune de '+compact(prestigeNeed())+' est requise.');
   if(!confirmOp('Recommencer avec un rang de prestige supplémentaire ? Les actifs et contrats actuels seront abandonnés.'))return;
   const old=s, wealth=worth();
   s=fresh();s.profile={...old.profile};s.prestige=old.prestige+1;s.lifetimeJobs=old.lifetimeJobs;
   s.legacyWorth=Math.max(old.legacyWorth,wealth);s.cash=500*s.prestige;s.prestigeTech=old.prestigeTech;
   s.motion=old.motion;s.compactUI=old.compactUI;s.notifications=old.notifications;s.sound=old.sound;s.theme=old.theme;lastSavedTick=0;
-  refreshLuxury();technologyBonuses();riskPressure();manualBackup=true;log('Nouvelle dynastie','Rang '+s.prestige+' · bonus de rémunération et budget de départ.','good');
+  refreshLuxury();technologyBonuses();riskPressure();manualBackup=true;log('Nouvelle dynastie','Rang '+s.prestige+' · bonus de rémunération, de chiffre d’affaires et budget de départ.','good');
+  if(typeof moment==='function')moment({kind:'fortune',level:6+s.prestige,title:'Nouvelle dynastie',value:'Rang '+s.prestige,text:'Ta fortune de '+compact(wealth)+' fonde une nouvelle dynastie. Tout repart de zéro, en plus fort.'});
  },
  legacyTech:()=>{if(!s.prestige||s.prestigeTech)throw Error('Technologie de dynastie indisponible.');requireCash(2500);s.prestigeTech=true;},
  period:i=>{periodLength=[15,30,90,240][i]||30;plot();},
@@ -3723,8 +3725,7 @@ function achievementV2(){
   +tile('Dividendes',compact(s.stats.dividends))+tile('Intérêts',compact(s.stats.interest))+tile('Liquidations et saisies',s.defaults)+'</div>'
   +filters([['ready','Récompenses disponibles']])+cards(rows.map(i=>'<article class="card catalog-card"><h3>'+goals[i][0]+'</h3><p>'+goals[i][1]+'</p><p class="gold">'+compact(goals[i][2])+'</p>'
    +'<div class="actions">'+button(s.claimed.includes(i)?'Récompense récupérée':s.marks.includes(i)?'Récupérer':'Objectif en cours','claim',i,0,s.claimed.includes(i)||!s.marks.includes(i),'primary')+'</div></article>'))+pager
-  +'<section class="card section"><h2>Dynastie</h2><p>Prestige '+s.prestige+' / 12 · Record historique '+compact(s.legacyWorth)+'. Une nouvelle dynastie donne 500 € par rang et améliore la rémunération de 2,5 % par rang.</p>'
-  +button('Recommencer avec prestige','prestige',0,0,worth()<1e12||s.profile.mode==='sandbox'||s.prestige>=12)+'</section>';
+  +prestigeCard();
 }
 function settingsV2(){
  return heading('Paramètres','Personnalise la vitesse, le thème visuel, les effets sonores et tes sauvegardes.')
@@ -10040,6 +10041,32 @@ function applyWealthTier(){
  if(b.dataset.tier!==String(t))b.dataset.tier=String(t);
 }
 setInterval(()=>{try{applyWealthTier();}catch(e){}},1500);
+/* ===== Dynastie (prestige) : échelle de seuils =====
+   Le 1er prestige s'ouvre à 1 Md € ; chaque rang suivant demande ×3 (rang 12 : ≈ 177 000 Md €, sous LIMIT = 1e15).
+   Bonus par rang : +500 € de départ, +2,5 % de rémunération, −6,5 % de délai de permis, +4 % de chiffre d’affaires des sociétés
+   (facteur `1+.04*s.prestige` dans businessFinance : exactement 1 au rang 0, la simulation d'origine est inchangée).
+   Les parties déjà prestigiées gardent leur rang ; seul le seuil du rang suivant change. Aucune donnée ajoutée à la sauvegarde. */
+const PRESTIGE_MAX=12, PRESTIGE_BASE=1e9, PRESTIGE_STEP=3;
+const prestigeNeed=(rank=s.prestige)=>PRESTIGE_BASE*PRESTIGE_STEP**Math.max(0,rank);
+const prestigeReady=()=>s.profile.mode!=='sandbox'&&s.prestige<PRESTIGE_MAX&&worth()>=prestigeNeed();
+function prestigeCard(){
+ const r=s.prestige,max=r>=PRESTIGE_MAX,need=prestigeNeed(),w=worth(),pct=max?100:clip(Math.log10(Math.max(1,w))/Math.log10(need)*100,0,100);
+ return '<section class="card section dyn-card"><h2>Dynastie</h2>'
+  +'<p>Rang <strong>'+r+' / '+PRESTIGE_MAX+'</strong> · Record historique '+compact(s.legacyWorth)+'.</p>'
+  +(max?'<p class="muted">Rang maximal atteint.</p>'
+   :'<p>Prochain rang : fortune de <strong>'+compact(need)+'</strong> ('+(prestigeReady()?'atteinte':'actuelle : '+compact(w))+').</p>'
+    +'<progress max="100" value="'+Math.round(pct)+'" aria-label="Progression vers le prochain prestige"></progress>')
+  +'<p class="muted">Chaque nouveau rang : +500 € de départ, +2,5 % de rémunération, +4 % de chiffre d’affaires des sociétés, −6,5 % de délai de permis. Les actifs et contrats sont abandonnés.</p>'
+  +(s.profile.mode==='sandbox'?'<p class="muted">Indisponible en mode bac à sable.</p>':'')
+  +button('Recommencer avec prestige','prestige',0,0,!prestigeReady())+'</section>';
+}
+/* rappel (une fois par session et par rang) quand le seuil est atteint */
+let dynNotified=-1;
+onDay(()=>{
+ if(offlineRunning||!prestigeReady()||dynNotified===s.prestige)return;
+ dynNotified=s.prestige;
+ notice('Prestige disponible : ta fortune atteint '+compact(prestigeNeed())+' (Paramètres › Dynastie).','good');
+});
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

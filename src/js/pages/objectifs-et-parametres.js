@@ -8,8 +8,7 @@ function achievementV2(){
   +tile('Dividendes',compact(s.stats.dividends))+tile('Intérêts',compact(s.stats.interest))+tile('Liquidations et saisies',s.defaults)+'</div>'
   +filters([['ready','Récompenses disponibles']])+cards(rows.map(i=>'<article class="card catalog-card"><h3>'+goals[i][0]+'</h3><p>'+goals[i][1]+'</p><p class="gold">'+compact(goals[i][2])+'</p>'
    +'<div class="actions">'+button(s.claimed.includes(i)?'Récompense récupérée':s.marks.includes(i)?'Récupérer':'Objectif en cours','claim',i,0,s.claimed.includes(i)||!s.marks.includes(i),'primary')+'</div></article>'))+pager
-  +'<section class="card section"><h2>Dynastie</h2><p>Prestige '+s.prestige+' / 12 · Record historique '+compact(s.legacyWorth)+'. Une nouvelle dynastie donne 500 € par rang et améliore la rémunération de 2,5 % par rang.</p>'
-  +button('Recommencer avec prestige','prestige',0,0,worth()<1e12||s.profile.mode==='sandbox'||s.prestige>=12)+'</section>';
+  +prestigeCard();
 }
 function settingsV2(){
  return heading('Paramètres','Personnalise la vitesse, le thème visuel, les effets sonores et tes sauvegardes.')

@@ -147,6 +147,7 @@
   "js/modules/squelettes.js",
   "js/modules/moments-forts.js",
   "js/modules/ambiance-richesse.js",
+  "js/modules/dynastie.js",
   "js/core/demarrage.js",
   "html/20-polices-et-fermeture.html",
   "assets/photos-immobilier.html",

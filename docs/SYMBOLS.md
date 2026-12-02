@@ -351,7 +351,7 @@ periodProgress · fn · ui/emplacements-et-operations.js:120
 progressCount · const · ui/emplacements-et-operations.js:125
 
 ## ui/actions-etendues.js
-globalItems · const · ui/actions-etendues.js:216
+globalItems · const · ui/actions-etendues.js:218
 
 ## ui/helpers-formulaires.js
 $ · const · ui/helpers-formulaires.js:1
@@ -395,7 +395,7 @@ rankingV2 · fn · pages/luxe-et-classement.js:13
 
 ## pages/objectifs-et-parametres.js
 achievementV2 · fn · pages/objectifs-et-parametres.js:1
-settingsV2 · fn · pages/objectifs-et-parametres.js:14
+settingsV2 · fn · pages/objectifs-et-parametres.js:13
 
 ## data/carte-du-monde.js
 mapShapes · const · data/carte-du-monde.js:1
@@ -1219,6 +1219,13 @@ WEALTH_TIERS · const · modules/ambiance-richesse.js:5
 wealthTier · fn · modules/ambiance-richesse.js:6
 applyWealthTier · fn · modules/ambiance-richesse.js:7
 
+## modules/dynastie.js
+PRESTIGE_MAX · const · modules/dynastie.js:6
+prestigeNeed · const · modules/dynastie.js:7
+prestigeReady · const · modules/dynastie.js:8
+prestigeCard · fn · modules/dynastie.js:9
+dynNotified · let · modules/dynastie.js:21
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)
@@ -1288,7 +1295,7 @@ cancelOrder · ui/actions-etendues.js:139
 candle · ui/actions-etendues.js:144
 casChip · modules/casino/actions.js:3
 casNewSession · modules/casino/actions.js:4
-catalogItem · ui/actions-etendues.js:229
+catalogItem · ui/actions-etendues.js:231
 chAdviceToggle · modules/casino/holdem.js:58
 chCall · modules/casino/holdem.js:64
 chDeal · modules/casino/holdem.js:48
@@ -1315,8 +1322,8 @@ dzRange · modules/tableau-de-bord.js:171
 employee · ui/actions-etendues.js:128
 export · ui/actions-de-base.js:138
 farm · ui/actions-etendues.js:147
-filterNext · ui/actions-etendues.js:209
-filterPrev · ui/actions-etendues.js:208
+filterNext · ui/actions-etendues.js:211
+filterPrev · ui/actions-etendues.js:210
 fire · ui/actions-de-base.js:13
 firm · ui/actions-etendues.js:18
 focusFirm · pages/societes-logistique-recherche.js:6
@@ -1329,8 +1336,8 @@ go · ui/actions-de-base.js:3
 gotoSlot · ui/actions-etendues.js:2
 grantClaim · modules/x2/actions.js:54
 greenInvest · ui/actions-etendues.js:46
-groupBudget · ui/actions-etendues.js:233
-groupManagement · ui/actions-etendues.js:243
+groupBudget · ui/actions-etendues.js:235
+groupManagement · ui/actions-etendues.js:245
 hire · ui/actions-de-base.js:7
 hire · ui/actions-etendues.js:122
 hireGroup · ui/actions-etendues.js:123
@@ -1349,7 +1356,7 @@ issueCoin · ui/actions-etendues.js:151
 job · modules/revenus/actions.js:2
 lean · ui/actions-etendues.js:41
 lease · ui/actions-de-base.js:29
-legacyTech · ui/actions-etendues.js:206
+legacyTech · ui/actions-etendues.js:208
 limit · ui/actions-etendues.js:138
 livretDeposit · ui/actions-de-base.js:52
 livretWithdraw · ui/actions-de-base.js:60
@@ -1372,7 +1379,7 @@ mpCreate · modules/multijoueur.js:36
 mpJoin · modules/multijoueur.js:41
 mpLeave · modules/multijoueur.js:46
 mpRefresh · modules/multijoueur.js:47
-navigateAsset · ui/actions-etendues.js:210
+navigateAsset · ui/actions-etendues.js:212
 newsMore · ui/navigation-domaines.js:33
 officeHR · ui/actions-etendues.js:137
 officeLoan · ui/actions-etendues.js:68
@@ -1381,7 +1388,7 @@ officeTransfer · ui/actions-etendues.js:67
 patentFile · modules/ext/actions.js:29
 patentLicense · modules/ext/actions.js:40
 pause · ui/actions-de-base.js:136
-period · ui/actions-etendues.js:207
+period · ui/actions-etendues.js:209
 periodic · ui/actions-etendues.js:192
 premium · ui/actions-de-base.js:12
 prestige · ui/actions-etendues.js:197
@@ -1438,7 +1445,7 @@ tradeFleet · modules/x3/actions.js:28
 tradePick · modules/x3/actions.js:35
 tradeShip · modules/x3/actions.js:36
 train · ui/actions-etendues.js:16
-tutorial · ui/actions-etendues.js:211
+tutorial · ui/actions-etendues.js:213
 unstake · ui/actions-de-base.js:19
 upgrade · ui/actions-de-base.js:5
 upgradeDigitalAsset · ui/actions-de-base.js:95
@@ -1448,7 +1455,7 @@ vpDraw · modules/casino/actions.js:123
 vpHold · modules/casino/actions.js:122
 watch · ui/actions-etendues.js:145
 withdraw · ui/actions-de-base.js:46
-workCategory · ui/actions-etendues.js:228
+workCategory · ui/actions-etendues.js:230
 x6Abandon · modules/revenus/actions.js:6
 x6Accept · modules/revenus/actions.js:5
 x6Auto · modules/revenus/actions.js:18

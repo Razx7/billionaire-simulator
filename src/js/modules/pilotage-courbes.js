@@ -80,6 +80,7 @@ function pvTop(){
  b.classList.toggle('bad',s.cash-lifeArrears()<0);
  document.getElementById('balance-debt')?.remove();
  let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.before(f);}
+ if(f.nextSibling!==b)b.before(f);
  const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
 }

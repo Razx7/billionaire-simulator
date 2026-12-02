@@ -770,6 +770,7 @@ main,.nav-compact main{max-width:none}
 #balance.bad{color:var(--red,#ff5d5d)}
 #balance-flow.bad{color:var(--red,#ff5d5d)}
 #balance.right{margin-left:8px}
+.bar #balance-flow{order:1}.bar #balance{order:2}.bar #pause{order:3}
 /* ===== Thème « Empire » : nuit bleue, cartes vitrées, accent bleu (habillage global) ===== */
 body[data-theme="empire"]{
   color-scheme:dark;
@@ -9128,6 +9129,7 @@ function pvTop(){
  b.classList.toggle('bad',s.cash-lifeArrears()<0);
  document.getElementById('balance-debt')?.remove();
  let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.before(f);}
+ if(f.nextSibling!==b)b.before(f);
  const n=operating().net, neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
 }

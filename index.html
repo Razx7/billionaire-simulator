@@ -1158,6 +1158,26 @@ table.cards tr:nth-child(2){animation-delay:.03s}table.cards tr:nth-child(3){ani
 .sec-txt{min-width:0;text-align:left}
 table.cards td.c-title:has(>.sec-ico){display:flex;align-items:center;gap:12px}
 @media(hover:hover){table.cards tr:hover .sec-ico{background:color-mix(in srgb,var(--cc,var(--gold)) 24%,transparent)}}
+/* Squelettes de chargement : barres qui scintillent à la place des zones vides (démarrage, graphiques sans données, vue Empire avant le 1er tracé, encarts vides). */
+@keyframes skShimmer{to{background-position:-200% 0}}
+.sk,.sk-line,.sk-block{background:linear-gradient(100deg,color-mix(in srgb,var(--line) 70%,transparent) 30%,color-mix(in srgb,var(--text,#fff) 12%,transparent) 50%,color-mix(in srgb,var(--line) 70%,transparent) 70%) 100% 0/200% 100%;animation:skShimmer 1.5s linear infinite;border-radius:8px}
+.sk-line{height:12px;margin:9px 0}.sk-line.w40{width:40%}.sk-line.w60{width:60%}.sk-line.w80{width:80%}
+.sk-block{height:84px;border-radius:14px}
+.sk-page{display:grid;gap:14px;padding:6px 0}
+.sk-page .sk-title{height:30px;width:min(320px,70%);border-radius:10px}
+.sk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+/* graphique sans assez de points : courbe fantôme + mention */
+.chart.sk-empty{position:relative;min-height:250px;border-radius:14px;background:
+ linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--text,#fff) 8%,transparent) 50%,transparent 70%) 100% 0/200% 100%,
+ repeating-linear-gradient(0deg,transparent 0 56px,color-mix(in srgb,var(--line) 70%,transparent) 56px 57px);animation:skShimmer 1.8s linear infinite}
+.chart.sk-empty::before{content:"";position:absolute;inset:36px 14px 40px;opacity:.55;background:var(--sk-curve) center/100% 100% no-repeat;pointer-events:none}
+.chart.sk-empty::after{content:"Les données arrivent…";position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12.5px;color:var(--muted)}
+:root{--sk-curve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 48C25 46 35 30 60 32S95 50 120 34 165 8 200 14' fill='none' stroke='%238a96a8' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+/* vue Empire : fond animé fixe tant que le premier tracé n'a pas eu lieu (le canvas, une fois peint, le recouvre ; pas d'animation derrière un canvas opaque) */
+.empire-wrap{background-image:linear-gradient(100deg,transparent 25%,color-mix(in srgb,var(--text,#fff) 7%,transparent) 50%,transparent 75%)}
+/* encarts vides : trois barres fantômes sous le texte */
+.dz-empty::after{content:"";display:block;width:100%;height:46px;margin-top:8px;border-radius:10px;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--text,#fff) 8%,transparent) 50%,transparent 70%) 100% 0/200% 100%,repeating-linear-gradient(0deg,color-mix(in srgb,var(--line) 70%,transparent) 0 10px,transparent 10px 18px);animation:skShimmer 2s linear infinite;opacity:.6}
+@media(prefers-reduced-motion:reduce){.sk,.sk-line,.sk-block,.chart.sk-empty,.dz-empty::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1177,7 +1197,7 @@ table.cards td.c-title:has(>.sec-ico){display:flex;align-items:center;gap:12px}
 <div class="ti-bar" aria-hidden="true"><i id="tiLit"></i></div></div>
 </div>
 <aside id="sidebar"><div class="brand"><span class="logo">B</span><div>BILLIONAIRE <br>SIMULATOR<small>Édition Empire 7.4</small></div><button class="mobile" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div><nav id="nav" aria-label="Navigation du jeu"></nav></aside>
-<main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"></div></main>
+<main><header class="bar"><span class="pill" id="cycle"></span><span class="pill cyan" id="esg-badge">ESG 60</span><span class="muted" id="clock"></span><strong class="right" id="balance"></strong><button id="pause"></button></header><div id="view"><div class="sk-page" aria-busy="true" aria-label="Chargement"><div class="sk sk-title"></div><div class="sk-tiles"><div class="sk sk-block"></div><div class="sk sk-block"></div><div class="sk sk-block"></div><div class="sk sk-block"></div></div><div class="sk sk-block" style="height:150px"></div></div></div></main>
 <div id="toast-stack" role="status" aria-live="polite"></div>
 <input type="file" id="import" accept=".json,application/json" hidden>
 <script>
@@ -9889,6 +9909,22 @@ function sectorIco(k,size=22){
  const p=SECTOR_ICONS[k];
  return p?'<span class="sec-ico" data-sec="'+(k|0)+'" title="'+esc(sectors[k]||'')+'">'+svgIcon(p,size)+'</span>':'';
 }
+/* ===== Squelettes de chargement =====
+   - `skeletonPage()` : page fantôme (titre, tuiles, blocs) ; le même balisage est posé en dur dans html/10-body.html pour le démarrage.
+   - Graphique principal sans assez de points : classe `sk-empty` (courbe fantôme + « Les données arrivent… », css/99-squelettes.css).
+   Aucun rng(), aucune donnée de sauvegarde. */
+function skeletonPage(tiles=4,blocks=2){
+ return '<div class="sk-page" aria-busy="true" aria-label="Chargement"><div class="sk sk-title"></div>'
+  +'<div class="sk-tiles">'+Array.from({length:tiles},()=>'<div class="sk sk-block"></div>').join('')+'</div>'
+  +Array.from({length:blocks},()=>'<div class="sk sk-block" style="height:150px"></div>').join('')+'</div>';
+}
+{const _plot=plot;plot=function(){
+ _plot();
+ try{
+  const cv=byId('view')&&byId('view').querySelector('canvas'), c=cv&&cv.closest('.chart');   // le même canvas que `plot` : le premier de la page
+  if(c){const d=seriesData();c.classList.toggle('sk-empty',(d.candles?d.candles.length:d.points.length)<2);}
+ }catch(e){}
+};}
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

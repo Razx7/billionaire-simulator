@@ -1201,6 +1201,9 @@ cardifyTables · fn · modules/cartes-tableaux.js:8
 SECTOR_ICONS · const · modules/icones-secteurs.js:4
 sectorIco · fn · modules/icones-secteurs.js:15
 
+## modules/squelettes.js
+skeletonPage · fn · modules/squelettes.js:5
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

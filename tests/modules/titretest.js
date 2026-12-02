@@ -15,6 +15,7 @@ const { chromium } = require('playwright');
  await p.waitForSelector('#title.ti-ready',{timeout:9000});
  R.menu=await p.evaluate(()=>[...document.querySelectorAll('#title .ti-btn')].map(b=>b.textContent.trim().split('\n')[0]).length===4&&document.querySelectorAll('#tiSlots .ti-slot').length===4);
  R.summary=await p.evaluate(()=>/Groupe Test/.test(document.getElementById('tiCont2').textContent)&&!document.getElementById('tiContinue').disabled);
+ await p.waitForTimeout(500);   // le focus est posé 350 ms après l'affichage du menu
  R.focus=await p.evaluate(()=>document.activeElement&&document.activeElement.id==='tiContinue');
  R.pct=await p.evaluate(()=>/100/.test(document.getElementById('tiPct').textContent));
  // 3) Continuer ferme l'écran et rend la main au jeu

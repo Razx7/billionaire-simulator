@@ -68,6 +68,7 @@ setInterval(()=>{
  if(m>celebMag){celebMag=m;if(m>=4){notice('Cap franchi : fortune de '+compact(Math.pow(10,m))+' !','good');celebrate(m);}}
 },2000);
 
-/* bannière illustrée : domaines pour lesquels une image existe (variable --ban-<domaine> dans css/96-bannieres.css) */
-const BAN_HUBS=['income','firms','markets','wealth','bank'];
-function banCls(){const h=session&&hubOfTab(tab);return h&&BAN_HUBS.includes(h[0])?' ban ban-'+h[0]:'';}
+/* bannière illustrée : variable --ban-<clé> dans css/96-bannieres.css ; clé par page, sinon par domaine */
+const BAN_TAB={achievements:'succes',rank:'succes',news:'actualites'};
+const BAN_HUB={income:'income',firms:'firms',markets:'markets',wealth:'wealth',bank:'bank',world:'world',ai:'ai',casino:'casino'};
+function banCls(){if(!session)return '';const h=hubOfTab(tab),k=BAN_TAB[tab]||(h&&BAN_HUB[h[0]]);return k?' ban ban-'+k:'';}

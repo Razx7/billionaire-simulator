@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   celebrate(6);const cv=document.getElementById('fx-confetti');R.cv=!!cv&&getComputedStyle(cv).pointerEvents==='none';
   await new Promise(r=>setTimeout(r,2900));R.gone=!document.getElementById('fx-confetti');
   // 5) bannières : présentes sur les pages des domaines illustrés, avec une vraie image
-  R.ban=['work','owned','stock','estate','bank'].every(id=>{navigate(tabIndex(id));render(true);const h=document.querySelector('#view .heading.ban');return h&&/url\(/.test(getComputedStyle(h).backgroundImage);});
+  R.ban=['work','owned','stock','estate','bank','world','rank','ailab','roulette','achievements','news'].every(id=>{navigate(tabIndex(id));render(true);const h=document.querySelector('#view .heading.ban');return h&&/url\(/.test(getComputedStyle(h).backgroundImage);});
   navigate(tabIndex('settings'));render(true);R.noban=!document.querySelector('#view .heading.ban');
   return R;
  }).catch(e=>({ERR:e.message}));

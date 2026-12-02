@@ -57,7 +57,7 @@ function pvBiz(){
 function pvNews(){
  const items=s.log.slice(-4).reverse();
  return '<section class="card pv-card"><div class="row"><h2>Actualités récentes</h2>'+jump('Voir tout →','news')+'</div>'
-  +(items.length?'<ul class="pv-news">'+items.map(e=>{const [ic,h]=pvNewsKind(e[1]);return '<li style="--h:'+h+'"><span class="pv-thumb" aria-hidden="true">'+pvI(ic)+'</span><div><small class="muted">'+pvAgo(e[0])+'</small><p>'+esc(e[1])+(e[2]?' <span class="muted">'+esc(e[2])+'</span>':'')+'</p></div></li>';}).join('')+'</ul>':'<p class="muted">Rien à signaler pour le moment.</p>')+'</section>';
+  +(items.length?'<ul class="pv-news">'+items.map(e=>{const [ic,h]=pvNewsKind(e[1]);return '<li style="--h:'+h+'"><span class="pv-thumb t-'+ic+'" aria-hidden="true">'+pvI(ic)+'</span><div><small class="muted">'+pvAgo(e[0])+'</small><p>'+esc(e[1])+(e[2]?' <span class="muted">'+esc(e[2])+'</span>':'')+'</p></div></li>';}).join('')+'</ul>':'<p class="muted">Rien à signaler pour le moment.</p>')+'</section>';
 }
 function pvActions(){
  const q=(label,k,ic,cls)=>'<button class="pv-q '+(cls||'')+'" data-action="go" data-i="'+tabIndex(k)+'">'+pvI(ic)+'<span>'+label+'</span></button>';

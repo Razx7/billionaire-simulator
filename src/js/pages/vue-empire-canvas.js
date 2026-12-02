@@ -425,9 +425,13 @@ function frame(c,dt){
 }
 const day_=()=>Math.floor(s.t/DAY)+1;
 
+/* la boucle ne tourne que sur l'onglet Empire : ailleurs elle s'arrête, et render() la relance au retour sur l'onglet */
+let looping=false;
+function wake(){if(!looping&&session&&tab==='empire'){looping=true;requestAnimationFrame(loop);}}
 function loop(now){
+ if(tab!=='empire'||!session){looping=false;return;}
  requestAnimationFrame(loop);
- if(tab!=='empire'||document.hidden||!session)return;
+ if(document.hidden)return;
  const c=byId('empire-canvas');if(!c)return;
  let dt=Math.min(.05,(now-lastTs)/1000);lastTs=now;
  if(!(dt>0))dt=0;
@@ -550,6 +554,7 @@ window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-dra
 window.addEventListener('pointerup',()=>{if(drag){justDragged=drag.moved;drag=null;}},true);
 V.addEventListener('dblclick',e=>{if(e.target.id==='empire-canvas')resetView();},true);
 if(location.hash==='#debug')window.empireView=()=>({sc:view.sc,tx:view.tx,ty:view.ty,uz,panX,panY,nodes:nodes.map(n=>({kind:n.kind,top:n.top,bb:n.bb}))});
-requestAnimationFrame(loop);
+{const _render=render;render=function(...a){const r=_render.apply(this,a);wake();return r;};}
+wake();
 })();
 

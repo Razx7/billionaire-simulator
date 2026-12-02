@@ -44,7 +44,7 @@ function mkLive(){
  const h=byId('mkHeat');if(!h)return;
  for(const t of h.querySelectorAll('.mk-tile')){
   const k=Number(t.dataset.k);if(!s.market[k])continue;
-  const c=mkChg(k);t.style.background=mkBg(c);const sm=t.querySelector('small');if(sm)sm.textContent=dzPct(c);
+  const c=mkChg(k),bg=mkBg(c);if(t.dataset.bg!==bg){t.dataset.bg=bg;t.style.background=bg;}const sm=t.querySelector('small'),p=dzPct(c);if(sm&&sm.textContent!==p)sm.textContent=p;
  }
 }
 setInterval(mkLive,2000);

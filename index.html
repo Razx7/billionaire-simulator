@@ -1152,6 +1152,8 @@ table.cards tr{animation:cardIn .4s cubic-bezier(.2,.7,.2,1) backwards}
 table.cards tr:nth-child(2){animation-delay:.03s}table.cards tr:nth-child(3){animation-delay:.06s}table.cards tr:nth-child(4){animation-delay:.09s}table.cards tr:nth-child(n+5){animation-delay:.12s}
 @media(max-width:700px){table.cards tbody{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){table.cards tr{animation:none}}
+/* ===== Fluidité (voir modules/fluidite.js) : animations figées tant que leur zone est hors de l'écran ===== */
+body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-map] .world-map.wm *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -3886,8 +3888,8 @@ function updateCounter(el,target,format=compact){
  if(prev===undefined||prev===target){el.textContent=format(target);return;}
  if(Math.abs(target-prev)>0.01){
   const cls=target>prev?'flash-up':'flash-down';
-  el.classList.remove('flash-up','flash-down');
-  void el.offsetWidth;
+  // le reflow forcé ne sert qu'à relancer un flash encore affiché : inutile (et coûteux) quand il est déjà retombé
+  if(el.classList.contains('flash-up')||el.classList.contains('flash-down')){el.classList.remove('flash-up','flash-down');void el.offsetWidth;}
   el.classList.add(cls);
   setTimeout(()=>el.classList.remove(cls),450);
  }
@@ -4397,9 +4399,13 @@ function frame(c,dt){
 }
 const day_=()=>Math.floor(s.t/DAY)+1;
 
+/* la boucle ne tourne que sur l'onglet Empire : ailleurs elle s'arrête, et render() la relance au retour sur l'onglet */
+let looping=false;
+function wake(){if(!looping&&session&&tab==='empire'){looping=true;requestAnimationFrame(loop);}}
 function loop(now){
+ if(tab!=='empire'||!session){looping=false;return;}
  requestAnimationFrame(loop);
- if(tab!=='empire'||document.hidden||!session)return;
+ if(document.hidden)return;
  const c=byId('empire-canvas');if(!c)return;
  let dt=Math.min(.05,(now-lastTs)/1000);lastTs=now;
  if(!(dt>0))dt=0;
@@ -4522,7 +4528,8 @@ window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-dra
 window.addEventListener('pointerup',()=>{if(drag){justDragged=drag.moved;drag=null;}},true);
 V.addEventListener('dblclick',e=>{if(e.target.id==='empire-canvas')resetView();},true);
 if(location.hash==='#debug')window.empireView=()=>({sc:view.sc,tx:view.tx,ty:view.ty,uz,panX,panY,nodes:nodes.map(n=>({kind:n.kind,top:n.top,bb:n.bb}))});
-requestAnimationFrame(loop);
+{const _render=render;render=function(...a){const r=_render.apply(this,a);wake();return r;};}
+wake();
 })();
 
 /* === V4.9 : RÉNOVATION-REVENTE · BREVETS & LICENCES · INVESTISSEUR PROVIDENTIEL ===
@@ -9233,7 +9240,7 @@ function mkLive(){
  const h=byId('mkHeat');if(!h)return;
  for(const t of h.querySelectorAll('.mk-tile')){
   const k=Number(t.dataset.k);if(!s.market[k])continue;
-  const c=mkChg(k);t.style.background=mkBg(c);const sm=t.querySelector('small');if(sm)sm.textContent=dzPct(c);
+  const c=mkChg(k),bg=mkBg(c);if(t.dataset.bg!==bg){t.dataset.bg=bg;t.style.background=bg;}const sm=t.querySelector('small'),p=dzPct(c);if(sm&&sm.textContent!==p)sm.textContent=p;
  }
 }
 setInterval(mkLive,2000);
@@ -9359,7 +9366,7 @@ function wmLive(){
  if(tab!=='world')return;
  const a=byId('wmNight'),b=byId('wmNight2');if(!a)return;
  const x=((s.t/DAY)%1)*520-95;
- a.setAttribute('x',x.toFixed(1));b.setAttribute('x',(x-520).toFixed(1));
+ const v=x.toFixed(1);if(a.getAttribute('x')===v)return;a.setAttribute('x',v);b.setAttribute('x',(x-520).toFixed(1));
 }
 setInterval(wmLive,400);
 (function wmWire(){
@@ -9847,6 +9854,27 @@ function cardifyTables(){
 }
 {const _render=render;render=function(...a){const r=_render.apply(this,a);try{cardifyTables();}catch(e){}return r;};}
 matchMedia('(max-width:700px)').addEventListener('change',()=>{if(session)render(true);});
+/* ===== Fluidité : les animations décoratives infinies sont mises en pause tant que leur zone est hors de l'écran =====
+   (galaxie du tableau de bord, aurore du bandeau, carte du monde). Rien ne change à l'écran : seules les zones invisibles
+   sont figées, et elles reprennent exactement où elles en étaient. Le drapeau est posé sur <body> (data-fl-<clé>) et non
+   sur l'élément, que morphInto() réécrit à chaque rendu. Style : css/99-fluidite.css. */
+const FL_TARGETS=[['galaxy','#dzGalaxy'],['aurora','.dz-aurora'],['map','.world-map.wm']];
+const flKey=new WeakMap(), flWatched=new Map();
+const flIO=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries){const k=flKey.get(e.target);if(k&&flWatched.get(k)===e.target)document.body.toggleAttribute('data-fl-'+k,!e.isIntersecting);}
+}):null;
+function flScan(){
+ if(!flIO)return;
+ for(const [k,sel] of FL_TARGETS){
+  const el=document.querySelector(sel), old=flWatched.get(k);
+  if(el===old)continue;
+  if(old)flIO.unobserve(old);
+  if(el){flKey.set(el,k);flWatched.set(k,el);flIO.observe(el);}
+  else{flWatched.delete(k);document.body.removeAttribute('data-fl-'+k);}
+ }
+}
+{const _render=render;render=function(...a){const r=_render.apply(this,a);try{flScan();}catch(e){}return r;};}
+setInterval(flScan,1000);
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

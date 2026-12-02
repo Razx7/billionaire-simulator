@@ -480,17 +480,19 @@ LIGHT · let · pages/vue-empire-canvas.js:353
 uz · let · pages/vue-empire-canvas.js:354
 frame · fn · pages/vue-empire-canvas.js:355
 day_ · const · pages/vue-empire-canvas.js:426
-loop · fn · pages/vue-empire-canvas.js:428
-empirePage · fn · pages/vue-empire-canvas.js:438
-franchiseCard · fn · pages/vue-empire-canvas.js:463
-_holdingPage · const · pages/vue-empire-canvas.js:474
-V · const · pages/vue-empire-canvas.js:479
-setMouse · const · pages/vue-empire-canvas.js:480
-zoomAt · fn · pages/vue-empire-canvas.js:498
-resetView · const · pages/vue-empire-canvas.js:504
-touches · const · pages/vue-empire-canvas.js:512
-pinchDist · const · pages/vue-empire-canvas.js:513
-endTouch · const · pages/vue-empire-canvas.js:527
+looping · let · pages/vue-empire-canvas.js:429
+wake · fn · pages/vue-empire-canvas.js:430
+loop · fn · pages/vue-empire-canvas.js:431
+empirePage · fn · pages/vue-empire-canvas.js:442
+franchiseCard · fn · pages/vue-empire-canvas.js:467
+_holdingPage · const · pages/vue-empire-canvas.js:478
+V · const · pages/vue-empire-canvas.js:483
+setMouse · const · pages/vue-empire-canvas.js:484
+zoomAt · fn · pages/vue-empire-canvas.js:502
+resetView · const · pages/vue-empire-canvas.js:508
+touches · const · pages/vue-empire-canvas.js:516
+pinchDist · const · pages/vue-empire-canvas.js:517
+endTouch · const · pages/vue-empire-canvas.js:531
 
 ## modules/ext/etat.js
 extChecked · var · modules/ext/etat.js:5
@@ -1192,6 +1194,12 @@ ambBlock · fn · modules/ambiance-sonore.js:145
 CARD_SKIP · const · modules/cartes-tableaux.js:6
 CARD_SECT · const · modules/cartes-tableaux.js:7
 cardifyTables · fn · modules/cartes-tableaux.js:8
+
+## modules/fluidite.js
+FL_TARGETS · const · modules/fluidite.js:5
+flKey · const · modules/fluidite.js:6
+flIO · const · modules/fluidite.js:7
+flScan · fn · modules/fluidite.js:10
 
 ## core/demarrage.js
 

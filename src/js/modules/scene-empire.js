@@ -79,10 +79,12 @@ function emScene(){
  const biz=s.businesses.map((b,i)=>b?{i,l:b.level|0,v:businessValue(b,i),c:b.office&&b.office.country}:null).filter(Boolean).sort((a,b)=>b.v-a.v||a.i-b.i);
  const est=s.estates.map((p,i)=>p?{i,c:p.country}:null).filter(Boolean),lux=s.lux.map((o,i)=>o?i:-1).filter(i=>i>=0);
  const ctry=[...new Set(biz.map(b=>b.c).concat(est.map(e=>e.c)).filter(c=>Number.isInteger(c)))].sort((a,b)=>a-b);
- const key=biz.map(b=>b.i+':'+b.l).join(',')+'|'+est.map(e=>e.i).join(',')+'|'+lux.join(',')+'|'+ctry.join(',');
- if(key===emCacheKey)return emCacheHTML;
  const B=biz.slice(0,EM_MAX.biz),E=est.slice(0,EM_MAX.est),L=lux.slice(0,EM_MAX.lux),F=ctry.slice(0,EM_MAX.flag);
- const n=B.length+E.length+L.length,N=Math.max(5,Math.min(10,Math.ceil(Math.sqrt(n*1.7))+1)),cells=emCells(N);
+ const n=B.length+E.length+L.length,N=Math.max(5,Math.min(10,Math.ceil(Math.sqrt(n*1.7))+1));
+ const FR=typeof mpSceneTowers==='function'?mpSceneTowers(N):{key:'',svg:'',top:0,n:0};   /* amis de la salle (multijoueur-empire.js) */
+ const key=biz.map(b=>b.i+':'+b.l).join(',')+'|'+est.map(e=>e.i).join(',')+'|'+lux.join(',')+'|'+ctry.join(',')+'|'+FR.key;
+ if(key===emCacheKey)return emCacheHTML;
+ const cells=emCells(N);
  const put=[];let k=0;
  B.forEach(b=>{const [x,y]=cells[k++];put.push({x,y,svg:emBuilding(x,y,b.l,EM_SECT[companies[b.i].sector%8],b.i)});});
  E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,svg:emHouse(x,y,e.i+j)});});
@@ -91,21 +93,21 @@ function emScene(){
  const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N);
  let grid='';for(let t=1;t<N;t++){const a=emP(t,0),b=emP(t,N),c=emP(0,t),d=emP(N,t);grid+='M'+a.join(' ')+'L'+b.join(' ')+'M'+c.join(' ')+'L'+d.join(' ');}
  const flags=F.map((c,j)=>{const [x,y]=emP(j*(N/Math.max(F.length,1))+.4,-.55);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><path d="M'+emF(x)+' '+emF(y)+'v-30" stroke="#cfd5e2" stroke-width="1.3"/>'+emFlag(c,+emF(x+.6),+emF(y-30))+'</g>';}).join('');
- const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,F.length?44:20)+N*20+18;
- const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,F.length?44:20)-12)+' '+emF(wid)+' '+emF(hgt);
+ const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,FR.top,F.length?44:20)+N*20+40;
+ const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,FR.top,F.length?44:20)-34)+' '+emF(wid)+' '+emF(hgt);
  const stars=Array.from({length:22},(_,j)=>'<circle cx="'+emF((hash32(j,1,5)-.5)*wid)+'" cy="'+emF(-Math.max(top,44)+hash32(j,2,5)*40)+'" r="'+(hash32(j,3,5)>.8?1.3:.8)+'"/>').join('');
  const svg='<svg class="em-svg" viewBox="'+vb+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
   +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22302a"/><stop offset="1" stop-color="#131c18"/></linearGradient></defs>'
   +'<g class="em-stars">'+stars+'</g>'
   +'<polygon points="'+emPts([[g0[0],g0[1]+6],[g1[0]+8,g1[1]+6],[g2[0],g2[1]+14],[g3[0]-8,g3[1]+6]])+'" fill="#05070c" opacity=".55"/>'
   +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)" stroke="#3b4a40" stroke-width="1"/><path d="'+grid+'" class="em-grid"/>'
-  +flags+put.map(p=>p.svg).join('')+'</svg>';
+  +FR.svg+flags+put.map(p=>p.svg).join('')+'</svg>';
  const more=(biz.length>B.length?' (+'+(biz.length-B.length)+')':'');
  const chip=(v,l)=>'<span class="em-chip"><b>'+v+'</b> '+l+'</span>';
  const pl=(v,a,b)=>v+' '+(v>1?b:a);
  emCacheHTML='<section class="em-scene'+(n?'':' em-empty')+'" aria-label="Ton empire en image">'
   +'<button class="em-open" data-action="go" data-i="'+tabIndex('empire')+'" aria-label="Ouvrir la Vue Empire">'+svg+'</button>'
-  +'<div class="em-over"><div class="em-chips">'+chip(biz.length,(biz.length>1?'sociétés':'société')+more)+chip(est.length,est.length>1?'biens':'bien')+chip(lux.length,'luxe')+chip(ctry.length,'pays')+'</div>'
+  +'<div class="em-over"><div class="em-chips">'+chip(biz.length,(biz.length>1?'sociétés':'société')+more)+chip(est.length,est.length>1?'biens':'bien')+chip(lux.length,'luxe')+chip(ctry.length,'pays')+(FR.n?chip(FR.n,FR.n>1?'amis':'ami'):'')+'</div>'
   +(n?'<small class="em-hint">Vue Empire →</small>':'<p class="em-msg">Ton empire commence ici : chaque société, bien ou objet de luxe viendra s’y installer.</p>')+'</div></section>';
  emCacheKey=key;
  return emCacheHTML;

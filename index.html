@@ -1267,6 +1267,17 @@ body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,bo
 @keyframes emHit{0%,100%{filter:none}25%{filter:brightness(1.7) drop-shadow(0 0 6px #ffd76a)}}
 @media(max-width:700px){.em-svg{height:190px}.em-over{left:8px;right:8px;top:8px}.em-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.em-b.fb-hit{animation:none;filter:brightness(1.4)}}
+/* Multijoueur dans l'empire (modules/multijoueur-empire.js) : tours des amis dans la scène, carte « Salle » du tableau de bord. */
+.em-friend polygon{opacity:.82}
+.em-fname{font:700 9px var(--font-body,system-ui,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a1022;stroke-width:2.5px}
+.em-fworth{font:600 8px var(--font-body,system-ui,sans-serif);fill:var(--gold,#f2b84b);text-anchor:middle;paint-order:stroke;stroke:#0a1022;stroke-width:2.5px}
+.mpr-pod{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.mpr-p{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.mpr-p b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;font-size:13px;background:color-mix(in srgb,var(--gold,#f2b84b) 18%,transparent);color:var(--gold,#f2b84b)}
+.mpr-p span{display:grid;min-width:0}.mpr-p small{color:var(--muted)}
+.mpr-p strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpr-p.you{outline:1px solid color-mix(in srgb,var(--gold,#f2b84b) 55%,transparent)}
+.mpr-gap{margin:6px 0}.mpr-me{margin:0 0 6px}
 /* Retours visibles sur les cartes des entreprises (modules/retours-entreprises.js) : encart de 1,5 s, sans boucle. */
 .fb-on{position:relative;animation:fbGlow 1.5s ease-out both}
 .fb-on.fb-record{--fb:#58d38c}.fb-on.fb-level{--fb:#f2b84b}.fb-on.fb-buy{--fb:#4da3ff}
@@ -8796,14 +8807,14 @@ function friendsPage(){
   return heading('Amis','Joue avec tes amis : une salle partagée affiche en direct la fortune, le laboratoire d’IA et le classement de chacun.')
    +'<section class="card section"><h2>Rejoindre ou créer une salle</h2><div class="form-row">'+entry('Ton pseudo','mpName',mp.name||s.profile.name||'','text','maxlength="24"')+entry('Code de la salle','mpRoom','','text','maxlength="24" placeholder="Ex. BS-K7M2"')+'</div>'
    +'<div class="actions">'+button('Rejoindre la salle','mpJoin',0,0,false,'primary')+button('Créer une nouvelle salle','mpCreate')+'</div>'
-   +'<p class="muted">Seules des statistiques publiques sont envoyées (pseudo, logo, fortune, qualité de ton IA, année de jeu), environ une fois par minute et seulement quand la page est ouverte. Ta sauvegarde reste dans ton navigateur.</p></section>';
+   +'<p class="muted">Seules des statistiques publiques sont envoyées (pseudo, logo, fortune, qualité de ton IA, année de jeu, rang de Dynastie et thème, nombre de trophées), environ une fois par minute et seulement quand la page est ouverte. Ta sauvegarde reste dans ton navigateur.</p></section>';
  }
  const me=mpStats(), list=mp.players.filter(p=>p&&p.id!==mp.id).concat([{...me}]).sort((a,b)=>b.worth-a.worth);
- const rows=list.map((p,i)=>{const you=p.id===mp.id, lg=mpLogo(p);return '<tr'+(you?' class="you"':'')+'><td>'+(i+1)+'</td><td><span class="ai-row">'+(p.aiName?aiLogoSVG(lg,p.aiName,26):'')+'<strong>'+esc(p.name)+'</strong>'+(you?' <span class="pill">toi</span>':'')+'</span></td><td>'+compact(p.worth)+'</td><td>'+(p.aiName?esc(p.aiName)+(p.aiQ>0?' · qualité '+String(p.aiQ).replace('.',','):' · aucun modèle'):'—')+'</td><td>'+(p.aiRev>0?compact(p.aiRev)+' / j':'—')+'</td><td>'+String(p.year).replace('.',',')+' an</td><td>'+(you||!p.ts?'maintenant':mpAgo(p.ts))+'</td></tr>';}).join('');
+ const rows=list.map((p,i)=>{const you=p.id===mp.id, lg=mpLogo(p);return '<tr'+(you?' class="you"':'')+'><td>'+(i+1)+'</td><td><span class="ai-row">'+(p.aiName?aiLogoSVG(lg,p.aiName,26):'')+'<strong>'+esc(p.name)+'</strong>'+(you?' <span class="pill">toi</span>':'')+'</span></td><td>'+compact(p.worth)+'</td><td>'+(p.aiName?esc(p.aiName)+(p.aiQ>0?' · qualité '+String(p.aiQ).replace('.',','):' · aucun modèle'):'—')+'</td><td>'+(p.aiRev>0?compact(p.aiRev)+' / j':'—')+'</td><td>'+String(p.year).replace('.',',')+' an</td><td>'+esc(typeof mpDynTxt==='function'?mpDynTxt(p):'—')+'</td><td>'+esc(typeof mpTrpTxt==='function'?mpTrpTxt(p):'—')+'</td><td>'+(you||!p.ts?'maintenant':mpAgo(p.ts))+'</td></tr>';}).join('');
  return heading('Amis','Salle '+esc(mp.room)+' : donne ce code à tes amis pour qu’ils te rejoignent.')
   +'<div class="tiles">'+tile('Salle',esc(mp.room))+tile('Joueurs',list.length+' / 12')+tile('Ta place','n° '+(list.findIndex(p=>p.id===mp.id)+1))+tile('Dernière mise à jour',mp.last?Math.max(0,Math.round((Date.now()-mp.last)/1000))+' s':'—',mp.err?'bad':'')+'</div>'
   +(mp.err?'<p class="bad">'+esc(mp.err)+' Le jeu continue normalement en solo.</p>':'')
-  +'<section class="card section"><h2>Classement de la salle</h2><div class="table"><table><thead><tr><th>#</th><th>Joueur</th><th>Fortune</th><th>Laboratoire d’IA</th><th>Recettes IA</th><th>Année</th><th>Vu</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+  +'<section class="card section"><h2>Classement de la salle</h2><div class="table"><table><thead><tr><th>#</th><th>Joueur</th><th>Fortune</th><th>Laboratoire d’IA</th><th>Recettes IA</th><th>Année</th><th>Dynastie</th><th>Trophées</th><th>Vu</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
   +'<div class="actions">'+button('Actualiser','mpRefresh')+button('Quitter la salle','mpLeave')+'</div><p class="muted">Les stats se mettent à jour environ toutes les minutes. Un ami n’apparaît qu’après avoir ouvert le jeu et rejoint la salle.</p></section>';
 }
 NAV_ICONS.friends='<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 0 6 1.6 6 4.8"/>';
@@ -8949,7 +8960,7 @@ function dashboardWow(){
  const v=liveValues(), f=operating(), ms=dzMile(v.net), cats=dzCats(), adv=dzAdvice();
  const circ=2*Math.PI*52, eta=f.net>0&&ms.p<1?(ms.next-v.net)/f.net:0;
  const hs=s.history.slice(-dz.range).filter(r=>r[1]>1e3), first=hs.length?hs[0][1]:0, last=hs.length?hs.at(-1)[1]:0, ch=hs.length>1?(last-first)/first:0;
- return '<div class="dz">'+emScene()+qdCard()+qdFxCard()
+ return '<div class="dz">'+emScene()+qdCard()+qdFxCard()+mpRankCard()
   +'<section class="dz-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="dz-hero-main"><div class="row"><span class="hero-mark">'+esc(s.profile.logo)+'</span><span><strong>'+esc(s.profile.group)+'</strong></span><span class="pill">'+level()+'</span><small class="muted">'+countryLabel(s.profile.country)+' · '+modes().name+'</small></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'+pvHeroLine()
@@ -10400,7 +10411,7 @@ const TROPHEES=[
  ['dt2','dynastie','Dynastie immobilière','Accomplir le thème Immobilier',c=>c.themes>>2&1],['dt3','dynastie','Dynastie technologique','Accomplir le thème Technologique',c=>c.themes>>3&1],
  ['dt4','dynastie','Dynastie médiatique','Accomplir le thème Médiatique',c=>c.themes>>4&1],['dt5','dynastie','Dynastie mondiale','Accomplir le thème Mondial',c=>c.themes>>5&1],
  ['d3','dynastie','Empire éternel','Atteindre le rang 6',c=>c.prestige>=6],
- ['q1','defis','Relevé','Réussir un défi',c=>c.won>=1],['q2','defis','Régulier','Réussir 5 défis',c=>c.won>=5],['q3','defis','Imbattable','Réussir 15 défis',c=>c.won>=15],
+ ['q1','defis','Relevé','Réussir un défi',c=>c.won>=1],['q2','defis','Régulier','Réussir 5 défis',c=>c.won>=5],['mp1','defis','Premier de la salle','Mener le classement d’une salle d’amis (3 joueurs ou plus)',c=>c.mpTop],['q3','defis','Imbattable','Réussir 15 défis',c=>c.won>=15],
  ['v1','evenements','Sang-froid','Trancher un événement à enjeu',c=>c.evt>=1],['v2','evenements','Homme de crise','Trancher 10 événements',c=>c.evt>=10],
  ['a1','achats','Coup d’éclat','Faire un achat de 1 M€ ou plus',c=>c.buys>=1],['a2','achats','Gros acheteur','Faire 10 achats majeurs',c=>c.buys>=10],
  ['o1','achats','Récompensé','Récupérer 5 récompenses d’objectifs',c=>c.claimed>=5],['o2','achats','Complétiste','Récupérer toutes les récompenses',c=>c.claimed>=goals.length]
@@ -10415,7 +10426,7 @@ function trophyCtx(){
  const q=s.v4.qst||{},e=s.v4.evt||{},t=s.v4.trp||{},d=s.v4.dyn||{};
  return {w:worth(),biz:s.businesses.filter(Boolean).length,staff:employeeCount(),estates:s.estates.filter(Boolean).length,lux:s.lux.filter(Boolean).length,
   hold:s.hold.filter(p=>p.qty+p.stake>0).length,jobs:s.stats.jobs,tech:s.tech.filter(Boolean).length,prestige:s.prestige,marks:d.marks||0,
-  won:q.won||0,evt:e.n||0,themes:d.done|0,buys:t.buys||0,claimed:s.claimed.length};
+  won:q.won||0,evt:e.n||0,themes:d.done|0,mpTop:typeof mpIsTop==='function'&&mpIsTop(),buys:t.buys||0,claimed:s.claimed.length};
 }
 function trophyCheck(){
  if(typeof session==='undefined'||!session||!s.v4)return;
@@ -11026,10 +11037,12 @@ function emScene(){
  const biz=s.businesses.map((b,i)=>b?{i,l:b.level|0,v:businessValue(b,i),c:b.office&&b.office.country}:null).filter(Boolean).sort((a,b)=>b.v-a.v||a.i-b.i);
  const est=s.estates.map((p,i)=>p?{i,c:p.country}:null).filter(Boolean),lux=s.lux.map((o,i)=>o?i:-1).filter(i=>i>=0);
  const ctry=[...new Set(biz.map(b=>b.c).concat(est.map(e=>e.c)).filter(c=>Number.isInteger(c)))].sort((a,b)=>a-b);
- const key=biz.map(b=>b.i+':'+b.l).join(',')+'|'+est.map(e=>e.i).join(',')+'|'+lux.join(',')+'|'+ctry.join(',');
- if(key===emCacheKey)return emCacheHTML;
  const B=biz.slice(0,EM_MAX.biz),E=est.slice(0,EM_MAX.est),L=lux.slice(0,EM_MAX.lux),F=ctry.slice(0,EM_MAX.flag);
- const n=B.length+E.length+L.length,N=Math.max(5,Math.min(10,Math.ceil(Math.sqrt(n*1.7))+1)),cells=emCells(N);
+ const n=B.length+E.length+L.length,N=Math.max(5,Math.min(10,Math.ceil(Math.sqrt(n*1.7))+1));
+ const FR=typeof mpSceneTowers==='function'?mpSceneTowers(N):{key:'',svg:'',top:0,n:0};   /* amis de la salle (multijoueur-empire.js) */
+ const key=biz.map(b=>b.i+':'+b.l).join(',')+'|'+est.map(e=>e.i).join(',')+'|'+lux.join(',')+'|'+ctry.join(',')+'|'+FR.key;
+ if(key===emCacheKey)return emCacheHTML;
+ const cells=emCells(N);
  const put=[];let k=0;
  B.forEach(b=>{const [x,y]=cells[k++];put.push({x,y,svg:emBuilding(x,y,b.l,EM_SECT[companies[b.i].sector%8],b.i)});});
  E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,svg:emHouse(x,y,e.i+j)});});
@@ -11038,24 +11051,103 @@ function emScene(){
  const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N);
  let grid='';for(let t=1;t<N;t++){const a=emP(t,0),b=emP(t,N),c=emP(0,t),d=emP(N,t);grid+='M'+a.join(' ')+'L'+b.join(' ')+'M'+c.join(' ')+'L'+d.join(' ');}
  const flags=F.map((c,j)=>{const [x,y]=emP(j*(N/Math.max(F.length,1))+.4,-.55);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><path d="M'+emF(x)+' '+emF(y)+'v-30" stroke="#cfd5e2" stroke-width="1.3"/>'+emFlag(c,+emF(x+.6),+emF(y-30))+'</g>';}).join('');
- const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,F.length?44:20)+N*20+18;
- const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,F.length?44:20)-12)+' '+emF(wid)+' '+emF(hgt);
+ const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,FR.top,F.length?44:20)+N*20+40;
+ const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,FR.top,F.length?44:20)-34)+' '+emF(wid)+' '+emF(hgt);
  const stars=Array.from({length:22},(_,j)=>'<circle cx="'+emF((hash32(j,1,5)-.5)*wid)+'" cy="'+emF(-Math.max(top,44)+hash32(j,2,5)*40)+'" r="'+(hash32(j,3,5)>.8?1.3:.8)+'"/>').join('');
  const svg='<svg class="em-svg" viewBox="'+vb+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
   +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22302a"/><stop offset="1" stop-color="#131c18"/></linearGradient></defs>'
   +'<g class="em-stars">'+stars+'</g>'
   +'<polygon points="'+emPts([[g0[0],g0[1]+6],[g1[0]+8,g1[1]+6],[g2[0],g2[1]+14],[g3[0]-8,g3[1]+6]])+'" fill="#05070c" opacity=".55"/>'
   +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)" stroke="#3b4a40" stroke-width="1"/><path d="'+grid+'" class="em-grid"/>'
-  +flags+put.map(p=>p.svg).join('')+'</svg>';
+  +FR.svg+flags+put.map(p=>p.svg).join('')+'</svg>';
  const more=(biz.length>B.length?' (+'+(biz.length-B.length)+')':'');
  const chip=(v,l)=>'<span class="em-chip"><b>'+v+'</b> '+l+'</span>';
  const pl=(v,a,b)=>v+' '+(v>1?b:a);
  emCacheHTML='<section class="em-scene'+(n?'':' em-empty')+'" aria-label="Ton empire en image">'
   +'<button class="em-open" data-action="go" data-i="'+tabIndex('empire')+'" aria-label="Ouvrir la Vue Empire">'+svg+'</button>'
-  +'<div class="em-over"><div class="em-chips">'+chip(biz.length,(biz.length>1?'sociétés':'société')+more)+chip(est.length,est.length>1?'biens':'bien')+chip(lux.length,'luxe')+chip(ctry.length,'pays')+'</div>'
+  +'<div class="em-over"><div class="em-chips">'+chip(biz.length,(biz.length>1?'sociétés':'société')+more)+chip(est.length,est.length>1?'biens':'bien')+chip(lux.length,'luxe')+chip(ctry.length,'pays')+(FR.n?chip(FR.n,FR.n>1?'amis':'ami'):'')+'</div>'
   +(n?'<small class="em-hint">Vue Empire →</small>':'<p class="em-msg">Ton empire commence ici : chaque société, bien ou objet de luxe viendra s’y installer.</p>')+'</div></section>';
  emCacheKey=key;
  return emCacheHTML;
+}
+/* ===== Multijoueur dans l'empire : amis dans la scène, classement de salle, Dynastie et trophées partagés =====
+   S'appuie sur la salle d'amis (multijoueur.js : mp, mpOthers, mpSync) sans changer son rythme d'envoi (≈ 1 fois par minute).
+   - Scène d'empire : les amis de la salle se dressent en tours le long du bord gauche (hauteur = log de leur fortune, couleur de leur logo d'IA,
+     pseudo au-dessus) — mpSceneTowers(N), appelée par emScene().
+   - Dépassements : toutes les 5 s, comparaison de ta fortune avec celle de chaque ami ; « Tu dépasses Léa ! » (ou « Léa te dépasse »)
+     en encart, au plus une fois par ami toutes les 10 minutes. Première observation silencieuse ; coupé si notifications désactivées.
+   - Classement de salle : carte du tableau de bord (podium, ta place, écart avec le joueur devant) — mpRankCard().
+   - Partage : rang de Dynastie, thème, nombre de trophées et de thèmes accomplis (champs dyn, theme, trp, thd ; le serveur doit être à jour,
+     sinon ces colonnes affichent « — »). Trophée « Premier de la salle » (mpIsTop()).
+   Rien n'est ajouté à la sauvegarde ; aucun rng() ; aucun effet économique. */
+const MP_FRESH=15*60e3;   /* un ami vu il y a plus de 15 min ne compte pas pour les dépassements ni le trophée */
+{const _st=mpStats;mpStats=function(){
+ const o=_st.apply(this,arguments),t=s.v4&&s.v4.trp&&s.v4.trp.got,d=s.v4&&s.v4.dyn;
+ o.dyn=s.prestige|0;o.theme=typeof dynThemeIdx==='function'?dynThemeIdx():-1;
+ o.trp=t?Object.keys(t).length:0;o.thd=d?[0,1,2,3,4,5].filter(k=>d.done>>k&1).length:0;
+ return o;
+};}
+/* lecture prudente des champs reçus (anciens clients ou ancien serveur : champs absents) */
+const mpInt=(v,lo,hi)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,Math.floor(v))):null;
+const mpDyn=p=>mpInt(p.dyn,0,12);
+const mpTheme=p=>{const t=p.theme;return Number.isInteger(t)&&t>=0&&t<6&&typeof DYN_THEMES!=='undefined'?DYN_THEMES[t][0]:'';};   /* hors bornes : pas de thème */
+const mpTrp=p=>mpInt(p.trp,0,999);
+const mpDynTxt=p=>{const r=mpDyn(p);if(r==null)return '—';const th=mpTheme(p);return 'Rang '+r+(th?' · '+th:'');};
+const mpTrpTxt=p=>{const n=mpTrp(p);return n==null?'—':n+' / '+TROPHEES.length;};
+const mpFresh=p=>p&&(!p.ts||Date.now()-p.ts<MP_FRESH);
+/* classement : toi + les autres, par fortune ; ta fortune est lue en direct */
+function mpRanking(){
+ if(!mp.room)return [];
+ const me={...mpStats(),you:true};
+ return mpOthers().map(p=>({...p,worth:+p.worth||0})).concat([me]).sort((a,b)=>b.worth-a.worth);
+}
+function mpIsTop(){
+ if(!mp.room||!mp.last||Date.now()-mp.last>10*60e3)return false;
+ const o=mpOthers().filter(mpFresh);if(o.length<2)return false;
+ const w=worth();return o.every(p=>w>(+p.worth||0));
+}
+/* ---------- tours des amis dans la scène ---------- */
+function mpSceneTowers(N){
+ const o=typeof mp==='undefined'||!mp.room?[]:mpOthers().filter(p=>+p.worth>0).sort((a,b)=>b.worth-a.worth),max=Math.max(1,Math.floor((N-.2)/1.2)),L=o.slice(0,max);
+ if(!L.length)return {key:'',svg:'',top:0,n:0};
+ const hOf=w=>Math.round(Math.max(14,Math.min(90,(Math.log10(Math.max(1,w))-3)*7)));
+ const col=p=>{const l=mpLogo(p);return typeof AI_COLORS!=='undefined'&&p.aiName?AI_COLORS[l.bg%AI_COLORS.length]:['#9aa7c7','#c79ab0','#9ac7b4','#c7b89a'][(parseInt(String(p.id).slice(0,6),16)||0)%4];};
+ let svg='',top=0;
+ L.forEach((p,k)=>{
+  const gx=-1.45,gy=.25+k*1.2,h=hOf(p.worth),[x,y]=emP(gx+.5,gy+.5),c=col(p);top=Math.max(top,h+22);
+  svg+='<g class="em-friend" data-mp="'+esc(String(p.id))+'"><title>'+esc(p.name)+' · '+compact(p.worth)+'</title>'+emBox(gx,gy,.7,h,c)
+   +'<text x="'+emF(x)+'" y="'+emF(y-h-14)+'" class="em-fname">'+esc(String(p.name).slice(0,12))+'</text>'
+   +'<text x="'+emF(x)+'" y="'+emF(y-h-4)+'" class="em-fworth">'+esc(compact(p.worth))+'</text></g>';
+ });
+ return {key:L.map(p=>p.id+':'+p.name+':'+hOf(p.worth)+':'+compact(p.worth)+':'+p.aiName+':'+p.logo).join(','),svg,top,n:o.length};
+}
+/* ---------- dépassements ---------- */
+const mpAhead={},mpLastPing={};
+function mpOvertakeCheck(){
+ if(typeof session==='undefined'||!session||!mp.room||offlineRunning||document.hidden||!s)return;
+ const w=worth();
+ mpOthers().filter(p=>mpFresh(p)&&+p.worth>0).forEach(p=>{
+  const ahead=+p.worth>w,prev=mpAhead[p.id];mpAhead[p.id]=ahead;
+  if(prev===undefined||prev===ahead||s.notifications===false||x6Legacy)return;
+  const now=Date.now();if(now-(mpLastPing[p.id]||0)<10*60e3)return;
+  mpLastPing[p.id]=now;
+  notice(ahead?p.name+' te dépasse dans la salle '+mp.room+' ('+compact(p.worth)+').':'Tu dépasses '+p.name+' dans la salle '+mp.room+' !',ahead?'info':'good');
+  if(!ahead&&typeof sfx!=='undefined')try{sfx.play('win');}catch(e){}
+ });
+}
+setInterval(mpOvertakeCheck,5000);
+/* ---------- carte « Classement de salle » du tableau de bord ---------- */
+function mpRankCard(){
+ if(typeof mp==='undefined'||!mp.room)return '';
+ const L=mpRanking();if(L.length<2)return '';
+ const me=L.findIndex(p=>p.you),ahead=me>0?L[me-1]:null,next=me<L.length-1?L[me+1]:null;
+ const pod=L.slice(0,3).map((p,i)=>'<li class="mpr-p'+(p.you?' you':'')+'"><b>'+(i+1)+'</b><span><strong>'+esc(p.name)+(p.you?' (toi)':'')+'</strong><small>'+compact(p.worth)+' · '+esc(mpDynTxt(p))+'</small></span></li>').join('');
+ const gap=ahead?'Encore <strong>'+compact(Math.max(0,ahead.worth-L[me].worth))+'</strong> pour dépasser '+esc(ahead.name)+' (n° '+me+').'
+  :'Tu mènes la salle'+(next?' avec <strong>'+compact(Math.max(0,L[0].worth-next.worth))+'</strong> d’avance sur '+esc(next.name):'')+'.';
+ return '<section class="card mpr-card"><div class="row"><h3>Salle '+esc(mp.room)+'</h3><small class="muted">Ta place : n° '+(me+1)+' / '+L.length+'</small></div>'
+  +'<ol class="mpr-pod">'+pod+'</ol><p class="mpr-gap">'+gap+'</p>'
+  +(me>2?'<p class="muted mpr-me">Toi : '+compact(L[me].worth)+' · '+esc(mpDynTxt(L[me]))+'</p>':'')
+  +'<div class="actions">'+jump('Voir la salle','friends')+'</div></section>';
 }
 /* ===== Retours visibles sur les cartes des entreprises =====
    Montée de niveau, record de chiffre d'affaires, acquisition : un petit encart animé (1,5 s) sur la carte de la société

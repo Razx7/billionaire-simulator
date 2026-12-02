@@ -1,0 +1,11 @@
+/* Multijoueur dans l'empire (modules/multijoueur-empire.js) : tours des amis dans la scène, carte « Salle » du tableau de bord. */
+.em-friend polygon{opacity:.82}
+.em-fname{font:700 9px var(--font-body,system-ui,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a1022;stroke-width:2.5px}
+.em-fworth{font:600 8px var(--font-body,system-ui,sans-serif);fill:var(--gold,#f2b84b);text-anchor:middle;paint-order:stroke;stroke:#0a1022;stroke-width:2.5px}
+.mpr-pod{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.mpr-p{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.mpr-p b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;font-size:13px;background:color-mix(in srgb,var(--gold,#f2b84b) 18%,transparent);color:var(--gold,#f2b84b)}
+.mpr-p span{display:grid;min-width:0}.mpr-p small{color:var(--muted)}
+.mpr-p strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpr-p.you{outline:1px solid color-mix(in srgb,var(--gold,#f2b84b) 55%,transparent)}
+.mpr-gap{margin:6px 0}.mpr-me{margin:0 0 6px}

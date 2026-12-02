@@ -1336,6 +1336,22 @@ emCells · fn · modules/scene-empire.js:71
 emCacheKey · let · modules/scene-empire.js:76
 emScene · fn · modules/scene-empire.js:77
 
+## modules/multijoueur-empire.js
+MP_FRESH · const · modules/multijoueur-empire.js:11
+mpInt · const · modules/multijoueur-empire.js:19
+mpDyn · const · modules/multijoueur-empire.js:20
+mpTheme · const · modules/multijoueur-empire.js:21
+mpTrp · const · modules/multijoueur-empire.js:22
+mpDynTxt · const · modules/multijoueur-empire.js:23
+mpTrpTxt · const · modules/multijoueur-empire.js:24
+mpFresh · const · modules/multijoueur-empire.js:25
+mpRanking · fn · modules/multijoueur-empire.js:27
+mpIsTop · fn · modules/multijoueur-empire.js:32
+mpSceneTowers · fn · modules/multijoueur-empire.js:38
+mpAhead · const · modules/multijoueur-empire.js:53
+mpOvertakeCheck · fn · modules/multijoueur-empire.js:54
+mpRankCard · fn · modules/multijoueur-empire.js:68
+
 ## modules/retours-entreprises.js
 FB_MS · const · modules/retours-entreprises.js:8
 FB_TXT · const · modules/retours-entreprises.js:9

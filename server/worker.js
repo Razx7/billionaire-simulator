@@ -1,6 +1,8 @@
 // Mini-serveur des salles multijoueur (Cloudflare Worker + KV "ROOMS").
 // GET  /room/CODE            -> { players: [...] }
 // POST /room/CODE  (JSON)    -> enregistre ton profil, renvoie { players: [...] }
+// Champs : name, logo, worth, aiName, aiQ, aiRev, year, dyn (rang de Dynastie 0-12), theme (thème -1 à 5), trp (trophées 0-999), thd (thèmes accomplis 0-6).
+// Après modification : copier ce fichier dans l'éditeur du Worker Cloudflare (il ne se met pas à jour tout seul).
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
@@ -9,6 +11,7 @@ const CORS = {
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const num = (v, max = 1e18) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(-max, Math.min(max, v)) : 0);
+const int = (v, lo, hi, d) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.floor(v))) : d);
 const txt = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>&"'\\]/g, '').trim().slice(0, n);
 
 export default {
@@ -36,6 +39,10 @@ export default {
         aiQ: num(b.aiQ, 100),
         aiRev: num(b.aiRev),
         year: num(b.year, 1000),
+        dyn: int(b.dyn, 0, 12, 0),
+        theme: int(b.theme, -1, 5, -1),
+        trp: int(b.trp, 0, 999, 0),
+        thd: int(b.thd, 0, 6, 0),
         ts: now,
       };
       await env.ROOMS.put(key, JSON.stringify(room), { expirationTtl: 30 * 864e2 });

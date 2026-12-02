@@ -43,9 +43,53 @@ function tiMenuReady(){
  tiRefresh();el.classList.add('ti-ready');
  setTimeout(()=>{const b=session?byId('tiContinue'):el.querySelector('[data-ti="new"]');if(b&&tiOpen)b.focus({preventScroll:true});},350);
 }
+const TI_DIFF=[['relax','Détente','Revenus généreux, chocs atténués'],['normal','Normal','Expérience de référence'],['expert','Expert','Revenus réduits, chocs plus forts'],['hardcore','Hardcore','Très peu de revenus, chocs violents'],['sandbox','Sandbox','Budget libre pour tester']];
+function tiNewOpen(){
+ const el=byId('title'),box=byId('tiNew');if(!box)return;
+ const logos=['◆','✦','△','◈','⬡','●'];
+ box.innerHTML='<form id="tiForm" autocomplete="off"><h2>Nouvelle partie</h2>'
+  +'<div class="ti-row"><label class="ti-f"><span>Nom du joueur</span><input name="tiName" maxlength="32" placeholder="Facultatif"></label>'
+  +'<label class="ti-f"><span>Nom du groupe</span><input name="tiGroup" maxlength="45" value="Groupe Horizon"></label></div>'
+  +'<fieldset class="ti-f"><legend>Logo</legend><div class="ti-chips">'+logos.map((l,i)=>'<label class="ti-chip ti-logo"><input type="radio" name="tiLogo" value="'+l+'"'+(i===0?' checked':'')+'><span>'+l+'</span></label>').join('')+'</div></fieldset>'
+  +'<label class="ti-f"><span>Pays de départ</span><select name="tiCountry">'+positionOptions.map(([i,n])=>'<option value="'+i+'"'+(i===selectedCountry?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'
+  +'<fieldset class="ti-f"><legend>Difficulté</legend><div class="ti-diff">'+TI_DIFF.map(([k,n,d])=>'<label class="ti-card"><input type="radio" name="tiMode" value="'+k+'"'+(k==='normal'?' checked':'')+'><span><strong>'+n+'</strong><small>'+d+'</small></span></label>').join('')+'</div></fieldset>'
+  +'<label class="ti-f ti-cash" hidden><span>Budget de départ (€)</span><input name="tiCash" type="number" min="0" max="10000000000000" step="1" value="25000"></label>'
+  +'<fieldset class="ti-f ti-slotsel"><legend>Emplacement</legend><div class="ti-chips">'+['1','2','3'].map((k,i)=>{const n=tiSlotName(k,i);return '<label class="ti-chip"><input type="radio" name="tiSlot" value="'+k+'"'+(k===(slot==='sandbox'?'1':slot)?' checked':'')+'><span>Partie '+k+(n==='libre'?' (libre)':' : '+esc(n))+'</span></label>';}).join('')+'</div><small class="ti-warn" id="tiWarn"></small></fieldset>'
+  +'<div class="ti-actions"><button type="submit" class="ti-btn ti-main ti-go-btn"><span class="ti-t"><strong>Lancer l’aventure</strong></span></button><button type="button" class="ti-btn" data-ti="back"><span class="ti-t"><strong>Retour</strong></span></button></div></form>';
+ const form=byId('tiForm'),sync=()=>{
+  const sb=form.tiMode.value==='sandbox';
+  form.querySelector('.ti-cash').hidden=!sb;
+  form.querySelector('.ti-slotsel').hidden=sb;
+  const k=form.tiSlot.value,i=SLOTS.indexOf(k),n=tiSlotName(k,i);
+  byId('tiWarn').textContent=!sb&&n!=='libre'?'Cet emplacement contient « '+n+' » : elle sera remplacée.':'';
+ };
+ form.addEventListener('change',sync);sync();
+ form.addEventListener('submit',e=>{e.preventDefault();tiLaunch(form);});
+ el.classList.add('ti-newmode');
+ setTimeout(()=>{const i=form.querySelector('input[name="tiName"]');if(i&&tiOpen)i.focus({preventScroll:true});},120);
+}
+function tiNewClose(){
+ const el=byId('title');if(!el)return;
+ el.classList.remove('ti-newmode');
+ const b=el.querySelector('[data-ti="new"]');if(b)b.focus({preventScroll:true});
+}
+function tiLaunch(form){
+ const before=s;
+ try{
+  navigate(tabIndex('home'));
+  const put=(id,v)=>{const e=byId(id);if(!e)throw Error('Formulaire indisponible.');e.value=v;};
+  put('newName',form.tiName.value);put('newGroup',form.tiGroup.value);put('newLogo',form.tiLogo.value);put('newCountry',form.tiCountry.value);
+  const mode=form.tiMode.value;put('newMode',mode);
+  if(mode==='sandbox')put('sandboxCash',form.tiCash.value);
+  newSlot=mode==='sandbox'?'sandbox':form.tiSlot.value;
+  startNew();
+  if(s!==before)tiClose();
+ }catch(err){notice(err.message,'bad');}
+}
 function tiAct(what){
  if(what==='continue'){if(!session)return;tiClose();navigate(0);}
- else if(what==='new'){tiClose();navigate(tabIndex('home'));}
+ else if(what==='new')tiNewOpen();
+ else if(what==='back')tiNewClose();
  else if(what==='import'){byId('import').click();}
  else if(what==='settings'){tiClose();navigate(tabIndex('settings'));}
 }
@@ -67,7 +111,8 @@ function titleStart(){
  document.addEventListener('keydown',e=>{
   if(!tiOpen)return;
   if((e.key==='Enter'||e.key===' ')&&!el.classList.contains('ti-ready')){e.preventDefault();tiSet(1,'Prêt');tiMenuReady();return;}
-  if(e.key==='Enter'&&el.classList.contains('ti-ready')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();tiAct(session?'continue':'new');}
+  if(e.key==='Escape'&&el.classList.contains('ti-newmode')){e.preventDefault();tiNewClose();return;}
+  if(e.key==='Enter'&&el.classList.contains('ti-ready')&&!el.classList.contains('ti-newmode')&&!(e.target.closest&&e.target.closest('button,input,select,form'))){e.preventDefault();tiAct(session?'continue':'new');}
  });
  /* étapes réelles */
  const decode=name=>{

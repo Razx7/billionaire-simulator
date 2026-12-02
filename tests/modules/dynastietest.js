@@ -41,6 +41,10 @@ const { chromium } = require('playwright');
   s.cash=5e8;dynamieDay();R.rank1=dynMarks()===0;   // rang 1 : jalons à partir de 10^8,25... fois plus haut
   x6Legacy=true;s.cash=1e13;s.v4.dyn.marks=0;dynamieDay();R.legacyOff=dynMarks()===0&&dynJalonBoost()===1;x6Legacy=false;
   s.v4.dyn.marks=9;ensureDyn();R.clamp=s.v4.dyn.marks===3;s.v4.dyn=undefined;ensureDyn();R.init=s.v4.dyn.marks===0;
+  // barre de progression : 0 % à need/10, 100 % à need (échelle logarithmique)
+  offlineRunning=true;s=fresh();s.seed=9;s.cash=6e8;session=true;s.paused=true;ensureV4();offlineRunning=false;
+  const pv=()=>{const c=(()=>{for(const t of ['achievements','settings','goals']){const i=tabIndex(t);if(i<0)continue;navigate(i);render(true);const c=document.querySelector('#view .dyn-card');if(c)return c;}return null;})();return c?+c.querySelector('progress').value:-1;};
+  R.progress=Math.abs(pv()-78)<=1;s.cash=1e8;R.progress0=pv()===0;s.cash=2e5;R.progressLow=pv()===0;
   // sauvegarde : aller-retour valide
   s.v4.dyn.marks=2;s.prestige=2;R.save=!!validate(migrate(JSON.parse(JSON.stringify(s))))&&true;R.save2=JSON.parse(JSON.stringify(s)).v4.dyn.marks===2;
   R.save3=!!validate(migrate(JSON.parse(JSON.stringify(s))));

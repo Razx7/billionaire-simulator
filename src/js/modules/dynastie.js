@@ -25,7 +25,7 @@ function dynamieDay(){
 }
 const prestigeReady=()=>s.profile.mode!=='sandbox'&&s.prestige<PRESTIGE_MAX&&worth()>=prestigeNeed();
 function prestigeCard(){
- const r=s.prestige,max=r>=PRESTIGE_MAX,need=prestigeNeed(),w=worth(),pct=max?100:clip(Math.log10(Math.max(1,w))/Math.log10(need)*100,0,100);
+ const r=s.prestige,max=r>=PRESTIGE_MAX,need=prestigeNeed(),w=worth(),pct=max?100:clip((Math.log10(Math.max(1,w))-Math.log10(need)+1)*100,0,100);   /* échelle logarithmique de need/10 à need */
  return '<section class="card section dyn-card"><h2>Dynastie</h2>'
   +'<p>Rang <strong>'+r+' / '+PRESTIGE_MAX+'</strong> · Record historique '+compact(s.legacyWorth)+'.</p>'
   +(max?'<p class="muted">Rang maximal atteint.</p>'

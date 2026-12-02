@@ -28,8 +28,22 @@ const { chromium } = require('playwright');
   // sandbox bloqué ; rang maximal bloqué
   s.cash=9e14;s.profile.mode='sandbox';R.sandbox=!prestigeReady();s.profile.mode='normal';
   s.prestige=PRESTIGE_MAX;R.max=!prestigeReady()&&PRESTIGE_MAX===6;
+  // jalons : 3 par rang, +1,5 % de CA chacun, remise à zéro au prestige, inactifs en mode legacy
+  R.jalonLadder=Math.abs(dynJalon(1,0)-1e9/Math.pow(10,.75))<1&&Math.abs(dynJalon(3,0)-1e9/Math.pow(10,.25))<1&&dynJalon(1,1)>dynJalon(3,0);
+  offlineRunning=true;s=fresh();s.seed=9;s.cash=2e8;session=true;s.paused=true;ensureV4();offlineRunning=false;
+  dynamieDay();R.m1=dynMarks()===1&&dynJalonBoost()===1.015;   // 2e8 > 1,78e8
+  const boosted=businessFinance({level:1,rep:10,stress:0,staff:[],automation:false,office:{...newOffice(0),cost:1000}},0).net;
+  s.cash=4e8;dynamieDay();R.m2=dynMarks()===2;s.cash=9e8;dynamieDay();R.m3=dynMarks()===3&&Math.abs(dynJalonBoost()-1.045)<1e-12;
+  const b3=businessFinance({level:1,rep:10,stress:0,staff:[],automation:false,office:{...newOffice(0),cost:1000}},0).net;
+  R.boost=b3>boosted;
+  R.jalonCard=(()=>{const c=html();return !!c&&/Jalon 3/.test(c.textContent)&&c.querySelectorAll('.dyn-jalon.done').length===3;})();
+  s.cash=2e9;actions.prestige();ensureV4();R.reset=s.prestige===1&&dynMarks()===0;   // la nouvelle partie repart sans jalons
+  s.cash=5e8;dynamieDay();R.rank1=dynMarks()===0;   // rang 1 : jalons à partir de 10^8,25... fois plus haut
+  x6Legacy=true;s.cash=1e13;s.v4.dyn.marks=0;dynamieDay();R.legacyOff=dynMarks()===0&&dynJalonBoost()===1;x6Legacy=false;
+  s.v4.dyn.marks=9;ensureDyn();R.clamp=s.v4.dyn.marks===3;s.v4.dyn=undefined;ensureDyn();R.init=s.v4.dyn.marks===0;
   // sauvegarde : aller-retour valide
-  s.prestige=2;R.save=!!validate(migrate(JSON.parse(JSON.stringify(s))));
+  s.v4.dyn.marks=2;s.prestige=2;R.save=!!validate(migrate(JSON.parse(JSON.stringify(s))))&&true;R.save2=JSON.parse(JSON.stringify(s)).v4.dyn.marks===2;
+  R.save3=!!validate(migrate(JSON.parse(JSON.stringify(s))));
   return R;
  }).catch(e=>({ERR:e.message}));
  console.log(JSON.stringify(R));console.log('errors',errs);

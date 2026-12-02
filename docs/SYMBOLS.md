@@ -1220,11 +1220,17 @@ wealthTier · fn · modules/ambiance-richesse.js:6
 applyWealthTier · fn · modules/ambiance-richesse.js:7
 
 ## modules/dynastie.js
-PRESTIGE_MAX · const · modules/dynastie.js:6
-prestigeNeed · const · modules/dynastie.js:7
-prestigeReady · const · modules/dynastie.js:8
-prestigeCard · fn · modules/dynastie.js:9
-dynNotified · let · modules/dynastie.js:21
+PRESTIGE_MAX · const · modules/dynastie.js:9
+prestigeNeed · const · modules/dynastie.js:10
+JALON_N · const · modules/dynastie.js:11
+dynJalon · const · modules/dynastie.js:12
+dynMarks · const · modules/dynastie.js:13
+dynJalonBoost · const · modules/dynastie.js:14
+ensureDyn · fn · modules/dynastie.js:15
+dynamieDay · fn · modules/dynastie.js:19
+prestigeReady · const · modules/dynastie.js:26
+prestigeCard · fn · modules/dynastie.js:27
+dynNotified · let · modules/dynastie.js:40
 
 ## core/demarrage.js
 

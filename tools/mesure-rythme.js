@@ -1,0 +1,23 @@
+/* Mesure du rythme : un « robot » réinvestit tout dans la société au meilleur retour (sans salariés, sans bourse ni immobilier : borne basse).
+   Affiche les heures de jeu (vitesse ×1) pour atteindre chaque fortune. Usage : node tools/mesure-rythme.js [index.html] ; ≈ 2,5 min. */
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://'+(process.argv[2]||require('path').resolve(__dirname,'..','index.html')));await p.waitForSelector('html[data-ready]');
+const R=await p.evaluate(()=>{
+ offlineRunning=true;s=fresh();s.seed=123;s.cash=1000;session=true;s.paused=true;s.profile.mode='normal';ensureV4();
+ const marks={},targets=[1e9,1e10,1e11,1e12,1e13,1e14],t0=performance.now();let nb=0;
+ const best=()=>{let bi=-1,bs=0;
+  for(let i=0;i<companyCatalog.length;i++){const k=freeCompany(i);if(k===undefined)continue;if(companyCatalog[i][3]!==undefined&&!s.tech[companyCatalog[i][3]])continue;
+   if(s.t<permitSeconds(companyCatalog[i][1]))continue;
+   const cost=companyCost(i,0);if(cost>s.cash)continue;
+   const f=businessFinance({level:1,rep:0,stress:0,staff:[],automation:false,office:{...newOffice(0),cost}},i);const sc=f.net/cost;if(sc>bs){bs=sc;bi=i;}}
+  return bi;};
+ while(s.t<2e7&&Object.keys(marks).length<targets.length){
+  for(let k=0;k<30;k++)step();
+  for(let n=0;n<8;n++){const i=best();if(i<0)break;try{buyBusiness(freeCompany(i),0);nb++;}catch(e){break;}}
+  const w=worth();for(const t of targets)if(!(t in marks)&&w>=t)marks[t]=Math.round(s.t/3600*10)/10;
+  if(performance.now()-t0>150000)break;
+ }
+ return {marksHeures:marks,t:s.t,nb,worth:worth(),ms:Math.round(performance.now()-t0)};
+});
+console.log(JSON.stringify(R));await b.close();})();

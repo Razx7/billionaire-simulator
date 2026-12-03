@@ -34,8 +34,11 @@ jobs:
           command: ${{ env.CMDS }}
       - name: Vérifier
         run: |
-          sleep 5
+          # le KV de Cloudflare garde les lectures en cache jusqu'à ~60 s : on réessaie pendant 2 minutes
           for k in $(cut -d: -f2 keys.txt); do
-            r=$(curl -sf "https://billionaire-rooms.alebouteillier.workers.dev/room/$k")
+            for i in $(seq 1 12); do
+              r=$(curl -s "https://billionaire-rooms.alebouteillier.workers.dev/room/$k")
+              [ "$r" = '{"players":[]}' ] && break; sleep 10
+            done
             echo "$k → $r"; [ "$r" = '{"players":[]}' ]
           done

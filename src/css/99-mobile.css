@@ -39,3 +39,7 @@ html,body{overflow-x:clip}
 label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-height:36px;cursor:pointer}
 label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;accent-color:var(--accent)}
 @media(max-width:700px){.bar #balance-flow{display:none}}
+/* cibles tactiles ≥ 40 px (retours du test sur téléphone) : menu, filtres de recherche, interrupteurs et curseurs des paramètres, croix des notifications */
+@media(max-width:700px){#menu{min-height:40px!important}.chip[data-action="searchCat"]{min-height:40px!important}
+label:has(>input[type=checkbox]),label:has(>input[type=range]){min-height:40px}
+.toast button{min-width:40px;min-height:40px;padding:6px 10px}}

@@ -44,7 +44,7 @@ function dzGalaxy(cats){
   const ang=-Math.PI/2+i*2*Math.PI/n+.3, rx=W*(i%2?.4:.24)+(i%2?0:W*.03), ry=H*(i%2?.4:.24)+(i%2?0:H*.03);
   const x=cx+Math.cos(ang)*rx, y=clip(cy+Math.sin(ang)*ry,34,H-46), r=c.ghost?15:(15+25*Math.pow(c.v/max,.38))*sc;
   g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="dz-link"/>';
-  g+='<g class="dz-planet'+(c.ghost?' ghost':'')+(dz.sel===i?' sel':'')+'" data-dz="'+i+'" data-go="'+c.go+'" tabindex="0" role="button" aria-label="'+esc(c.name)+' : '+(c.ghost?'à débloquer':compact(c.v))+'">';
+  g+='<g class="dz-planet'+(c.ghost?' ghost':'')+(dz.sel===i?' sel':'')+'" data-dz="'+i+'" data-go="'+c.go+'" tabindex="0" role="button" aria-label="'+esc(c.name)+' : '+(c.ghost?'rien pour l’instant':compact(c.v))+'">';
   if(c.ghost)g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="none" stroke="'+c.c+'" stroke-width="1.6" stroke-dasharray="3 4" class="dz-body"/><text x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="middle" class="dz-plus" fill="'+c.c+'">+</text>';
   else{
    g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r+6).toFixed(1)+'" fill="'+c.c+'" opacity=".16" class="dz-halo"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+c.c+'" class="dz-body"/>';
@@ -52,7 +52,7 @@ function dzGalaxy(cats){
     g+='<g class="dz-sat" style="transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+(k*1.3).toFixed(1)+'s"><circle cx="'+(x+orb).toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+sr.toFixed(1)+'" fill="'+c.c+'" opacity=".9"/></g>';});
   }
   const ly=y+r+14;
-  g+='<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" class="dz-lab">'+esc(c.name)+'</text><text x="'+x.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" class="dz-val">'+(c.ghost?'à débloquer':compact(c.v))+'</text></g>';
+  g+='<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" class="dz-lab">'+esc(c.name)+'</text><text x="'+x.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" class="dz-val">'+(c.ghost?'rien pour l’instant':compact(c.v))+'</text></g>';
  });
  return '<svg id="dzGalaxy" viewBox="0 0 '+W+' '+H+'" style="max-width:'+W+'px" role="group" aria-label="Carte interactive de ton patrimoine">'+g+'</svg>';
 }

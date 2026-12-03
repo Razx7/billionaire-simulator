@@ -1371,6 +1371,10 @@ html,body{overflow-x:clip}
 label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-height:36px;cursor:pointer}
 label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;accent-color:var(--accent)}
 @media(max-width:700px){.bar #balance-flow{display:none}}
+/* cibles tactiles ≥ 40 px (retours du test sur téléphone) : menu, filtres de recherche, interrupteurs et curseurs des paramètres, croix des notifications */
+@media(max-width:700px){#menu{min-height:40px!important}.chip[data-action="searchCat"]{min-height:40px!important}
+label:has(>input[type=checkbox]),label:has(>input[type=range]){min-height:40px}
+.toast button{min-width:40px;min-height:40px;padding:6px 10px}}
 /* ===== Tableaux présentés en cartes (voir modules/cartes-tableaux.js) ===== */
 .table:has(>table.cards){border:0;background:transparent;overflow:visible}
 table.cards,table.cards tbody{display:block;width:100%}
@@ -9315,7 +9319,7 @@ function dzGalaxy(cats){
   const ang=-Math.PI/2+i*2*Math.PI/n+.3, rx=W*(i%2?.4:.24)+(i%2?0:W*.03), ry=H*(i%2?.4:.24)+(i%2?0:H*.03);
   const x=cx+Math.cos(ang)*rx, y=clip(cy+Math.sin(ang)*ry,34,H-46), r=c.ghost?15:(15+25*Math.pow(c.v/max,.38))*sc;
   g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="dz-link"/>';
-  g+='<g class="dz-planet'+(c.ghost?' ghost':'')+(dz.sel===i?' sel':'')+'" data-dz="'+i+'" data-go="'+c.go+'" tabindex="0" role="button" aria-label="'+esc(c.name)+' : '+(c.ghost?'à débloquer':compact(c.v))+'">';
+  g+='<g class="dz-planet'+(c.ghost?' ghost':'')+(dz.sel===i?' sel':'')+'" data-dz="'+i+'" data-go="'+c.go+'" tabindex="0" role="button" aria-label="'+esc(c.name)+' : '+(c.ghost?'rien pour l’instant':compact(c.v))+'">';
   if(c.ghost)g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="none" stroke="'+c.c+'" stroke-width="1.6" stroke-dasharray="3 4" class="dz-body"/><text x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="middle" class="dz-plus" fill="'+c.c+'">+</text>';
   else{
    g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r+6).toFixed(1)+'" fill="'+c.c+'" opacity=".16" class="dz-halo"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+c.c+'" class="dz-body"/>';
@@ -9323,7 +9327,7 @@ function dzGalaxy(cats){
     g+='<g class="dz-sat" style="transform-origin:'+x.toFixed(1)+'px '+y.toFixed(1)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+(k*1.3).toFixed(1)+'s"><circle cx="'+(x+orb).toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+sr.toFixed(1)+'" fill="'+c.c+'" opacity=".9"/></g>';});
   }
   const ly=y+r+14;
-  g+='<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" class="dz-lab">'+esc(c.name)+'</text><text x="'+x.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" class="dz-val">'+(c.ghost?'à débloquer':compact(c.v))+'</text></g>';
+  g+='<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" class="dz-lab">'+esc(c.name)+'</text><text x="'+x.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" class="dz-val">'+(c.ghost?'rien pour l’instant':compact(c.v))+'</text></g>';
  });
  return '<svg id="dzGalaxy" viewBox="0 0 '+W+' '+H+'" style="max-width:'+W+'px" role="group" aria-label="Carte interactive de ton patrimoine">'+g+'</svg>';
 }
@@ -9523,6 +9527,9 @@ uiActions('dzRange','dzClassic');
 /* ---------- Pilotage visuel : chiffres clés, portefeuille, actualités, actions rapides ----------
    Illustrations : variables --img-* de css/95-images-pilotage.css (WebP intégrés). Injecté dans dashboardWow() par +pvBlocks(). */
 const PV_MONTH=DAY*30;
+/* frais de vie du mois (module carrière) : comptés dans les dépenses mensuelles du tableau de bord */
+const pvLife=()=>{try{return x6LifeCost()*30;}catch(e){return 0;}};
+const pvExp=v=>v.expense*PV_MONTH+pvLife();
 function pvSpark(vals,col){
  if(vals.length<2)return '';
  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+1;
@@ -9542,11 +9549,11 @@ function pvKpiData(){
 }
 function pvKpis(){
  const {v,h,ch}=pvKpiData();
- const K=[['gem','Fortune nette',v.net,'pvK0'],['coins','Revenus mensuels',v.revenue*PV_MONTH,'pvK1'],['wallet','Dépenses mensuelles',v.expense*PV_MONTH,'pvK2'],['city','Valorisation des entreprises',v.business,'pvK3']];
+ const K=[['gem','Fortune nette',v.net,'pvK0'],['coins','Revenus mensuels',v.revenue*PV_MONTH,'pvK1'],['wallet','Dépenses mensuelles',pvExp(v),'pvK2'],['city','Valorisation des entreprises',v.business,'pvK3']];
  const sub=[
   ch==null?'<small class="muted">en construction</small>':'<small class="'+(ch>=0?'good':'bad')+'">'+(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'')+' sur 30 jours</small>',
   '<small class="muted">'+compact(v.revenue)+' / s</small>',
-  '<small class="muted">'+compact(v.expense)+' / s</small>',
+  '<small class="muted">'+(pvLife()>0?'dont frais de vie '+compact(pvLife()):compact(v.expense)+' / s')+'</small>',
   '<small class="muted">'+s.businesses.filter(Boolean).length+' société'+(s.businesses.filter(Boolean).length>1?'s':'')+'</small>'];
  const col=['var(--cyan)','var(--green)','#c77dff','var(--gold)'];
  return '<div class="pv-kpis">'+K.map((k,i)=>'<article class="pv-kpi" style="--c:'+col[i]+'"><span class="pv-ico">'+pvIco(k[0])+'</span><div><small class="muted">'+k[1]+'</small><b id="'+k[3]+'">'+compact(k[2])+'</b>'+sub[i]+'</div>'+(i===0?pvSpark(h.slice(-60),col[0]):'')+'</article>').join('')+'</div>';
@@ -9588,7 +9595,7 @@ function pvActions(){
 function pvBlocks(){return pvKpis()+'<div class="pv-split">'+pvChart()+pvNews()+'</div><div class="pv-split pv-split2">'+pvBiz()+pvActions()+'</div>';}
 function pvLive(){
  const {v}=pvKpiData(), set=(id,x)=>{const e=byId(id);if(e&&e.textContent!==x)e.textContent=x;};
- set('pvK0',compact(v.net));set('pvK1',compact(v.revenue*PV_MONTH));set('pvK2',compact(v.expense*PV_MONTH));set('pvK3',compact(v.business));
+ set('pvK0',compact(v.net));set('pvK1',compact(v.revenue*PV_MONTH));set('pvK2',compact(pvExp(v)));set('pvK3',compact(v.business));
 }
 /* ---------- Pilotage : graphique « Performance financière » (fortune + revenus), actualités illustrées, actions rapides, accents du bandeau ----------
    État : s.v4.pv.rev = [[t, revenu mensuel], …] (≤240 relevés quotidiens, comme s.history). Assaini par ensurePv(). Aucun rng(). */
@@ -13305,7 +13312,7 @@ function energyPage(){
  const st=nrgState&&nrgState.day===nrgDay()&&!nrgDirty?nrgState:nrgCalc(),e=nrg(),units=nrgUnits(),t=NRG_T[nrgView.sel];
  const tile=(l,v,c)=>'<div class="nrg-kpi"><small>'+l+'</small><b class="'+(c||'')+'">'+v+'</b></div>';
  const d=st.dem,dt=Math.max(1,d.total),part=(l,v)=>'<div class="nrg-part"><span>'+l+'</span><div><i style="width:'+(v/dt*100).toFixed(1)+'%"></i></div><b>'+compact(v)+'</b></div>';
- return heading('Énergie','Produis ta propre électricité : chaque MWh produit allège les frais d’énergie de tes sociétés, de tes fermes de minage et de tes labos d’IA (jusqu’à −60 %), le surplus est revendu au réseau.')
+ return heading('Énergie','Produis ta propre électricité : chaque MWh produit allège les frais d’énergie de tes sociétés, de tes fermes de minage et de tes labos d’IA (jusqu’à −60 %), le surplus est revendu au réseau. Une centrale compte pour 60 % de son prix dans ta fortune (sa valeur de revente).')
   +'<section class="nrg-hero">'
   +'<div class="nrg-stage"><canvas id="nrgStage" width="720" height="440" aria-label="Maquette 3D : '+esc(t.name)+'"></canvas>'
   +'<div class="nrg-stage-t" style="--nc:'+t.col+'"><b>'+esc(t.name)+'</b><small>'+nrgMW(t.mw)+' · '+e.n[nrgView.sel]+' en service · glisse pour tourner</small></div>'

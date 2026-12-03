@@ -1,6 +1,9 @@
 /* ---------- Pilotage visuel : chiffres clés, portefeuille, actualités, actions rapides ----------
    Illustrations : variables --img-* de css/95-images-pilotage.css (WebP intégrés). Injecté dans dashboardWow() par +pvBlocks(). */
 const PV_MONTH=DAY*30;
+/* frais de vie du mois (module carrière) : comptés dans les dépenses mensuelles du tableau de bord */
+const pvLife=()=>{try{return x6LifeCost()*30;}catch(e){return 0;}};
+const pvExp=v=>v.expense*PV_MONTH+pvLife();
 function pvSpark(vals,col){
  if(vals.length<2)return '';
  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+1;
@@ -20,11 +23,11 @@ function pvKpiData(){
 }
 function pvKpis(){
  const {v,h,ch}=pvKpiData();
- const K=[['gem','Fortune nette',v.net,'pvK0'],['coins','Revenus mensuels',v.revenue*PV_MONTH,'pvK1'],['wallet','Dépenses mensuelles',v.expense*PV_MONTH,'pvK2'],['city','Valorisation des entreprises',v.business,'pvK3']];
+ const K=[['gem','Fortune nette',v.net,'pvK0'],['coins','Revenus mensuels',v.revenue*PV_MONTH,'pvK1'],['wallet','Dépenses mensuelles',pvExp(v),'pvK2'],['city','Valorisation des entreprises',v.business,'pvK3']];
  const sub=[
   ch==null?'<small class="muted">en construction</small>':'<small class="'+(ch>=0?'good':'bad')+'">'+(ch>=0?'▲ ':'▼ ')+dzPct(ch).replace(/^[+−]\s?/,'')+' sur 30 jours</small>',
   '<small class="muted">'+compact(v.revenue)+' / s</small>',
-  '<small class="muted">'+compact(v.expense)+' / s</small>',
+  '<small class="muted">'+(pvLife()>0?'dont frais de vie '+compact(pvLife()):compact(v.expense)+' / s')+'</small>',
   '<small class="muted">'+s.businesses.filter(Boolean).length+' société'+(s.businesses.filter(Boolean).length>1?'s':'')+'</small>'];
  const col=['var(--cyan)','var(--green)','#c77dff','var(--gold)'];
  return '<div class="pv-kpis">'+K.map((k,i)=>'<article class="pv-kpi" style="--c:'+col[i]+'"><span class="pv-ico">'+pvIco(k[0])+'</span><div><small class="muted">'+k[1]+'</small><b id="'+k[3]+'">'+compact(k[2])+'</b>'+sub[i]+'</div>'+(i===0?pvSpark(h.slice(-60),col[0]):'')+'</article>').join('')+'</div>';
@@ -66,5 +69,5 @@ function pvActions(){
 function pvBlocks(){return pvKpis()+'<div class="pv-split">'+pvChart()+pvNews()+'</div><div class="pv-split pv-split2">'+pvBiz()+pvActions()+'</div>';}
 function pvLive(){
  const {v}=pvKpiData(), set=(id,x)=>{const e=byId(id);if(e&&e.textContent!==x)e.textContent=x;};
- set('pvK0',compact(v.net));set('pvK1',compact(v.revenue*PV_MONTH));set('pvK2',compact(v.expense*PV_MONTH));set('pvK3',compact(v.business));
+ set('pvK0',compact(v.net));set('pvK1',compact(v.revenue*PV_MONTH));set('pvK2',compact(pvExp(v)));set('pvK3',compact(v.business));
 }

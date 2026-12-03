@@ -52,7 +52,7 @@ function energyPage(){
  const st=nrgState&&nrgState.day===nrgDay()&&!nrgDirty?nrgState:nrgCalc(),e=nrg(),units=nrgUnits(),t=NRG_T[nrgView.sel];
  const tile=(l,v,c)=>'<div class="nrg-kpi"><small>'+l+'</small><b class="'+(c||'')+'">'+v+'</b></div>';
  const d=st.dem,dt=Math.max(1,d.total),part=(l,v)=>'<div class="nrg-part"><span>'+l+'</span><div><i style="width:'+(v/dt*100).toFixed(1)+'%"></i></div><b>'+compact(v)+'</b></div>';
- return heading('Énergie','Produis ta propre électricité : chaque MWh produit allège les frais d’énergie de tes sociétés, de tes fermes de minage et de tes labos d’IA (jusqu’à −60 %), le surplus est revendu au réseau.')
+ return heading('Énergie','Produis ta propre électricité : chaque MWh produit allège les frais d’énergie de tes sociétés, de tes fermes de minage et de tes labos d’IA (jusqu’à −60 %), le surplus est revendu au réseau. Une centrale compte pour 60 % de son prix dans ta fortune (sa valeur de revente).')
   +'<section class="nrg-hero">'
   +'<div class="nrg-stage"><canvas id="nrgStage" width="720" height="440" aria-label="Maquette 3D : '+esc(t.name)+'"></canvas>'
   +'<div class="nrg-stage-t" style="--nc:'+t.col+'"><b>'+esc(t.name)+'</b><small>'+nrgMW(t.mw)+' · '+e.n[nrgView.sel]+' en service · glisse pour tourner</small></div>'

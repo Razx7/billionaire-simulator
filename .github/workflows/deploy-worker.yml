@@ -29,3 +29,10 @@ jobs:
           sleep 5
           curl -sf -X POST -H 'Content-Type: application/json' -d '{"id":"ci-check","name":"CI","worth":1,"dyn":2,"theme":1,"trp":3}' \
             https://billionaire-rooms.alebouteillier.workers.dev/room/BS-CICHECK | grep -q '"dyn":2'
+      - name: Effacer la salle de vérification
+        if: always()
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: kv key delete "room:BS-CICHECK" --namespace-id=7ac5929760684e54b8574ceb6dce5059 --remote

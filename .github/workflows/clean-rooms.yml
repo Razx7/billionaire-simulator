@@ -1,0 +1,41 @@
+name: Nettoyer des salles
+# Efface des salles du serveur multijoueur (clés « room:CODE » du KV ROOMS). Lancement manuel : Actions → « Nettoyer des salles » → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      rooms:
+        description: "Codes des salles à effacer, séparés par des espaces"
+        required: true
+permissions:
+  contents: read
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ROOMS_IN: ${{ inputs.rooms }}
+      NS: 7ac5929760684e54b8574ceb6dce5059
+    steps:
+      - name: Préparer la liste
+        run: |
+          set -e; : > keys.txt
+          for r in $ROOMS_IN; do
+            u=$(printf '%s' "$r" | tr a-z A-Z)
+            printf '%s' "$u" | grep -Eq '^[A-Z0-9-]{4,24}$' || { echo "Code invalide : $r"; exit 1; }
+            echo "room:$u" >> keys.txt
+          done
+          cat keys.txt
+          { echo 'CMDS<<EOF'; sed "s|.*|kv key delete \"&\" --namespace-id=$NS --remote|" keys.txt; echo EOF; } >> "$GITHUB_ENV"
+      - name: Effacer
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: ${{ env.CMDS }}
+      - name: Vérifier
+        run: |
+          sleep 5
+          for k in $(cut -d: -f2 keys.txt); do
+            r=$(curl -sf "https://billionaire-rooms.alebouteillier.workers.dev/room/$k")
+            echo "$k → $r"; [ "$r" = '{"players":[]}' ]
+          done

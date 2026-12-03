@@ -51,6 +51,7 @@ const { chromium } = require('playwright');
   R.page=!!document.querySelector('#nrgStage')&&document.querySelectorAll('.nrg-sel-b').length===6&&document.querySelectorAll('.nrg-card').length===6
    &&!!document.querySelector('.nrg-gauge')&&!!document.querySelector('.nrg-mix-bar')&&!!document.querySelector('.nrg-hist');
   R.thumbs=!nrg3dOk||document.querySelectorAll('.nrg-th img').length===6;
+  R.shadows=!nrg3dOk||!!(nrg3dGL&&nrg3dGL.fbOk);
   actions.nrgPick(4);R.pick=nrgView.sel===4&&document.querySelector('.nrg-sel-b.on').textContent==='Nucléaire'&&document.querySelector('.nrg-card.sel')!=null;
   R.inHub=HUBS.some(h=>h[0]==='firms'&&h[3].some(x=>x[0]==='energy'));
   navigate(tabIndex('dashboard'));render(true);await wait(400);const r0=window.__raf;await wait(1200);R.noRafOff=window.__raf-r0===0;

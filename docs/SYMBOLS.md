@@ -1522,22 +1522,29 @@ nrgEsg · fn · modules/energie/etat-et-calcul.js:93
 nrgLocked · const · modules/energie/etat-et-calcul.js:99
 
 ## modules/energie/modeles-3d.js
-NRG_GRASS · const · modules/energie/modeles-3d.js:9
-NRG_MODELS · const · modules/energie/modeles-3d.js:10
-nrg3dGL · let · modules/energie/modeles-3d.js:87
-nrg3dCache · const · modules/energie/modeles-3d.js:88
-nrgLin · const · modules/energie/modeles-3d.js:89
-nrg3dInit · fn · modules/energie/modeles-3d.js:90
-nrg3dMesh · fn · modules/energie/modeles-3d.js:118
-nrgSpinMat · fn · modules/energie/modeles-3d.js:128
-nrg3dDraw · fn · modules/energie/modeles-3d.js:134
-nrg3dThumbRender · fn · modules/energie/modeles-3d.js:155
-nrg3dThumb · fn · modules/energie/modeles-3d.js:161
-nrg3dPump · fn · modules/energie/modeles-3d.js:167
-nrgView · const · modules/energie/modeles-3d.js:175
-nrgStageOk · fn · modules/energie/modeles-3d.js:176
-nrgStageFrame · fn · modules/energie/modeles-3d.js:179
-nrgStageKick · fn · modules/energie/modeles-3d.js:191
+NRG_GRASS · const · modules/energie/modeles-3d.js:14
+NRG_MODELS · const · modules/energie/modeles-3d.js:15
+nrg3dGL · let · modules/energie/modeles-3d.js:267
+nrg3dCache · const · modules/energie/modeles-3d.js:268
+NRG_SM · const · modules/energie/modeles-3d.js:269
+nrgLin · const · modules/energie/modeles-3d.js:270
+NRG_VS · const · modules/energie/modeles-3d.js:271
+NRG_FS · const · modules/energie/modeles-3d.js:272
+NRG_DVS · const · modules/energie/modeles-3d.js:303
+NRG_DFS · const · modules/energie/modeles-3d.js:304
+nrg3dInit · fn · modules/energie/modeles-3d.js:305
+nrg3dMesh · fn · modules/energie/modeles-3d.js:335
+nrgSpinMat · fn · modules/energie/modeles-3d.js:352
+nrgRiseMat · fn · modules/energie/modeles-3d.js:358
+nrgOrtho · const · modules/energie/modeles-3d.js:364
+nrg3dDraw · fn · modules/energie/modeles-3d.js:366
+nrg3dThumbRender · fn · modules/energie/modeles-3d.js:396
+nrg3dThumb · fn · modules/energie/modeles-3d.js:402
+nrg3dPump · fn · modules/energie/modeles-3d.js:408
+nrgView · const · modules/energie/modeles-3d.js:416
+nrgStageOk · fn · modules/energie/modeles-3d.js:417
+nrgStageFrame · fn · modules/energie/modeles-3d.js:420
+nrgStageKick · fn · modules/energie/modeles-3d.js:432
 
 ## modules/energie/page.js
 nrgFmt · const · modules/energie/page.js:4

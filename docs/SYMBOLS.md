@@ -1602,20 +1602,29 @@ tutHub · const · modules/tutoriel-guide.js:12
 tutSub · const · modules/tutoriel-guide.js:13
 TUT_STEPS · const · modules/tutoriel-guide.js:14
 TUT_GIFT_DAYS · const · modules/tutoriel-guide.js:37
-tutCheapest · fn · modules/tutoriel-guide.js:38
-tutFees · fn · modules/tutoriel-guide.js:47
-tutGift · fn · modules/tutoriel-guide.js:48
-tutFirmText · fn · modules/tutoriel-guide.js:56
-ensureTut · fn · modules/tutoriel-guide.js:61
-tutState · const · modules/tutoriel-guide.js:68
-tutAllowed · fn · modules/tutoriel-guide.js:69
-tutAdvance · fn · modules/tutoriel-guide.js:77
-tutTarget · fn · modules/tutoriel-guide.js:83
-tutKey · let · modules/tutoriel-guide.js:91
-tutLayer · fn · modules/tutoriel-guide.js:92
-tutHide · fn · modules/tutoriel-guide.js:97
-tutSync · fn · modules/tutoriel-guide.js:98
-tutCard · fn · modules/tutoriel-guide.js:162
+tutVisible · const · modules/tutoriel-guide.js:38
+tutAutoText · fn · modules/tutoriel-guide.js:39
+tutCheapest · fn · modules/tutoriel-guide.js:44
+tutFees · fn · modules/tutoriel-guide.js:53
+tutGift · fn · modules/tutoriel-guide.js:54
+tutFirmText · fn · modules/tutoriel-guide.js:62
+ensureTut · fn · modules/tutoriel-guide.js:67
+tutState · const · modules/tutoriel-guide.js:74
+tutAllowed · fn · modules/tutoriel-guide.js:75
+tutAdvance · fn · modules/tutoriel-guide.js:83
+tutMob · const · modules/tutoriel-guide.js:89
+tutMenuOpen · const · modules/tutoriel-guide.js:90
+tutViaMenu · let · modules/tutoriel-guide.js:91
+tutTarget · fn · modules/tutoriel-guide.js:92
+tutTop · const · modules/tutoriel-guide.js:105
+tutBadZone · fn · modules/tutoriel-guide.js:107
+tutScroll · fn · modules/tutoriel-guide.js:111
+tutStepSeen · let · modules/tutoriel-guide.js:121
+tutKey · let · modules/tutoriel-guide.js:122
+tutLayer · fn · modules/tutoriel-guide.js:123
+tutHide · fn · modules/tutoriel-guide.js:128
+tutSync · fn · modules/tutoriel-guide.js:129
+tutCard · fn · modules/tutoriel-guide.js:205
 
 ## modules/tableau-pilotage.js
 tpSpark · fn · modules/tableau-pilotage.js:10
@@ -1880,12 +1889,12 @@ tradeFleet · modules/x3/actions.js:28
 tradePick · modules/x3/actions.js:35
 tradeShip · modules/x3/actions.js:36
 train · ui/actions-etendues.js:16
-tutNext · modules/tutoriel-guide.js:157
-tutPrev · modules/tutoriel-guide.js:158
-tutRestart · modules/tutoriel-guide.js:160
-tutShow · modules/tutoriel-guide.js:159
-tutSkip · modules/tutoriel-guide.js:156
-tutStart · modules/tutoriel-guide.js:155
+tutNext · modules/tutoriel-guide.js:200
+tutPrev · modules/tutoriel-guide.js:201
+tutRestart · modules/tutoriel-guide.js:203
+tutShow · modules/tutoriel-guide.js:202
+tutSkip · modules/tutoriel-guide.js:199
+tutStart · modules/tutoriel-guide.js:198
 tutorial · ui/actions-etendues.js:213
 unstake · ui/actions-de-base.js:19
 upgrade · ui/actions-de-base.js:5

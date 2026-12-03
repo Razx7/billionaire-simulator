@@ -16,6 +16,7 @@
 #tut .tut-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ax-c1,#e8c36a),var(--ax-c2,#c98a3a))}
 #tut .tut-bub.tut-center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:380px}
 #tut .tut-bub.tut-mob{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;transform:none}
+#tut .tut-bub.tut-mob.tut-top{top:12px!important;bottom:auto}
 #tut .tut-bub[data-arrow]::after{content:"";position:absolute;width:12px;height:12px;background:inherit;border:inherit;transform:rotate(45deg)}
 #tut .tut-bub[data-arrow="up"]::after{top:-7px;left:calc(50% - 6px);border-right:0;border-bottom:0}
 #tut .tut-bub[data-arrow="down"]::after{bottom:-7px;left:calc(50% - 6px);border-left:0;border-top:0}

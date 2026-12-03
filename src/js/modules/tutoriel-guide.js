@@ -19,7 +19,7 @@ const TUT_STEPS=[
  {t:'Ouvre l’onglet « Travail »',x:'Les contrats clients sont dans l’onglet « Travail » : clique dessus.',sel:()=>tutSub('work'),tab:'work',done:()=>tab==='work'},
  {t:'Accepte un contrat',x:'Choisis une offre et clique sur « Accepter ». Une avance est parfois versée tout de suite. S’il n’y a aucune offre, attends un jour de jeu (30 s).',sel:'#view [data-action="x6Accept"]:not([disabled])',tab:'work',done:()=>{const x=x6();return x.active.length>0||x.exp>0;}},
  {t:'Le contrat avance tout seul',x:'Chaque jour de jeu, ton travail fait avancer le contrat. Livré à temps, il est payé et te donne de l’expérience. Garde un œil sur ton énergie.',sel:'#view .x6-active, #view [data-action="x6Abandon"]',tab:'work'},
- {t:'Acceptation automatique',x:'Dès ton premier contrat livré (1 à 3 minutes), active l’acceptation automatique : les contrats s’enchaînent sans toi.',sel:'#view [data-action="x6Auto"]',tab:'work',done:()=>!!x6().auto},
+ {t:'Acceptation automatique',x:()=>tutAutoText(),sel:'#view [data-action="x6Auto"]',tab:'work',done:()=>!!x6().auto},
  {t:'Ouvre « Entreprises »',x:'Le vrai argent vient des sociétés : elles rapportent même quand tu ne joues pas. Clique sur « Entreprises ».',sel:'[data-hub="firms"]',tab:'business',done:()=>tutHub()==='firms'},
  {t:'Ouvre le Catalogue',x:'Clique sur « Catalogue » : toutes les activités que tu peux créer.',sel:()=>tutSub('business'),tab:'business',done:()=>tab==='business'},
  {t:'Crée ta première société',x:()=>tutFirmText(),sel:()=>{const v=tutState();return v&&v.c>=0?'#view [data-action="firm"][data-i="'+v.c+'"][data-j="1"]':'#view [data-action="firm"]:not([disabled])';},tab:'business',done:()=>s.businesses.some(Boolean),enter:tutGift},
@@ -27,14 +27,20 @@ const TUT_STEPS=[
  {t:'Réinvestir en un clic',x:'Le bouton « Réinvestir » fait d’un coup les meilleurs achats et améliorations avec ton argent disponible. Le bon réflexe à chaque visite.',sel:'#view .rv-card',tab:'owned'},
  {t:'Retour au Pilotage',x:'Clique sur « Pilotage » : c’est ton tableau de bord.',sel:'[data-hub="pilot"]',tab:'dashboard',done:()=>tab==='dashboard'},
  {t:'Que faire ensuite ?',x:'Cette carte te dit toujours la prochaine chose utile : une décision, une alerte de trésorerie, l’étape suivante ou ton argent qui dort.',sel:'#view .tp-next, #view .dz-guide, #view .qd-card',tab:'dashboard'},
- {t:'Ton objectif',x:'Cette pastille indique ton prochain palier de fortune et le temps estimé pour l’atteindre.',sel:'#goal-chip'},
- {t:'Le menu grandit avec toi',x:'De nouveaux domaines s’ouvrent quand ta fortune augmente : Marchés, Banque, Patrimoine, Casino, Monde, Amis, IA. Un écran t’annonce chaque ouverture.',sel:'#sidebar nav, #sidebar'},
+ {t:'Ton objectif',x:()=>tutVisible('#goal-chip')?'Cette pastille indique ton prochain palier de fortune et le temps estimé pour l’atteindre.':'Cette barre sous ta fortune montre ta progression vers le prochain palier (sur grand écran, une pastille « Objectif » en haut donne aussi le temps estimé).',sel:'#goal-chip, #view .tp-bar',tab:'dashboard'},
+ {t:'Le menu grandit avec toi',x:'De nouveaux domaines s’ouvrent quand ta fortune augmente : Marchés, Banque, Patrimoine, Casino, Monde, Amis, IA. Un écran t’annonce chaque ouverture.',sel:'#sidebar nav'},
  {t:'Partie et paramètres',x:'Dans « Partie » : sauvegarde, thème, son, et le bouton pour relancer ce tutoriel quand tu veux.',sel:'[data-hub="game"]'},
  {t:'À toi de jouer !',x:'Tu connais l’essentiel. Objectif : 1 M€, puis 10 M€… et le premier milliard. Bonne chance !',sel:null,last:true}
 ];
 /* coup de pouce, une seule fois par partie, en arrivant sur l'étape « Crée ta première société » : de quoi créer la société accessible
    la moins chère (pays choisi dans le Catalogue) + payer la dette de vie + TUT_GIFT_DAYS jours de frais de vie, moins les liquidités */
 const TUT_GIFT_DAYS=5;
+const tutVisible=q=>{for(const el of document.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2)return true;}return false;};
+function tutAutoText(){
+ let ok=false;try{const x=x6();ok=!!x.auto||hasManager()||x.exp>=x6AutoNeed();}catch(e){}
+ return ok?'Ton premier contrat est livré : clique sur « Acceptation automatique » (éclairé). Les contrats s’enchaînent maintenant sans toi.'
+  :'Attends la livraison de ton premier contrat (1 à 3 minutes de jeu ; tu peux accélérer le temps en haut). Le bouton « Acceptation automatique » (éclairé) s’activera alors : clique dessus pour que les contrats s’enchaînent sans toi.';
+}
 function tutCheapest(){
  const c=typeof selectedCountry!=='undefined'?selectedCountry:s.profile.country;let bi=-1,bc=Infinity;
  for(let i=0;i<companyCatalog.length;i++){
@@ -80,15 +86,40 @@ function tutAdvance(){
  while(v.st<TUT_STEPS.length-1){const d=TUT_STEPS[v.st].done;let ok=false;try{ok=!!(d&&d());}catch(e){}if(!ok)break;v.st++;ch=true;}
  return ch;
 }
+const tutMob=()=>innerWidth<=700;
+const tutMenuOpen=()=>{const a=byId('sidebar');return !!a&&a.classList.contains('open');};
+let tutViaMenu=false;
 function tutTarget(st){
+ tutViaMenu=false;
  if(!st||!st.sel)return null;
- const q=typeof st.sel==='function'?st.sel():st.sel;
- for(const el of document.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(el).visibility!=='hidden')return el;}
- /* hors de l'écran mais présent : on le fait défiler une fois */
- for(const el of document.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2)return el;}
+ const q=typeof st.sel==='function'?st.sel():st.sel,all=[...document.querySelectorAll(q)];
+ for(const el of all){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(el).visibility!=='hidden')return el;}
+ /* hors de l'écran mais présent : défilement automatique (tutScroll) */
+ for(const el of all){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2)return el;}
+ /* téléphone : élément dans le menu replié → éclairer le bouton ≡ */
+ const m=byId('menu');
+ if(all.some(el=>el.closest('#sidebar'))&&m&&m.getBoundingClientRect().width>2){tutViaMenu=true;return m;}
  return null;
 }
-let tutKey='',tutScrolled=-1,tutTimer=0;
+/* haut de la zone utile : sous l'en-tête collant du téléphone */
+const tutTop=()=>{if(!tutMob())return 70;const a=byId('sidebar');return a?Math.max(0,a.getBoundingClientRect().bottom)+8:60;};
+/* la cible est-elle mal placée (cachée par l'en-tête, le bas de l'écran ou la bulle du bas sur téléphone) ? */
+function tutBadZone(r,bh){
+ if(tutMob())return r.top<tutTop()||r.bottom>innerHeight-bh-24;
+ return r.top<70||r.bottom>innerHeight-40;
+}
+function tutScroll(el){
+ try{
+  if(tutMob()){
+   /* juste au-dessus de la bulle du bas, pour garder visible ce qui précède (ex. le détail d'une offre) */
+   el.scrollIntoView({block:'start',inline:'center'});const r=el.getBoundingClientRect(),bh=(byId('tut')&&byId('tut').lastChild.offsetHeight)||240;
+   window.scrollBy(0,r.top-Math.max(tutTop()+12,innerHeight-bh-40-r.height));
+  }
+  else el.scrollIntoView({block:'center',inline:'nearest'});
+ }catch(e){}
+}
+let tutStepSeen=-1,tutScrollUntil=0,tutScrollTries=0,tutScrollT=0;
+let tutKey='',tutTimer=0;
 function tutLayer(){
  let el=byId('tut');
  if(!el){el=document.createElement('div');el.id='tut';el.setAttribute('aria-live','polite');el.innerHTML='<div class="tut-spot" hidden></div><div class="tut-bub" role="dialog" aria-label="Tutoriel"></div>';document.body.appendChild(el);}
@@ -118,7 +149,19 @@ function tutSync(){
    +(need?button('Passer l’étape','tutNext'):'')
    +(st.last?'':button('Quitter le tutoriel','tutSkip'))+'</div>';
   if(!tgt)cls='tut-center';
-  if(tgt&&tutScrolled!==v.st){tutScrolled=v.st;const r=tgt.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-40)tgt.scrollIntoView({block:'center'});}
+  /* nouvelle étape : refermer le menu du téléphone s'il cache la cible, puis faire défiler jusqu'à elle.
+     Plusieurs essais pendant 2,5 s : navigate() remet la page en haut juste après le rendu. */
+  if(tutStepSeen!==v.st){
+   tutStepSeen=v.st;tutScrollUntil=Date.now()+2500;tutScrollTries=0;
+   if(tutMob()&&tutMenuOpen()&&tgt&&!tgt.closest('#sidebar')){byId('sidebar').classList.remove('open');const m=byId('menu');if(m)m.setAttribute('aria-expanded','false');}
+  }
+  if(tgt&&!tutViaMenu&&tutScrollUntil){
+   const r=tgt.getBoundingClientRect(),inFixed=!!tgt.closest('#sidebar, header, .bar, #topbar');
+   if(!inFixed&&tutBadZone(r,tutMob()?(bub.offsetHeight||240):0)&&Date.now()<tutScrollUntil&&tutScrollTries<4){
+    clearTimeout(tutScrollT);const el=tgt;tutScrollT=setTimeout(()=>{tutScrollTries++;tutScroll(el);tutKey='';tutSync();},60);
+   }else if(!tutBadZone(r,tutMob()?(bub.offsetHeight||240):0))tutScrollUntil=0;
+  }
+  if(tutViaMenu)html=html.replace('</p>',' <b>Sur téléphone : ouvre d’abord le menu ≡ (éclairé).</b></p>');
  }
  /* positions */
  let sp='',bp='';
@@ -126,7 +169,7 @@ function tutSync(){
  if(tgt){
   const r=tgt.getBoundingClientRect(),pad=6;
   sp=Math.round(r.left-pad)+','+Math.round(r.top-pad)+','+Math.round(r.width+2*pad)+','+Math.round(r.height+2*pad);
-  if(mob)bp='mob';
+  if(mob){const bh=bub.offsetHeight||240;bp=r.bottom>innerHeight-bh-24&&r.top>bh+24?'mobtop':'mob';}
   else{
    const bw=Math.min(340,innerWidth-24),bh=bub.offsetHeight||190;
    let x=r.left+r.width/2-bw/2,y=r.bottom+14,arrow='up';
@@ -143,21 +186,21 @@ function tutSync(){
  if(firstHtml){bub.innerHTML=html;bub.dataset.h=v.m+'.'+v.st+'.'+html.length;}
  /* chaque attribut n'est écrit que s'il change */
  const set=(el,k,v)=>{if(v===null){if(el.hasAttribute(k))el.removeAttribute(k);}else if(el.getAttribute(k)!==v)el.setAttribute(k,v);};
- set(bub,'class','tut-bub '+cls+(bp==='mob'?' tut-mob':''));
+ set(bub,'class','tut-bub '+cls+(bp==='mob'?' tut-mob':bp==='mobtop'?' tut-mob tut-top':''));
  if(sp){const [x,y,w,h]=sp.split(',');set(spot,'hidden',null);set(spot,'style','left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px');}else set(spot,'hidden','');
- if(bp&&bp!=='mob'){const [x,y,w,a]=bp.split(',');set(bub,'style','left:'+x+'px;top:'+y+'px;width:'+w+'px');set(bub,'data-arrow',a);}else{set(bub,'style',null);set(bub,'data-arrow',null);}
+ if(bp&&bp!=='mob'&&bp!=='mobtop'){const [x,y,w,a]=bp.split(',');set(bub,'style','left:'+x+'px;top:'+y+'px;width:'+w+'px');set(bub,'data-arrow',a);}else{set(bub,'style',null);set(bub,'data-arrow',null);}
  if(layer.classList.contains('tut-dim')!==!sp)layer.classList.toggle('tut-dim',!sp);
  tutKey=key;
  /* la hauteur de la bulle peut changer après écriture : un second passage replace la bulle */
- if(firstHtml&&sp&&!mob){clearTimeout(tutTimer);tutTimer=setTimeout(()=>{tutKey='';tutSync();},30);}
+ if(firstHtml&&sp){clearTimeout(tutTimer);tutTimer=setTimeout(()=>{tutKey='';tutSync();},30);}
 }
 Object.assign(actions,{
- tutStart:()=>{const v=tutState();v.m=1;v.st=0;tutScrolled=-1;if(tab!=='dashboard')navigate(tabIndex('dashboard'));},
+ tutStart:()=>{const v=tutState();v.m=1;v.st=0;tutStepSeen=-1;if(tab!=='dashboard')navigate(tabIndex('dashboard'));},
  tutSkip:()=>{const v=tutState();v.m=2;tutHide();},
  tutNext:()=>{const v=tutState();if(v.m!==1)return;if(v.st<TUT_STEPS.length-1)v.st++;else v.m=2;},
  tutPrev:()=>{const v=tutState();if(v.m===1&&v.st>0)v.st--;},
  tutShow:()=>{const v=tutState(),st=v&&TUT_STEPS[v.st];if(st&&st.tab)navigate(tabIndex(st.tab));},
- tutRestart:()=>{const v=tutState();v.m=1;v.st=0;tutScrolled=-1;navigate(tabIndex('dashboard'));}
+ tutRestart:()=>{const v=tutState();v.m=1;v.st=0;tutStepSeen=-1;navigate(tabIndex('dashboard'));}
 });
 function tutCard(){
  const v=tutState();if(!v||x6Legacy)return '';

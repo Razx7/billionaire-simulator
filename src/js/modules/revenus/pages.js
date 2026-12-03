@@ -66,7 +66,7 @@ function careerPage(){
   +'<div class="x6hero-side"><div class="x6meter"><small>Énergie</small>'+x6Bar(x.energy,100,x.energy<30?'bad':'good')+'<strong>'+Math.round(x.energy)+' / 100'+(burn?' · épuisé':'')+'</strong></div>'
   +'<div class="form-row">'+select('Régime de travail','x6Regimen',X6_REG.map((r,i)=>[i,r[0]+(r[1]?' · ×'+r[1]:' · récupération')+' ('+(r[2]>0?'+':'')+r[2]+' énergie / j)']),x.regimen)+select('Train de vie','x6Life',X6_LIFE.map((l,i)=>[i,l[0]+' · ×'+l[1]+' ('+(l[2]>0?'+':'')+l[2]+' énergie / j)']),x.life)+'</div>'
   +'<p class="muted">Capacité du jour : '+e.pool.toFixed(1).replace('.',',')+' points d’effort · frais de vie '+compact(e.cost)+' / jour · prélèvements '+Math.round(X6_TAX[x.lvl]*100)+' %</p>'
-  +'<div class="actions">'+button(x.auto?'Acceptation automatique : activée':'Acceptation automatique','x6Auto',0,0,false,x.auto?'primary':'')+'</div></div></section>';
+  +'<div class="actions">'+button(x.auto?'Acceptation automatique : activée':'Acceptation automatique','x6Auto',0,0,!x.auto&&!(hasManager()||x.exp>=x6AutoNeed()),x.auto?'primary':'')+'</div></div></section>';
  const seg='<div class="x6seg" role="tablist">'+tabs6.map((t,i)=>'<button role="tab" aria-selected="'+(careerTab===i)+'" class="'+(careerTab===i?'on':'')+'" data-action="x6Tab" data-i="'+i+'" data-j="0">'+t+'</button>').join('')+'</div>';
  let body='';
  if(careerTab===0){

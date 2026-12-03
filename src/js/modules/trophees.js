@@ -27,7 +27,7 @@ const TROPHEES=[
  ['dt2','dynastie','Dynastie immobilière','Accomplir le thème Immobilier',c=>c.themes>>2&1],['dt3','dynastie','Dynastie technologique','Accomplir le thème Technologique',c=>c.themes>>3&1],
  ['dt4','dynastie','Dynastie médiatique','Accomplir le thème Médiatique',c=>c.themes>>4&1],['dt5','dynastie','Dynastie mondiale','Accomplir le thème Mondial',c=>c.themes>>5&1],
  ['d3','dynastie','Empire éternel','Atteindre le rang 6',c=>c.prestige>=6],
- ['q1','defis','Relevé','Réussir un défi',c=>c.won>=1],['q2','defis','Régulier','Réussir 5 défis',c=>c.won>=5],['bx1','defis','Business angel','Voir un ami dans lequel tu as investi multiplier son empire par 10',c=>c.bxAngel],['mp1','defis','Premier de la salle','Mener le classement d’une salle d’amis (3 joueurs ou plus)',c=>c.mpTop],['q3','defis','Imbattable','Réussir 15 défis',c=>c.won>=15],
+ ['q1','defis','Relevé','Réussir un défi',c=>c.won>=1],['q2','defis','Régulier','Réussir 5 défis',c=>c.won>=5],['du1','defis','Duelliste','Gagner 3 duels de croissance',c=>c.duWon>=3],['bx1','defis','Business angel','Voir un ami dans lequel tu as investi multiplier son empire par 10',c=>c.bxAngel],['mp1','defis','Premier de la salle','Mener le classement d’une salle d’amis (3 joueurs ou plus)',c=>c.mpTop],['q3','defis','Imbattable','Réussir 15 défis',c=>c.won>=15],
  ['v1','evenements','Sang-froid','Trancher un événement à enjeu',c=>c.evt>=1],['v2','evenements','Homme de crise','Trancher 10 événements',c=>c.evt>=10],
  ['a1','achats','Coup d’éclat','Faire un achat de 1 M€ ou plus',c=>c.buys>=1],['a2','achats','Gros acheteur','Faire 10 achats majeurs',c=>c.buys>=10],
  ['o1','achats','Récompensé','Récupérer 5 récompenses d’objectifs',c=>c.claimed>=5],['o2','achats','Complétiste','Récupérer toutes les récompenses',c=>c.claimed>=goals.length]
@@ -42,7 +42,7 @@ function trophyCtx(){
  const q=s.v4.qst||{},e=s.v4.evt||{},t=s.v4.trp||{},d=s.v4.dyn||{};
  return {w:worth(),biz:s.businesses.filter(Boolean).length,staff:employeeCount(),estates:s.estates.filter(Boolean).length,lux:s.lux.filter(Boolean).length,
   hold:s.hold.filter(p=>p.qty+p.stake>0).length,jobs:s.stats.jobs,tech:s.tech.filter(Boolean).length,prestige:s.prestige,marks:d.marks||0,
-  won:q.won||0,evt:e.n||0,themes:d.done|0,mpTop:typeof mpIsTop==='function'&&mpIsTop(),bxAngel:typeof bxAngel==='function'&&bxAngel(),buys:t.buys||0,claimed:s.claimed.length};
+  won:q.won||0,evt:e.n||0,themes:d.done|0,mpTop:typeof mpIsTop==='function'&&mpIsTop(),bxAngel:typeof bxAngel==='function'&&bxAngel(),duWon:(s.v4.du&&s.v4.du.won)|0,buys:t.buys||0,claimed:s.claimed.length};
 }
 function trophyCheck(){
  if(typeof session==='undefined'||!session||!s.v4)return;

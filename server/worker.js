@@ -2,7 +2,8 @@
 // GET  /room/CODE            -> { players: [...] }
 // POST /room/CODE  (JSON)    -> enregistre ton profil, renvoie { players: [...] }
 // Champs : name, logo, worth, aiName, aiQ, aiRev, year, dyn (rang de Dynastie 0-12), theme (thème -1 à 5), trp (trophées 0-999), thd (thèmes accomplis 0-6),
-// inv (Bourse des amis : jusqu'à 12 positions {id de l'ami, pct de son empire 0-0,1}).
+// inv (Bourse des amis : jusqu'à 12 positions {id de l'ami, pct de son empire 0-0,1}),
+// duel (duels de croissance : jusqu'à 6 {id, op, by, stake, days, tc, ta, st 0-2, g, dd, cg}).
 // Après modification : copier ce fichier dans l'éditeur du Worker Cloudflare (il ne se met pas à jour tout seul).
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -46,6 +47,13 @@ export default {
         thd: int(b.thd, 0, 6, 0),
         inv: Array.isArray(b.inv)
           ? b.inv.slice(0, 12).map((x) => ({ id: txt(x && x.id, 36), pct: Math.max(0, num(x && x.pct, 0.1)) })).filter((x) => x.id)
+          : [],
+        duel: Array.isArray(b.duel)
+          ? b.duel.slice(0, 6).filter((x) => x && typeof x === 'object').map((x) => ({
+              id: txt(x.id, 36), op: txt(x.op, 36), by: txt(x.by, 36), stake: Math.max(0, num(x.stake)),
+              days: int(x.days, 1, 60, 15), tc: Math.max(0, num(x.tc, 4e12)), ta: Math.max(0, num(x.ta, 4e12)),
+              st: int(x.st, 0, 2, 2), g: Math.max(0, num(x.g, 1e6)), dd: Math.max(0, num(x.dd, 60)), cg: Math.max(0, num(x.cg, 1e6)),
+            })).filter((x) => x.id && x.op)
           : [],
         ts: now,
       };

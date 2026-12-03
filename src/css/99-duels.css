@@ -1,0 +1,12 @@
+/* Duels de croissance */
+.du-run{padding:10px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08))}
+.du-run:last-of-type{border-bottom:0}
+.du-side{display:grid;grid-template-columns:minmax(70px,120px) 1fr auto auto auto;align-items:center;gap:10px;margin-top:6px}
+.du-side>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-bar{display:block;height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.du-bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.du-bar i.me{background:var(--gold,#e6c56b)}
+.du-bar i.op{background:var(--blue,#7aa7ff)}
+.du-sel select{margin-left:6px}
+.du-card ul{margin:6px 0;padding-left:18px;line-height:1.8}
+@media (max-width:700px){.du-side{grid-template-columns:70px 1fr auto;}.du-side small{display:none}}

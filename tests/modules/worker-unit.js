@@ -14,6 +14,8 @@ const fs=require('fs'),path=require('path');
  r=await req({id:'v3',name:'Val',worth:2,inv:[{id:'z1',pct:.03},{id:'',pct:.5},{id:'y2',pct:9},'x',{id:'a<b>',pct:-1}]});const v=r.j.players.find(x=>x.id==='v3');
  R.inv=v.inv.length===3&&v.inv[0].pct===.03&&v.inv[1].id==='y2'&&v.inv[1].pct===.1&&v.inv[2].id==='ab'&&v.inv[2].pct===0;
  r=await req({id:'v3',name:'Val',inv:'nope'});R.invBad=Array.isArray(r.j.players.find(x=>x.id==='v3').inv)&&r.j.players.find(x=>x.id==='v3').inv.length===0;
+ r=await req({id:'v3',name:'Val',duel:[{id:'d1',op:'z1',by:'v3',stake:5e6,days:99,tc:1,ta:2,st:7,g:-1,dd:3,cg:1.2},{op:'x'},'x',{id:'d<2>',op:'y',st:1}]});const dv=r.j.players.find(x=>x.id==='v3').duel;
+ R.duel=dv.length===2&&dv[0].days===60&&dv[0].st===2&&dv[0].g===0&&dv[0].cg===1.2&&dv[1].id==='d2'&&dv[1].st===1&&dv[1].days===15;
  R.get=(await req(null,'BS-UNIT1','GET')).j.players.length===3;
  R.noId=(await req({name:'x'})).st===400;
  for(let i=0;i<9;i++)await req({id:'p'+i,name:'P'});R.full=(await req({id:'trop',name:'T'})).st===409;

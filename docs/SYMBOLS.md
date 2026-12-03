@@ -1374,6 +1374,29 @@ bxPct · fn · modules/bourse-amis.js:132
 boursePage · fn · modules/bourse-amis.js:133
 bxAngel · fn · modules/bourse-amis.js:171
 
+## modules/duels-croissance.js
+DU_DAYS · const · modules/duels-croissance.js:12
+DU_ID · const · modules/duels-croissance.js:13
+ensureDu · fn · modules/duels-croissance.js:14
+duList · const · modules/duels-croissance.js:34
+duelWorth · fn · modules/duels-croissance.js:35
+duActive · const · modules/duels-croissance.js:36
+duDeadline · const · modules/duels-croissance.js:37
+duFresh · const · modules/duels-croissance.js:38
+duPlayer · const · modules/duels-croissance.js:39
+duDone · const · modules/duels-croissance.js:41
+duGrowth · const · modules/duels-croissance.js:42
+duelDay · fn · modules/duels-croissance.js:44
+duSettle · fn · modules/duels-croissance.js:51
+duRefund · fn · modules/duels-croissance.js:61
+duelTick · fn · modules/duels-croissance.js:63
+duView · let · modules/duels-croissance.js:119
+duSel · const · modules/duels-croissance.js:120
+duPct · const · modules/duels-croissance.js:154
+duLeft · const · modules/duels-croissance.js:155
+duelsPage · fn · modules/duels-croissance.js:156
+duelCard · fn · modules/duels-croissance.js:202
+
 ## modules/retours-entreprises.js
 FB_MS · const · modules/retours-entreprises.js:8
 FB_TXT · const · modules/retours-entreprises.js:9
@@ -1506,6 +1529,10 @@ decision · ui/actions-etendues.js:35
 department · ui/actions-etendues.js:181
 deposit · ui/actions-de-base.js:40
 distressBuy · modules/x3/actions.js:3
+duAccept · modules/duels-croissance.js:138
+duCancel · modules/duels-croissance.js:151
+duDecline · modules/duels-croissance.js:150
+duPropose · modules/duels-croissance.js:122
 dzClassic · modules/tableau-de-bord.js:172
 dzPalette · modules/tableau-de-bord.js:173
 dzRange · modules/tableau-de-bord.js:171

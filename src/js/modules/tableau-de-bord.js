@@ -135,7 +135,7 @@ function dashboardWow(){
  const v=liveValues(), f=operating(), ms=dzMile(v.net), cats=dzCats(), adv=dzAdvice();
  const circ=2*Math.PI*52, eta=f.net>0&&ms.p<1?(ms.next-v.net)/f.net:0;
  const hs=s.history.slice(-dz.range).filter(r=>r[1]>1e3), first=hs.length?hs[0][1]:0, last=hs.length?hs.at(-1)[1]:0, ch=hs.length>1?(last-first)/first:0;
- return '<div class="dz">'+emScene()+qdCard()+qdFxCard()+mpRankCard()
+ return '<div class="dz">'+emScene()+qdCard()+qdFxCard()+mpRankCard()+(typeof duelCard==='function'?duelCard():'')
   +'<section class="dz-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="dz-hero-main"><div class="row"><span class="hero-mark">'+esc(s.profile.logo)+'</span><span><strong>'+esc(s.profile.group)+'</strong></span><span class="pill">'+level()+'</span><small class="muted">'+countryLabel(s.profile.country)+' · '+modes().name+'</small></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'+pvHeroLine()

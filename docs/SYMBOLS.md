@@ -1572,6 +1572,20 @@ tpDecision · fn · modules/tableau-pilotage.js:39
 tpPage · fn · modules/tableau-pilotage.js:46
 tpLive · fn · modules/tableau-pilotage.js:70
 
+## modules/ouverture-progressive.js
+OP_MODES · const · modules/ouverture-progressive.js:8
+OP_RULES · const · modules/ouverture-progressive.js:9
+OP_ADV · const · modules/ouverture-progressive.js:18
+ensureOp · fn · modules/ouverture-progressive.js:19
+opActive · const · modules/ouverture-progressive.js:28
+opNet · fn · modules/ouverture-progressive.js:29
+opOpen · fn · modules/ouverture-progressive.js:31
+opSubOpen · fn · modules/ouverture-progressive.js:36
+opRefreshNav · const · modules/ouverture-progressive.js:40
+opCheck · fn · modules/ouverture-progressive.js:42
+opDay · fn · modules/ouverture-progressive.js:52
+opCard · fn · modules/ouverture-progressive.js:71
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

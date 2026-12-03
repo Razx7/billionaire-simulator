@@ -32,7 +32,7 @@ function aiKwh(d){
  const c=countries[d.country], macro=clip(s.macroData.energy||1,.5,3), base=.11*c.energy*macro;
  let p=d.contract===1&&d.lockUntil>s.t?d.lock:base*AI_CONTRACT[d.contract][1];
  if(d.contract!==2&&aiRegActive(1))p*=1.25;
- return p;
+ return p*(typeof nrgCut==='function'?nrgCut():1);   /* centrales du joueur (energie/etat-et-calcul.js) */
 }
 const aiSlots=d=>AI_TIERS[d.tier][1], aiUsed=d=>sum(d.chips,x=>x), aiReady=d=>d.built<=s.t;
 function aiKw(d){return sum(d.chips,(n,g)=>n*AI_CHIPS[g][3]*(aiOwnChip(g)?.85:1))*AI_COOL[d.cool][1]*(d.cool===0&&aiHeat()?1.1:1);}

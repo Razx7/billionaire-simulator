@@ -68,7 +68,7 @@ function businessFinance(b,i){
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
   *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*dynThemeBoost(sector,b)*evtBoost()*qdBoost()*(typeof bxBoost==='function'?bxBoost():1)*elanBoost()*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
- const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy)
+ const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy*(typeof nrgCut==='function'?nrgCut():1))
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)
   *(1+branchFee(b)+o.production*.019+o.marketing*.009+(o.exportTo>=0?.045:0))*(o.efficient?.94:1)*(o.green?.95:1)
   *(industrial(i)?(linked?.86:1+(s.macroData.materials-1)*.62):1)*techCosts[sector];
@@ -99,7 +99,7 @@ function worth(){
 }
 const rigCost=()=>round(3500*1.64**s.rig);
 const rigCostValue=()=>s.rig?round(3500*(1.64**s.rig-1)/.64*.42):0;
-const miningFee=()=>s.rig*.56*minePower()*s.macroData.energy*place(s.profile.country).energy*(s.tech[5]?.63:1);
+const miningFee=()=>s.rig*.56*minePower()*s.macroData.energy*place(s.profile.country).energy*(s.tech[5]?.63:1)*(typeof nrgCut==='function'?nrgCut():1);
 function operating(){
  let revenue=sideHustleIncome(),expense=0,tax=0;
  s.businesses.forEach((b,i)=>{if(b){const f=businessFinance(b,i);revenue+=f.revenue;expense+=f.payroll+f.fixed+f.tax;tax+=f.tax;}});

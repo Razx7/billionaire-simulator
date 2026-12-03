@@ -1487,6 +1487,58 @@ cvFly · fn · modules/chiffres-vivants.js:22
 cvCoins · fn · modules/chiffres-vivants.js:33
 cvLevel · let · modules/chiffres-vivants.js:48
 
+## modules/energie/etat-et-calcul.js
+NRG_T · const · modules/energie/etat-et-calcul.js:11
+NRG_SAVE · const · modules/energie/etat-et-calcul.js:25
+NRG_Y · const · modules/energie/etat-et-calcul.js:26
+nrgOn · const · modules/energie/etat-et-calcul.js:27
+ensureNrg · fn · modules/energie/etat-et-calcul.js:28
+nrg · const · modules/energie/etat-et-calcul.js:35
+nrgUnits · const · modules/energie/etat-et-calcul.js:36
+nrgPrice · const · modules/energie/etat-et-calcul.js:38
+nrgDay · const · modules/energie/etat-et-calcul.js:39
+nrgWeather · fn · modules/energie/etat-et-calcul.js:41
+nrgUnitMWh · const · modules/energie/etat-et-calcul.js:46
+nrgProd · fn · modules/energie/etat-et-calcul.js:47
+nrgRaw · let · modules/energie/etat-et-calcul.js:50
+nrgDemandEur · fn · modules/energie/etat-et-calcul.js:51
+nrgCalc · fn · modules/energie/etat-et-calcul.js:62
+nrgRefresh · fn · modules/energie/etat-et-calcul.js:70
+nrgCut · fn · modules/energie/etat-et-calcul.js:75
+nrgDaily · fn · modules/energie/etat-et-calcul.js:81
+nrgWorth · fn · modules/energie/etat-et-calcul.js:91
+nrgEsg · fn · modules/energie/etat-et-calcul.js:93
+nrgLocked · const · modules/energie/etat-et-calcul.js:99
+
+## modules/energie/modeles-3d.js
+NRG_MODELS · const · modules/energie/modeles-3d.js:8
+nrg3dGL · let · modules/energie/modeles-3d.js:83
+nrg3dCache · const · modules/energie/modeles-3d.js:84
+nrgLin · const · modules/energie/modeles-3d.js:85
+nrg3dInit · fn · modules/energie/modeles-3d.js:86
+nrg3dMesh · fn · modules/energie/modeles-3d.js:114
+nrgSpinMat · fn · modules/energie/modeles-3d.js:124
+nrg3dDraw · fn · modules/energie/modeles-3d.js:130
+nrg3dThumbRender · fn · modules/energie/modeles-3d.js:151
+nrg3dThumb · fn · modules/energie/modeles-3d.js:157
+nrg3dPump · fn · modules/energie/modeles-3d.js:163
+nrgView · const · modules/energie/modeles-3d.js:171
+nrgStageOk · fn · modules/energie/modeles-3d.js:172
+nrgStageFrame · fn · modules/energie/modeles-3d.js:175
+nrgStageKick · fn · modules/energie/modeles-3d.js:187
+
+## modules/energie/page.js
+nrgFmt · const · modules/energie/page.js:4
+nrgMWh · const · modules/energie/page.js:5
+nrgMW · const · modules/energie/page.js:6
+nrgUnitValue · fn · modules/energie/page.js:8
+nrgDelay · const · modules/energie/page.js:14
+nrgGauge · fn · modules/energie/page.js:15
+nrgMix · fn · modules/energie/page.js:21
+nrgHist · fn · modules/energie/page.js:27
+nrgCard · fn · modules/energie/page.js:35
+energyPage · fn · modules/energie/page.js:50
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)
@@ -1654,6 +1706,8 @@ mpLeave · modules/multijoueur.js:46
 mpRefresh · modules/multijoueur.js:47
 navigateAsset · ui/actions-etendues.js:212
 newsMore · ui/navigation-domaines.js:33
+nrgBuy · modules/energie/etat-et-calcul.js:101
+nrgSell · modules/energie/etat-et-calcul.js:110
 officeHR · ui/actions-etendues.js:137
 officeLoan · ui/actions-etendues.js:68
 officeRepay · ui/actions-etendues.js:73

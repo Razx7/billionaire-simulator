@@ -1256,6 +1256,82 @@ body[data-theme] .ti-bar i{background:linear-gradient(90deg,var(--ax-c1),var(--a
 .cv-tier{animation:cvTier 1.6s ease-out}
 @keyframes cvTier{0%{filter:none}20%{filter:brightness(1.8) drop-shadow(0 0 18px #ffd66b)}55%{filter:brightness(1.25) drop-shadow(0 0 26px color-mix(in srgb,var(--ax-c2,#8b5cf6) 70%,transparent))}100%{filter:none}}
 @media(prefers-reduced-motion:reduce){#cvCoins{display:none}.cv-surge,.cv-tier,#balance.cv-hit{animation:none}}
+/* ===== Énergie (modules/energie/page.js) : vitrine 3D, jauge d'autonomie, mix, cartes de centrales ===== */
+.nrg-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;margin:0 0 16px}
+.nrg-stage{position:relative;border-radius:20px;overflow:hidden;min-height:300px;border:1px solid color-mix(in srgb,var(--ax-c1,#4da3ff) 30%,transparent);
+ background:radial-gradient(60% 55% at 50% 58%,color-mix(in srgb,var(--nc,#4da3ff) 30%,transparent),transparent 72%),
+  radial-gradient(120% 70% at 50% 110%,#0d1a3a 0%,#060b1c 60%),linear-gradient(180deg,#0b1430,#050914);
+ box-shadow:0 24px 60px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)}
+.nrg-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:11%;height:16%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--nc,#4da3ff) 30%,transparent),transparent);filter:blur(6px)}
+#nrgStage{position:relative;z-index:1;display:block;width:100%;height:clamp(280px,34vw,440px);cursor:grab;touch-action:pan-y}
+#nrgStage:active{cursor:grabbing}
+.nrg-stage-t{position:absolute;z-index:2;left:18px;top:14px;display:grid;gap:2px;pointer-events:none}
+.nrg-stage-t b{font:700 1.35rem/1.1 var(--font-display);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.nrg-stage-t b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:.12em;background:var(--nc);box-shadow:0 0 12px var(--nc)}
+.nrg-stage-t small{color:#c3cde4}
+.nrg-sel{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+body[data-theme] .nrg-sel-b{padding:6px 12px;border-radius:999px;font-size:.84rem;color:#dfe6f5;background:rgba(8,14,34,.7);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+body[data-theme] .nrg-sel-b:hover:not(:disabled){border-color:var(--nc);color:#fff;background:color-mix(in srgb,var(--nc) 22%,rgba(8,14,34,.8))}
+body[data-theme] .nrg-sel-b.on{color:#0a0f1e;background:var(--nc);border-color:var(--nc);box-shadow:0 0 18px -2px var(--nc)}
+.nrg-nogl{position:absolute;inset:auto 0 50% 0;text-align:center;color:#c3cde4;z-index:2}
+.nrg-side{display:grid;gap:12px;align-content:start;padding:16px;border-radius:20px;background:var(--glass,var(--panel));border:1px solid var(--glass-line,var(--line))}
+.nrg-gauge{position:relative;width:150px;height:150px;margin:0 auto}
+.nrg-gauge svg{width:100%;height:100%}
+.nrg-g-bg{fill:none;stroke:color-mix(in srgb,var(--line) 85%,transparent);stroke-width:12}
+.nrg-g-fg{fill:none;stroke:url(#axAurora);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 8px var(--ax-glow,#4da3ff88))}
+.nrg-g-t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.nrg-g-t b{font:800 2rem/1 var(--font-display)}.nrg-g-t small{color:var(--muted)}
+.nrg-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nrg-kpi{padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--panel-alt) 70%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.nrg-kpi small{display:block;color:var(--muted);font-size:.76rem}.nrg-kpi b{font-variant-numeric:tabular-nums}
+.nrg-wx{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:.8rem}
+.nrg-wx span{padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ax-c1,#4da3ff) 14%,transparent);color:var(--ink)}
+.nrg-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.nrg-mix-bar{position:relative;display:flex;height:20px;border-radius:10px;overflow:visible;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.nrg-mix-bar i{display:block;height:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.nrg-mix-bar i:first-child{border-radius:10px 0 0 10px}
+.nrg-mix-dem{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 8px var(--ink)}
+.nrg-mix-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.nrg-mix-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-.05em}
+.nrg-mix-leg .dem i{background:var(--ink);width:3px;border-radius:1px}
+.nrg-mix-leg i.p{background:linear-gradient(90deg,var(--ax-c1,#4da3ff),var(--ax-c3,#22d3ee))}
+.nrg-sub{margin:18px 0 8px;font-size:.95rem}
+.nrg-part{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;font-size:.86rem;margin:6px 0}
+.nrg-part>div{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.nrg-part i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ax-c1,#4da3ff),var(--ax-c2,#8b5cf6))}
+.nrg-hist{display:block;width:100%;height:130px}
+.nrg-h-bars rect{fill:color-mix(in srgb,var(--ax-c1,#4da3ff) 70%,transparent)}
+.nrg-h-dem{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.nrg-tot{margin:10px 0 0;font-size:.84rem}
+.nrg-title{margin:6px 0 12px}
+.nrg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.nrg-card{display:grid;grid-template-rows:auto 1fr;border-radius:18px;overflow:hidden;background:var(--glass,var(--panel));border:1px solid var(--glass-line,var(--line));
+ transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
+.nrg-card.sel{border-color:color-mix(in srgb,var(--nc) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--nc) 40%,transparent) inset,0 16px 36px -18px var(--nc)}
+@media(hover:hover){.nrg-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--nc) 70%,transparent)}}
+body[data-theme] .nrg-pick{display:block;width:100%;padding:0;margin:0;border:0;border-radius:0;cursor:pointer;
+ background:radial-gradient(70% 70% at 50% 62%,color-mix(in srgb,var(--nc) 32%,transparent),transparent 72%),linear-gradient(180deg,#0c1533,#070c1f)}
+body[data-theme] .nrg-pick:hover:not(:disabled){background:radial-gradient(75% 75% at 50% 62%,color-mix(in srgb,var(--nc) 45%,transparent),transparent 72%),linear-gradient(180deg,#0c1533,#070c1f)}
+.nrg-th{display:grid;place-items:center;aspect-ratio:3/2;color:var(--nc)}
+.nrg-th img{width:100%;height:100%;object-fit:cover;display:block;animation:nrgIn .5s ease both}
+@keyframes nrgIn{from{opacity:0;transform:scale(.96)}}
+.nrg-card.locked .nrg-th{filter:grayscale(.85) brightness(.6)}
+.nrg-cb{display:grid;gap:8px;padding:12px 14px 14px;align-content:start}
+.nrg-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nrg-ch h3{margin:0;font-size:1.05rem}
+.nrg-own{font-variant-numeric:tabular-nums;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--nc) 22%,transparent);color:var(--ink);font-size:.82rem}
+.nrg-cb>p{margin:0;font-size:.86rem}
+.nrg-chips{display:flex;flex-wrap:wrap;gap:5px}
+.nrg-chip{font-size:.76rem;padding:2px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) 90%,transparent);color:var(--muted)}
+.nrg-chip.good{color:var(--green)}.nrg-chip.bad{color:var(--red)}
+.nrg-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}
+.nrg-dl div{min-width:0}.nrg-dl dt{font-size:.72rem;color:var(--muted)}.nrg-dl dd{margin:0;font-size:.88rem;font-weight:600}
+.nrg-lock{margin:0;color:var(--muted);font-size:.85rem;display:flex;gap:6px;align-items:center}
+.nrg-card .actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:900px){.nrg-hero,.nrg-grid2{grid-template-columns:1fr}}
+@media(max-width:700px){#nrgStage{height:250px}.nrg-sel{position:relative;left:auto;right:auto;bottom:auto;padding:0 10px 12px}.nrg-stage::after{bottom:22%}.nrg-cards{grid-template-columns:1fr}.nrg-dl{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.nrg-th img{animation:none}.nrg-card,.nrg-g-fg{transition:none}}
 /* ===== Passe mobile (≤ 700 px) : en-tête compact, onglets défilants, cibles tactiles, graphiques lisibles ===== */
 @media(max-width:700px){
  /* menu du haut : une seule ligne, titre sur une ligne */
@@ -2431,7 +2507,7 @@ function businessFinance(b,i){
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
   *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*dynThemeBoost(sector,b)*evtBoost()*qdBoost()*(typeof bxBoost==='function'?bxBoost():1)*elanBoost()*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
- const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy)
+ const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy*(typeof nrgCut==='function'?nrgCut():1))
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)
   *(1+branchFee(b)+o.production*.019+o.marketing*.009+(o.exportTo>=0?.045:0))*(o.efficient?.94:1)*(o.green?.95:1)
   *(industrial(i)?(linked?.86:1+(s.macroData.materials-1)*.62):1)*techCosts[sector];
@@ -2462,7 +2538,7 @@ function worth(){
 }
 const rigCost=()=>round(3500*1.64**s.rig);
 const rigCostValue=()=>s.rig?round(3500*(1.64**s.rig-1)/.64*.42):0;
-const miningFee=()=>s.rig*.56*minePower()*s.macroData.energy*place(s.profile.country).energy*(s.tech[5]?.63:1);
+const miningFee=()=>s.rig*.56*minePower()*s.macroData.energy*place(s.profile.country).energy*(s.tech[5]?.63:1)*(typeof nrgCut==='function'?nrgCut():1);
 function operating(){
  let revenue=sideHustleIncome(),expense=0,tax=0;
  s.businesses.forEach((b,i)=>{if(b){const f=businessFinance(b,i);revenue+=f.revenue;expense+=f.payroll+f.fixed+f.tax;tax+=f.tax;}});
@@ -7443,7 +7519,7 @@ function aiKwh(d){
  const c=countries[d.country], macro=clip(s.macroData.energy||1,.5,3), base=.11*c.energy*macro;
  let p=d.contract===1&&d.lockUntil>s.t?d.lock:base*AI_CONTRACT[d.contract][1];
  if(d.contract!==2&&aiRegActive(1))p*=1.25;
- return p;
+ return p*(typeof nrgCut==='function'?nrgCut():1);   /* centrales du joueur (energie/etat-et-calcul.js) */
 }
 const aiSlots=d=>AI_TIERS[d.tier][1], aiUsed=d=>sum(d.chips,x=>x), aiReady=d=>d.built<=s.t;
 function aiKw(d){return sum(d.chips,(n,g)=>n*AI_CHIPS[g][3]*(aiOwnChip(g)?.85:1))*AI_COOL[d.cool][1]*(d.cool===0&&aiHeat()?1.1:1);}
@@ -12326,6 +12402,397 @@ setInterval(()=>{
   for(const el of [byId('balance'),document.querySelector('#view .dz-net')])if(el){el.classList.remove('cv-tier');void el.offsetWidth;el.classList.add('cv-tier');setTimeout(()=>el.classList.remove('cv-tier'),1700);}
  cvLevel=lv;cvWorth=w;
 },2000);
+/* ===== Énergie propre : centrales du joueur (état, calcul, effets) — page : energie/page.js, modèles 3D : energie/modeles-3d.js =====
+   Six types de centrales (NRG_T). Chaque jour de jeu, la production (MWh) est comparée à la consommation du groupe, estimée à partir
+   des frais d'énergie réels : part énergie des frais fixes des sociétés (terme .24 × prix pays dans businessFinance), frais de minage,
+   électricité des labos d'IA (aiEnergyCost). Prix de référence : 110 €/MWh × prix du pays × conjoncture de l'énergie.
+   Couverture = production / consommation (≤ 1). Les frais d'énergie sont multipliés par nrgCut() = 1 − 60 % × couverture
+   (le réseau, le transport et les pointes restent payés). Le surplus est revendu à 55 % du prix ; entretien annuel (% du prix d'achat)
+   et combustible du gaz payés chaque jour. Solaire et éolien varient selon une météo du jour tirée par hash32 (aucun rng()).
+   ESG : + jusqu'à 8 points selon la part propre couverte, − jusqu'à 6 pour le gaz. Revente d'une centrale : 60 % du prix.
+   État : s.v4.nrg = {n:[6 entiers], saved, sold, cost, hist:[[prod,dem], … 30 jours]}, assaini sur place par ensureNrg.
+   Tout est neutre en x6Legacy (nrgCut() = 1, aucun flux, valeur 0, ESG inchangé). */
+const NRG_T=[
+ {id:'sol',name:'Ferme solaire',short:'Solaire',price:1.5e6,mw:4,cf:.21,esg:1,maint:.012,max:60,req:-1,col:'#ffc94a',
+  txt:'Peu chère et propre, mais dépend du soleil : la production varie chaque jour.'},
+ {id:'eol',name:'Parc éolien',short:'Éolien',price:5e6,mw:12,cf:.34,esg:1,maint:.02,max:60,req:-1,col:'#7fd8ff',
+  txt:'Bon rendement, irrégulier : certains jours sans vent, d’autres en tempête.'},
+ {id:'hyd',name:'Barrage hydroélectrique',short:'Hydro',price:6e7,mw:90,cf:.48,esg:.8,maint:.015,max:8,req:-1,col:'#3f9bff',
+  txt:'Production stable et propre. Peu de sites : 8 barrages au plus.'},
+ {id:'gaz',name:'Centrale à gaz',short:'Gaz',price:2e7,mw:120,cf:.88,esg:-1.5,maint:.025,fuel:.42,max:20,req:-1,col:'#ff8a4c',
+  txt:'Fiable et puissante, mais paie son combustible et abîme ton score ESG.'},
+ {id:'nuc',name:'Réacteur nucléaire',short:'Nucléaire',price:6e8,mw:450,cf:.92,esg:.6,maint:.02,max:12,req:5,col:'#9cff6e',
+  txt:'Très cher, très puissant, sans CO₂. Demande la recherche « Énergies renouvelables ».'},
+ {id:'fus',name:'Réacteur à fusion',short:'Fusion',price:8e9,mw:3000,cf:.95,esg:1,maint:.03,max:5,req:6,col:'#d68bff',
+  txt:'L’énergie des étoiles. Demande la recherche « Informatique quantique ».'}
+];
+const NRG_SAVE=.6, NRG_SELL=.55, NRG_RESALE=.6, NRG_HIST=30;
+const NRG_Y=360;                        /* jours de jeu par an (entretien annuel → par jour) */
+const nrgOn=()=>typeof x6Legacy==='undefined'||!x6Legacy;
+function ensureNrg(){
+ const e=s.v4.nrg&&typeof s.v4.nrg==='object'&&!Array.isArray(s.v4.nrg)?s.v4.nrg:(s.v4.nrg={});
+ const n=Array.isArray(e.n)?e.n:[];
+ e.n=NRG_T.map((t,k)=>SAN.int(n[k],0,t.max,0));
+ e.saved=SAN.num(e.saved,0,1e18,0);e.sold=SAN.num(e.sold,0,1e18,0);e.cost=SAN.num(e.cost,0,1e18,0);
+ e.hist=(Array.isArray(e.hist)?e.hist:[]).filter(h=>Array.isArray(h)&&h.length===2).slice(-NRG_HIST).map(h=>[SAN.num(h[0],0,1e15,0),SAN.num(h[1],0,1e15,0)]);
+}
+const nrg=()=>{if(!s.v4.nrg)ensureNrg();return s.v4.nrg;};
+const nrgUnits=()=>nrg().n.reduce((a,b)=>a+b,0);
+/* prix de référence de l'électricité (€/MWh) dans le pays du joueur */
+const nrgPrice=()=>110*place(s.profile.country).energy*clip(s.macroData.energy||1,.5,3);
+const nrgDay=()=>Math.floor(s.t/DAY);
+/* météo du jour (facteur multiplicatif du facteur de charge) : solaire 0,45-1,55 ; éolien 0,25-1,75 */
+function nrgWeather(k,d=nrgDay()){
+ if(k===0)return .45+1.1*hash32(d,1,77);
+ if(k===1)return .25+1.5*hash32(d,2,77);
+ return 1;
+}
+const nrgUnitMWh=(k,d)=>NRG_T[k].mw*NRG_T[k].cf*nrgWeather(k,d)*24;
+function nrgProd(d){const n=nrg().n;return NRG_T.map((t,k)=>n[k]*nrgUnitMWh(k,d));}
+
+/* consommation brute (avant économie) en € par jour de jeu, par poste */
+let nrgRaw=false,nrgDirty=true,nrgCutVal=1,nrgState=null;
+function nrgDemandEur(){
+ nrgRaw=true;
+ try{
+  let biz=0,mine=0,ai=0;
+  s.businesses.forEach((b,i)=>{if(!b)return;const c=place(b.office.country),f=businessFinance(b,i),e=.24*c.energy;biz+=f.fixed*e/(.76+e)*DAY;});
+  if(s.rig>0)mine=miningFee()*DAY;
+  if(typeof aiEnergyCost==='function'&&s.v4.x5&&Array.isArray(s.v4.x5.dcs)&&s.v4.x5.dcs.length)ai=aiEnergyCost(s.v4.x5);
+  return {biz,mine,ai,total:biz+mine+ai};
+ }finally{nrgRaw=false;}
+}
+/* état complet du jour : consommation, production, couverture, flux en € (mis en cache, recalculé chaque jour et après un achat) */
+function nrgCalc(){
+ const P=nrgPrice(),dem=nrgDemandEur(),demMWh=dem.total/P,prod=nrgProd(),prodMWh=prod.reduce((a,b)=>a+b,0),n=nrg().n;
+ const cover=demMWh>0?Math.min(1,prodMWh/demMWh):(prodMWh>0?1:0),surplus=Math.max(0,prodMWh-demMWh);
+ const saved=dem.total*NRG_SAVE*cover,sold=surplus*P*NRG_SELL;
+ const maint=NRG_T.reduce((a,t,k)=>a+n[k]*t.price*t.maint/NRG_Y,0),fuel=n[3]*nrgUnitMWh(3)*P*(NRG_T[3].fuel||0);
+ const clean=prodMWh>0?(prodMWh-prod[3])/prodMWh:0;
+ return nrgState={P,dem,demMWh,prod,prodMWh,cover,surplus,saved,sold,maint,fuel,net:saved+sold-maint-fuel,clean,day:nrgDay()};
+}
+function nrgRefresh(){
+ if(!nrgOn()){nrgCutVal=1;nrgState=null;return;}
+ const st=nrgCalc();nrgCutVal=nrgUnits()?1-NRG_SAVE*st.cover:1;nrgDirty=false;
+}
+/* facteur appliqué aux frais d'énergie (sociétés, minage, IA) — 1 sans centrale, en x6Legacy et pendant la mesure */
+function nrgCut(){
+ if(nrgRaw||!nrgOn()||!s.v4||!s.v4.nrg||!nrgUnits())return 1;
+ if(nrgDirty||!nrgState||nrgState.day!==nrgDay())nrgRefresh();
+ return nrgCutVal;
+}
+/* chaque jour : revente du surplus, entretien, combustible ; historique */
+function nrgDaily(){
+ if(!nrgOn()||!s.v4.nrg)return;
+ const e=nrg();if(!nrgUnits()){e.hist=[];return;}
+ nrgRefresh();const st=nrgState;
+ if(st.sold>0)give(st.sold);
+ const out=st.maint+st.fuel;if(out>0)s.cash=round(Math.max(0,s.cash-out));
+ e.saved=Math.min(1e18,e.saved+st.saved);e.sold=Math.min(1e18,e.sold+st.sold);e.cost=Math.min(1e18,e.cost+out);
+ e.hist.push([st.prodMWh,st.demMWh]);if(e.hist.length>NRG_HIST)e.hist.splice(0,e.hist.length-NRG_HIST);
+}
+/* valeur de revente des centrales, comptée dans la fortune */
+function nrgWorth(){if(!nrgOn()||!s.v4||!s.v4.nrg)return 0;const n=s.v4.nrg.n;return NRG_T.reduce((a,t,k)=>a+(n[k]||0)*t.price*NRG_RESALE,0);}
+/* ESG : part propre couverte (jusqu'à +8), gaz (jusqu'à −6) */
+function nrgEsg(){
+ if(!nrgOn()||!s.v4||!s.v4.nrg||!nrgUnits())return 0;
+ const st=nrgState||nrgCalc(),gas=st.prodMWh>0?st.prod[3]/st.prodMWh:0;
+ return 8*st.cover*st.clean-6*st.cover*gas;
+}
+{const _esg=computeESG;computeESG=function(){const v=_esg();const d=nrgEsg();return d?Math.round(clip(v+d,0,100)):v;};}
+const nrgLocked=k=>NRG_T[k].req>=0&&!s.tech[NRG_T[k].req];
+Object.assign(actions,{
+ nrgBuy:(k,q)=>{
+  if(!nrgOn())throw Error('Indisponible dans ce mode.');
+  const t=NRG_T[k];if(!t)throw Error('Centrale inconnue.');
+  if(nrgLocked(k))throw Error('Recherche requise : '+techs[t.req][0]+'.');
+  const e=nrg(),c=Math.max(1,Math.min(q||1,t.max-e.n[k]));
+  if(e.n[k]>=t.max)throw Error('Maximum atteint ('+t.max+').');
+  requireCash(t.price*c);e.n[k]+=c;nrgDirty=true;nrgRefresh();
+  notice((c>1?c+' × ':'')+t.name+' · en service','good');
+ },
+ nrgSell:k=>{
+  const t=NRG_T[k],e=nrg();if(!t||!e.n[k])throw Error('Aucune centrale à revendre.');
+  if(typeof confirmOp==='function'&&!confirmOp('Revendre une unité « '+t.name+' » pour '+compact(t.price*NRG_RESALE)+' ?'))return;
+  e.n[k]--;give(t.price*NRG_RESALE);nrgDirty=true;nrgRefresh();
+ }
+});
+onEnsure(ensureNrg);onDay(nrgDaily);onWorth(nrgWorth);
+/* ===== Énergie : maquettes 3D des six centrales (WebGL brut, géométrie T3 de trophees-3d.js) =====
+   NRG_MODELS[k]() renvoie des pièces {g, c (couleur), m (métal 0-1), e (émission), spin {p, ax, sp}, pulse}.
+   - Vignettes : rendu unique en WebP (cache nrg3dCache), produit à la demande une image par tâche (file nrg3dQueue).
+   - Vitrine de la page Énergie (canvas #nrgStage) : la maquette choisie tourne (pales, plasma…), glisser pour la faire pivoter.
+     La boucle requestAnimationFrame ne tourne que sur la page Énergie, onglet visible, vitrine à l'écran ; elle s'arrête d'elle-même
+     dès qu'une de ces conditions manque (relancée par render). Si l'on réduit les animations : une image fixe.
+   Sans WebGL : icône SVG. Aucun rng(), rien n'est sauvegardé. */
+const NRG_MODELS=(()=>{
+ const PI=Math.PI;
+ const B=(w,h,d,x,y,z,o)=>T3.xf(T3.box(w,h,d,Math.min(w,h,d)*.08,0),Object.assign({t:[x,y+h/2,z]},o||{}));
+ const C=(r,h,x,y,z,seg)=>T3.xf(T3.cyl(r,h,seg||24,0),{t:[x,y,z]});
+ const S=(r,x,y,z)=>T3.xf(T3.sphere(r,12,0),{t:[x,y,z]});
+ const base=(col,w)=>({g:T3.xf(T3.extrude(T3.rrect(w||2.7,w||2.7,.28,6),.09,.035,0),{rx:-PI/2,t:[0,-.09,0]}),c:col});
+ const skirt=w=>({g:T3.xf(T3.extrude(T3.rrect((w||2.7)+.06,(w||2.7)+.06,.3,6),.06,.02,0),{rx:-PI/2,t:[0,-.2,0]}),c:'#3a3128'});
+ function turbine(x,z,sc,sp){
+  const P=[],H=2.0*sc,L=.62*sc;
+  P.push({g:T3.xf(T3.lathe([[0,0],[.075*sc,0],[.075*sc,0],[.04*sc,H],[.04*sc,H],[0,H]],20,0),{t:[x,0,z]}),c:'#eef2f6',m:.15});
+  P.push({g:B(.12*sc,.12*sc,.36*sc,x,H-.04*sc,z-.02*sc),c:'#f4f6f9',m:.2});
+  const hub=[x,H+.02*sc,z+.19*sc],bl=[];
+  bl.push(T3.xf(T3.sphere(.06*sc,10,0),{t:hub}));
+  for(let a=0;a<3;a++){
+   const g=T3.extrude([[-.035*sc,0],[.035*sc,0],[.02*sc,L],[0,L+.02*sc],[-.012*sc,L*.6]],.008*sc,0,0);
+   bl.push(T3.xf(g,{rz:a*2*PI/3+.3,t:hub}));
+  }
+  bl.forEach(g=>P.push({g,c:'#ffffff',m:.1,spin:{p:hub,ax:'z',sp}}));
+  return P;
+ }
+ return [
+  /* 0 · ferme solaire : 4 × 3 panneaux inclinés sur pieds, onduleur */
+  ()=>{const P=[base('#4f9a5c'),skirt()];
+   for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+    const x=-.9+c*.6,z=-.75+r*.66,o={rx:-.5};
+    P.push({g:T3.xf(T3.box(.54,.024,.38,.006,0),{rx:-.5,t:[x,.32,z]}),c:'#c9d2de',m:.7});
+    P.push({g:T3.xf(T3.box(.5,.03,.34,.006,0),{rx:-.5,t:[x,.335,z+.006]}),c:'#18386f',m:.85});
+    P.push({g:B(.03,.3,.03,x-.2,0,z+.05),c:'#8e99a8',m:.6},{g:B(.03,.3,.03,x+.2,0,z+.05),c:'#8e99a8',m:.6});
+   }
+   P.push({g:B(.34,.26,.24,1.05,0,1.0),c:'#f2f4f7',m:.1},{g:B(.36,.04,.26,1.05,.26,1.0),c:'#ffc94a',m:.3});
+   return {parts:P,yaw:.5};},
+  /* 1 · parc éolien : trois éoliennes */
+  ()=>{const P=[base('#5aa564'),skirt()].concat(turbine(-.7,-.55,.8,1.6),turbine(.65,-.2,.95,1.25),turbine(-.05,.6,.7,1.9));
+   P.push({g:B(.3,.2,.22,.9,0,.95),c:'#e9edf2'});return {parts:P,yaw:.35};},
+  /* 2 · barrage : retenue, mur, déversoirs, usine, rivière */
+  ()=>{const P=[base('#5d7d4f'),skirt()];
+   P.push({g:B(.34,1.05,1.5,-1.15,0,-.55),c:'#4f8a4c'},{g:B(.34,1.05,1.5,1.15,0,-.55),c:'#4f8a4c'});
+   P.push({g:B(2.0,.72,1.15,0,0,-.66),c:'#2f7fd6',m:.6});
+   P.push({g:B(2.3,.95,.26,0,0,0),c:'#cfd0cb',m:.05},{g:B(2.32,.06,.3,0,.95,0),c:'#b4b6b0'});
+   for(let k=-1;k<=1;k++)P.push({g:B(.2,.78,.05,k*.45,.05,.15),c:'#e6f4ff',e:.35});
+   P.push({g:B(.55,.04,1.15,0,0,.72),c:'#2f86e0',m:.6});
+   P.push({g:B(.62,.32,.4,.78,0,.48),c:'#8d99a8',m:.2},{g:B(.66,.05,.44,.78,.32,.48),c:'#3f9bff',m:.3});
+   return {parts:P,yaw:.45};},
+  /* 3 · centrale à gaz : hall, cheminées rayées, sphères de stockage, conduites */
+  ()=>{const P=[base('#59606b'),skirt()];
+   P.push({g:B(1.1,.5,.62,-.25,0,.35),c:'#dde1e7',m:.1},{g:B(1.12,.07,.64,-.25,.5,.35),c:'#ff8a4c',m:.2});
+   [[.55,-.3],[.85,-.45]].forEach(([x,z])=>{P.push({g:C(.09,1.7,x,0,z),c:'#eceff3',m:.1});
+    [1.3,1.56].forEach(y=>P.push({g:C(.096,.12,x,y,z),c:'#e5484d'}));
+    P.push({g:S(.12,x+.05,1.84,z),c:'#dfe3ea',e:.15},{g:S(.09,x+.16,1.95,z),c:'#e8ebf0',e:.15});});
+   [[-.85,-.55],[-.28,-.7]].forEach(([x,z])=>{P.push({g:S(.27,x,.4,z),c:'#f3f5f8',m:.45});
+    [[-.15,-.15],[.15,-.15],[-.15,.15],[.15,.15]].forEach(([a,b])=>P.push({g:C(.022,.25,x+a,0,z+b,8),c:'#8a94a3',m:.6}));});
+   P.push({g:T3.xf(T3.cyl(.045,1.0,12,0),{rz:PI/2,t:[.4,.18,-.15]}),c:'#c0c6cf',m:.7});
+   return {parts:P,yaw:.55};},
+  /* 4 · nucléaire : deux tours de refroidissement, dôme, salle des machines, vapeur */
+  ()=>{const P=[base('#55a061'),skirt()];
+   const tower=(x,z,s)=>{P.push({g:T3.xf(T3.lathe([[.55*s,0],[.47*s,.4*s],[.37*s,.9*s],[.35*s,1.15*s],[.39*s,1.38*s],[.42*s,1.45*s]],40,0),{t:[x,0,z]}),c:'#d3cec6'});
+    P.push({g:T3.xf(T3.torus(.42*s,.025,40,6,0,2*PI,0),{rx:PI/2,t:[x,1.45*s,z]}),c:'#b9b3aa'});
+    [[0,.2,.3],[.12,.4,.26],[-.1,.55,.22]].forEach(([dx,dy,r])=>P.push({g:S(r*s,x+dx*s,1.45*s+dy*s,z),c:'#f4f7fb',e:.25,pulse:.08}));};
+   tower(-.7,-.45,1);tower(.2,-.8,.85);
+   P.push({g:C(.34,.42,.75,0,.3),c:'#e9edf2',m:.1},{g:T3.xf(T3.lathe([[.34,0],[.33,.08],[.28,.2],[.18,.3],[0,.34]],32,0),{t:[.75,.42,.3]}),c:'#eef1f5',m:.15});
+   P.push({g:B(.8,.34,.42,-.2,0,.6),c:'#9aa7b8',m:.2},{g:B(.82,.05,.44,-.2,.34,.6),c:'#9cff6e',m:.2});
+   return {parts:P,yaw:.4};},
+  /* 5 · fusion : tokamak, bobines, plasma lumineux, solénoïde */
+  ()=>{const P=[base('#2f3647'),skirt()];
+   P.push({g:C(1.0,.12,0,0,0,48),c:'#3e475c',m:.6});
+   P.push({g:T3.xf(T3.torus(.72,.24,56,20,0,2*PI,0),{rx:PI/2,t:[0,.6,0]}),c:'#a9b3c4',m:.9});
+   for(let k=0;k<12;k++){const a=k/12*2*PI;P.push({g:T3.xf(T3.torus(.3,.045,24,8,0,2*PI,0),{ry:-a,t:[Math.cos(a)*.72,.6,Math.sin(a)*.72]}),c:'#c8803f',m:.85});}
+   P.push({g:T3.xf(T3.torus(.72,.1,56,14,0,2*PI,0),{rx:PI/2,t:[0,.6,0]}),c:'#e3a2ff',e:1.4,pulse:.35});
+   P.push({g:C(.15,1.25,0,.12,0),c:'#7d8799',m:.7},{g:C(.19,.08,0,1.3,0),c:'#d68bff',e:.6,pulse:.25});
+   [0,1,2,3].forEach(k=>{const a=k*PI/2+PI/4;P.push({g:C(.05,.38,Math.cos(a)*.98,.12,Math.sin(a)*.98,10),c:'#59637a',m:.6});});
+   return {parts:P,yaw:.3,pitch:.55};}
+ ];
+})();
+
+/* ---------- rendu ---------- */
+let nrg3dGL=null,nrg3dOk=true;
+const nrg3dCache={},nrg3dGeo={},nrg3dQueue=[];
+const nrgLin=h=>{const n=parseInt(h.slice(1),16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>Math.pow(v,2.2));};
+function nrg3dInit(){
+ if(nrg3dGL||!nrg3dOk)return nrg3dGL;
+ try{
+  const c=document.createElement('canvas');c.width=720;c.height=480;
+  const gl=c.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
+  if(!gl){nrg3dOk=false;return null;}
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o;};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n;uniform mat4 M,VP;varying vec3 vN,vW;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=mat3(M)*n;gl_Position=VP*w;}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 vN,vW;uniform vec3 col,eye;uniform float metal,emis;
+void main(){vec3 N=normalize(vN),V=normalize(eye-vW);if(dot(N,V)<0.)N=-N;
+ vec3 L=normalize(vec3(-.45,.85,.55)),H=normalize(L+V);float nl=max(dot(N,L),0.),nv=clamp(dot(N,V),0.,1.),fr=pow(1.-nv,5.);
+ vec3 sky=vec3(.55,.68,.95),gnd=vec3(.28,.24,.2),amb=mix(gnd,sky,N.y*.5+.5)*.55;
+ vec3 R=reflect(-V,N);vec3 env=mix(vec3(.35,.38,.42),vec3(.85,.92,1.05),smoothstep(-.2,.6,R.y));
+ float sp=pow(max(dot(N,H),0.),mix(30.,140.,metal))*mix(.25,1.6,metal);
+ vec3 c=col*(amb*(1.-metal*.6)+vec3(1.,.96,.9)*nl*1.15*(1.-metal*.5))+env*col*metal*(.35+.65*fr)+vec3(sp)+vec3(.06)*fr;
+ c+=col*emis*1.6;
+ c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);
+ gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('link');
+  gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+  const U={};['M','VP','col','eye','metal','emis'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const out=document.createElement('canvas');out.width=360;out.height=240;
+  nrg3dGL={gl,c,U,ap:gl.getAttribLocation(pr,'p'),an:gl.getAttribLocation(pr,'n'),out,ctx:out.getContext('2d')};
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();nrg3dGL=null;Object.keys(nrg3dGeo).forEach(k=>delete nrg3dGeo[k]);});
+ }catch(e){nrg3dOk=false;nrg3dGL=null;}
+ return nrg3dGL;
+}
+function nrg3dMesh(R,k){
+ if(nrg3dGeo[k])return nrg3dGeo[k];
+ const gl=R.gl,d=NRG_MODELS[k]();let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+ d.parts.forEach(o=>{const g=o.g;for(let i=0;i<g.p.length;i++){const a=i%3;mn[a]=Math.min(mn[a],g.p[i]);mx[a]=Math.max(mx[a],g.p[i]);}});
+ const m=d.parts.map(o=>{const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o.g.p),gl.STATIC_DRAW);
+  const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o.g.n),gl.STATIC_DRAW);
+  return {pb,nb,n:o.g.p.length/3,col:nrgLin(o.c),m:o.m||0,e:o.e||0,spin:o.spin,pulse:o.pulse||0};});
+ return nrg3dGeo[k]={m,mn,mx,yaw:d.yaw||0,pitch:d.pitch==null?.48:d.pitch};
+}
+/* rotation d'angle a autour de l'axe ax ('x','y','z') passant par le point p */
+function nrgSpinMat(X,p,ax,a){
+ const c=Math.cos(a),s=Math.sin(a);
+ const R=ax==='z'?[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]:ax==='x'?[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]:[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1];
+ return X.mul(X.tr(p[0],p[1],p[2]),X.mul(R,X.tr(-p[0],-p[1],-p[2])));
+}
+/* dessine la maquette k dans le contexte (taille w × h), angle yaw, temps t (s) */
+function nrg3dDraw(k,w,h,yaw,t){
+ const R=nrg3dInit();if(!R||!NRG_MODELS[k])return null;
+ const gl=R.gl;if(gl.isContextLost())return null;
+ const g=nrg3dMesh(R,k),X=trp3dMat();
+ const cy=(g.mn[1]+g.mx[1])/2,size=Math.max(g.mx[1]-g.mn[1],Math.hypot(g.mx[0]-g.mn[0],g.mx[2]-g.mn[2])*.82),fov=.52,aspect=w/h;
+ const dist=size/2/Math.tan(fov/2)*1.25,p=g.pitch,eye=[0,cy+Math.sin(p)*dist,Math.cos(p)*dist];
+ const M=X.rotY(g.yaw+yaw),VP=X.mul(X.persp(fov,aspect,dist*.2,dist*4),X.look(eye,[0,cy-.1,0]));
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const U=R.U;gl.uniformMatrix4fv(U.VP,false,VP);
+ /* œil dans le repère de l'objet tourné : l'éclairage suit la caméra fixe */
+ gl.uniform3fv(U.eye,eye);
+ g.m.forEach(o=>{
+  const Mo=o.spin?X.mul(M,nrgSpinMat(X,o.spin.p,o.spin.ax,t*o.spin.sp)):M;
+  gl.uniformMatrix4fv(U.M,false,Mo);gl.uniform3fv(U.col,o.col);gl.uniform1f(U.metal,o.m);
+  gl.uniform1f(U.emis,o.e*(o.pulse?1+o.pulse*Math.sin(t*2.4):1));
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.pb);gl.enableVertexAttribArray(R.ap);gl.vertexAttribPointer(R.ap,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.nb);gl.enableVertexAttribArray(R.an);gl.vertexAttribPointer(R.an,3,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,o.n);
+ });
+ return R;
+}
+function nrg3dThumbRender(k){
+ const R=nrg3dDraw(k,720,480,0,.8);if(!R)return null;
+ const x=R.ctx;x.clearRect(0,0,360,240);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(R.c,0,0,720,480,0,0,360,240);
+ const u=R.out.toDataURL('image/webp',.88);return u&&u.length>200?u:null;
+}
+/* vignette : image si prête, sinon null (et mise en file) */
+function nrg3dThumb(k){
+ if(k in nrg3dCache)return nrg3dCache[k]||null;
+ if(!nrg3dOk)return null;
+ if(!nrg3dQueue.includes(k)){nrg3dQueue.push(k);if(nrg3dQueue.length===1)setTimeout(nrg3dPump,16);}
+ return null;
+}
+function nrg3dPump(){
+ const k=nrg3dQueue[0];if(k===undefined)return;
+ if(!(k in nrg3dCache)){let u=null;if(nrg3dOk)try{u=nrg3dThumbRender(k);}catch(e){nrg3dOk=false;}nrg3dCache[k]=u||false;
+  if(u)document.querySelectorAll('[data-n3="'+k+'"]').forEach(el=>{el.removeAttribute('data-n3');el.classList.add('n3');el.innerHTML='<img src="'+esc(u)+'" alt="" draggable="false">';});}
+ nrg3dQueue.shift();if(nrg3dQueue.length)setTimeout(nrg3dPump,16);
+}
+
+/* ---------- vitrine animée (page Énergie seulement) ---------- */
+const nrgView={sel:0,yaw:0,drag:null,raf:0,t0:0,last:0};
+function nrgStageOk(cv){return cv&&cv.isConnected&&typeof tab!=='undefined'&&tab==='energy'&&!document.hidden;}
+/* le graphique générique (plot) dessine dans le premier <canvas> de la page : pas sur la vitrine */
+{const _plot=plot;plot=function(){if(tab==='energy')return;_plot();};}
+function nrgStageFrame(now){
+ nrgView.raf=0;
+ const cv=document.getElementById('nrgStage');if(!nrgStageOk(cv))return;
+ const anim=typeof canAnimate==='function'&&canAnimate();
+ if(now-nrgView.last>=31||!anim){
+  nrgView.last=now;const t=(now-nrgView.t0)/1000;
+  if(anim&&!nrgView.drag)nrgView.yaw+=.0045;
+  const W=cv.width,H=cv.height,R=nrg3dDraw(nrgView.sel,Math.min(720,W),Math.min(480,H),nrgView.yaw,anim?t:.8);
+  if(R){const x=cv.getContext('2d');x.clearRect(0,0,W,H);x.drawImage(R.c,0,480-Math.min(480,H),Math.min(720,W),Math.min(480,H),0,0,W,H);}
+ }
+ if(anim)nrgView.raf=requestAnimationFrame(nrgStageFrame);
+}
+function nrgStageKick(){
+ const cv=document.getElementById('nrgStage');
+ if(!nrgStageOk(cv)||nrgView.raf)return;
+ if(!cv.dataset.bound){cv.dataset.bound='1';
+  cv.addEventListener('pointerdown',e=>{nrgView.drag={x:e.clientX,y:nrgView.yaw};try{cv.setPointerCapture(e.pointerId);}catch(err){}});
+  cv.addEventListener('pointermove',e=>{if(nrgView.drag){nrgView.yaw=nrgView.drag.y+(e.clientX-nrgView.drag.x)*.012;if(!(typeof canAnimate==='function'&&canAnimate()))nrgStageKick();}});
+  const up=()=>{nrgView.drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ }
+ if(!nrgView.t0)nrgView.t0=performance.now();
+ nrgView.raf=requestAnimationFrame(nrgStageFrame);
+}
+{const _render=render;render=function(...a){const r=_render.apply(this,a);try{nrgStageKick();}catch(e){}return r;};}
+document.addEventListener('visibilitychange',()=>{try{nrgStageKick();}catch(e){}});
+/* ===== Énergie : page « energy » (domaine Entreprises) — style css/99-energie.css =====
+   Vitrine 3D animée de la centrale choisie (modeles-3d.js), jauge d'autonomie, bilan du jour, mix de production face à la
+   consommation, détail de la consommation, 30 derniers jours, puis une carte par centrale (vignette 3D, chiffres, rentabilité, achat). */
+const nrgFmt=v=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:v<10?1:0}).format(v);
+const nrgMWh=v=>v>=1e6?nrgFmt(v/1e6)+' TWh':v>=1e3?nrgFmt(v/1e3)+' GWh':nrgFmt(v)+' MWh';
+const nrgMW=v=>v>=1000?nrgFmt(v/1000)+' GW':nrgFmt(v)+' MW';
+/* rentabilité estimée d'une unité de plus (€/jour de jeu) et délai de retour */
+function nrgUnitValue(k,st){
+ const t=NRG_T[k],mwh=t.mw*t.cf*24,P=st.P,usable=Math.max(0,st.demMWh-st.prodMWh);
+ const inUse=Math.min(mwh,usable),extra=mwh-inUse;
+ const gain=inUse*P*NRG_SAVE+extra*P*NRG_SELL-t.price*t.maint/NRG_Y-(t.fuel?mwh*P*t.fuel:0);
+ return {gain,days:gain>0?t.price/gain:Infinity};
+}
+const nrgDelay=d=>!isFinite(d)?'jamais (perte)':d<=360?'≈ '+Math.max(1,Math.round(d))+' jours de jeu':'≈ '+nrgFmt(d/360)+' ans de jeu';
+function nrgGauge(p){
+ const r=58,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));
+ return '<div class="nrg-gauge"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="'+r+'" class="nrg-g-bg"/>'
+  +'<circle cx="70" cy="70" r="'+r+'" class="nrg-g-fg" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-v)).toFixed(1)+'" transform="rotate(-90 70 70)"/></svg>'
+  +'<div class="nrg-g-t"><b>'+Math.round(v*100)+' %</b><small>autonomie</small></div></div>';
+}
+function nrgMix(st){
+ const max=Math.max(st.prodMWh,st.demMWh,1),segs=st.prod.map((v,k)=>v>0?'<i style="width:'+(v/max*100).toFixed(2)+'%;background:'+NRG_T[k].col+'" title="'+esc(NRG_T[k].short+' : '+nrgMWh(v))+'"></i>':'').join('');
+ return '<div class="nrg-mix"><div class="nrg-mix-bar">'+segs+'<span class="nrg-mix-dem" style="left:'+(st.demMWh/max*100).toFixed(2)+'%" title="Consommation"></span></div>'
+  +'<div class="nrg-mix-leg">'+NRG_T.map((t,k)=>st.prod[k]>0?'<span><i style="background:'+t.col+'"></i>'+t.short+' '+nrgMWh(st.prod[k])+'</span>':'').join('')
+  +'<span class="dem"><i></i>Consommation '+nrgMWh(st.demMWh)+'</span></div></div>';
+}
+function nrgHist(){
+ const h=nrg().hist;if(h.length<2)return '<p class="muted">L’historique se remplit jour après jour dès ta première centrale.</p>';
+ const W=600,H=120,m=Math.max(1,...h.map(x=>Math.max(x[0],x[1]))),bw=W/h.length;
+ const bars=h.map((x,i)=>'<rect x="'+(i*bw+1).toFixed(1)+'" y="'+(H-x[0]/m*H).toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+(x[0]/m*H).toFixed(1)+'" rx="2"/>').join('');
+ const line=h.map((x,i)=>(i?'L':'M')+(i*bw+bw/2).toFixed(1)+' '+(H-x[1]/m*H).toFixed(1)).join('');
+ return '<svg class="nrg-hist" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="Production et consommation des '+h.length+' derniers jours"><g class="nrg-h-bars">'+bars+'</g><path d="'+line+'" class="nrg-h-dem"/></svg>'
+  +'<div class="nrg-mix-leg"><span><i class="p"></i>Production</span><span class="dem"><i></i>Consommation</span></div>';
+}
+function nrgCard(k,st){
+ const t=NRG_T[k],e=nrg(),n=e.n[k],lock=nrgLocked(k),full=n>=t.max,u=nrg3dThumb(k),v=nrgUnitValue(k,st);
+ const img=u?'<div class="nrg-th n3"><img src="'+esc(u)+'" alt="" draggable="false"></div>':'<div class="nrg-th"'+(nrg3dOk?' data-n3="'+k+'"':'')+'>'+svgIcon(NAV_ICONS.bolt,42)+'</div>';
+ const w=k<2?'<span class="nrg-chip">Météo du jour ×'+nrgFmt(nrgWeather(k))+'</span>':'';
+ return '<article class="nrg-card'+(lock?' locked':'')+(nrgView.sel===k?' sel':'')+'" style="--nc:'+t.col+'">'
+  +'<button class="nrg-pick" data-action="nrgPick" data-i="'+k+'" aria-label="Voir '+esc(t.name)+' en 3D">'+img+'</button>'
+  +'<div class="nrg-cb"><div class="nrg-ch"><h3>'+esc(t.name)+'</h3><span class="nrg-own">'+n+' / '+t.max+'</span></div>'
+  +'<p class="muted">'+esc(t.txt)+'</p>'
+  +'<div class="nrg-chips"><span class="nrg-chip">'+nrgMW(t.mw)+'</span><span class="nrg-chip">'+nrgMWh(t.mw*t.cf*24)+' / jour</span>'
+  +'<span class="nrg-chip '+(t.esg<0?'bad':'good')+'">ESG '+(t.esg<0?'−':'+')+'</span>'+w+'</div>'
+  +'<dl class="nrg-dl"><div><dt>Prix</dt><dd>'+compact(t.price)+'</dd></div><div><dt>Gain estimé</dt><dd class="'+(v.gain>0?'good':'bad')+'">'+compact(v.gain)+' / jour</dd></div><div><dt>Rentabilisée</dt><dd>'+nrgDelay(v.days)+'</dd></div></dl>'
+  +(lock?'<p class="nrg-lock">'+svgIcon(NAV_ICONS.research||NAV_ICONS.bolt,16)+' Recherche requise : '+esc(techs[t.req][0])+'</p>'
+   :'<div class="actions">'+button('Construire',  'nrgBuy',k,1,full||s.cash<t.price,'primary')+button('×5','nrgBuy',k,5,full||s.cash<t.price*Math.min(5,t.max-n))+button('Revendre','nrgSell',k,0,!n)+'</div>')
+  +'</div></article>';
+}
+function energyPage(){
+ if(!nrgOn())return heading('Énergie','Tes propres centrales électriques.')+'<div class="card"><p class="muted">Les centrales ne sont pas disponibles dans le mode « Simulation d’origine ».</p></div>';
+ const st=nrgState&&nrgState.day===nrgDay()&&!nrgDirty?nrgState:nrgCalc(),e=nrg(),units=nrgUnits(),t=NRG_T[nrgView.sel];
+ const tile=(l,v,c)=>'<div class="nrg-kpi"><small>'+l+'</small><b class="'+(c||'')+'">'+v+'</b></div>';
+ const d=st.dem,dt=Math.max(1,d.total),part=(l,v)=>'<div class="nrg-part"><span>'+l+'</span><div><i style="width:'+(v/dt*100).toFixed(1)+'%"></i></div><b>'+compact(v)+'</b></div>';
+ return heading('Énergie','Produis ta propre électricité : chaque MWh produit allège les frais d’énergie de tes sociétés, de tes fermes de minage et de tes labos d’IA (jusqu’à −60 %), le surplus est revendu au réseau.')
+  +'<section class="nrg-hero">'
+  +'<div class="nrg-stage"><canvas id="nrgStage" width="720" height="440" aria-label="Maquette 3D : '+esc(t.name)+'"></canvas>'
+  +'<div class="nrg-stage-t" style="--nc:'+t.col+'"><b>'+esc(t.name)+'</b><small>'+nrgMW(t.mw)+' · '+e.n[nrgView.sel]+' en service · glisse pour tourner</small></div>'
+  +'<div class="nrg-sel" role="tablist">'+NRG_T.map((x,k)=>'<button class="nrg-sel-b'+(k===nrgView.sel?' on':'')+'" data-action="nrgPick" data-i="'+k+'" style="--nc:'+x.col+'" aria-pressed="'+(k===nrgView.sel)+'">'+esc(x.short)+'</button>').join('')+'</div>'
+  +(nrg3dOk?'':'<p class="nrg-nogl">Ton navigateur n’affiche pas la 3D (WebGL indisponible).</p>')+'</div>'
+  +'<div class="nrg-side">'+nrgGauge(st.cover)
+  +'<div class="nrg-kpis">'+tile('Production',nrgMWh(st.prodMWh)+' / j')+tile('Consommation',nrgMWh(st.demMWh)+' / j')
+  +tile('Économie',compact(st.saved)+' / j','good')+tile('Revente',compact(st.sold)+' / j','good')
+  +tile('Entretien et gaz','−'+compact(st.maint+st.fuel)+' / j','bad')+tile('Bilan net',compact(st.net)+' / j',st.net>=0?'good':'bad')+'</div>'
+  +'<p class="nrg-wx"><span>Soleil ×'+nrgFmt(nrgWeather(0))+'</span><span>Vent ×'+nrgFmt(nrgWeather(1))+'</span><span>Prix '+compact(st.P)+' / MWh</span></p></div></section>'
+  +'<div class="nrg-grid2"><section class="card"><h2>Mix électrique du jour</h2>'+(units?nrgMix(st):'<p class="muted">Aucune centrale pour l’instant : ta consommation est entièrement achetée au réseau ('+compact(d.total)+' par jour).</p>')
+  +'<h3 class="nrg-sub">Ce que consomme ton groupe</h3>'+part('Sociétés',d.biz)+part('Minage',d.mine)+part('Labos d’IA',d.ai)+'</section>'
+  +'<section class="card"><h2>30 derniers jours</h2>'+nrgHist()
+  +'<p class="muted nrg-tot">Depuis le début : '+compact(e.saved)+' économisés · '+compact(e.sold)+' revendus · '+compact(e.cost)+' d’entretien et de gaz.</p></section></div>'
+  +'<h2 class="nrg-title">Tes centrales</h2><div class="nrg-cards">'+NRG_T.map((x,k)=>nrgCard(k,st)).join('')+'</div>';
+}
+Object.assign(actions,{nrgPick:k=>{if(NRG_T[k]){nrgView.sel=k;render(true);}}});
+uiActions('nrgPick');
+pages.energy=energyPage;tabs.push(['energy','Énergie','⚡']);
+{const hub=HUBS.find(h=>h[0]==='firms');if(hub){const i=hub[3].findIndex(x=>x[0]==='research');hub[3].splice(i<0?hub[3].length:i+1,0,['energy','Énergie']);}}
+if(typeof TAB_ICON!=='undefined')TAB_ICON.energy='bolt';
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

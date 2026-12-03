@@ -1,6 +1,6 @@
 /* Éclat « Aurore d'empire » (css/99-eclat.css + js/modules/eclat-visuel.js) : dégradés SVG injectés une seule fois et conservés
-   après plusieurs rendus et changements de page, anneau et sol de la scène qui les utilisent, aurore de fond animée seulement
-   en thème Empire, animations coupées si l'utilisateur réduit les animations, aucune erreur de page. */
+   après plusieurs rendus et changements de page, anneau et sol de la scène qui les utilisent, aurore de fond et couleurs propres à chacun
+   des 6 thèmes, bloc Fortune avant la scène, écran titre aux couleurs du thème, animations coupées si l'utilisateur réduit les animations, aucune erreur de page. */
 const { chromium } = require('playwright');
 const path=require('path');
 (async()=>{
@@ -21,8 +21,15 @@ const path=require('path');
   R.aurora=getComputedStyle(document.body,'::after').animationName==='axDrift';
   const net=document.querySelector('.dz-net');R.sweep=!!net&&getComputedStyle(net).animationName==='axSweep'&&getComputedStyle(net).animationIterationCount==='1';
   R.hub=getComputedStyle(document.querySelector('.hubs button[aria-current]')).backgroundImage.includes('gradient');
-  applyTheme('original');render(true);
-  R.otherTheme=getComputedStyle(document.body,'::after').animationName==='none'&&!/axAurora/.test(getComputedStyle(document.getElementById('dzRingC')).stroke);
+  R.netFirst=(()=>{const dz=document.querySelector('#view .dz'),h=dz&&dz.querySelector('.dz-hero'),sc=dz&&dz.querySelector('.em-scene');
+   return !!h&&!!sc&&!!(h.compareDocumentPosition(sc)&Node.DOCUMENT_POSITION_FOLLOWING);})();
+  const stops={};
+  for(const t of VALID_THEMES){applyTheme(t);render(true);
+   const c1=getComputedStyle(document.querySelector('#axAurora stop')).stopColor;stops[t]=c1;
+   if(getComputedStyle(document.body,'::after').animationName!=='axDrift'||!/axAurora/.test(getComputedStyle(document.getElementById('dzRingC')).stroke)
+    ||!getComputedStyle(document.querySelector('.hubs button[aria-current]')).backgroundImage.includes('gradient'))stops[t]=null;}
+  R.allThemes=Object.values(stops).every(Boolean)&&new Set(Object.values(stops)).size===VALID_THEMES.length;
+  const ti=document.querySelector('.ti-bar i');R.title=!ti||getComputedStyle(ti).backgroundImage.includes('gradient');
   applyTheme('empire');
   return R;}));
  const q=await open('reduce');

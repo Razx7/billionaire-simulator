@@ -1060,13 +1060,13 @@ dzMovers · fn · modules/tableau-de-bord.js:108
 dzTicker · fn · modules/tableau-de-bord.js:114
 dzTiles · fn · modules/tableau-de-bord.js:118
 dashboardWow · fn · modules/tableau-de-bord.js:133
-dashboardPage · fn · modules/tableau-de-bord.js:157
-dzLive · fn · modules/tableau-de-bord.js:162
-dzPalIdx · let · modules/tableau-de-bord.js:213
-dzPalItems · fn · modules/tableau-de-bord.js:214
-dzPalDraw · fn · modules/tableau-de-bord.js:221
-dzPalOpen · fn · modules/tableau-de-bord.js:225
-dzPalClose · fn · modules/tableau-de-bord.js:244
+dashboardPage · fn · modules/tableau-de-bord.js:158
+dzLive · fn · modules/tableau-de-bord.js:163
+dzPalIdx · let · modules/tableau-de-bord.js:214
+dzPalItems · fn · modules/tableau-de-bord.js:215
+dzPalDraw · fn · modules/tableau-de-bord.js:222
+dzPalOpen · fn · modules/tableau-de-bord.js:226
+dzPalClose · fn · modules/tableau-de-bord.js:245
 
 ## modules/pilotage-visuel.js
 PV_MONTH · const · modules/pilotage-visuel.js:3
@@ -1172,10 +1172,13 @@ tiClose · fn · modules/ecran-titre.js:33
 tiMenuReady · fn · modules/ecran-titre.js:41
 TI_DIFF · const · modules/ecran-titre.js:46
 tiNewOpen · fn · modules/ecran-titre.js:47
-tiNewClose · fn · modules/ecran-titre.js:71
-tiLaunch · fn · modules/ecran-titre.js:76
-tiAct · fn · modules/ecran-titre.js:89
-titleStart · fn · modules/ecran-titre.js:96
+TI_THEMES · const · modules/ecran-titre.js:72
+tiPreview · fn · modules/ecran-titre.js:78
+tiSettingsOpen · fn · modules/ecran-titre.js:83
+tiNewClose · fn · modules/ecran-titre.js:106
+tiLaunch · fn · modules/ecran-titre.js:111
+tiAct · fn · modules/ecran-titre.js:124
+titleStart · fn · modules/ecran-titre.js:131
 
 ## modules/icones-et-animations.js
 TAB_ICON · const · modules/icones-et-animations.js:30
@@ -1562,9 +1565,9 @@ duAccept · modules/duels-croissance.js:138
 duCancel · modules/duels-croissance.js:151
 duDecline · modules/duels-croissance.js:150
 duPropose · modules/duels-croissance.js:122
-dzClassic · modules/tableau-de-bord.js:172
-dzPalette · modules/tableau-de-bord.js:173
-dzRange · modules/tableau-de-bord.js:171
+dzClassic · modules/tableau-de-bord.js:173
+dzPalette · modules/tableau-de-bord.js:174
+dzRange · modules/tableau-de-bord.js:172
 employee · ui/actions-etendues.js:128
 export · ui/actions-de-base.js:138
 farm · ui/actions-etendues.js:147

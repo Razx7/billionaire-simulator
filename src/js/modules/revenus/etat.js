@@ -10,6 +10,11 @@ const X6_EXP=[0,15,45,110,250,500], X6_DIP=[-1,-1,0,1,3,4];
 const X6_CAP=l=>3+1.2*l, X6_SLOTS=[2,3,3,4,5,6];
 const X6_TAX=[.06,.14,.22,.30,.36,.40];
 const X6_COST=[22,95,320,1050,4000,16000];
+/* démarrage adouci (hors x6Legacy) : acceptation automatique dès 1 contrat livré en Détente et Normal (3 sinon) ;
+   en Détente, frais de vie à moitié prix pendant les 10 premiers jours de jeu */
+const x6Soft=()=>!x6Legacy&&['relax','normal'].includes(s.profile?.mode);
+const x6AutoNeed=()=>x6Soft()?1:3;
+const x6LifeEase=()=>!x6Legacy&&s.profile?.mode==='relax'&&s.t<DAY*10?.5:1;
 const X6_LIFE=[['Sobre',.7,-3,0],['Standard',1,0,0],['Confortable',1.5,4,.008],['Luxe',2.5,8,.02]]; /* nom, coût, énergie / jour, réputation / jour */
 const X6_REG=[['Repos',0,15],['Normal',1,0],['Intensif',1.4,-8],['Marathon',1.8,-18]]; /* nom, rendement, énergie / jour */
 const X6_G=[ /* nom, valeur min, max, effort min, max, délai min, max (jours), délais de paiement, risque d'annulation / jour, risque d'impayé */

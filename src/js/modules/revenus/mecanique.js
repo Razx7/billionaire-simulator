@@ -25,7 +25,7 @@ function x6Offer(day,k,prem,seed){
 }
 const x6Pool=()=>{const x=x6();const burn=x.burnUntil>x6D();return burn?0:X6_CAP(x.lvl)*X6_REG[x.regimen][1]*(.6+.4*x.energy/100)*(1+.07*s.skills[0])*(1+aiCareerBoost());};
 const x6Quality=()=>{const x=x6();return clip(.78+.22*x.energy/100+.002*(x.rep-30),.55,1.1);};
-const x6LifeCost=()=>{const x=x6();return round(X6_COST[x.lvl]*X6_LIFE[x.life][1]+.00002*Math.max(0,worth()));};
+const x6LifeCost=()=>{const x=x6();return round(X6_COST[x.lvl]*X6_LIFE[x.life][1]*x6LifeEase()+.00002*Math.max(0,worth()));};
 function x6Receive(amount,title){
  const x=x6(), tax=round(amount*X6_TAX[x.lvl]), net=round(amount-tax);
  give(net);journal('Contrat client',net,title);
@@ -116,7 +116,7 @@ function x6Daily(){
  if(x6H(4,day,1)<.005){x.heatUntil=day+30;x.heatAdd=.5;x6Log('Concurrent agressif','Les offres partent plus vite pendant 30 jours.','bad');}
  if(x.lvl>=2&&x6H(6,day,1)<.004){const base=x.hist.slice(0,2).reduce((a,h)=>a+h.gross,0)+x.month.gross;const fine=round(base*.04);if(fine>0){x6Debt(fine);x6Log('Contrôle fiscal','Redressement de '+compact(fine)+' sur tes revenus déclarés.','bad');}}
  /* acceptation automatique */
- if(x.auto&&(hasManager()||x.exp>=3))x6AutoAccept();
+ if(x.auto&&(hasManager()||x.exp>=x6AutoNeed()))x6AutoAccept();
  /* clôture du mois */
  if(day-x.month.start>=30){
   const tax=x6Tax(x.month.other);

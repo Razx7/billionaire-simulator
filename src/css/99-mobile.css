@@ -43,3 +43,6 @@ label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;a
 @media(max-width:700px){#menu{min-height:40px!important}.chip[data-action="searchCat"]{min-height:40px!important}
 label:has(>input[type=checkbox]),label:has(>input[type=range]){min-height:40px}
 .toast button{min-width:40px;min-height:40px;padding:6px 10px}}
+/* roulette : tapis vertical (3 colonnes de numéros + douzaines + chances simples), cases ≥ 40 px de large, sans défilement */
+@media(max-width:700px){.rgrid{grid-template-columns:repeat(3,minmax(40px,1fr)) 64px 64px;grid-auto-rows:40px;min-width:0}
+.rgrid .rc{grid-column:var(--vc)!important;grid-row:var(--vr)!important}}

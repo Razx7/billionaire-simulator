@@ -760,14 +760,14 @@ casinoPage · fn · modules/casino/pages.js:16
 rouCellCls · fn · modules/casino/pages.js:37
 rouAmt · fn · modules/casino/pages.js:38
 rouCell · fn · modules/casino/pages.js:39
-rouWheel · fn · modules/casino/pages.js:43
-roulettePage · fn · modules/casino/pages.js:55
-blackjackPage · fn · modules/casino/pages.js:75
-slotsPage · fn · modules/casino/pages.js:94
-baccaratPage · fn · modules/casino/pages.js:108
-vpokerPage · fn · modules/casino/pages.js:116
-DIE · const · modules/casino/pages.js:132
-crapsPage · fn · modules/casino/pages.js:133
+rouWheel · fn · modules/casino/pages.js:46
+roulettePage · fn · modules/casino/pages.js:58
+blackjackPage · fn · modules/casino/pages.js:78
+slotsPage · fn · modules/casino/pages.js:97
+baccaratPage · fn · modules/casino/pages.js:111
+vpokerPage · fn · modules/casino/pages.js:119
+DIE · const · modules/casino/pages.js:135
+crapsPage · fn · modules/casino/pages.js:136
 
 ## modules/casino/holdem.js
 chScore · fn · modules/casino/holdem.js:6
@@ -981,20 +981,23 @@ X6_EXP · const · modules/revenus/etat.js:9
 X6_CAP · const · modules/revenus/etat.js:10
 X6_TAX · const · modules/revenus/etat.js:11
 X6_COST · const · modules/revenus/etat.js:12
-X6_LIFE · const · modules/revenus/etat.js:13
-X6_REG · const · modules/revenus/etat.js:14
-X6_G · const · modules/revenus/etat.js:15
-X6_TITLES · const · modules/revenus/etat.js:22
-X6_PRE · const · modules/revenus/etat.js:29
-X6_SUF · const · modules/revenus/etat.js:30
-X6_SOURCES · const · modules/revenus/etat.js:31
-X6_TAXED · const · modules/revenus/etat.js:32
-X6_BRACKETS · const · modules/revenus/etat.js:33
-x6D · const · modules/revenus/etat.js:34
-x6H · const · modules/revenus/etat.js:35
-x6Lerp · const · modules/revenus/etat.js:36
-defaultX6 · fn · modules/revenus/etat.js:38
-ensureX6 · fn · modules/revenus/etat.js:42
+x6Soft · const · modules/revenus/etat.js:15
+x6AutoNeed · const · modules/revenus/etat.js:16
+x6LifeEase · const · modules/revenus/etat.js:17
+X6_LIFE · const · modules/revenus/etat.js:18
+X6_REG · const · modules/revenus/etat.js:19
+X6_G · const · modules/revenus/etat.js:20
+X6_TITLES · const · modules/revenus/etat.js:27
+X6_PRE · const · modules/revenus/etat.js:34
+X6_SUF · const · modules/revenus/etat.js:35
+X6_SOURCES · const · modules/revenus/etat.js:36
+X6_TAXED · const · modules/revenus/etat.js:37
+X6_BRACKETS · const · modules/revenus/etat.js:38
+x6D · const · modules/revenus/etat.js:39
+x6H · const · modules/revenus/etat.js:40
+x6Lerp · const · modules/revenus/etat.js:41
+defaultX6 · fn · modules/revenus/etat.js:43
+ensureX6 · fn · modules/revenus/etat.js:47
 
 ## modules/revenus/mecanique.js
 x6 · const · modules/revenus/mecanique.js:1
@@ -1572,9 +1575,10 @@ tpCompo · fn · modules/tableau-pilotage.js:21
 tpHero · fn · modules/tableau-pilotage.js:28
 tpDebtAll · fn · modules/tableau-pilotage.js:41
 tpCashAlert · fn · modules/tableau-pilotage.js:42
-tpDecision · fn · modules/tableau-pilotage.js:48
-tpPage · fn · modules/tableau-pilotage.js:56
-tpLive · fn · modules/tableau-pilotage.js:80
+tpIdleCash · fn · modules/tableau-pilotage.js:49
+tpDecision · fn · modules/tableau-pilotage.js:56
+tpPage · fn · modules/tableau-pilotage.js:65
+tpLive · fn · modules/tableau-pilotage.js:89
 
 ## modules/ouverture-progressive.js
 OP_MODES · const · modules/ouverture-progressive.js:8

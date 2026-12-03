@@ -45,10 +45,19 @@ function tpCashAlert(){
  if(!x||x.active.length||!(x.arrears>0||s.cash<cost*5))return '';
  return '<section class="card tp-next tp-cash"><small>Priorité</small><h3>'+(x.arrears>0?'Rembourse ta dette de vie':'Ta trésorerie s’épuise')+'</h3><p>Aucun contrat en cours : tes frais de vie ('+compact(cost)+' par jour) tombent chaque jour'+(x.arrears>0?' et ta dette ('+compact(x.arrears)+') coûte des intérêts':'')+'. Accepte un nouveau contrat dans Revenus › Carrière.</p><div class="actions">'+jump('Voir les contrats','work',true)+'</div></section>';
 }
+/* trésorerie qui dort (≥ 10 M€ de fortune, liquidités ≥ 30 % et ≥ 5 M€) : propose des achats de grande taille */
+function tpIdleCash(){
+ if(x6Legacy)return '';
+ const net=worth(),c=s.cash;if(net<1e7||c<5e6||c<.3*net)return '';
+ let best=-1;try{properties.forEach((p,i)=>{if(i<estateCatalog.length&&estatePrice(i)<=c*.6&&(best<0||estatePrice(i)>estatePrice(best)))best=i;});}catch(e){best=-1;}
+ const est=best>=0?' Par exemple : '+esc(properties[best][0])+' pour '+compact(estatePrice(best))+'.':'';
+ return '<section class="card tp-next tp-idle"><small>Ton argent dort</small><h3>'+compact(c)+' de liquidités inutilisées</h3><p>Elles ne rapportent rien. Investis-les dans un bien qui verse des loyers, une centrale qui réduit tes frais ou de nouvelles sociétés.'+est+'</p><div class="actions">'+jump('Immobilier','estate',true)+jump('Énergie','energy')+jump('Sociétés','business')+'</div></section>';
+}
 function tpDecision(){
  const q=qdCard();if(q)return {html:q,from:'qd'};
  const w=tpCashAlert();if(w)return {html:w,from:'cash'};
  const g=gdCard();if(g)return {html:g,from:'gd'};
+ const z=tpIdleCash();if(z)return {html:z,from:'idle'};
  const a=dzAdvice()[0];
  if(a)return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>'+esc(a[1])+'</h3><p>'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],true)+'</div></section>',from:'adv'};
  return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>Tout est sous contrôle</h3><p>Ton empire tourne seul. Profites-en pour viser le palier suivant.</p></section>',from:'none'};

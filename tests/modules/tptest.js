@@ -52,7 +52,16 @@ const { chromium } = require('playwright');
   s.stats.jobs=1;x6().arrears=100;render(true);const c=document.querySelector('.tp-dec .tp-cash');
   return {gross0:g0,noCashFirst:a0,cashAlert:!!c&&/dette/.test(c.textContent)&&!!c.querySelector('button[data-action="go"]')};});
  await p.close();
- const all={...R,...M,...P,...C};
+ // 5) argent qui dort à 10 M€ et plus ; démarrage adouci en Détente/Normal ; rien en Expert
+ p=await page(1280,900);
+ const D=await p.evaluate(()=>{offlineRunning=true;s=fresh();s.profile.mode='relax';session=true;s.paused=true;ensureV4();s.cash=5e7;gd.hidden=true;offlineRunning=false;navigate(tabIndex('dashboard'));render(true);
+  const o={idle:!!document.querySelector('.tp-dec .tp-idle')&&/Gratte-ciel|Centre commercial/.test(document.querySelector('.tp-dec').textContent)};
+  s.cash=1e5;render(true);o.idleSmall=!document.querySelector('.tp-idle');gd.hidden=false;
+  const base=X6_COST[x6().lvl]*X6_LIFE[x6().life][1];s.t=0;const half=x6LifeCost();s.t=DAY*11;const full=x6LifeCost();o.ease=Math.abs(full-half-base/2)<.02;o.auto1=x6AutoNeed()===1;
+  s.profile.mode='expert';s.t=0;o.expert=x6AutoNeed()===3&&x6LifeCost()===full;
+  return o;});
+ await p.close();
+ const all={...R,...M,...P,...C,...D};
  console.log(JSON.stringify(all),errs);
  const ok=Object.values(all).every(Boolean)&&!errs.length;
  console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);

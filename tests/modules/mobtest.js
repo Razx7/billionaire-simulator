@@ -24,9 +24,13 @@ const { chromium } = require('playwright');
   navigate(tabIndex('business'));render(true);
   const small=[...document.querySelectorAll('#view button,#view select')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.height<38&&!el.matches('.rc,.rk-bin,.pcard,.sw,.chip')}).length;
   R.small=small;
+  // roulette : tapis vertical, cases ≥ 40 px, aucun défilement horizontal
+  navigate(tabIndex('roulette'));render(true);
+  const rc=[...document.querySelectorAll('.rgrid .rc')].map(e=>e.getBoundingClientRect()),rb=document.querySelector('.rboard');
+  R.rou=rc.length>40&&rc.every(r=>r.width>=40&&r.height>=40)&&rb.scrollWidth<=rb.clientWidth+1;
   return R;
  }).catch(e=>({ERR:e.message}));
  console.log(JSON.stringify(R),errs);
- const ok=!R.ERR&&R.wide.length===0&&R.err.length===0&&R.oneRow&&R.pauseVisible&&R.subnav&&R.small===0&&!errs.length;
+ const ok=!R.ERR&&R.wide.length===0&&R.err.length===0&&R.oneRow&&R.pauseVisible&&R.subnav&&R.small===0&&R.rou&&!errs.length;
  console.log(ok?'OK':'ECHEC'); await b.close(); process.exit(ok?0:1);
 })();

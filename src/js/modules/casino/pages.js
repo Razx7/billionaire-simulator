@@ -38,6 +38,9 @@ function rouCellCls(n){return n===0?'green':ROU_RED.has(n)?'red':'black';}
 function rouAmt(code){const b=rouBets.find(x=>x.k===code);return b?b.amt:0;}
 function rouCell(code,label,cls,style=''){
  const a=rouAmt(code);
+ /* tapis vertical sur téléphone (css/99-mobile.css) : colonne horizontale → rangée, rangées 1-3 inversées → colonnes */
+ const m=/grid-column:([^;]+);grid-row:([^;]+)/.exec(style);
+ if(m){const vc=m[2].includes('/')?m[2]:(+m[2]<=3?4-m[2]:m[2]);style+=';--vr:'+m[1]+';--vc:'+vc;}
  return '<button class="rc '+cls+(a?' has':'')+'" data-action="rouBet" data-i="'+code+'" data-j="0"'+(style?' style="'+style+'"':'')+' aria-label="'+esc(label)+(a?' (mise '+a+')':'')+'">'+esc(label)+(a?'<em>'+compact(a)+'</em>':'')+'</button>';
 }
 function rouWheel(){

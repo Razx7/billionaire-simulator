@@ -1375,6 +1375,9 @@ label>input[type=checkbox]{width:20px!important;height:20px;flex:none;margin:0;a
 @media(max-width:700px){#menu{min-height:40px!important}.chip[data-action="searchCat"]{min-height:40px!important}
 label:has(>input[type=checkbox]),label:has(>input[type=range]){min-height:40px}
 .toast button{min-width:40px;min-height:40px;padding:6px 10px}}
+/* roulette : tapis vertical (3 colonnes de numéros + douzaines + chances simples), cases ≥ 40 px de large, sans défilement */
+@media(max-width:700px){.rgrid{grid-template-columns:repeat(3,minmax(40px,1fr)) 64px 64px;grid-auto-rows:40px;min-width:0}
+.rgrid .rc{grid-column:var(--vc)!important;grid-row:var(--vr)!important}}
 /* ===== Tableaux présentés en cartes (voir modules/cartes-tableaux.js) ===== */
 .table:has(>table.cards){border:0;background:transparent;overflow:visible}
 table.cards,table.cards tbody{display:block;width:100%}
@@ -7236,6 +7239,9 @@ function rouCellCls(n){return n===0?'green':ROU_RED.has(n)?'red':'black';}
 function rouAmt(code){const b=rouBets.find(x=>x.k===code);return b?b.amt:0;}
 function rouCell(code,label,cls,style=''){
  const a=rouAmt(code);
+ /* tapis vertical sur téléphone (css/99-mobile.css) : colonne horizontale → rangée, rangées 1-3 inversées → colonnes */
+ const m=/grid-column:([^;]+);grid-row:([^;]+)/.exec(style);
+ if(m){const vc=m[2].includes('/')?m[2]:(+m[2]<=3?4-m[2]:m[2]);style+=';--vr:'+m[1]+';--vc:'+vc;}
  return '<button class="rc '+cls+(a?' has':'')+'" data-action="rouBet" data-i="'+code+'" data-j="0"'+(style?' style="'+style+'"':'')+' aria-label="'+esc(label)+(a?' (mise '+a+')':'')+'">'+esc(label)+(a?'<em>'+compact(a)+'</em>':'')+'</button>';
 }
 function rouWheel(){
@@ -8757,6 +8763,11 @@ const X6_EXP=[0,15,45,110,250,500], X6_DIP=[-1,-1,0,1,3,4];
 const X6_CAP=l=>3+1.2*l, X6_SLOTS=[2,3,3,4,5,6];
 const X6_TAX=[.06,.14,.22,.30,.36,.40];
 const X6_COST=[22,95,320,1050,4000,16000];
+/* démarrage adouci (hors x6Legacy) : acceptation automatique dès 1 contrat livré en Détente et Normal (3 sinon) ;
+   en Détente, frais de vie à moitié prix pendant les 10 premiers jours de jeu */
+const x6Soft=()=>!x6Legacy&&['relax','normal'].includes(s.profile?.mode);
+const x6AutoNeed=()=>x6Soft()?1:3;
+const x6LifeEase=()=>!x6Legacy&&s.profile?.mode==='relax'&&s.t<DAY*10?.5:1;
 const X6_LIFE=[['Sobre',.7,-3,0],['Standard',1,0,0],['Confortable',1.5,4,.008],['Luxe',2.5,8,.02]]; /* nom, coût, énergie / jour, réputation / jour */
 const X6_REG=[['Repos',0,15],['Normal',1,0],['Intensif',1.4,-8],['Marathon',1.8,-18]]; /* nom, rendement, énergie / jour */
 const X6_G=[ /* nom, valeur min, max, effort min, max, délai min, max (jours), délais de paiement, risque d'annulation / jour, risque d'impayé */
@@ -8850,7 +8861,7 @@ function x6Offer(day,k,prem,seed){
 }
 const x6Pool=()=>{const x=x6();const burn=x.burnUntil>x6D();return burn?0:X6_CAP(x.lvl)*X6_REG[x.regimen][1]*(.6+.4*x.energy/100)*(1+.07*s.skills[0])*(1+aiCareerBoost());};
 const x6Quality=()=>{const x=x6();return clip(.78+.22*x.energy/100+.002*(x.rep-30),.55,1.1);};
-const x6LifeCost=()=>{const x=x6();return round(X6_COST[x.lvl]*X6_LIFE[x.life][1]+.00002*Math.max(0,worth()));};
+const x6LifeCost=()=>{const x=x6();return round(X6_COST[x.lvl]*X6_LIFE[x.life][1]*x6LifeEase()+.00002*Math.max(0,worth()));};
 function x6Receive(amount,title){
  const x=x6(), tax=round(amount*X6_TAX[x.lvl]), net=round(amount-tax);
  give(net);journal('Contrat client',net,title);
@@ -8941,7 +8952,7 @@ function x6Daily(){
  if(x6H(4,day,1)<.005){x.heatUntil=day+30;x.heatAdd=.5;x6Log('Concurrent agressif','Les offres partent plus vite pendant 30 jours.','bad');}
  if(x.lvl>=2&&x6H(6,day,1)<.004){const base=x.hist.slice(0,2).reduce((a,h)=>a+h.gross,0)+x.month.gross;const fine=round(base*.04);if(fine>0){x6Debt(fine);x6Log('Contrôle fiscal','Redressement de '+compact(fine)+' sur tes revenus déclarés.','bad');}}
  /* acceptation automatique */
- if(x.auto&&(hasManager()||x.exp>=3))x6AutoAccept();
+ if(x.auto&&(hasManager()||x.exp>=x6AutoNeed()))x6AutoAccept();
  /* clôture du mois */
  if(day-x.month.start>=30){
   const tax=x6Tax(x.month.other);
@@ -8997,7 +9008,7 @@ Object.assign(actions,{
   if(!st.can)throw Error(st.next===null?'Statut maximal atteint.':!st.expOk?'Expérience insuffisante : '+x.exp+' / '+st.next+'.':'Diplôme requis : « '+diplomas[X6_DIP[x.lvl+1]][0]+' ».');
   x.lvl++;x6Log('Nouveau statut','Tu deviens « '+X6_LV[x.lvl]+' » : contrats plus lucratifs, mais frais de vie et prélèvements plus élevés.','good');
  },
- x6Auto:()=>{const x=x6();if(!x.auto&&!(hasManager()||x.exp>=3))throw Error('Disponible après 3 contrats livrés, ou avec un manager.');x.auto=x.auto?0:1;},
+ x6Auto:()=>{const x=x6();if(!x.auto&&!(hasManager()||x.exp>=x6AutoNeed()))throw Error(x6AutoNeed()>1?'Disponible après 3 contrats livrés, ou avec un manager.':'Disponible après ton premier contrat livré.');x.auto=x.auto?0:1;},
  x6Tab:i=>{careerTab=Number(i);render(true);},
  x6Rest:()=>{const x=x6();x.regimen=0;},
  x6Skip:id=>{const x=x6();x.board=x.board.filter(o=>o.id!==Number(id));render(true);}
@@ -13381,10 +13392,19 @@ function tpCashAlert(){
  if(!x||x.active.length||!(x.arrears>0||s.cash<cost*5))return '';
  return '<section class="card tp-next tp-cash"><small>Priorité</small><h3>'+(x.arrears>0?'Rembourse ta dette de vie':'Ta trésorerie s’épuise')+'</h3><p>Aucun contrat en cours : tes frais de vie ('+compact(cost)+' par jour) tombent chaque jour'+(x.arrears>0?' et ta dette ('+compact(x.arrears)+') coûte des intérêts':'')+'. Accepte un nouveau contrat dans Revenus › Carrière.</p><div class="actions">'+jump('Voir les contrats','work',true)+'</div></section>';
 }
+/* trésorerie qui dort (≥ 10 M€ de fortune, liquidités ≥ 30 % et ≥ 5 M€) : propose des achats de grande taille */
+function tpIdleCash(){
+ if(x6Legacy)return '';
+ const net=worth(),c=s.cash;if(net<1e7||c<5e6||c<.3*net)return '';
+ let best=-1;try{properties.forEach((p,i)=>{if(i<estateCatalog.length&&estatePrice(i)<=c*.6&&(best<0||estatePrice(i)>estatePrice(best)))best=i;});}catch(e){best=-1;}
+ const est=best>=0?' Par exemple : '+esc(properties[best][0])+' pour '+compact(estatePrice(best))+'.':'';
+ return '<section class="card tp-next tp-idle"><small>Ton argent dort</small><h3>'+compact(c)+' de liquidités inutilisées</h3><p>Elles ne rapportent rien. Investis-les dans un bien qui verse des loyers, une centrale qui réduit tes frais ou de nouvelles sociétés.'+est+'</p><div class="actions">'+jump('Immobilier','estate',true)+jump('Énergie','energy')+jump('Sociétés','business')+'</div></section>';
+}
 function tpDecision(){
  const q=qdCard();if(q)return {html:q,from:'qd'};
  const w=tpCashAlert();if(w)return {html:w,from:'cash'};
  const g=gdCard();if(g)return {html:g,from:'gd'};
+ const z=tpIdleCash();if(z)return {html:z,from:'idle'};
  const a=dzAdvice()[0];
  if(a)return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>'+esc(a[1])+'</h3><p>'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],true)+'</div></section>',from:'adv'};
  return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>Tout est sous contrôle</h3><p>Ton empire tourne seul. Profites-en pour viser le palier suivant.</p></section>',from:'none'};

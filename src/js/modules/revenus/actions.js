@@ -15,7 +15,7 @@ Object.assign(actions,{
   if(!st.can)throw Error(st.next===null?'Statut maximal atteint.':!st.expOk?'Expérience insuffisante : '+x.exp+' / '+st.next+'.':'Diplôme requis : « '+diplomas[X6_DIP[x.lvl+1]][0]+' ».');
   x.lvl++;x6Log('Nouveau statut','Tu deviens « '+X6_LV[x.lvl]+' » : contrats plus lucratifs, mais frais de vie et prélèvements plus élevés.','good');
  },
- x6Auto:()=>{const x=x6();if(!x.auto&&!(hasManager()||x.exp>=3))throw Error('Disponible après 3 contrats livrés, ou avec un manager.');x.auto=x.auto?0:1;},
+ x6Auto:()=>{const x=x6();if(!x.auto&&!(hasManager()||x.exp>=x6AutoNeed()))throw Error(x6AutoNeed()>1?'Disponible après 3 contrats livrés, ou avec un manager.':'Disponible après ton premier contrat livré.');x.auto=x.auto?0:1;},
  x6Tab:i=>{careerTab=Number(i);render(true);},
  x6Rest:()=>{const x=x6();x.regimen=0;},
  x6Skip:id=>{const x=x6();x.board=x.board.filter(o=>o.id!==Number(id));render(true);}

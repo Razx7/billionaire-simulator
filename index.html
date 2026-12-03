@@ -9686,7 +9686,7 @@ function rvOverview(){
 uiActions('rkSel','rkScale','rvSel');
 /* ---------- Écran titre : intro courte puis menu principal ----------
    Le HTML (#title) est dans le corps de la page : il s'affiche pendant le chargement du fichier. Ici : étapes réelles (sauvegarde lue, images
-   décodées, polices prêtes), skyline qui s'allume, puis menu (Continuer, Nouvelle partie, Charger, Paramètres, emplacements).
+   décodées, polices prêtes), skyline qui s'allume, puis menu (Continuer, Nouvelle partie, Charger, Paramètres (panneau dans le menu : thème et son, sans lancer la partie), emplacements).
    Ignoré automatiquement en test automatisé (navigator.webdriver) sauf avec ?titre. Aucune donnée de sauvegarde. */
 const TI_TIPS=[
  'Ton énergie limite le travail : repose-toi avant de lancer un gros contrat.',
@@ -9754,6 +9754,30 @@ function tiNewOpen(){
  el.classList.add('ti-newmode');
  setTimeout(()=>{const i=form.querySelector('input[name="tiName"]');if(i&&tiOpen)i.focus({preventScroll:true});},120);
 }
+const TI_THEMES=[['empire','Empire (nuit vitrée)'],['original','Original (vert & or)'],['slate','Galerie (clair)'],['emerald','Nuit (bleu)'],['terminal','Terminal'],['neon','Néon']];
+function tiSettingsOpen(){
+ const el=byId('title'),box=byId('tiNew');if(!box)return;
+ const cur=document.body.dataset.theme||'empire',p=AMB.prefs;
+ box.innerHTML='<form id="tiForm" autocomplete="off"><h2>Paramètres</h2>'
+  +'<fieldset class="ti-f"><legend>Thème visuel</legend><div class="ti-chips">'+TI_THEMES.map(([k,n])=>'<label class="ti-chip"><input type="radio" name="tiTheme" value="'+k+'"'+(k===cur?' checked':'')+'><span>'+n+'</span></label>').join('')+'</div></fieldset>'
+  +'<fieldset class="ti-f"><legend>Son</legend><div class="ti-chips"><label class="ti-chip"><input type="checkbox" name="tiMusic"'+(p.music?' checked':'')+'><span>Musique</span></label></div></fieldset>'
+  +'<label class="ti-f"><span>Volume de la musique</span><input type="range" name="tiMv" min="0" max="100" value="'+Math.round(p.mv*100)+'"></label>'
+  +'<label class="ti-f"><span>Volume des effets</span><input type="range" name="tiSv" min="0" max="100" value="'+Math.round(p.sv*100)+'"></label>'
+  +'<div class="ti-actions"><button type="button" class="ti-btn ti-main" data-ti="back"><span class="ti-t"><strong>Retour au menu</strong></span></button></div></form>';
+ const form=byId('tiForm');
+ form.addEventListener('change',e=>{
+  const n=e.target.name;
+  if(n==='tiTheme'){try{applyTheme(e.target.value);writeThemePreference(e.target.value);}catch{}}
+  else if(n==='tiMusic')AMB.toggleMusic(e.target.checked);
+ });
+ form.addEventListener('input',e=>{
+  if(e.target.name==='tiMv')AMB.setVol('music',e.target.value/100);
+  else if(e.target.name==='tiSv')AMB.setVol('sfx',e.target.value/100);
+ });
+ form.addEventListener('submit',e=>e.preventDefault());
+ el.classList.add('ti-newmode');
+ setTimeout(()=>{const b=form.querySelector('input[name="tiTheme"]:checked');if(b&&tiOpen)b.focus({preventScroll:true});},120);
+}
 function tiNewClose(){
  const el=byId('title');if(!el)return;
  el.classList.remove('ti-newmode');
@@ -9777,7 +9801,7 @@ function tiAct(what){
  else if(what==='new')tiNewOpen();
  else if(what==='back')tiNewClose();
  else if(what==='import'){byId('import').click();}
- else if(what==='settings'){tiClose();navigate(tabIndex('settings'));}
+ else if(what==='settings')tiSettingsOpen();
 }
 function titleStart(){
  const el=byId('title');if(!el)return;

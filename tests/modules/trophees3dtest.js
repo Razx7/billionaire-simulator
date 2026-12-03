@@ -24,6 +24,8 @@ const { chromium } = require('playwright');
   R.shapes=Object.keys(TRP_SHAPES).length===10&&cats.every(k=>TRP_SHAPES[k]);
   const cov=[];for(const k of cats){const u=trp3dGet(k,'or',true);cov.push(u&&/^data:image\//.test(u)?await opaque(u):0);}
   R.render=cov.every(c=>c>.08&&c<.9);
+  R.shadows=!!(trp3dGL&&trp3dGL.fbOk); // carte d'ombres disponible
+  {const t0=performance.now();trp3dRender('dynastie','platine');R.fast=performance.now()-t0<1500;}
   // cache : pas de second rendu
   let calls=0;const _r=trp3dRender;trp3dRender=function(){calls++;return _r.apply(this,arguments);};
   const u1=trp3dGet('fortune','or',true),u2=trp3dGet('fortune','or');R.cache=u1===u2&&calls===0;

@@ -10862,6 +10862,9 @@ onEnsure(ensureTrp);onDay(trophyCheck);
    Rendu : géométrie construite à la main (révolution, extrusions biseautées, tores), un seul contexte WebGL hors écran (512 px,
    réduit à 256 px pour l'anticrénelage), converti en image WebP et mis en cache en mémoire par couple forme+matériau (≤ 40).
    Les images sont produites à la demande, une par tâche (setTimeout), seulement pour celles affichées. Sans WebGL : icône SVG.
+   Éclairage commun (modules/style-3d.js) : lumière en haut à gauche, ombres portées par carte d'ombres (l'objet sur son socle et
+   sur lui-même), occlusion de contact, liseré froid, tache d'ombre douce sous le socle. Matières (k) : 0 métal poli, 1 laque noire,
+   2 métal sombre, 3 pierre taillée (couleur c), 4 métal à continents gravés (globe), 5 velours (couleur c), 6 plaque gravée.
    Aucune boucle d'animation, aucun rng(), rien n'est sauvegardé. */
 const TRP_MATS=['bronze','argent','or','platine'];
 function trpMat(x){
@@ -10871,7 +10874,7 @@ function trpMat(x){
  return TRP_MATS[Math.min(2,Math.floor(i*3/(n-1)))];
 }
 
-/* ---------- géométrie : listes de triangles {p,n,k} (k : 0 métal, 1 socle laqué, 2 métal sombre) ---------- */
+/* ---------- géométrie : listes de triangles {p,n,k,c} (k : matière, c : couleur d'une pierre ou d'un velours) ---------- */
 const T3=(()=>{
  const V=(x,y,z)=>[x,y,z],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
   dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];};
@@ -10963,26 +10966,49 @@ const T3=(()=>{
  const rrect=(w,h,r,seg)=>{const P=[],c=[[w/2-r,h/2-r,0],[-w/2+r,h/2-r,1],[-w/2+r,-h/2+r,2],[w/2-r,-h/2+r,3]];
   c.forEach(([x,y,q])=>{for(let i=0;i<=seg;i++){const a=(q+i/seg)*Math.PI/2;P.push([x+r*Math.cos(a),y+r*Math.sin(a)]);}});return P;};
  const cyl=(r,h,seg,k)=>lathe([[0,0],[r,0],[r,0],[r,h],[r,h],[0,h]],seg,k);
- return {G,tri,quad,flatTri,lathe,torus,sphere,extrude,box,xf,rrect,cyl,nrm,dot,cross,sub};
+ /* tige de a à b (cylindre orienté) */
+ const tube=(a,b,r,seg,k)=>{const d=sub(b,a),l=Math.hypot(d[0],d[1],d[2]);return xf(cyl(r,l,seg||10,k),{rx:Math.acos(d[1]/l),ry:Math.atan2(d[0],d[2]),t:a});};
+ /* pierre taillée (cabochon facetté) posée sur +Z, couleur c */
+ const gem=(r,h,c)=>{const g=lathe([[0,-h*.55],[r,0],[r,0],[r*.98,h*.12],[r*.98,h*.12],[r*.6,h*.42],[r*.6,h*.42],[0,h*.42]],8,3,true);g.c=c;return xf(g,{rx:Math.PI/2});};
+ return {G,tri,quad,flatTri,lathe,torus,sphere,extrude,box,xf,rrect,cyl,tube,gem,nrm,dot,cross,sub};
 })();
 
 /* socle laqué noir à filet de métal, sous toutes les formes (y < 0) */
-function trpPlinth(){
- return [T3.lathe([[0,-.34],[.6,-.34],[.6,-.34],[.62,-.31],[.62,-.31],[.62,-.08],[.62,-.08],[.58,-.05],[.58,-.05],[.46,-.05],[.46,-.05],[0,-.05]],64,1),
-  T3.xf(T3.torus(.6,.016,64,8,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,-.07,0]}),
-  T3.lathe([[0,-.05],[.44,-.05],[.44,-.05],[.44,0],[.44,0],[0,0]],48,0)];
+function trpPlinth(yaw){
+ const P=[T3.lathe([[0,-.36],[.64,-.36],[.64,-.36],[.66,-.34],[.66,-.34],[.66,-.3],[.66,-.3],[.63,-.29],[.63,-.29],[.62,-.28],[.62,-.28],[.62,-.1],[.62,-.1],[.6,-.07],[.6,-.07],[.5,-.07],[.5,-.07],[.48,-.06],[.48,-.06],[0,-.06]],72,1),
+  T3.xf(T3.torus(.625,.012,72,8,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,-.3,0]}),
+  T3.xf(T3.torus(.6,.014,72,8,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,-.085,0]}),
+  T3.lathe([[0,-.06],[.45,-.06],[.45,-.06],[.46,-.045],[.46,-.045],[.46,-.012],[.46,-.012],[.445,0],[.445,0],[0,0]],64,0)];
+ /* plaque gravée cintrée, tournée vers le spectateur (l'objet est tourné de yaw au rendu) */
+ const g=T3.G(6),a0=-yaw-.36,a1=-yaw+.36,n=18,r=.627,y0=-.255,y1=-.135,e=.006;
+ for(let i=0;i<n;i++){const u=a0+(a1-a0)*i/n,v=a0+(a1-a0)*(i+1)/n,cu=Math.cos(u),su=Math.sin(u),cv=Math.cos(v),sv=Math.sin(v);
+  T3.quad(g,[r*su,y0,r*cu],[r*sv,y0,r*cv],[r*sv,y1,r*cv],[r*su,y1,r*cu],[su,0,cu],[sv,0,cv],[sv,0,cv],[su,0,cu]);
+  T3.quad(g,[r*su,y1,r*cu],[r*sv,y1,r*cv],[(r-e)*sv,y1,(r-e)*cv],[(r-e)*su,y1,(r-e)*cu],[0,1,0]);
+  T3.quad(g,[(r-e)*su,y0,(r-e)*cu],[(r-e)*sv,y0,(r-e)*cv],[r*sv,y0,r*cv],[r*su,y0,r*cu],[0,-1,0]);}
+ [a0,a1].forEach((a,s)=>{const c=Math.cos(a),sn=Math.sin(a),o=s?[c,0,-sn]:[-c,0,sn];T3.quad(g,[(r-e)*sn,y0,(r-e)*c],[r*sn,y0,r*c],[r*sn,y1,r*c],[(r-e)*sn,y1,(r-e)*c],o);});
+ P.push(g);
+ return P;
 }
 const TRP_SHAPES={
  fortune(){ /* coupe à deux anses */
   const cup=T3.lathe([[0,0],[.36,0],[.36,0],[.36,.05],[.36,.05],[.28,.1],[.14,.18],[.075,.28],[.07,.38],[.12,.44],[.07,.5],[.07,.58],[.13,.66],[.28,.76],[.4,.94],[.46,1.16],[.48,1.32],[.48,1.32],[.52,1.35],[.52,1.35],[.5,1.38],[.5,1.38],[.44,1.34],[.44,1.34],[.42,1.16],[.36,.97],[.2,.86],[0,.83]],64,0);
   const h=a=>T3.xf(T3.torus(.21,.038,32,12,-1.85,1.85,0),{t:[.47*a,1.06,0],ry:a<0?Math.PI:0});
-  return {parts:[cup,h(1),h(-1)],yaw:.25};
+  /* filets décoratifs : bague du nœud, ceinture gravée de la coupe, perles du pied */
+  const P=[cup,h(1),h(-1),T3.xf(T3.torus(.122,.02,40,10,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,.44,0]}),
+   T3.xf(T3.torus(.375,.011,64,8,0,Math.PI*2,2),{rx:Math.PI/2,t:[0,.95,0]}),T3.xf(T3.torus(.44,.009,64,8,0,Math.PI*2,2),{rx:Math.PI/2,t:[0,1.12,0]})];
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;P.push(T3.xf(T3.sphere(.022,8,0),{t:[.31*Math.cos(a),.085,.31*Math.sin(a)]}));}
+  return {parts:P,yaw:.25};
  },
  entreprises(){ /* tour à gradins et flèche */
   const P=[T3.xf(T3.box(.72,.92,.72,.025,0),{t:[0,.46,0]}),T3.xf(T3.box(.54,.42,.54,.02,0),{t:[0,1.13,0]}),T3.xf(T3.box(.36,.26,.36,.02,0),{t:[0,1.47,0]}),
    T3.xf(T3.lathe([[0,0],[.05,0],[.05,.06],[.018,.1],[.008,.42],[0,.44]],16,0),{t:[0,1.6,0]})];
   for(let i=0;i<6;i++)P.push(T3.xf(T3.box(.75,.025,.75,0,2),{t:[0,.12+i*.14,0]}));
   for(let i=0;i<2;i++)P.push(T3.xf(T3.box(.57,.025,.57,0,2),{t:[0,1.02+i*.14,0]}));
+  /* meneaux verticaux sur les quatre faces des deux premiers étages, auvent d'entrée, couronne */
+  [[.72,.06,.9,5],[.54,.94,.36,4],[.36,1.36,.22,3]].forEach(([w,y0,h,n])=>{for(let f=0;f<4;f++)for(let i=1;i<n;i++){const x=-w/2+w*i/n;
+   P.push(T3.xf(T3.box(.022,h,.03,.006,0),{t:[x,y0+h/2,w/2+.008],ry:f*Math.PI/2}));}});
+  P.push(T3.xf(T3.box(.3,.03,.12,.01,0),{t:[0,.2,.41]}),T3.xf(T3.box(.18,.16,.02,.004,2),{t:[0,.08,.365]}));
+  P.push(T3.xf(T3.box(.4,.04,.4,.012,0),{t:[0,1.62,0]}));
   return {parts:P,yaw:.62};
  },
  patrimoine(){ /* clé debout, anneau en forme de maison */
@@ -10990,12 +11016,16 @@ const TRP_SHAPES={
   const P=[T3.xf(T3.extrude(house,.07,.035,0),{t:[0,1.02,0]}),T3.xf(T3.extrude([[-.1,0],[.1,0],[.1,.2],[-.1,.2]],.02,.01,2),{t:[0,1.08,.07]}),
    T3.xf(T3.extrude([[-.07,0],[.07,0],[.07,.1],[-.07,.1]],.02,.01,2),{t:[0,1.38,.07]}),
    T3.xf(T3.cyl(.065,1.06,24,0),{t:[0,0,0]}),T3.xf(T3.torus(.08,.03,24,10,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,.98,0]})];
+  P.push(T3.xf(T3.box(.09,.16,.1,.015,0),{t:[.2,1.52,0]}),T3.xf(T3.box(.12,.03,.12,.008,0),{t:[.2,1.6,0]}),
+   T3.xf(T3.extrude([[-.04,0],[.04,0],[.04,.07],[-.04,.07]],.02,.01,2),{t:[-.17,1.2,.07]}),T3.xf(T3.extrude([[-.04,0],[.04,0],[.04,.07],[-.04,.07]],.02,.01,2),{t:[.17,1.2,.07]}),
+   T3.xf(T3.torus(.075,.018,24,8,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,.62,0]}),T3.xf(T3.torus(.075,.018,24,8,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,.72,0]}));
   P.push(T3.xf(T3.box(.26,.1,.1,.015,0),{t:[.19,.12,0]}),T3.xf(T3.box(.18,.08,.1,.015,0),{t:[.15,.32,0]}),T3.xf(T3.box(.1,.12,.1,.015,0),{t:[.11,.48,0]}));
   return {parts:P,yaw:.45};
  },
  marches(){ /* histogramme montant et flèche */
   const P=[T3.xf(T3.box(1.2,.08,.5,.02,2),{t:[0,.04,0]})],H=[.42,.68,.98,1.32];
-  H.forEach((h,i)=>P.push(T3.xf(T3.box(.2,h,.26,.025,0),{t:[-.42+i*.28,.08+h/2,0]})));
+  H.forEach((h,i)=>{P.push(T3.xf(T3.box(.2,h,.26,.025,0),{t:[-.42+i*.28,.08+h/2,0]}),T3.xf(T3.box(.22,.025,.28,.008,2),{t:[-.42+i*.28,.08+h-.04,0]}));});
+  for(let i=0;i<4;i++)P.push(T3.xf(T3.lathe([[0,0],[.1,0],[.1,0],[.105,.01],[.105,.01],[.105,.028],[.105,.028],[.1,.038],[.1,.038],[0,.038]],32,0),{t:[.5+(i%2)*.012,.08+i*.04,-.12]}));
   const pts=[[-.55,.62],[-.2,.92],[.06,.86],[.42,1.36]],arr=[],w=.035;
   for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);arr.push([pts[i][0]-dy/l*w,pts[i][1]+dx/l*w]);}
   const tip=pts[3],dl=[tip[0]-pts[2][0],tip[1]-pts[2][1]],L=Math.hypot(dl[0],dl[1]),ux=dl[0]/L,uy=dl[1]/L;
@@ -11008,11 +11038,14 @@ const TRP_SHAPES={
  carriere(){ /* mallette */
   const P=[T3.xf(T3.extrude(T3.rrect(1.2,.82,.1,5),.19,.045,0),{t:[0,.43,0]}),T3.xf(T3.extrude(T3.rrect(1.23,.05,.02,2),.205,.0,2),{t:[0,.62,0]}),
    T3.xf(T3.torus(.2,.042,28,12,0,Math.PI,0),{t:[0,.84,0]}),T3.xf(T3.box(.1,.08,.06,.01,0),{t:[-.2,.84,0]}),T3.xf(T3.box(.1,.08,.06,.01,0),{t:[.2,.84,0]})];
-  [-.36,.36].forEach(x=>P.push(T3.xf(T3.box(.12,.1,.05,.012,2),{t:[x,.62,.21]})));
+  [-.36,.36].forEach(x=>P.push(T3.xf(T3.box(.12,.1,.05,.012,0),{t:[x,.62,.21]}),T3.xf(T3.box(.05,.03,.03,.006,2),{t:[x,.6,.24]})));
+  P.push(T3.xf(T3.extrude(T3.rrect(.16,.12,.025,3),.02,.01,0),{t:[0,.53,.2]}),T3.xf(T3.cyl(.016,.02,12,2),{rx:Math.PI/2,t:[0,.53,.21]}));
+  [[-.57,.06],[.57,.06],[-.57,.8],[.57,.8]].forEach(([x,y])=>P.push(T3.xf(T3.extrude(T3.rrect(.11,.11,.05,3),.205,.02,0),{t:[x-(x>0?.01:-.01),y-(y>.5?.01:-.01),0]})));
+  [-.45,-.15,.15,.45].forEach(x=>P.push(T3.xf(T3.sphere(.03,8,2),{t:[x,.02,0]})));
   return {parts:P,yaw:.42};
  },
  savoir(){ /* globe sur pied, méridien incliné */
-  const P=[T3.sphere(.46,28,0),T3.xf(T3.torus(.46,.012,64,6,0,Math.PI*2,2),{rx:Math.PI/2}),T3.xf(T3.torus(.4,.009,56,6,0,Math.PI*2,2),{rx:Math.PI/2,t:[0,.22,0],s:1}),
+  const P=[(g=>{g.k=4;return g;})(T3.sphere(.46,40,0)),T3.xf(T3.torus(.46,.012,64,6,0,Math.PI*2,2),{rx:Math.PI/2}),T3.xf(T3.torus(.4,.009,56,6,0,Math.PI*2,2),{rx:Math.PI/2,t:[0,.22,0],s:1}),
    T3.xf(T3.torus(.4,.009,56,6,0,Math.PI*2,2),{rx:Math.PI/2,t:[0,-.22,0]})];
   P.push(T3.xf(T3.torus(.54,.03,64,10,-Math.PI/2,Math.PI/2,0),{}),T3.xf(T3.sphere(.04,10,0),{t:[0,.54,0]}),T3.xf(T3.cyl(.012,1.12,8,2),{t:[0,-.56,0]}));
   P.forEach(g=>T3.xf(g,{t:[0,.54,0]}));P.forEach(g=>T3.xf(g,{rz:.32,t:[.08,.5,0]}));
@@ -11039,7 +11072,10 @@ const TRP_SHAPES={
   }
   P.push(g,T3.xf(T3.torus(rad(y0)+.005,.045,72,12,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,y0,0]}),T3.xf(T3.torus(rad(.34),.03,72,10,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,.34,0]}));
   for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2,r=rad(yp)-th/2;P.push(T3.xf(T3.sphere(.055,10,0),{t:[r*Math.cos(a),yp+.03,r*Math.sin(a)]}));
-   const a2=i/N*Math.PI*2,r2=rad(.24)+.012;P.push(T3.xf(T3.sphere(.04,10,2),{t:[r2*Math.cos(a2),.24,r2*Math.sin(a2)]}));}
+   const a2=i/N*Math.PI*2,r2=rad(.24)+.004;P.push(T3.xf(T3.gem(.05,.06,i%2?[.2,.38,1]:[1,.12,.16]),{ry:Math.PI/2-a2,t:[r2*Math.cos(a2),.24,r2*Math.sin(a2)]}));}
+  /* bonnet de velours, globe crucigère */
+  const cap=T3.lathe([[.47,.12],[.47,.4],[.44,.6],[.36,.74],[.22,.82],[0,.85]],48,5);cap.c=[.2,.008,.03];P.push(cap);
+  P.push(T3.xf(T3.sphere(.07,14,0),{t:[0,.91,0]}),T3.xf(T3.box(.03,.16,.03,.008,0),{t:[0,1.04,0]}),T3.xf(T3.box(.11,.03,.03,.008,0),{t:[0,1.06,0]}));
   P.push(T3.lathe([[0,.0],[.44,.0],[.44,0],[.44,.1],[.44,.1],[0,.1]],48,2));
   return {parts:P,yaw:.1};
  },
@@ -11053,7 +11089,8 @@ const TRP_SHAPES={
    T3.quad(g,[p[0],p[1],-e],[q[0],q[1],-e],[q[0],q[1],e],[p[0],p[1],e],on,on,on,on);
   }
   const stem=T3.lathe([[0,0],[.22,0],[.22,0],[.22,.04],[.22,.04],[.12,.08],[.05,.16],[.04,.5],[.07,.54],[.04,.58],[.035,.82],[0,.82]],32,0);
-  return {parts:[g,stem],yaw:.42};
+  const ring=T3.xf(T3.torus(.7,.014,80,8,0,Math.PI*2,2),{rx:Math.PI/2-.35,rz:.25,t:[0,cy,0]});
+  return {parts:[g,stem,ring,T3.xf(T3.torus(.06,.02,20,8,0,Math.PI*2,0),{rx:Math.PI/2,t:[0,.82,0]})],yaw:.42};
  },
  evenements(){ /* écu et éclair */
   const shield=(k,dy)=>{const P=[];
@@ -11065,20 +11102,87 @@ const TRP_SHAPES={
   const bolt=[[.1,1.3],[-.18,.86],[-.02,.86],[-.12,.5],[.2,.98],[.03,.98],[.16,1.3]];
   const P=[T3.extrude(shield(1,0),.09,.045,0),T3.xf(T3.extrude(shield(.84,.08),.012,.006,2),{t:[0,0,.09]}),T3.xf(T3.extrude(bolt.map(([x,y])=>[x,y-.9]),.05,.03,0),{rx:-.3,ry:.2,s:1.18,t:[0,.9,.12]}),
    T3.lathe([[0,0],[.22,0],[.22,0],[.22,.04],[.22,.04],[.1,.1],[.05,.2],[.05,.42],[0,.42]],32,0)];
+  [[-.36,1.36],[.36,1.36],[-.33,.95],[.33,.95],[0,.5]].forEach(([x,y])=>P.push(T3.xf(T3.sphere(.03,10,0),{t:[x,y,.09]})));
   return {parts:P,yaw:.4};
  },
  achats(){ /* brillant taillé sur griffes */
-  const gem=T3.lathe([[0,.42],[.34,.8],[.58,1.04],[.58,1.04],[.58,1.09],[.58,1.09],[.47,1.21],[.3,1.31],[.3,1.31],[0,1.31]],12,0,true);
-  T3.xf(gem,{t:[0,-.87,0]});T3.xf(gem,{ry:Math.PI/12,rx:.22,t:[0,.87,0]});
+  const gem=T3.lathe([[0,.42],[.34,.8],[.58,1.04],[.58,1.04],[.58,1.09],[.58,1.09],[.47,1.21],[.3,1.31],[.3,1.31],[0,1.31]],16,3,true);gem.c=[.9,.96,1.06];
+  T3.xf(gem,{ry:Math.PI/16});
   const P=[gem,T3.lathe([[0,0],[.24,0],[.24,0],[.24,.04],[.24,.04],[.12,.1],[.06,.2],[.06,.36],[.18,.5],[.17,.52],[.05,.4],[0,.4]],32,2)];
+  /* griffes : six tiges courbes de la coupelle à la ceinture */
+  for(let i=0;i<6;i++){const a=(i+.5)/6*Math.PI*2,c=Math.cos(a),s=Math.sin(a),q=[[.12,.5],[.37,.8],[.61,1.03],[.61,1.1]];
+   for(let j=0;j<3;j++)P.push(T3.tube([q[j][0]*c,q[j][1],q[j][0]*s],[q[j+1][0]*c,q[j+1][1],q[j+1][0]*s],.018,8,0));
+   P.push(T3.xf(T3.sphere(.026,8,0),{t:[.61*c,1.11,.61*s]}));}
   return {parts:P,yaw:.3,pitch:.32};
  }
 };
 
 /* ---------- rendu WebGL (un seul contexte, réutilisé) ---------- */
 const TRP_ALB={bronze:[.80,.46,.26],argent:[.93,.93,.92],or:[1,.68,.2],platine:[.78,.86,1]};
+const TRP_SM=1024,TRP_LD=(()=>{const l=Math.hypot(-.45,.85,.55);return [-.45/l,.85/l,.55/l];})();   /* lumière commune (style-3d) */
 let trp3dGL=null,trp3dOk=true;
 const trp3dCache={},trp3dGeo={},trp3dQueue=[];
+const TRP_VS='attribute vec3 p,n;uniform mat4 M,VP,LVP;varying vec3 vN,vW,vO,vNo;varying vec4 vL;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vO=p;vNo=n;vN=mat3(M)*n;vL=LVP*w;gl_Position=VP*w;}';
+const TRP_FS=`precision highp float;varying vec3 vN,vW,vO,vNo;varying vec4 vL;
+uniform vec3 alb,eye,tint,gc,ld;uniform vec4 bx;uniform vec2 pc;uniform float kind;uniform sampler2D sm;
+float h3(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float unpack(vec4 v){return dot(v,vec4(1.,1./255.,1./65025.,1./16581375.));}
+float shadow(float nl){
+ vec3 s=vL.xyz/vL.w*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.||s.z>1.)return 1.;
+ float b=.0012+.003*(1.-nl),o=0.;
+ for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){o+=s.z-b>unpack(texture2D(sm,s.xy+vec2(float(i),float(j))*1.1/${TRP_SM}.))?0.:1.;}
+ return o/25.;}
+/* studio : fond bleu nuit (direction commune), grande boîte à lumière en haut à gauche, découpes latérales, sol sombre */
+vec3 env(vec3 r){
+ float y=r.y;vec3 c=mix(vec3(.08,.08,.1),vec3(.42,.43,.47),smoothstep(-.35,.3,y));
+ c+=vec3(.7)*smoothstep(.35,.95,dot(r,normalize(vec3(.1,.25,1.))));
+ c+=vec3(.09,.11,.15)*smoothstep(.3,1.,y);
+ c+=vec3(.5)*exp(-abs(y+.04)*22.);
+ c+=vec3(5.2,5.,4.7)*smoothstep(.80,.93,dot(r,normalize(vec3(-.55,.62,.56))));
+ c+=vec3(1.9,2.1,2.5)*smoothstep(.88,.975,dot(r,normalize(vec3(.95,.25,.1))));
+ c+=vec3(2.,2.1,2.3)*smoothstep(.84,.95,dot(r,normalize(vec3(.15,.55,-.82))));
+ c+=vec3(1.1)*smoothstep(.9,.99,dot(r,normalize(vec3(-.9,.05,.35))));
+ return c*tint;}
+void main(){
+ vec3 N=normalize(vN),V=normalize(eye-vW);if(dot(N,V)<0.)N=-N;
+ float k=kind;
+ if(k>8.5){ /* tache d'ombre douce sous le socle (fond transparent) */
+  float d=length((vW.xz-vec2(.12,-.1))/vec2(.86,.8));float a=.55*pow(clamp(1.-d,0.,1.),1.6);gl_FragColor=vec4(0.,0.,0.,a);return;}
+ vec3 R=reflect(-V,N),L=ld,H=normalize(L+V);
+ float nv=clamp(dot(N,V),0.,1.),fr=pow(1.-nv,5.),nl=max(dot(N,L),0.),sp=pow(max(dot(N,H),0.),110.);
+ float sh=shadow(max(nl,.2)),occ=mix(.5,1.,sh);
+ /* occlusion de contact : pied de l'objet sur le socle, bas du socle */
+ float ao=mix(.7,1.,smoothstep(0.,.12,vW.y))*mix(1.,.8,step(vW.y,.001)*step(-.065,vW.y)*(1.-smoothstep(.3,.47,length(vW.xz))));
+ ao*=mix(.7,1.,smoothstep(-.36,-.29,vW.y));
+ vec3 a=alb,col;
+ if(k>5.5){ /* plaque gravée : deux lignes de texte simulées */
+  float hd=length(vO.xz/.627-pc);float ln=step(abs(vO.y+.172),.006)*step(hd,.42)+step(abs(vO.y+.208),.005)*step(hd,.28);
+  ln*=step(.18,fract(hd*7.+.3));
+  vec3 F=a+(1.-a)*fr;col=env(R)*F*(1.-.75*ln)+F*sp*2.6*sh;col*=occ;}
+ else if(k>4.5){ /* velours : diffus coloré, lisière brillante */
+  vec3 c=gc*(.88+.12*vn(vO*140.));col=c*(.18+.7*nl*sh)*ao+c*pow(1.-nv,2.)*.7+vec3(.01);}
+ else if(k>3.5){ /* globe : continents mats (bruit sur la direction de la normale propre), océans polis */
+  vec3 q=normalize(vNo);float m=vn(q*2.6)*.62+vn(q*6.)*.28+vn(q*15.)*.1;float land=smoothstep(.5,.53,m);
+  vec3 F=a+(1.-a)*fr;vec3 sea=env(R)*F+F*sp*3.*sh;
+  vec3 R2=normalize(R+(vec3(vn(vO*40.),vn(vO*40.+7.),vn(vO*40.+3.))-.5)*.9);
+  vec3 ld2=env(R2)*a*.55+a*nl*sh*.5+vec3(.02);
+  col=mix(sea*occ,ld2,land);col*=1.-.35*smoothstep(.49,.51,m)*(1.-smoothstep(.51,.53,m));}
+ else if(k>2.5){ /* pierre taillée : reflet + réfraction teintée + étincelles */
+  vec3 T=refract(-V,N,.62);float F=.06+.94*fr;
+  vec3 f=floor(N*3.7+.5);float fc=h3(f);   /* chaque facette renvoie un éclat différent */
+  col=env(R)*F*1.1+env(normalize(T*vec3(1.,-1.,1.)+(f-1.)*.3))*gc*(.12+2.4*fc*fc)+gc*.02+vec3(1.)*pow(max(dot(N,H),0.),260.)*6.*sh;}
+ else if(k>1.5){vec3 d=a*.5;vec3 F=d+(1.-d)*fr;col=(env(R)*F*.6+d*nl*.12)*occ+F*sp*1.5*sh;}
+ else if(k>.5){float F=.04+.96*fr;col=vec3(.012)+vec3(.02)*nl*sh+env(R)*F*.9*occ+vec3(.5)*sp*.6*sh;}
+ else{vec3 F=a+(1.-a)*fr;col=(env(R)*F+a*nl*.10)*occ+F*sp*3.*sh;}
+ col*=ao;
+ col*=.75+.45*clamp(dot(vW-bx.xyz,normalize(vec3(-.45,.8,.3)))/bx.w+.45,0.,1.);
+ col+=vec3(.36,.52,.86)*pow(1.-nv,3.)*.18*smoothstep(-.1,.2,vW.y); /* liseré froid du ciel nocturne */
+ col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+ gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);}`;
+const TRP_DVS='attribute vec3 p;uniform mat4 M,LVP;void main(){gl_Position=LVP*(M*vec4(p,1.));}';
+const TRP_DFS='precision highp float;void main(){vec4 e=fract(gl_FragCoord.z*vec4(1.,255.,65025.,16581375.));e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}';
 function trp3dInit(){
  if(trp3dGL||!trp3dOk)return trp3dGL;
  try{
@@ -11086,50 +11190,46 @@ function trp3dInit(){
   const gl=c.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
   if(!gl){trp3dOk=false;return null;}
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
-  const pr=gl.createProgram();
-  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n;uniform mat4 M,VP;varying vec3 vN,vW;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=mat3(M)*n;gl_Position=VP*w;}'));
-  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 vN,vW;uniform vec3 alb,eye,tint;uniform vec4 bx;uniform float kind;
-vec3 env(vec3 r){
- float y=r.y;vec3 c=mix(vec3(.09,.085,.09),vec3(.42,.42,.44),smoothstep(-.35,.3,y));
- c+=vec3(.75)*smoothstep(.35,.95,dot(r,normalize(vec3(.1,.25,1.))));
- c+=vec3(.10)*smoothstep(.3,1.,y);
- c+=vec3(.55)*exp(-abs(y+.04)*22.);
- c+=vec3(5.)*smoothstep(.80,.93,dot(r,normalize(vec3(-.55,.62,.56))));
- c+=vec3(2.4)*smoothstep(.88,.975,dot(r,normalize(vec3(.95,.25,.1))));
- c+=vec3(2.2)*smoothstep(.84,.95,dot(r,normalize(vec3(.15,.55,-.82))));
- c+=vec3(1.1)*smoothstep(.9,.99,dot(r,normalize(vec3(-.9,.05,.35))));
- return c*tint;}
-void main(){vec3 N=normalize(vN),V=normalize(eye-vW),R=reflect(-V,N);float nv=clamp(dot(N,V),0.,1.),fr=pow(1.-nv,5.);
- vec3 L=normalize(vec3(-.5,.8,.6)),H=normalize(L+V);float nl=max(dot(N,L),0.),sp=pow(max(dot(N,H),0.),90.);
- vec3 col;
- if(kind>1.5){vec3 a=alb*.5;vec3 F=a+(1.-a)*fr;col=env(R)*F*.6+a*nl*.12+F*sp*1.5;}
- else if(kind>.5){float F=.04+.96*fr;col=vec3(.012)+vec3(.02)*nl+env(R)*F*.9+vec3(.5)*sp*.6;}
- else{vec3 F=alb+(1.-alb)*fr;col=env(R)*F+alb*nl*.10+F*sp*3.;}
- col*=.72+.5*clamp(dot(vW-bx.xyz,normalize(vec3(-.45,.8,.3)))/bx.w+.45,0.,1.);
- col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
- gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);}`));
-  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('link');
-  gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
-  const U={};['M','VP','alb','eye','tint','kind','bx'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const prog=(vs,fs)=>{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+   if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('link');return pr;};
+  const pr=prog(TRP_VS,TRP_FS),pd=prog(TRP_DVS,TRP_DFS);
+  const U={};['M','VP','LVP','alb','eye','tint','kind','bx','gc','ld','pc','sm'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const UD={M:gl.getUniformLocation(pd,'M'),LVP:gl.getUniformLocation(pd,'LVP')};
+  /* carte d'ombres : profondeur codée en RGBA (WebGL 1 sans extension) */
+  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,TRP_SM,TRP_SM,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST));
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));
+  const fb=gl.createFramebuffer(),rb=gl.createRenderbuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,TRP_SM,TRP_SM);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
+  const fbOk=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.enable(gl.DEPTH_TEST);
+  /* tache d'ombre sous le socle : un disque, dessiné en premier avec mélange */
+  const disc=[],ring=48;for(let i=0;i<ring;i++){const u=i/ring*Math.PI*2,v=(i+1)/ring*Math.PI*2;disc.push(0,-.362,0,1.1*Math.cos(v),-.362,1.1*Math.sin(v),1.1*Math.cos(u),-.362,1.1*Math.sin(u));}
+  const db=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,db);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(disc),gl.STATIC_DRAW);
+  const dn=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,dn);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(disc.map((v,i)=>i%3===1?1:0)),gl.STATIC_DRAW);
   const out=document.createElement('canvas');out.width=out.height=256;
-  trp3dGL={gl,c,pr,U,ap:gl.getAttribLocation(pr,'p'),an:gl.getAttribLocation(pr,'n'),out,ctx:out.getContext('2d')};
+  trp3dGL={gl,c,pr,pd,U,UD,tex,fb,fbOk,disc:{pb:db,nb:dn,c:disc.length/3},ap:gl.getAttribLocation(pr,'p'),an:gl.getAttribLocation(pr,'n'),dp:gl.getAttribLocation(pd,'p'),out,ctx:out.getContext('2d')};
   c.addEventListener('webglcontextlost',e=>{e.preventDefault();trp3dGL=null;Object.keys(trp3dGeo).forEach(k=>delete trp3dGeo[k]);});
  }catch(e){trp3dOk=false;trp3dGL=null;}
  return trp3dGL;
 }
 function trp3dMesh(R,shape){
  if(trp3dGeo[shape])return trp3dGeo[shape];
- const gl=R.gl,d=TRP_SHAPES[shape](),parts=d.parts.concat(trpPlinth());
+ const gl=R.gl,d=TRP_SHAPES[shape](),parts=d.parts.concat(trpPlinth(d.yaw||0));
  let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
  parts.forEach(g=>{for(let i=0;i<g.p.length;i++){const a=i%3;mn[a]=Math.min(mn[a],g.p[i]);mx[a]=Math.max(mx[a],g.p[i]);}});
  const m=parts.map(g=>{const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),gl.STATIC_DRAW);
-  const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),gl.STATIC_DRAW);return {pb,nb,c:g.p.length/3,k:g.k};});
+  const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),gl.STATIC_DRAW);return {pb,nb,c:g.p.length/3,k:g.k,gc:g.c||[1,1,1]};});
  return trp3dGeo[shape]={m,mn,mx,yaw:d.yaw||0,pitch:d.pitch==null?.2:d.pitch};
 }
 function trp3dMat(){ /* petites matrices 4×4 (colonnes) */
  const mul=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;};
  return {mul,
   persp:(f,a,n,fa)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];},
+  ortho:(r,n,f)=>[1/r,0,0,0,0,1/r,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1],
   look:(e,c)=>{const z=T3.nrm(T3.sub(e,c)),x=T3.nrm(T3.cross([0,1,0],z)),y=T3.cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-T3.dot(x,e),-T3.dot(y,e),-T3.dot(z,e),1];},
   rotY:a=>{const c=Math.cos(a),s=Math.sin(a);return [c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1];},
   tr:(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]};
@@ -11142,14 +11242,29 @@ function trp3dRender(shape,mat){
  const size=Math.max(hgt,wid*1.05),fov=.5,dist=size/2/Math.tan(fov/2)*1.2,p=g.pitch;
  const eye=[0,cy+Math.sin(p)*dist,Math.cos(p)*dist];
  const M=X.mul(X.rotY(g.yaw),X.tr(0,0,0)),VP=X.mul(X.persp(fov,1,dist*.3,dist*3),X.look(eye,[0,cy,0]));
- gl.viewport(0,0,512,512);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const U=R.U,tint=mat==='platine'?[.9,.97,1.1]:[1,1,1];
- gl.uniformMatrix4fv(U.M,false,M);gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.alb,TRP_ALB[mat]||TRP_ALB.or);gl.uniform3fv(U.tint,tint);gl.uniform4fv(U.bx,[0,cy,0,size]);
- /* la caméra reste fixe et l'objet tourne : on ramène l'œil dans le repère du monde (M est appliquée aux sommets) */
- g.m.forEach(o=>{gl.uniform1f(U.kind,o.k);
+ /* passe d'ombre : vue orthographique depuis la lumière */
+ const rad=Math.hypot(hgt,wid)*.6,ctr=[0,cy,0],le=ctr.map((v,i)=>v+TRP_LD[i]*rad*2),LVP=X.mul(X.ortho(rad,.05,rad*4),X.look(le,ctr));
+ if(R.fbOk){
+  gl.useProgram(R.pd);gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);gl.viewport(0,0,TRP_SM,TRP_SM);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(R.UD.LVP,false,LVP);gl.uniformMatrix4fv(R.UD.M,false,M);gl.disableVertexAttribArray(R.an);
+  g.m.forEach(o=>{gl.bindBuffer(gl.ARRAY_BUFFER,o.pb);gl.enableVertexAttribArray(R.dp);gl.vertexAttribPointer(R.dp,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,o.c);});
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ }
+ gl.useProgram(R.pr);gl.viewport(0,0,512,512);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const U=R.U,tint=mat==='platine'?[.9,.97,1.1]:[1,1,1],yw=g.yaw;
+ gl.uniformMatrix4fv(U.VP,false,VP);gl.uniformMatrix4fv(U.LVP,false,R.fbOk?LVP:[0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,1]);
+ gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.ld,TRP_LD);gl.uniform3fv(U.alb,TRP_ALB[mat]||TRP_ALB.or);gl.uniform3fv(U.tint,tint);gl.uniform4fv(U.bx,[0,cy,0,size]);
+ gl.uniform2fv(U.pc,[Math.sin(-yw),Math.cos(-yw)]);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.tex);gl.uniform1i(U.sm,0);
+ const draw=(o,Mx)=>{gl.uniformMatrix4fv(U.M,false,Mx);gl.uniform1f(U.kind,o.k);gl.uniform3fv(U.gc,o.gc||[1,1,1]);
   gl.bindBuffer(gl.ARRAY_BUFFER,o.pb);gl.enableVertexAttribArray(R.ap);gl.vertexAttribPointer(R.ap,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,o.nb);gl.enableVertexAttribArray(R.an);gl.vertexAttribPointer(R.an,3,gl.FLOAT,false,0,0);
-  gl.drawArrays(gl.TRIANGLES,0,o.c);});
+  gl.drawArrays(gl.TRIANGLES,0,o.c);};
+ /* tache d'ombre (repère du monde, translucide), puis l'objet opaque */
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+ draw({...R.disc,k:9},X.tr(0,0,0));
+ gl.disable(gl.BLEND);gl.depthMask(true);
+ g.m.forEach(o=>draw(o,M));
  const x=R.ctx;x.clearRect(0,0,256,256);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(R.c,0,0,256,256);
  const u=R.out.toDataURL('image/webp',.9);
  return u&&u.length>200?u:null;

@@ -1,7 +1,7 @@
 /* Multijoueur dans l'empire : champs partagés (dyn, theme, trp, thd), lecture tolérante (anciens clients → « — »), tours des amis dans la scène
    (nombre, ordre des hauteurs, cache), carte « Classement de salle » (place, écart), encarts de dépassement (première observation silencieuse,
    une fois par ami / 10 min, coupés si notifications désactivées), trophée « Premier de la salle », colonnes de la page Amis, assainissement
-   côté serveur (Worker avec un faux KV), aucune erreur de page. Aucun accès réseau : fetch est neutralisé. */
+   côté serveur (Worker avec une fausse base D1), aucune erreur de page. Aucun accès réseau : fetch est neutralisé. */
 const { chromium } = require('playwright');
 const fs=require('fs'),path=require('path');
 (async()=>{
@@ -66,10 +66,8 @@ const fs=require('fs'),path=require('path');
   const cp=validate(migrate(JSON.parse(JSON.stringify(s))));R.save=!!cp&&!('mp' in cp.v4);
   return R;
  });
- // 9. serveur : assainissement des nouveaux champs (faux KV)
- const src=fs.readFileSync(path.resolve(__dirname,'..','..','server','worker.js'),'utf8').replace('export default','module.exports=');
- const mod={};new Function('module',src)(mod);const W=mod.exports;
- const store={};const env={ROOMS:{get:async k=>store[k]||null,put:async(k,v)=>{store[k]=v;}}};
+ // 9. serveur : assainissement des nouveaux champs (fausse base D1)
+ const {fakeD1,loadWorker,WORKER}=require('./fake-d1.js');const W=loadWorker(WORKER),env={DB:fakeD1()};
  const post=async body=>(await W.fetch(new Request('https://x/room/BS-TEST1',{method:'POST',body:JSON.stringify(body)}),env)).json();
  let r=await post({id:'z1',name:'Zoé<b>',worth:5e6,dyn:3.7,theme:9,trp:'x',thd:-2});
  const z=r.players.find(x=>x.id==='z1');

@@ -1,5 +1,5 @@
 /* Duels de croissance, de bout en bout entre deux joueurs (deux navigateurs séparés) : le vrai code du serveur (server/worker.js) tourne
-   dans le test avec un faux KV et répond aux requêtes des deux pages (aucun accès réseau).
+   dans le test avec un fausse base D1 (SQLite) et répond aux requêtes des deux pages (aucun accès réseau).
    Vérifie : défi reçu, acceptation, mises bloquées comptées dans la fortune, mesure en jours de jeu, règlement identique des deux côtés
    (gagnant +2 mises, perdant −1), refus (mise rendue), annulation, expiration, forfait, égalité, assainissement + aller-retour de sauvegarde,
    x6Legacy neutre, trophée « Duelliste », carte du tableau de bord, page sans erreur. */
@@ -7,8 +7,7 @@ const { chromium } = require('playwright');
 const fs=require('fs'),path=require('path');
 (async()=>{
  const url=(process.argv[2]||path.resolve(__dirname,'..','..','index.html'));
- const src=fs.readFileSync(path.resolve(__dirname,'..','..','server','worker.js'),'utf8').replace('export default','module.exports=');
- const mod={};new Function('module',src)(mod);const W=mod.exports,store={},env={ROOMS:{get:async k=>store[k]||null,put:async(k,v)=>{store[k]=v;}}};
+ const {fakeD1,loadWorker,WORKER}=require('./fake-d1.js');const W=loadWorker(WORKER),env={DB:fakeD1()};
  const b=await chromium.launch(),errs=[],R={};
  const mk=async(name,cash)=>{
   const c=await b.newContext({viewport:{width:1100,height:800}}),p=await c.newPage();
@@ -85,7 +84,7 @@ const fs=require('fs'),path=require('path');
  R.legacy=await B.evaluate(()=>{s.v4.du.list.push({id:'l1',op:'o',stake:500,escrow:true,paid:false,st:1,days:5,s0:0,w0:1});ensureDu();x6Legacy=true;
   const ok=duelWorth()===0&&mpStats().duel.length===0&&duelCard()==='';let thrown=false;try{actions.duPropose(0);}catch(e){thrown=true;}x6Legacy=false;return ok&&thrown;});
  // 9. serveur : champ duel assaini
- const st=JSON.parse(store['room:BS-DUEL1']);const anyDuel=Object.values(st).find(p=>p.duel&&p.duel.length);
+ const st=env.DB.raw.prepare("SELECT data FROM players WHERE room='BS-DUEL1'").all().map(r=>JSON.parse(r.data));const anyDuel=st.find(p=>p.duel&&p.duel.length);
  R.server=!!anyDuel&&anyDuel.duel.every(d=>typeof d.id==='string'&&d.st>=0&&d.st<=2&&d.days>=1);
  console.log(JSON.stringify(R),errs);
  const ok=Object.values(R).every(Boolean)&&!errs.length;

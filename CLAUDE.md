@@ -29,6 +29,7 @@ git push origin main          # GitHub Pages publie index.html (2 à 5 min) ; Gi
 ```
 Prérequis des tests : Node + `playwright` + Chromium. Toujours committer `src/` **et** `index.html` ensemble.
 Le serveur multijoueur (`server/worker.js`) est **redéployé automatiquement** sur Cloudflare par `.github/workflows/deploy-worker.yml` à chaque envoi sur `main` qui touche `server/` (config `server/wrangler.toml`, secrets du dépôt `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` ; test préalable `tests/modules/worker-unit.js`, puis vérification en ligne). Relance manuelle : onglet Actions → « Serveur multijoueur » → Run workflow.
+**Stockage : base D1 `billionaire-db`** (liaison `DB`, schéma `server/schema.sql`, créé aussi par le Worker) : une ligne par joueur et par salle (`players(room, id, data JSON, ts)`) ; chaque envoi = un lot D1 (transaction) : purge des joueurs > 14 jours, puis insertion/mise à jour **de sa seule ligne** si la salle a < 12 joueurs ou s'il y est déjà → plus d'écrasement entre envois simultanés. L'ancien KV `ROOMS` reste lié en **lecture seule** : une salle absente de D1 y est recopiée une fois (table `kv_imported`). Ne pas supprimer le KV. Tests du serveur : `tests/modules/fake-d1.js` (D1 imité sur `node:sqlite`, Node ≥ 22.13), `worker-unit.js` compare les réponses à l'ancien serveur figé `tests/modules/fixtures/worker-kv.js`. Effacer des salles : Actions → « Nettoyer des salles ».
 
 ## Invariants à ne jamais casser
 

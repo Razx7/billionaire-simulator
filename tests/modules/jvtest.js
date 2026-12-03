@@ -1,13 +1,12 @@
 /* Coentreprises, de bout en bout entre deux joueurs (deux navigateurs séparés) : le vrai code du serveur (server/worker.js) tourne dans le
-   test avec un faux KV (aucun accès réseau). Vérifie : proposition reçue, acceptation (même apport), apports bloqués comptés dans la fortune,
+   test avec un fausse base D1 (SQLite) (aucun accès réseau). Vérifie : proposition reçue, acceptation (même apport), apports bloqués comptés dans la fortune,
    revenu quotidien des deux côtés (synergie, associé absent ÷ 2), renforcement vu par l'associé, départ (90 % pour qui part, 100 % pour l'autre),
    refus, annulation, expiration, assainissement + aller-retour de sauvegarde, x6Legacy neutre, trophée, carte du tableau de bord. */
 const { chromium } = require('playwright');
 const fs=require('fs'),path=require('path');
 (async()=>{
  const url=(process.argv[2]||path.resolve(__dirname,'..','..','index.html'));
- const src=fs.readFileSync(path.resolve(__dirname,'..','..','server','worker.js'),'utf8').replace('export default','module.exports=');
- const mod={};new Function('module',src)(mod);const W=mod.exports,store={},env={ROOMS:{get:async k=>store[k]||null,put:async(k,v)=>{store[k]=v;}}};
+ const {fakeD1,loadWorker,WORKER}=require('./fake-d1.js');const W=loadWorker(WORKER),env={DB:fakeD1()};
  const b=await chromium.launch(),errs=[],R={};
  const mk=async(name,cash)=>{
   const c=await b.newContext({viewport:{width:1100,height:800}}),p=await c.newPage();
@@ -76,7 +75,7 @@ const fs=require('fs'),path=require('path');
  R.legacy=await B.evaluate(()=>{s.v4.jv.list.push({id:'l1',op:'o',name:'L',cap:500,ocap:500,st:1,locked:true,ta:1,tc:1});ensureJv();x6Legacy=true;const c=s.cash;jvDay();
   const ok=jvWorth()===0&&s.cash===c&&mpStats().jv.length===0&&jvCard()==='';let thrown=false;try{actions.jvPropose(0);}catch(e){thrown=true;}x6Legacy=false;return ok&&thrown;});
  // 10. serveur
- const st=JSON.parse(store['room:BS-JV1']);R.server=Object.values(st).some(p=>Array.isArray(p.jv)&&p.jv.length&&p.jv.every(j=>typeof j.name==='string'&&j.st>=0&&j.st<=2));
+ const st=env.DB.raw.prepare("SELECT data FROM players WHERE room='BS-JV1'").all().map(r=>JSON.parse(r.data));R.server=st.some(p=>Array.isArray(p.jv)&&p.jv.length&&p.jv.every(j=>typeof j.name==='string'&&j.st>=0&&j.st<=2));
  console.log(JSON.stringify(R),errs);
  const ok=Object.values(R).every(Boolean)&&!errs.length;
  console.log(ok?'OK':'ECHEC'); await b.close(); process.exit(ok?0:1);

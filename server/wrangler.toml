@@ -5,6 +5,13 @@ main = "worker.js"
 compatibility_date = "2024-09-23"
 workers_dev = true
 
+# Stockage des salles : base D1 (une ligne par joueur et par salle).
+[[d1_databases]]
+binding = "DB"
+database_name = "billionaire-db"
+database_id = "e34d7bae-c757-49dc-b359-aedfbd973985"
+
+# Ancien stockage KV : gardé en lecture seule, pour recopier une fois dans D1 les salles qui existaient avant la migration.
 [[kv_namespaces]]
 binding = "ROOMS"
 id = "7ac5929760684e54b8574ceb6dce5059"

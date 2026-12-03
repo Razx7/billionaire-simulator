@@ -1,5 +1,6 @@
 name: Nettoyer des salles
-# Efface des salles du serveur multijoueur (clés « room:CODE » du KV ROOMS). Lancement manuel : Actions → « Nettoyer des salles » → Run workflow.
+# Efface des salles du serveur multijoueur (base D1 « billionaire-db »). La salle est aussi marquée comme déjà recopiée depuis l'ancien KV,
+# pour qu'elle ne revienne pas. L'ancien KV n'est pas modifié. Lancement manuel : Actions → « Nettoyer des salles » → Run workflow.
 on:
   workflow_dispatch:
     inputs:
@@ -14,31 +15,30 @@ jobs:
     timeout-minutes: 10
     env:
       ROOMS_IN: ${{ inputs.rooms }}
-      NS: 7ac5929760684e54b8574ceb6dce5059
     steps:
-      - name: Préparer la liste
+      - uses: actions/checkout@v4
+      - name: Préparer la requête
         run: |
-          set -e; : > keys.txt
+          set -e; : > rooms.txt
           for r in $ROOMS_IN; do
             u=$(printf '%s' "$r" | tr a-z A-Z)
             printf '%s' "$u" | grep -Eq '^[A-Z0-9-]{4,24}$' || { echo "Code invalide : $r"; exit 1; }
-            echo "room:$u" >> keys.txt
+            echo "$u" >> rooms.txt
           done
-          cat keys.txt
-          { echo 'CMDS<<EOF'; sed "s|.*|kv key delete \"&\" --namespace-id=$NS|" keys.txt; echo EOF; } >> "$GITHUB_ENV"
+          list=$(sed "s/.*/'&'/" rooms.txt | paste -sd, -)
+          vals=$(sed "s/.*/('&', 0)/" rooms.txt | paste -sd, -)
+          echo "SQL=DELETE FROM players WHERE room IN ($list); INSERT OR IGNORE INTO kv_imported (room, ts) VALUES $vals;" >> "$GITHUB_ENV"
+          cat rooms.txt
       - name: Effacer
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: ${{ env.CMDS }}
+          workingDirectory: server
+          command: d1 execute billionaire-db --remote --command "${{ env.SQL }}"
       - name: Vérifier
         run: |
-          # le KV de Cloudflare garde les lectures en cache jusqu'à ~60 s : on réessaie pendant 2 minutes
-          for k in $(cut -d: -f2 keys.txt); do
-            for i in $(seq 1 12); do
-              r=$(curl -s "https://billionaire-rooms.alebouteillier.workers.dev/room/$k")
-              [ "$r" = '{"players":[]}' ] && break; sleep 10
-            done
+          for k in $(cat rooms.txt); do
+            r=$(curl -s "https://billionaire-rooms.alebouteillier.workers.dev/room/$k")
             echo "$k → $r"; [ "$r" = '{"players":[]}' ]
           done

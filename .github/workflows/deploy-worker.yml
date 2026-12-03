@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Vérifier le Worker (assainissement des champs)
         run: node tests/modules/worker-unit.js
       - name: Déployer sur Cloudflare
@@ -35,4 +38,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: kv key delete "room:BS-CICHECK" --namespace-id=7ac5929760684e54b8574ceb6dce5059
+          workingDirectory: server
+          command: d1 execute billionaire-db --remote --command "DELETE FROM players WHERE room = 'BS-CICHECK'"

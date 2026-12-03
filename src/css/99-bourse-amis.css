@@ -1,0 +1,8 @@
+/* Bourse des amis */
+.bx-spark{display:block}
+.bx-spark path{fill:none;stroke-width:2;stroke-linecap:round}
+.bx-spark.up path{stroke:var(--green,#3ecf8e)}
+.bx-spark.down path{stroke:var(--red,#ff6b6b)}
+.bx-table .actions{flex-wrap:nowrap;gap:6px}
+.bx-table .actions button{min-width:52px}
+.bx-inv{margin:0;padding-left:18px;line-height:1.8}

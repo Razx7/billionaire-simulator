@@ -1352,6 +1352,28 @@ mpAhead · const · modules/multijoueur-empire.js:53
 mpOvertakeCheck · fn · modules/multijoueur-empire.js:54
 mpRankCard · fn · modules/multijoueur-empire.js:68
 
+## modules/bourse-amis.js
+BX_SHARES · const · modules/bourse-amis.js:13
+BX_ID · const · modules/bourse-amis.js:14
+ensureBx · fn · modules/bourse-amis.js:15
+bxPos · const · modules/bourse-amis.js:32
+bxVal · const · modules/bourse-amis.js:33
+bxWorth · fn · modules/bourse-amis.js:34
+bxPlayer · const · modules/bourse-amis.js:35
+bxPrice · const · modules/bourse-amis.js:36
+bxActive · const · modules/bourse-amis.js:38
+bxBoostVal · let · modules/bourse-amis.js:40
+bxInvestors · fn · modules/bourse-amis.js:41
+bxBoost · fn · modules/bourse-amis.js:46
+bxRefresh · fn · modules/bourse-amis.js:48
+bxDay · fn · modules/bourse-amis.js:86
+bxView · let · modules/bourse-amis.js:93
+bxCap · fn · modules/bourse-amis.js:94
+bxSpark · fn · modules/bourse-amis.js:126
+bxPct · fn · modules/bourse-amis.js:132
+boursePage · fn · modules/bourse-amis.js:133
+bxAngel · fn · modules/bourse-amis.js:171
+
 ## modules/retours-entreprises.js
 FB_MS · const · modules/retours-entreprises.js:8
 FB_TXT · const · modules/retours-entreprises.js:9
@@ -1457,6 +1479,8 @@ buyEstate · ui/actions-de-base.js:24
 buyRentalAsset · ui/actions-de-base.js:113
 buyResale · ui/actions-de-base.js:74
 buyback · ui/actions-etendues.js:102
+bxBuy · modules/bourse-amis.js:100
+bxSell · modules/bourse-amis.js:116
 cancelOrder · ui/actions-etendues.js:139
 candle · ui/actions-etendues.js:144
 casChip · modules/casino/actions.js:3

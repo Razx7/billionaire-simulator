@@ -1,7 +1,8 @@
 // Mini-serveur des salles multijoueur (Cloudflare Worker + KV "ROOMS").
 // GET  /room/CODE            -> { players: [...] }
 // POST /room/CODE  (JSON)    -> enregistre ton profil, renvoie { players: [...] }
-// Champs : name, logo, worth, aiName, aiQ, aiRev, year, dyn (rang de Dynastie 0-12), theme (thème -1 à 5), trp (trophées 0-999), thd (thèmes accomplis 0-6).
+// Champs : name, logo, worth, aiName, aiQ, aiRev, year, dyn (rang de Dynastie 0-12), theme (thème -1 à 5), trp (trophées 0-999), thd (thèmes accomplis 0-6),
+// inv (Bourse des amis : jusqu'à 12 positions {id de l'ami, pct de son empire 0-0,1}).
 // Après modification : copier ce fichier dans l'éditeur du Worker Cloudflare (il ne se met pas à jour tout seul).
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -43,6 +44,9 @@ export default {
         theme: int(b.theme, -1, 5, -1),
         trp: int(b.trp, 0, 999, 0),
         thd: int(b.thd, 0, 6, 0),
+        inv: Array.isArray(b.inv)
+          ? b.inv.slice(0, 12).map((x) => ({ id: txt(x && x.id, 36), pct: Math.max(0, num(x && x.pct, 0.1)) })).filter((x) => x.id)
+          : [],
         ts: now,
       };
       await env.ROOMS.put(key, JSON.stringify(room), { expirationTtl: 30 * 864e2 });

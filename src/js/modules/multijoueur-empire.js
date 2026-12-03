@@ -75,5 +75,5 @@ function mpRankCard(){
  return '<section class="card mpr-card"><div class="row"><h3>Salle '+esc(mp.room)+'</h3><small class="muted">Ta place : n° '+(me+1)+' / '+L.length+'</small></div>'
   +'<ol class="mpr-pod">'+pod+'</ol><p class="mpr-gap">'+gap+'</p>'
   +(me>2?'<p class="muted mpr-me">Toi : '+compact(L[me].worth)+' · '+esc(mpDynTxt(L[me]))+'</p>':'')
-  +'<div class="actions">'+jump('Voir la salle','friends')+'</div></section>';
+  +'<div class="actions">'+jump('Voir la salle','friends')+(typeof boursePage==='function'?jump('Bourse des amis','bourse'):'')+'</div></section>';
 }

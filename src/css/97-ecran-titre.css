@@ -119,3 +119,12 @@
 .ti-logos .ti-logo span{display:block;text-align:center;padding:6px 0;font-size:1.2rem;border-radius:10px}
 @media(max-width:760px){.ti-logos{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .ti label.ti-chip{display:block}.ti .ti-logos .ti-chip span{width:100%}
+
+/* panneau Paramètres : aperçu des couleurs ; le fond ne bouge plus (zoom lent mis en pause) pendant qu'un panneau est ouvert */
+.ti-newmode .ti-img{animation-play-state:paused}
+.ti .ti-sw{display:inline-block;width:28px;height:12px;margin-right:8px;border-radius:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.35)}
+.ti-pv{padding:12px;border:1px solid;border-radius:12px}
+.ti-pv-card{display:grid;gap:6px;padding:12px 14px;border:1px solid;border-radius:10px}
+.ti-pv-card small{font-size:.8rem}
+.ti-pv-row{display:flex;align-items:center;gap:14px;margin-top:4px}
+.ti-pv-btn{padding:6px 14px;border-radius:8px;font-weight:600;font-size:.85rem}

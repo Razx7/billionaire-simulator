@@ -6330,7 +6330,7 @@ function businessCatalogV3(){
    const locked=!open||s.t<permitSeconds(base)||tech!==undefined&&!s.tech[tech];
    return '<tr><td>'+sectorIco(sector)+'<span class="sec-txt"><strong>'+esc(name)+'</strong><small class="muted">'+esc(sectors[sector])+'</small></span></td><td>'+exact(cost)+'</td><td>'+exact(preview.net)+'</td><td>'+(preview.net>0?secondsLabel(cost/preview.net):'Indéterminé')+'</td>'
     +'<td class="wrap">'+esc(permitLabel(base))+(tech!==undefined?'<small>Recherche : '+esc(techs[tech][0])+'</small>':'')+'</td><td>'+s.businesses.filter((x,k)=>x&&k%companyCatalog.length===i).length+' / 4</td>'
-    +'<td><div class="actions">'+button('Créer','firm',i,1,locked,'primary')+button('Créer 2','firm',i,2,locked)+'</div></td></tr>';
+    +'<td><div class="actions">'+button('Créer','firm',i,1,locked||s.cash<cost,'primary')+button('Créer 2','firm',i,2,locked||s.cash<round(cost*2)||companies.filter((_,j)=>j%companyCatalog.length===i&&!s.businesses[j]).length<2)+'</div></td></tr>';
   }).join('')+'</tbody></table></div>'+pager;
 }
 function labV2(){
@@ -13613,7 +13613,7 @@ const TUT_STEPS=[
  {t:'Acceptation automatique',x:'Dès ton premier contrat livré (1 à 3 minutes), active l’acceptation automatique : les contrats s’enchaînent sans toi.',sel:'#view [data-action="x6Auto"]',tab:'work',done:()=>!!x6().auto},
  {t:'Ouvre « Entreprises »',x:'Le vrai argent vient des sociétés : elles rapportent même quand tu ne joues pas. Clique sur « Entreprises ».',sel:'[data-hub="firms"]',tab:'business',done:()=>tutHub()==='firms'},
  {t:'Ouvre le Catalogue',x:'Clique sur « Catalogue » : toutes les activités que tu peux créer.',sel:()=>tutSub('business'),tab:'business',done:()=>tab==='business'},
- {t:'Crée ta première société',x:'Choisis une activité dont le bouton « Créer » est actif (assez d’argent, permis obtenu) et clique dessus. Les plus petites n’ont pas besoin de permis.',sel:'#view [data-action="firm"]:not([disabled])',tab:'business',done:()=>s.businesses.some(Boolean)},
+ {t:'Crée ta première société',x:()=>tutFirmText(),sel:()=>{const v=tutState();return v&&v.c>=0?'#view [data-action="firm"][data-i="'+v.c+'"][data-j="1"]':'#view [data-action="firm"]:not([disabled])';},tab:'business',done:()=>s.businesses.some(Boolean),enter:tutGift},
  {t:'Ouvre « Mes sociétés »',x:'Ici tu gères tes sociétés : amélioration, prix, salariés.',sel:()=>tutSub('owned'),tab:'owned',done:()=>tab==='owned'},
  {t:'Réinvestir en un clic',x:'Le bouton « Réinvestir » fait d’un coup les meilleurs achats et améliorations avec ton argent disponible. Le bon réflexe à chaque visite.',sel:'#view .rv-card',tab:'owned'},
  {t:'Retour au Pilotage',x:'Clique sur « Pilotage » : c’est ton tableau de bord.',sel:'[data-hub="pilot"]',tab:'dashboard',done:()=>tab==='dashboard'},
@@ -13623,11 +13623,38 @@ const TUT_STEPS=[
  {t:'Partie et paramètres',x:'Dans « Partie » : sauvegarde, thème, son, et le bouton pour relancer ce tutoriel quand tu veux.',sel:'[data-hub="game"]'},
  {t:'À toi de jouer !',x:'Tu connais l’essentiel. Objectif : 1 M€, puis 10 M€… et le premier milliard. Bonne chance !',sel:null,last:true}
 ];
+/* coup de pouce, une seule fois par partie, en arrivant sur l'étape « Crée ta première société » : de quoi créer la société accessible
+   la moins chère (pays choisi dans le Catalogue) + payer la dette de vie + TUT_GIFT_DAYS jours de frais de vie, moins les liquidités */
+const TUT_GIFT_DAYS=5;
+function tutCheapest(){
+ const c=typeof selectedCountry!=='undefined'?selectedCountry:s.profile.country;let bi=-1,bc=Infinity;
+ for(let i=0;i<companyCatalog.length;i++){
+  if(freeCompany(i)===undefined)continue;const [,base,,tech]=companies[i];
+  if(s.t<permitSeconds(base)||tech!==undefined&&!s.tech[tech])continue;
+  const cost=companyCost(i,c);if(cost<bc){bc=cost;bi=i;}
+ }
+ return bi<0?null:{i:bi,cost:bc};
+}
+function tutFees(){let a=0,l=0;try{a=Math.max(0,x6().arrears||0);l=x6LifeCost();}catch(e){}return {arrears:a,life:l*TUT_GIFT_DAYS};}
+function tutGift(){
+ const v=tutState();if(!v||v.g||s.businesses.some(Boolean))return false;
+ const ch=tutCheapest();if(!ch)return false;
+ const f=tutFees(),need=Math.ceil(ch.cost+f.arrears+f.life-s.cash);
+ v.g=1;v.c=ch.i;v.a=Math.max(0,need);
+ if(need>0){give(need);journal('Coup de pouce du tutoriel',need,'Création de « '+companyCatalog[ch.i][0]+' » et frais de vie');log('Tutoriel','Coup de pouce de '+compact(need)+' pour créer ta première société.','good');}
+ return true;
+}
+function tutFirmText(){
+ const v=tutState(),nm=v&&v.c>=0?'« '+companyCatalog[v.c][0]+' »':'une activité dont le bouton « Créer » est actif';
+ return (v&&v.a>0?'Le tutoriel t’a versé '+compact(v.a)+' : le prix de '+nm+', ta dette de vie et '+TUT_GIFT_DAYS+' jours de frais de vie. ':'')
+  +'Clique sur « Créer » pour '+nm+' (éclairé). Une société rapporte de l’argent chaque seconde, même quand tu ne joues pas.';
+}
 function ensureTut(){
  const v=s.v4.tut&&typeof s.v4.tut==='object'&&!Array.isArray(s.v4.tut)?s.v4.tut:null;
- if(!v){s.v4.tut={m:s.t<DAY*2?0:2,st:0};return;}
+ if(!v){s.v4.tut={m:s.t<DAY*2?0:2,st:0,g:0,a:0,c:-1};return;}
  v.m=SAN.int(v.m,0,2,2);v.st=SAN.int(v.st,0,TUT_STEPS.length-1,0);
- for(const k of Object.keys(v))if(k!=='m'&&k!=='st')delete v[k];
+ v.g=SAN.int(v.g,0,1,0);v.a=SAN.num(v.a,0,1e9,0);v.c=SAN.int(v.c,-1,companyCatalog.length-1,-1);
+ for(const k of Object.keys(v))if(!['m','st','g','a','c'].includes(k))delete v[k];
 }
 const tutState=()=>{if(!s||!s.v4)return null;if(!s.v4.tut)ensureTut();return s.v4.tut;};
 function tutAllowed(){
@@ -13661,7 +13688,8 @@ function tutLayer(){
 function tutHide(){const el=byId('tut');if(el&&!el.hidden){el.hidden=true;tutKey='';}}
 function tutSync(){
  if(!tutAllowed()){tutHide();return;}
- const v=tutState(),adv=tutAdvance();
+ const v=tutState();let adv=tutAdvance();
+ if(v.m===1){const e=TUT_STEPS[v.st].enter;if(e)try{if(e()){adv=true;if(typeof render==='function')setTimeout(()=>render(true),0);}}catch(err){}}
  if(adv&&typeof save==='function'&&!offlineRunning)try{save();}catch(e){}
  const layer=tutLayer(),spot=layer.firstChild,bub=layer.lastChild;
  let html,tgt=null,cls='';
@@ -13672,7 +13700,7 @@ function tutSync(){
  }else{
   const st=TUT_STEPS[v.st];tgt=tutTarget(st);
   const need=!!st.done&&!st.last;
-  html='<small>Tutoriel · '+(v.st+1)+' / '+TUT_STEPS.length+'</small><h3>'+esc(st.t)+'</h3><p>'+esc(st.x)+'</p>'
+  html='<small>Tutoriel · '+(v.st+1)+' / '+TUT_STEPS.length+'</small><h3>'+esc(st.t)+'</h3><p>'+esc(typeof st.x==='function'?st.x():st.x)+'</p>'
    +(!tgt&&st.tab&&st.tab!==tab?'<p class="tut-miss">C’est sur une autre page : « Montre-moi » t’y emmène.</p>':'')
    +'<div class="tut-bar"><i style="width:'+Math.round((v.st+1)/TUT_STEPS.length*100)+'%"></i></div><div class="actions">'
    +(!tgt&&st.tab&&st.tab!==tab?button('Montre-moi','tutShow',0,0,false,'primary'):'')

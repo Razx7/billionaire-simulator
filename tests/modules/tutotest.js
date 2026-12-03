@@ -41,13 +41,21 @@ const { chromium } = require('playwright');
  await p.evaluate(()=>{offlineRunning=true;for(let k=0;k<DAY*15&&x6().exp<1;k++)step();offlineRunning=false;render(true);});
  await p.click('#view [data-action="x6Auto"]');await p.waitForTimeout(150);
  x=await bub(p);R.firmsHub=x.h==='Ouvre « Entreprises »';
+ await p.evaluate(()=>{s.cash=0;x6().arrears=50;render(true);});
  // « Montre-moi » : on est sur Revenus, la cible est le menu (visible) → on clique le menu
  await p.click('[data-hub="firms"]');await p.waitForTimeout(150);
  x=await bub(p);R.catalogStep=x.h==='Ouvre le Catalogue'||x.h==='Crée ta première société';
  if(x.h==='Ouvre le Catalogue'){await p.click('.subnav [data-i="'+(await p.evaluate(()=>tabIndex('business')))+'"]');await p.waitForTimeout(150);}
- await p.evaluate(()=>{s.cash=5e5;render(true);});await p.waitForTimeout(100);
- x=await bub(p);R.firmStep=x.h==='Crée ta première société'&&x.spot;
- await p.click('#view [data-action="firm"]:not([disabled])');await p.waitForTimeout(150);
+ await p.waitForTimeout(150);x=await bub(p);R.firmStep=x.h==='Crée ta première société'&&x.spot;
+ // coup de pouce : prix de la société la moins chère + dette de vie + 5 jours de frais de vie, une seule fois
+ const g=await p.evaluate(()=>{const v=s.v4.tut,cost=companyCost(v.c,selectedCountry),f=tutFees(),b=document.querySelector('#view [data-action="firm"][data-i="'+v.c+'"][data-j="1"]');
+  const sp=document.querySelector('#tut .tut-spot').getBoundingClientRect(),br=b&&b.getBoundingClientRect();
+  return {g:v.g,a:v.a,cash:s.cash,need:cost+f.arrears+f.life,enabled:!!b&&!b.disabled,onIt:!!br&&Math.abs(sp.left+6-br.left)<2,txt:document.querySelector('#tut p').textContent,again:tutGift()};});
+ R.gift=g.g===1&&g.a>0&&g.cash>=g.need-1&&g.cash<g.need+2&&g.enabled&&g.onIt&&/t’a versé/.test(g.txt)&&g.again===false;
+ // bouton « Créer » grisé quand l'argent manque
+ R.disabledNoCash=await p.evaluate(()=>{const c=s.cash;s.cash=0;render(true);const any=[...document.querySelectorAll('#view [data-action="firm"]')].every(b=>b.disabled);s.cash=c;render(true);return any;});
+ await p.click('#view [data-action="firm"][data-i="'+(await p.evaluate(()=>s.v4.tut.c))+'"][data-j="1"]');await p.waitForTimeout(150);
+ R.bought=await p.evaluate(()=>s.businesses.some(Boolean)&&s.cash>=0);
  x=await bub(p);R.ownedStep=x.h==='Ouvre « Mes sociétés »';
  await p.click('.subnav [data-i="'+(await p.evaluate(()=>tabIndex('owned')))+'"]');await p.waitForTimeout(150);
  x=await bub(p);R.reinvestStep=x.h==='Réinvestir en un clic'&&x.spot;
@@ -73,7 +81,7 @@ const { chromium } = require('playwright');
  info.mut=await p.evaluate(()=>[...new Set(__mut)].slice(0,8).join(' ; ')+' / '+__mut.length);
  await btn(p,'Quitter le tutoriel');await p.waitForTimeout(80);R.quit=(await bub(p))===null&&await p.evaluate(()=>s.v4.tut.m===2);
  // 3. sauvegarde : assainissement + aller-retour ; ancienne partie → terminé
- R.save=await p.evaluate(()=>{s.v4.tut={m:7,st:-3,x:1};ensureV4();const a=s.v4.tut.m===2&&s.v4.tut.st===0&&!('x' in s.v4.tut);
+ R.save=await p.evaluate(()=>{s.v4.tut={m:7,st:-3,x:1,g:5,a:-4,c:9999};ensureV4();const a=s.v4.tut.m===2&&s.v4.tut.st===0&&!('x' in s.v4.tut)&&s.v4.tut.g===1&&s.v4.tut.a===0&&s.v4.tut.c===companyCatalog.length-1;
   const back=validate(migrate(JSON.parse(JSON.stringify(s))));delete s.v4.tut;s.t=DAY*5;ensureV4();return a&&!!back&&s.v4.tut.m===2;});
  await p.close();
  // 4. téléphone : bulle en bas, projecteur sur la cible

@@ -1,0 +1,25 @@
+/* Tutoriel guidé (modules/tutoriel-guide.js) : projecteur + bulle, au-dessus du jeu sans bloquer les clics */
+#tut{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#tut[hidden]{display:none}
+#tut.tut-dim::before{content:"";position:absolute;inset:0;background:rgba(4,8,18,.45)}
+#tut .tut-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(4,8,18,.55),0 0 0 2px var(--ax-c1,var(--gold,#e8c36a)),0 0 18px 4px var(--ax-c2,rgba(232,195,106,.6));transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;animation:tutPulse 1.6s ease-in-out 3}
+#tut .tut-spot[hidden]{display:none}
+@keyframes tutPulse{50%{box-shadow:0 0 0 9999px rgba(4,8,18,.55),0 0 0 4px var(--ax-c1,var(--gold,#e8c36a)),0 0 26px 8px var(--ax-c2,rgba(232,195,106,.7))}}
+#tut .tut-bub{position:fixed;pointer-events:auto;width:340px;max-width:calc(100vw - 24px);background:var(--panel,#151b2b);color:var(--text,#eef2ff);border:1px solid var(--line,rgba(255,255,255,.14));border-radius:14px;padding:14px 16px;box-shadow:0 18px 48px rgba(0,0,0,.5);transition:left .25s ease,top .25s ease}
+#tut .tut-bub small{color:var(--muted,#9aa6c2);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+#tut .tut-bub h3{margin:4px 0 6px;font-size:1.08rem}
+#tut .tut-bub p{margin:0 0 10px;line-height:1.45;font-size:.92rem}
+#tut .tut-bub .tut-miss{color:var(--muted,#9aa6c2);font-size:.85rem}
+#tut .tut-bub .actions{display:flex;flex-wrap:wrap;gap:6px}
+#tut .tut-bub .actions button{min-height:36px}
+#tut .tut-bar{height:4px;border-radius:4px;background:var(--line,rgba(255,255,255,.12));margin:0 0 10px;overflow:hidden}
+#tut .tut-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ax-c1,#e8c36a),var(--ax-c2,#c98a3a))}
+#tut .tut-bub.tut-center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:380px}
+#tut .tut-bub.tut-mob{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;transform:none}
+#tut .tut-bub[data-arrow]::after{content:"";position:absolute;width:12px;height:12px;background:inherit;border:inherit;transform:rotate(45deg)}
+#tut .tut-bub[data-arrow="up"]::after{top:-7px;left:calc(50% - 6px);border-right:0;border-bottom:0}
+#tut .tut-bub[data-arrow="down"]::after{bottom:-7px;left:calc(50% - 6px);border-left:0;border-top:0}
+#tut .tut-bub[data-arrow="left"]::after{left:-7px;top:22px;border-top:0;border-right:0}
+#tut .tut-bub[data-arrow="right"]::after{right:-7px;top:22px;border-bottom:0;border-left:0}
+@media (max-width:700px){#tut .tut-bub.tut-center{width:auto;left:12px!important;right:12px;top:auto!important;bottom:12px;transform:none}}
+@media (prefers-reduced-motion:reduce){#tut .tut-spot,#tut .tut-bub{transition:none;animation:none}}

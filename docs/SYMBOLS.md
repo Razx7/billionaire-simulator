@@ -1596,6 +1596,22 @@ rvRun · fn · modules/reinvestir.js:35
 rvCan · fn · modules/reinvestir.js:49
 rvCard · fn · modules/reinvestir.js:59
 
+## modules/tutoriel-guide.js
+TUT_FORCE · const · modules/tutoriel-guide.js:11
+tutHub · const · modules/tutoriel-guide.js:12
+tutSub · const · modules/tutoriel-guide.js:13
+TUT_STEPS · const · modules/tutoriel-guide.js:14
+ensureTut · fn · modules/tutoriel-guide.js:35
+tutState · const · modules/tutoriel-guide.js:41
+tutAllowed · fn · modules/tutoriel-guide.js:42
+tutAdvance · fn · modules/tutoriel-guide.js:50
+tutTarget · fn · modules/tutoriel-guide.js:56
+tutKey · let · modules/tutoriel-guide.js:64
+tutLayer · fn · modules/tutoriel-guide.js:65
+tutHide · fn · modules/tutoriel-guide.js:70
+tutSync · fn · modules/tutoriel-guide.js:71
+tutCard · fn · modules/tutoriel-guide.js:134
+
 ## modules/tableau-pilotage.js
 tpSpark · fn · modules/tableau-pilotage.js:10
 tpParts · fn · modules/tableau-pilotage.js:17
@@ -1859,6 +1875,12 @@ tradeFleet · modules/x3/actions.js:28
 tradePick · modules/x3/actions.js:35
 tradeShip · modules/x3/actions.js:36
 train · ui/actions-etendues.js:16
+tutNext · modules/tutoriel-guide.js:129
+tutPrev · modules/tutoriel-guide.js:130
+tutRestart · modules/tutoriel-guide.js:132
+tutShow · modules/tutoriel-guide.js:131
+tutSkip · modules/tutoriel-guide.js:128
+tutStart · modules/tutoriel-guide.js:127
 tutorial · ui/actions-etendues.js:213
 unstake · ui/actions-de-base.js:19
 upgrade · ui/actions-de-base.js:5

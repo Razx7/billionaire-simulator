@@ -1719,6 +1719,31 @@ body:not([data-theme="slate"]) .tp .tp-hero{background:linear-gradient(180deg,rg
 /* Ouverture progressive (modules/ouverture-progressive.js) : rappel discret sous le menu */
 .op-more{margin:10px 12px 0;font-size:12px;color:var(--muted);opacity:.8;line-height:1.3}
 body.nav-compact .op-more{display:none}
+/* Tutoriel guidé (modules/tutoriel-guide.js) : projecteur + bulle, au-dessus du jeu sans bloquer les clics */
+#tut{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#tut[hidden]{display:none}
+#tut.tut-dim::before{content:"";position:absolute;inset:0;background:rgba(4,8,18,.45)}
+#tut .tut-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(4,8,18,.55),0 0 0 2px var(--ax-c1,var(--gold,#e8c36a)),0 0 18px 4px var(--ax-c2,rgba(232,195,106,.6));transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;animation:tutPulse 1.6s ease-in-out 3}
+#tut .tut-spot[hidden]{display:none}
+@keyframes tutPulse{50%{box-shadow:0 0 0 9999px rgba(4,8,18,.55),0 0 0 4px var(--ax-c1,var(--gold,#e8c36a)),0 0 26px 8px var(--ax-c2,rgba(232,195,106,.7))}}
+#tut .tut-bub{position:fixed;pointer-events:auto;width:340px;max-width:calc(100vw - 24px);background:var(--panel,#151b2b);color:var(--text,#eef2ff);border:1px solid var(--line,rgba(255,255,255,.14));border-radius:14px;padding:14px 16px;box-shadow:0 18px 48px rgba(0,0,0,.5);transition:left .25s ease,top .25s ease}
+#tut .tut-bub small{color:var(--muted,#9aa6c2);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+#tut .tut-bub h3{margin:4px 0 6px;font-size:1.08rem}
+#tut .tut-bub p{margin:0 0 10px;line-height:1.45;font-size:.92rem}
+#tut .tut-bub .tut-miss{color:var(--muted,#9aa6c2);font-size:.85rem}
+#tut .tut-bub .actions{display:flex;flex-wrap:wrap;gap:6px}
+#tut .tut-bub .actions button{min-height:36px}
+#tut .tut-bar{height:4px;border-radius:4px;background:var(--line,rgba(255,255,255,.12));margin:0 0 10px;overflow:hidden}
+#tut .tut-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ax-c1,#e8c36a),var(--ax-c2,#c98a3a))}
+#tut .tut-bub.tut-center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:380px}
+#tut .tut-bub.tut-mob{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;transform:none}
+#tut .tut-bub[data-arrow]::after{content:"";position:absolute;width:12px;height:12px;background:inherit;border:inherit;transform:rotate(45deg)}
+#tut .tut-bub[data-arrow="up"]::after{top:-7px;left:calc(50% - 6px);border-right:0;border-bottom:0}
+#tut .tut-bub[data-arrow="down"]::after{bottom:-7px;left:calc(50% - 6px);border-left:0;border-top:0}
+#tut .tut-bub[data-arrow="left"]::after{left:-7px;top:22px;border-top:0;border-right:0}
+#tut .tut-bub[data-arrow="right"]::after{right:-7px;top:22px;border-bottom:0;border-left:0}
+@media (max-width:700px){#tut .tut-bub.tut-center{width:auto;left:12px!important;right:12px;top:auto!important;bottom:12px;transform:none}}
+@media (prefers-reduced-motion:reduce){#tut .tut-spot,#tut .tut-bub{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -13564,6 +13589,150 @@ for(const k of ['owned','business']){
  const orig=pages[k];if(typeof orig!=='function')continue;
  pages[k]=function(){const h=orig.apply(this,arguments),at=h.indexOf('</p></div>');return at<0?rvCard()+h:h.slice(0,at+10)+rvCard()+h.slice(at+10);};
 }
+/* ===== Tutoriel guidé, de A à Z =====
+   Au début d'une nouvelle partie, une bulle propose « Suivre le tutoriel » ou « Passer ». Le tutoriel éclaire l'élément où cliquer
+   (projecteur + bulle à côté), avance tout seul quand l'action demandée est faite (TUT_STEPS[k].done), ou par « Suivant » pour les
+   étapes d'explication. À chaque étape : « Passer l'étape » et « Quitter le tutoriel ». Si l'élément n'est pas à l'écran (autre page,
+   menu replié sur téléphone), la bulle propose « Montre-moi », qui ouvre la bonne page. Relançable depuis Partie › Paramètres (tutCard).
+   Le projecteur ne bloque rien : tout le jeu reste cliquable. Calque #tut hors de #view (morphInto n'y touche pas) ; positionné après
+   chaque render, au défilement et toutes les 0,5 s tant que le tutoriel est actif, et n'écrit dans le DOM que si quelque chose a changé.
+   État : s.v4.tut {m: 0 question, 1 en cours, 2 terminé ou passé ; st : étape} assaini par ensureTut ; ancienne partie (≥ 2 jours) → terminé.
+   Jamais affiché en test automatisé (navigator.webdriver) sauf avec ?tuto=1, ni en x6Legacy, ni pendant l'écran titre ou un écran plein cadre.
+   Aucun effet sur l'économie, aucun rng(). Style css/99-tutoriel.css. */
+const TUT_FORCE=/[?&]tuto=1/.test(location.search);
+const tutHub=()=>{try{return (hubOfTab(tab)||[])[0];}catch(e){return '';}};
+const tutSub=id=>'.subnav [data-i="'+tabIndex(id)+'"]';
+const TUT_STEPS=[
+ {t:'Ton argent liquide',x:'En haut, ton solde disponible. Il passe en rouge si tu as des frais de vie impayés.',sel:'#balance'},
+ {t:'Le temps qui passe',x:'Ici, la vitesse du jeu (×1 = une seconde de jeu par seconde). Le bouton à côté met en pause. Une journée de jeu dure 30 secondes.',sel:'#speedTop'},
+ {t:'Ta fortune nette',x:'Tout ce que tu possèdes moins tes dettes. La barre montre ta progression vers le prochain palier.',sel:'#view .dz-hero',tab:'dashboard'},
+ {t:'Ouvre « Revenus »',x:'Pour commencer, il te faut un revenu. Clique sur « Revenus » dans le menu : c’est le centre de tes revenus.',sel:'[data-hub="income"]',tab:'work',done:()=>tutHub()==='income'},
+ {t:'Ouvre l’onglet « Travail »',x:'Les contrats clients sont dans l’onglet « Travail » : clique dessus.',sel:()=>tutSub('work'),tab:'work',done:()=>tab==='work'},
+ {t:'Accepte un contrat',x:'Choisis une offre et clique sur « Accepter ». Une avance est parfois versée tout de suite. S’il n’y a aucune offre, attends un jour de jeu (30 s).',sel:'#view [data-action="x6Accept"]:not([disabled])',tab:'work',done:()=>{const x=x6();return x.active.length>0||x.exp>0;}},
+ {t:'Le contrat avance tout seul',x:'Chaque jour de jeu, ton travail fait avancer le contrat. Livré à temps, il est payé et te donne de l’expérience. Garde un œil sur ton énergie.',sel:'#view .x6-active, #view [data-action="x6Abandon"]',tab:'work'},
+ {t:'Acceptation automatique',x:'Dès ton premier contrat livré (1 à 3 minutes), active l’acceptation automatique : les contrats s’enchaînent sans toi.',sel:'#view [data-action="x6Auto"]',tab:'work',done:()=>!!x6().auto},
+ {t:'Ouvre « Entreprises »',x:'Le vrai argent vient des sociétés : elles rapportent même quand tu ne joues pas. Clique sur « Entreprises ».',sel:'[data-hub="firms"]',tab:'business',done:()=>tutHub()==='firms'},
+ {t:'Ouvre le Catalogue',x:'Clique sur « Catalogue » : toutes les activités que tu peux créer.',sel:()=>tutSub('business'),tab:'business',done:()=>tab==='business'},
+ {t:'Crée ta première société',x:'Choisis une activité dont le bouton « Créer » est actif (assez d’argent, permis obtenu) et clique dessus. Les plus petites n’ont pas besoin de permis.',sel:'#view [data-action="firm"]:not([disabled])',tab:'business',done:()=>s.businesses.some(Boolean)},
+ {t:'Ouvre « Mes sociétés »',x:'Ici tu gères tes sociétés : amélioration, prix, salariés.',sel:()=>tutSub('owned'),tab:'owned',done:()=>tab==='owned'},
+ {t:'Réinvestir en un clic',x:'Le bouton « Réinvestir » fait d’un coup les meilleurs achats et améliorations avec ton argent disponible. Le bon réflexe à chaque visite.',sel:'#view .rv-card',tab:'owned'},
+ {t:'Retour au Pilotage',x:'Clique sur « Pilotage » : c’est ton tableau de bord.',sel:'[data-hub="pilot"]',tab:'dashboard',done:()=>tab==='dashboard'},
+ {t:'Que faire ensuite ?',x:'Cette carte te dit toujours la prochaine chose utile : une décision, une alerte de trésorerie, l’étape suivante ou ton argent qui dort.',sel:'#view .tp-next, #view .dz-guide, #view .qd-card',tab:'dashboard'},
+ {t:'Ton objectif',x:'Cette pastille indique ton prochain palier de fortune et le temps estimé pour l’atteindre.',sel:'#goal-chip'},
+ {t:'Le menu grandit avec toi',x:'De nouveaux domaines s’ouvrent quand ta fortune augmente : Marchés, Banque, Patrimoine, Casino, Monde, Amis, IA. Un écran t’annonce chaque ouverture.',sel:'#sidebar nav, #sidebar'},
+ {t:'Partie et paramètres',x:'Dans « Partie » : sauvegarde, thème, son, et le bouton pour relancer ce tutoriel quand tu veux.',sel:'[data-hub="game"]'},
+ {t:'À toi de jouer !',x:'Tu connais l’essentiel. Objectif : 1 M€, puis 10 M€… et le premier milliard. Bonne chance !',sel:null,last:true}
+];
+function ensureTut(){
+ const v=s.v4.tut&&typeof s.v4.tut==='object'&&!Array.isArray(s.v4.tut)?s.v4.tut:null;
+ if(!v){s.v4.tut={m:s.t<DAY*2?0:2,st:0};return;}
+ v.m=SAN.int(v.m,0,2,2);v.st=SAN.int(v.st,0,TUT_STEPS.length-1,0);
+ for(const k of Object.keys(v))if(k!=='m'&&k!=='st')delete v[k];
+}
+const tutState=()=>{if(!s||!s.v4)return null;if(!s.v4.tut)ensureTut();return s.v4.tut;};
+function tutAllowed(){
+ if(!session||!s||!s.v4||x6Legacy)return false;
+ if(navigator.webdriver&&!TUT_FORCE)return false;
+ if(typeof tiOpen!=='undefined'&&tiOpen)return false;
+ if(byId('moment'))return false;
+ const v=tutState();return !!v&&v.m<2;
+}
+/* passe les étapes déjà accomplies (ex. contrat déjà accepté) */
+function tutAdvance(){
+ const v=tutState();if(!v||v.m!==1)return false;
+ let ch=false;
+ while(v.st<TUT_STEPS.length-1){const d=TUT_STEPS[v.st].done;let ok=false;try{ok=!!(d&&d());}catch(e){}if(!ok)break;v.st++;ch=true;}
+ return ch;
+}
+function tutTarget(st){
+ if(!st||!st.sel)return null;
+ const q=typeof st.sel==='function'?st.sel():st.sel;
+ for(const el of document.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(el).visibility!=='hidden')return el;}
+ /* hors de l'écran mais présent : on le fait défiler une fois */
+ for(const el of document.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2)return el;}
+ return null;
+}
+let tutKey='',tutScrolled=-1,tutTimer=0;
+function tutLayer(){
+ let el=byId('tut');
+ if(!el){el=document.createElement('div');el.id='tut';el.setAttribute('aria-live','polite');el.innerHTML='<div class="tut-spot" hidden></div><div class="tut-bub" role="dialog" aria-label="Tutoriel"></div>';document.body.appendChild(el);}
+ return el;
+}
+function tutHide(){const el=byId('tut');if(el&&!el.hidden){el.hidden=true;tutKey='';}}
+function tutSync(){
+ if(!tutAllowed()){tutHide();return;}
+ const v=tutState(),adv=tutAdvance();
+ if(adv&&typeof save==='function'&&!offlineRunning)try{save();}catch(e){}
+ const layer=tutLayer(),spot=layer.firstChild,bub=layer.lastChild;
+ let html,tgt=null,cls='';
+ if(v.m===0){
+  html='<small>Bienvenue !</small><h3>Veux-tu suivre le tutoriel ?</h3><p>Il te montre pas à pas où cliquer pour lancer ton empire (5 minutes environ). Tu peux le quitter à tout moment et le relancer depuis Partie › Paramètres.</p>'
+   +'<div class="actions">'+button('Suivre le tutoriel','tutStart',0,0,false,'primary')+button('Passer','tutSkip')+'</div>';
+  cls='tut-center';
+ }else{
+  const st=TUT_STEPS[v.st];tgt=tutTarget(st);
+  const need=!!st.done&&!st.last;
+  html='<small>Tutoriel · '+(v.st+1)+' / '+TUT_STEPS.length+'</small><h3>'+esc(st.t)+'</h3><p>'+esc(st.x)+'</p>'
+   +(!tgt&&st.tab&&st.tab!==tab?'<p class="tut-miss">C’est sur une autre page : « Montre-moi » t’y emmène.</p>':'')
+   +'<div class="tut-bar"><i style="width:'+Math.round((v.st+1)/TUT_STEPS.length*100)+'%"></i></div><div class="actions">'
+   +(!tgt&&st.tab&&st.tab!==tab?button('Montre-moi','tutShow',0,0,false,'primary'):'')
+   +(st.last?button('Terminer','tutSkip',1,0,false,'primary'):need?'':button('Suivant','tutNext',0,0,false,tgt||!st.tab?'primary':''))
+   +(v.st>0&&!st.last?button('Précédent','tutPrev'):'')
+   +(need?button('Passer l’étape','tutNext'):'')
+   +(st.last?'':button('Quitter le tutoriel','tutSkip'))+'</div>';
+  if(!tgt)cls='tut-center';
+  if(tgt&&tutScrolled!==v.st){tutScrolled=v.st;const r=tgt.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-40)tgt.scrollIntoView({block:'center'});}
+ }
+ /* positions */
+ let sp='',bp='';
+ const mob=innerWidth<=700;
+ if(tgt){
+  const r=tgt.getBoundingClientRect(),pad=6;
+  sp=Math.round(r.left-pad)+','+Math.round(r.top-pad)+','+Math.round(r.width+2*pad)+','+Math.round(r.height+2*pad);
+  if(mob)bp='mob';
+  else{
+   const bw=Math.min(340,innerWidth-24),bh=bub.offsetHeight||190;
+   let x=r.left+r.width/2-bw/2,y=r.bottom+14,arrow='up';
+   if(y+bh>innerHeight-8){y=r.top-14-bh;arrow='down';}
+   if(y<8){/* ni dessous ni dessus : à côté */y=Math.max(8,Math.min(innerHeight-bh-8,r.top));x=r.right+14;arrow='left';if(x+bw>innerWidth-8){x=r.left-14-bw;arrow='right';}}
+   x=Math.max(12,Math.min(innerWidth-bw-12,x));
+   bp=Math.round(x)+','+Math.round(y)+','+bw+','+arrow;
+  }
+ }
+ const key=v.m+'|'+v.st+'|'+html.length+'|'+sp+'|'+bp+'|'+cls;
+ if(layer.hidden)layer.hidden=false;
+ if(key===tutKey)return;
+ const firstHtml=bub.dataset.h!==String(v.m+'.'+v.st+'.'+html.length);
+ if(firstHtml){bub.innerHTML=html;bub.dataset.h=v.m+'.'+v.st+'.'+html.length;}
+ /* chaque attribut n'est écrit que s'il change */
+ const set=(el,k,v)=>{if(v===null){if(el.hasAttribute(k))el.removeAttribute(k);}else if(el.getAttribute(k)!==v)el.setAttribute(k,v);};
+ set(bub,'class','tut-bub '+cls+(bp==='mob'?' tut-mob':''));
+ if(sp){const [x,y,w,h]=sp.split(',');set(spot,'hidden',null);set(spot,'style','left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px');}else set(spot,'hidden','');
+ if(bp&&bp!=='mob'){const [x,y,w,a]=bp.split(',');set(bub,'style','left:'+x+'px;top:'+y+'px;width:'+w+'px');set(bub,'data-arrow',a);}else{set(bub,'style',null);set(bub,'data-arrow',null);}
+ if(layer.classList.contains('tut-dim')!==!sp)layer.classList.toggle('tut-dim',!sp);
+ tutKey=key;
+ /* la hauteur de la bulle peut changer après écriture : un second passage replace la bulle */
+ if(firstHtml&&sp&&!mob){clearTimeout(tutTimer);tutTimer=setTimeout(()=>{tutKey='';tutSync();},30);}
+}
+Object.assign(actions,{
+ tutStart:()=>{const v=tutState();v.m=1;v.st=0;tutScrolled=-1;if(tab!=='dashboard')navigate(tabIndex('dashboard'));},
+ tutSkip:()=>{const v=tutState();v.m=2;tutHide();},
+ tutNext:()=>{const v=tutState();if(v.m!==1)return;if(v.st<TUT_STEPS.length-1)v.st++;else v.m=2;},
+ tutPrev:()=>{const v=tutState();if(v.m===1&&v.st>0)v.st--;},
+ tutShow:()=>{const v=tutState(),st=v&&TUT_STEPS[v.st];if(st&&st.tab)navigate(tabIndex(st.tab));},
+ tutRestart:()=>{const v=tutState();v.m=1;v.st=0;tutScrolled=-1;navigate(tabIndex('dashboard'));}
+});
+function tutCard(){
+ const v=tutState();if(!v||x6Legacy)return '';
+ return '<section class="card section"><div class="row"><div><h2>Tutoriel</h2><p class="muted">'+(v.m===1?'En cours : étape '+(v.st+1)+' / '+TUT_STEPS.length+'.':'Le tutoriel pas à pas montre où cliquer pour lancer ton empire.')+'</p></div>'
+  +button(v.m===1?'Recommencer le tutoriel':'Relancer le tutoriel','tutRestart',0,0,false,'primary')+'</div></section>';
+}
+{const _set=pages.settings;pages.settings=function(){return _set()+tutCard();};}
+{const _render=render;render=function(...a){const r=_render.apply(this,a);try{tutSync();}catch(e){}return r;};}
+setInterval(()=>{try{if(s&&s.v4&&s.v4.tut&&s.v4.tut.m<2)tutSync();}catch(e){}},500);
+addEventListener('scroll',()=>{if(s&&s.v4&&s.v4.tut&&s.v4.tut.m<2){clearTimeout(tutTimer);tutTimer=setTimeout(tutSync,40);}},{passive:true,capture:true});
+addEventListener('resize',()=>{tutKey='';if(s&&s.v4&&s.v4.tut&&s.v4.tut.m<2)tutSync();});
+onEnsure(ensureTut);
 /* ===== Tableau de bord « salle de pilotage » =====
    Le centre de commande tient sur un écran, en trois colonnes :
    - gauche : fortune (nombre vivant, gain par seconde, barre vers le palier suivant, courbe), puis sa composition ;

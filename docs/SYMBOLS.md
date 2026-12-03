@@ -1418,17 +1418,18 @@ duDeadline · const · modules/duels-croissance.js:37
 duFresh · const · modules/duels-croissance.js:38
 duPlayer · const · modules/duels-croissance.js:39
 duDone · const · modules/duels-croissance.js:41
-duGrowth · const · modules/duels-croissance.js:42
-duelDay · fn · modules/duels-croissance.js:44
-duSettle · fn · modules/duels-croissance.js:51
-duRefund · fn · modules/duels-croissance.js:61
-duelTick · fn · modules/duels-croissance.js:63
-duView · let · modules/duels-croissance.js:119
-duSel · const · modules/duels-croissance.js:120
-duPct · const · modules/duels-croissance.js:154
-duLeft · const · modules/duels-croissance.js:155
-duelsPage · fn · modules/duels-croissance.js:156
-duelCard · fn · modules/duels-croissance.js:202
+duW · const · modules/duels-croissance.js:44
+duGrowth · const · modules/duels-croissance.js:45
+duelDay · fn · modules/duels-croissance.js:47
+duSettle · fn · modules/duels-croissance.js:54
+duRefund · fn · modules/duels-croissance.js:64
+duelTick · fn · modules/duels-croissance.js:66
+duView · let · modules/duels-croissance.js:122
+duSel · const · modules/duels-croissance.js:123
+duPct · const · modules/duels-croissance.js:157
+duLeft · const · modules/duels-croissance.js:158
+duelsPage · fn · modules/duels-croissance.js:159
+duelCard · fn · modules/duels-croissance.js:205
 
 ## modules/coentreprises.js
 JV_RATE · const · modules/coentreprises.js:12
@@ -1454,6 +1455,10 @@ jvPage · fn · modules/coentreprises.js:150
 duLeftJv · fn · modules/coentreprises.js:185
 jvCard · fn · modules/coentreprises.js:187
 jvProsper · fn · modules/coentreprises.js:196
+
+## modules/multijoueur-coherence.js
+mpNet · fn · modules/multijoueur-coherence.js:10
+duAgainst · const · modules/multijoueur-coherence.js:25
 
 ## modules/retours-entreprises.js
 FB_MS · const · modules/retours-entreprises.js:8
@@ -1582,6 +1587,15 @@ acqOffers · fn · modules/grands-rachats.js:46
 acqDay · fn · modules/grands-rachats.js:56
 acqPage · fn · modules/grands-rachats.js:88
 
+## modules/reinvestir.js
+RV_OPS · const · modules/reinvestir.js:8
+rvReserve · fn · modules/reinvestir.js:9
+rvBestBuy · fn · modules/reinvestir.js:10
+rvBestUp · fn · modules/reinvestir.js:23
+rvRun · fn · modules/reinvestir.js:35
+rvCan · fn · modules/reinvestir.js:49
+rvCard · fn · modules/reinvestir.js:59
+
 ## modules/tableau-pilotage.js
 tpSpark · fn · modules/tableau-pilotage.js:10
 tpParts · fn · modules/tableau-pilotage.js:17
@@ -1702,10 +1716,10 @@ decision · ui/actions-etendues.js:35
 department · ui/actions-etendues.js:181
 deposit · ui/actions-de-base.js:40
 distressBuy · modules/x3/actions.js:3
-duAccept · modules/duels-croissance.js:138
-duCancel · modules/duels-croissance.js:151
-duDecline · modules/duels-croissance.js:150
-duPropose · modules/duels-croissance.js:122
+duAccept · modules/duels-croissance.js:141
+duCancel · modules/duels-croissance.js:154
+duDecline · modules/duels-croissance.js:153
+duPropose · modules/duels-croissance.js:125
 dzClassic · modules/tableau-de-bord.js:173
 dzPalette · modules/tableau-de-bord.js:174
 dzRange · modules/tableau-de-bord.js:172
@@ -1795,6 +1809,7 @@ recover · ui/actions-etendues.js:6
 recruitQty · ui/registre-pages-et-actions.js:20
 recruitToggle · ui/registre-pages-et-actions.js:21
 refinance · ui/actions-etendues.js:162
+reinvest · modules/reinvestir.js:51
 renoBuy · modules/ext/actions.js:3
 renoSell · modules/ext/actions.js:17
 renovate · ui/actions-de-base.js:30

@@ -39,12 +39,15 @@ const duFresh=p=>p&&Date.now()-(+p.ts||0)<DU_FRESH;
 const duPlayer=id=>typeof mp!=='undefined'&&mp.room?mp.players.find(p=>p&&p.id===id&&p.id!==mp.id):null;
 /* jours faits et croissance du moment, pour moi */
 const duDone=x=>x.s0<0?0:Math.min(x.days,Math.max(0,(s.t-x.s0)/DAY));
-const duGrowth=x=>x.g>0?x.g:(x.w0>0?Math.max(0,worth())/x.w0:1);
+/* fortune mesurée pour un duel : les parts détenues chez l'adversaire (Bourse des amis) comptent à leur prix d'achat, pas à leur cours,
+   pour que la croissance de l'adversaire ne gonfle pas la tienne (achat/vente bloqués pendant le duel : multijoueur-coherence.js) */
+const duW=x=>{let w=worth();try{const q=typeof bxPos==='function'&&bxPos()[x.op];if(q)w+=-bxVal(q)+(+q.cost||0);}catch(e){}return Math.max(0,w);};
+const duGrowth=x=>x.g>0?x.g:(x.w0>0?duW(x)/x.w0:1);
 /* ---------- fin de mesure : chaque jour de jeu (aussi pendant le rattrapage) ---------- */
 function duelDay(){
  if(x6Legacy||!s.v4||!s.v4.du)return;
  for(const x of duList())if(x.st===1&&!x.res&&x.s0>=0&&!(x.g>0)&&s.t>=x.s0+x.days*DAY){
-  x.w1=Math.max(0,worth());x.g=Math.min(1e6,x.w1/Math.max(1,x.w0));x.fin=Date.now();
+  x.w1=duW(x);x.g=Math.min(1e6,x.w1/Math.max(1,x.w0));x.fin=Date.now();
  }
 }
 /* ---------- règlement ---------- */
@@ -75,7 +78,7 @@ function duelTick(){
     }
     continue;
    }
-   if(x.mine&&x.st===0&&r.st===1){x.st=1;x.ta=+r.ta||now;x.s0=s.t;x.w0=Math.max(1,worth());say(x.opName+' accepte ton duel : c’est parti pour '+x.days+' jours de jeu !','good');ch=true;}
+   if(x.mine&&x.st===0&&r.st===1){x.st=1;x.ta=+r.ta||now;x.s0=s.t;x.w0=Math.max(1,duW(x));say(x.opName+' accepte ton duel : c’est parti pour '+x.days+' jours de jeu !','good');ch=true;}
    else if(x.mine&&x.st===0&&r.st===2){x.st=2;duRefund(x,'défi refusé');ch=true;}
    else if(!x.mine&&x.st===0&&r.st===2){x.st=2;x.res=2;x.paid=true;ch=true;}                       /* annulé avant acceptation */
    else if(!x.mine&&x.st===1&&!x.res&&r.st===2){duRefund(x,'défi annulé par '+x.opName);ch=true;}   /* annulé pendant l'acceptation */
@@ -142,7 +145,7 @@ Object.assign(actions,{
   if(!duFresh(duPlayer(x.op)))throw Error(x.opName+' doit être en train de jouer pour lancer le duel (vu il y a moins de 10 minutes).');
   if(duList().filter(y=>duActive(y)&&y.st===1).length>=DU_MAX)throw Error('Au plus '+DU_MAX+' duels à la fois.');
   requireCash(x.stake);
-  x.escrow=true;x.st=1;x.ta=Date.now();x.s0=s.t;x.w0=Math.max(1,worth());
+  x.escrow=true;x.st=1;x.ta=Date.now();x.s0=s.t;x.w0=Math.max(1,duW(x));
   journal('Duel de croissance',-x.stake,'Mise contre '+x.opName);
   log('Duel de croissance','Duel accepté contre '+x.opName+' : '+compact(x.stake)+' sur '+x.days+' jours de jeu.','info');
   if(mp.room)mpSync(true);

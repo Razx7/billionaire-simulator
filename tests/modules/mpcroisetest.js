@@ -42,6 +42,12 @@ const path=require('path');
  await both();
  await A.evaluate(()=>{navigate(tabIndex('duels'));render(true);actions.duAccept(0);});
  await both();
+ // 3 bis. pendant le duel : Alice ne peut ni acheter ni vendre de parts de Bob ; sa croissance compte ses parts au prix d'achat
+ const blk=await A.evaluate(()=>{navigate(tabIndex('bourse'));render(true);const k=bxView.findIndex(p=>p.name==='Bob');let e1='',e2='';
+  try{actions.bxBuy(k,0);}catch(e){e1=e.message;}try{actions.bxSell(0,0);}catch(e){e2=e.message;}
+  const x=s.v4.du.list[0],q=Object.values(s.v4.bx.pos)[0];return {e1,e2,dw:duW(x)-(worth()-bxVal(q)+q.cost)};});
+ R.duelBourse=/Duel en cours/.test(blk.e1)&&/Duel en cours/.test(blk.e2)&&Math.abs(blk.dw)<1e-6;
+ info.duelBourse=blk;
  // 4. coentreprise (1 %) proposée par Alice, acceptée par Bob
  await A.evaluate(()=>{navigate(tabIndex('jv'));render(true);document.getElementById('jvName').value='Atlas';document.getElementById('jvCap').value='1';actions.jvPropose(jvView.findIndex(p=>p.name==='Bob'));});
  await both();
@@ -60,12 +66,14 @@ const path=require('path');
  info.duel={A:dua,B:dub};
  // 6. classement après les jours joués : même ordre des deux côtés
  a=await peek(A);bb=await peek(B);
- /* la fortune est publiée avant les règlements (duelTick, jvTick, bxRefresh) : l'autre la voit avec un cycle de retard (5 s), puis à l'identique */
- info.lag={aliceOwn:a.w,bobSees:bb.others[0].w,aliceCash:a.c};
- info.lagAfterResync=await A.evaluate(async()=>{const w0=worth();await mpSync(true);const w1=worth();duelTick();jvTick();bxRefresh();return {w0,w1,w2:worth()};});
- await sync(B,false);a=await peek(A);bb=await peek(B);info.lag.bobSeesAfter=bb.others[0].w;
+ /* règlements faits juste après chaque échange puis republiés (multijoueur-coherence.js) : plus de cycle de retard */
  R.rankAfter=Math.abs(a.others[0].w-bb.w)<=Math.max(1,bb.w*1e-9)&&Math.abs(bb.others[0].w-a.w)<=Math.max(1,a.w*1e-9)&&((a.w>a.others[0].w)===(bb.others[0].w>bb.w));
  info.rank={A:{own:a.w,seesBob:a.others[0].w},B:{own:bb.w,seesAlice:bb.others[0].w}};
+ // 6 bis. dette de vie : publiée nette (comme le tableau de bord de Bob), worth() inchangé
+ const life=await B.evaluate(async()=>{s.v4.x6.arrears=5e6;await mpSync(true);return {w:worth(),hero:liveValues().net};});
+ await sync(A,false);const seen=(await peek(A)).others[0].w;
+ R.lifeDebt=Math.abs(seen-(life.w-5e6))<=1&&Math.abs(life.hero-(life.w-5e6))<1e-6;
+ await B.evaluate(async()=>{s.v4.x6.arrears=0;await mpSync(true);});await sync(A,false);
  // 7. tableau de bord : la carte « Classement de salle » de chacun place les joueurs dans le même ordre
  const card=async p=>p.evaluate(()=>{navigate(tabIndex('dashboard'));render(true);const t=(typeof mpRankCard==='function'?mpRankCard():'').replace(/<[^>]+>/g,' ');return t.indexOf('Alice')>=0&&t.indexOf('Bob')>=0?(t.indexOf('Alice')<t.indexOf('Bob')?'Alice>Bob':'Bob>Alice'):'?';});
  const oA=await card(A),oB=await card(B);R.cardOrder=oA===oB&&oA!=='?';info.card={A:oA,B:oB};

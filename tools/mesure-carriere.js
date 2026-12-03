@@ -1,6 +1,7 @@
 /* Mesure du rythme avec le démarrage réel (0 €, carrière) : un robot accepte des contrats, passe diplômes et promotions, active l'acceptation automatique,
    puis achète/améliore les sociétés au meilleur rendement (réserve : 15 jours de frais de vie). Affiche les heures de jeu (×1) pour 1, 10 et 100 M€.
-   Usage : node tools/mesure-carriere.js MODE [heures max] [tous les N jours] [achats par visite] [none|immo|acq|bulk]
+   Usage : node tools/mesure-carriere.js MODE [heures max] [tous les N jours] [achats par visite] [none|immo|acq|bulk|rv]
+     « rv » : chaque achat = un clic sur « Réinvestir » (jusqu'à 20 opérations) + grands rachats.
      ex. « relax 12 1 20 » = joueur optimal (chaque jour, 20 achats) ; « normal 12 10 5 acq » = joueur « humain » (5 achats toutes les 5 min) + grands rachats.
    Indique aussi les jours entre 10 et 100 M€ où plus de 30 % de la fortune dort en liquidités, et la taille des achats dans cette phase. */
 const { chromium } = require('playwright');
@@ -20,7 +21,7 @@ const R=await p.evaluate(([MODE,TG,LIM,ACT])=>{
   s.businesses.forEach((bz,i)=>{if(!bz||bz.level>=20)return;let c;try{c=upgradePrice(bz,i);}catch(e){return;}if(c>budget)return;
    const f0=businessFinance(bz,i).net,f1=businessFinance({...bz,level:bz.level+1},i).net;const sc=(f1-f0)/c;if(sc>bs){bs=sc;bi=i;}});
   return [bi,bs];};
- let blockedDays=0,daysIn=0,day=0,tx=[];const EVERY=+(ACT[0]),MAXN=+(ACT[1]),IMMO=ACT[2]==='immo',ACQ=ACT[2]==='acq'||ACT[2]==='bulk',BULK=ACT[2]==='bulk';let na=0;let ne=0;
+ let blockedDays=0,daysIn=0,day=0,tx=[];const EVERY=+(ACT[0]),MAXN=+(ACT[1]),IMMO=ACT[2]==='immo',ACQ=ACT[2]==='acq'||ACT[2]==='bulk'||ACT[2]==='rv',RV=ACT[2]==='rv',BULK=ACT[2]==='bulk';let na=0;let ne=0;
  while(s.t<LIM*3600){
   for(let k=0;k<DAY;k++)step();
   const x=x6();
@@ -34,6 +35,7 @@ const R=await p.evaluate(([MODE,TG,LIM,ACT])=>{
   let budget=s.cash-reserve();
   if(ACQ&&typeof acqState==='function'){const v=acqState();for(let q=0;q<2;q++){let bj=-1;v.offers.forEach((o,j)=>{if(o.p<=budget&&(bj<0||o.p>v.offers[bj].p))bj=j;});if(bj<0)break;try{actions.acqBuy(bj);na++;}catch(e){break;}budget=s.cash-reserve();}}
   if(IMMO&&worth()>=1e7){for(let q=0;q<3;q++){let bi=-1,bp=0;s.estates.forEach((e,i)=>{const pr=estatePrice(i);if(!e&&pr<=budget&&pr>bp){bp=pr;bi=i;}});if(bi<0)break;try{actions.buyEstate(bi);ensureV4();actions.lease(bi);ne++;}catch(e){break;}budget=s.cash-reserve();}}
+  if(RV){for(let n=0;n<MAXN;n++){const c0=s.cash,w0=worth();try{actions.reinvest();nb++;}catch(e){break;}if(w0>=1e7&&w0<1e8)tx.push((c0-s.cash)/w0);}budget=0;}
   for(let n=0;n<MAXN&&budget>0;n++){const c0=s.cash;const [i,sc]=bestBuy(budget),[u,su]=bestUp(budget);
    try{ if(i>=0&&sc>=su){buyBusiness(freeCompany(i),0);nb++;} else if(u>=0){actions.upgrade(u);nu++;if(BULK)for(let z=0;z<19;z++){try{if(upgradePrice(s.businesses[u],u)>s.cash-reserve())break;actions.upgrade(u);nu++;}catch(e){break;}}} else break; }catch(e){break;}
    const w0=worth();if(w0>=1e7&&w0<1e8)tx.push((c0-s.cash)/w0);budget=s.cash-reserve();}}

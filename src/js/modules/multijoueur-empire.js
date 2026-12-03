@@ -32,7 +32,7 @@ function mpRanking(){
 function mpIsTop(){
  if(!mp.room||!mp.last||Date.now()-mp.last>10*60e3)return false;
  const o=mpOthers().filter(mpFresh);if(o.length<2)return false;
- const w=worth();return o.every(p=>w>(+p.worth||0));
+ const w=mpNet();return o.every(p=>w>(+p.worth||0));
 }
 /* ---------- tours des amis dans la scène ---------- */
 function mpSceneTowers(N){
@@ -53,7 +53,7 @@ function mpSceneTowers(N){
 const mpAhead={},mpLastPing={};
 function mpOvertakeCheck(){
  if(typeof session==='undefined'||!session||!mp.room||offlineRunning||document.hidden||!s)return;
- const w=worth();
+ const w=mpNet();
  mpOthers().filter(p=>mpFresh(p)&&+p.worth>0).forEach(p=>{
   const ahead=+p.worth>w,prev=mpAhead[p.id];mpAhead[p.id]=ahead;
   if(prev===undefined||prev===ahead||s.notifications===false||x6Legacy)return;

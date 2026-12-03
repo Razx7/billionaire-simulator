@@ -11812,7 +11812,7 @@ function mpRanking(){
 function mpIsTop(){
  if(!mp.room||!mp.last||Date.now()-mp.last>10*60e3)return false;
  const o=mpOthers().filter(mpFresh);if(o.length<2)return false;
- const w=worth();return o.every(p=>w>(+p.worth||0));
+ const w=mpNet();return o.every(p=>w>(+p.worth||0));
 }
 /* ---------- tours des amis dans la scène ---------- */
 function mpSceneTowers(N){
@@ -11833,7 +11833,7 @@ function mpSceneTowers(N){
 const mpAhead={},mpLastPing={};
 function mpOvertakeCheck(){
  if(typeof session==='undefined'||!session||!mp.room||offlineRunning||document.hidden||!s)return;
- const w=worth();
+ const w=mpNet();
  mpOthers().filter(p=>mpFresh(p)&&+p.worth>0).forEach(p=>{
   const ahead=+p.worth>w,prev=mpAhead[p.id];mpAhead[p.id]=ahead;
   if(prev===undefined||prev===ahead||s.notifications===false||x6Legacy)return;
@@ -12070,12 +12070,15 @@ const duFresh=p=>p&&Date.now()-(+p.ts||0)<DU_FRESH;
 const duPlayer=id=>typeof mp!=='undefined'&&mp.room?mp.players.find(p=>p&&p.id===id&&p.id!==mp.id):null;
 /* jours faits et croissance du moment, pour moi */
 const duDone=x=>x.s0<0?0:Math.min(x.days,Math.max(0,(s.t-x.s0)/DAY));
-const duGrowth=x=>x.g>0?x.g:(x.w0>0?Math.max(0,worth())/x.w0:1);
+/* fortune mesurée pour un duel : les parts détenues chez l'adversaire (Bourse des amis) comptent à leur prix d'achat, pas à leur cours,
+   pour que la croissance de l'adversaire ne gonfle pas la tienne (achat/vente bloqués pendant le duel : multijoueur-coherence.js) */
+const duW=x=>{let w=worth();try{const q=typeof bxPos==='function'&&bxPos()[x.op];if(q)w+=-bxVal(q)+(+q.cost||0);}catch(e){}return Math.max(0,w);};
+const duGrowth=x=>x.g>0?x.g:(x.w0>0?duW(x)/x.w0:1);
 /* ---------- fin de mesure : chaque jour de jeu (aussi pendant le rattrapage) ---------- */
 function duelDay(){
  if(x6Legacy||!s.v4||!s.v4.du)return;
  for(const x of duList())if(x.st===1&&!x.res&&x.s0>=0&&!(x.g>0)&&s.t>=x.s0+x.days*DAY){
-  x.w1=Math.max(0,worth());x.g=Math.min(1e6,x.w1/Math.max(1,x.w0));x.fin=Date.now();
+  x.w1=duW(x);x.g=Math.min(1e6,x.w1/Math.max(1,x.w0));x.fin=Date.now();
  }
 }
 /* ---------- règlement ---------- */
@@ -12106,7 +12109,7 @@ function duelTick(){
     }
     continue;
    }
-   if(x.mine&&x.st===0&&r.st===1){x.st=1;x.ta=+r.ta||now;x.s0=s.t;x.w0=Math.max(1,worth());say(x.opName+' accepte ton duel : c’est parti pour '+x.days+' jours de jeu !','good');ch=true;}
+   if(x.mine&&x.st===0&&r.st===1){x.st=1;x.ta=+r.ta||now;x.s0=s.t;x.w0=Math.max(1,duW(x));say(x.opName+' accepte ton duel : c’est parti pour '+x.days+' jours de jeu !','good');ch=true;}
    else if(x.mine&&x.st===0&&r.st===2){x.st=2;duRefund(x,'défi refusé');ch=true;}
    else if(!x.mine&&x.st===0&&r.st===2){x.st=2;x.res=2;x.paid=true;ch=true;}                       /* annulé avant acceptation */
    else if(!x.mine&&x.st===1&&!x.res&&r.st===2){duRefund(x,'défi annulé par '+x.opName);ch=true;}   /* annulé pendant l'acceptation */
@@ -12173,7 +12176,7 @@ Object.assign(actions,{
   if(!duFresh(duPlayer(x.op)))throw Error(x.opName+' doit être en train de jouer pour lancer le duel (vu il y a moins de 10 minutes).');
   if(duList().filter(y=>duActive(y)&&y.st===1).length>=DU_MAX)throw Error('Au plus '+DU_MAX+' duels à la fois.');
   requireCash(x.stake);
-  x.escrow=true;x.st=1;x.ta=Date.now();x.s0=s.t;x.w0=Math.max(1,worth());
+  x.escrow=true;x.st=1;x.ta=Date.now();x.s0=s.t;x.w0=Math.max(1,duW(x));
   journal('Duel de croissance',-x.stake,'Mise contre '+x.opName);
   log('Duel de croissance','Duel accepté contre '+x.opName+' : '+compact(x.stake)+' sur '+x.days+' jours de jeu.','info');
   if(mp.room)mpSync(true);
@@ -12442,6 +12445,39 @@ pages.jv=jvPage;tabs.push(['jv','Coentreprises','⬢']);
 {const hub=HUBS.find(h=>h[0]==='friends');if(hub)hub[3].push(['jv','Coentreprises']);}
 if(typeof TAB_ICON!=='undefined')TAB_ICON.jv='trade';
 onEnsure(ensureJv);onDay(jvDay);onWorth(jvWorth);
+/* ===== Cohérence du multijoueur =====
+   1. Fortune publiée = fortune nette affichée : worth() − dette de vie (frais de vie impayés, x6), comme le tableau de bord (liveValues).
+      Utilisée aussi pour « Premier de la salle » et les encarts « Tu dépasses X » (mpNet). worth() lui-même ne change pas.
+   2. Règlements avant publication : juste après chaque échange avec le serveur, duels et coentreprises sont rapprochés (duelTick, jvTick)
+      et les cours de la bourse mis à jour (bxRefresh) ; si un duel ou une coentreprise a changé, la fortune est republiée aussitôt
+      (sinon les amis la voyaient avec un cycle de retard).
+   3. Pendant un duel (proposé ou en cours), impossible d'acheter ou de vendre des parts de l'adversaire à la Bourse des amis :
+      la croissance du duel exclut déjà ces parts (duW), le blocage empêche d'encaisser par la vente la croissance de l'adversaire.
+   Rien de sauvegardé ; neutre en x6Legacy (pas de dette de vie, duels et bourse inactifs). */
+function mpNet(){return worth()-(typeof lifeArrears==='function'?lifeArrears():0);}
+{const _st=mpStats;mpStats=function(){const o=_st.apply(this,arguments);o.worth=Math.round(mpNet());return o;};}
+{const _sync=mpSync;mpSync=async function(post){
+ await _sync.apply(this,arguments);
+ if(x6Legacy||!mp.room||mp.err||!s||!s.v4)return;
+ let ch=false;
+ try{if(typeof duelTick==='function')ch=!!duelTick()||ch;}catch(e){}
+ try{if(typeof jvTick==='function')ch=!!jvTick()||ch;}catch(e){}
+ try{if(typeof bxRefresh==='function')bxRefresh();}catch(e){}
+ if(ch){
+  await _sync(true);
+  if(typeof session!=='undefined'&&session&&!document.hidden&&['duels','jv','dashboard','bourse'].includes(tab))render(true);
+ }
+};}
+/* blocage de la bourse pendant un duel contre le même ami */
+const duAgainst=id=>typeof duList==='function'&&duList().some(x=>x.op===id&&(x.st===0||x.st===1));
+for(const [name,who] of [['bxBuy',i=>bxView[i]&&bxView[i].id],['bxSell',i=>{ensureBx();return bxHeld[i];}]]){
+ const orig=actions[name];if(typeof orig!=='function')continue;
+ actions[name]=function(i,j){
+  const id=who(i);
+  if(!x6Legacy&&id&&duAgainst(id)){const p=bxPos()[id],nm=(p&&p.name)||(bxView[i]&&bxView[i].name)||'cet ami';throw Error('Duel en cours contre '+nm+' : impossible d’acheter ou de vendre ses parts avant la fin du duel.');}
+  return orig.apply(this,arguments);
+ };
+}
 /* ===== Retours visibles sur les cartes des entreprises =====
    Montée de niveau, record de chiffre d'affaires, acquisition : un petit encart animé (1,5 s) sur la carte de la société
    (liste « Mes sociétés », portefeuille du tableau de bord) et un éclat sur son immeuble dans la scène d'empire. Pas d'écran plein cadre.
@@ -13459,6 +13495,75 @@ pages.acq=acqPage;tabs.push(['acq','Grands rachats','◆']);
 {const hub=HUBS.find(h=>h[0]==='firms');if(hub){const at=hub[3].findIndex(t=>t[0]==='business');hub[3].splice(at<0?hub[3].length:at+1,0,['acq','Grands rachats']);}}
 if(typeof TAB_ICON!=='undefined')TAB_ICON.acq='holding';
 onEnsure(ensureAcq);onDay(acqDay);onWorth(acqWorth);
+/* ===== Réinvestir en un clic =====
+   Constat (tools/mesure-carriere.js) : 10 M€ en 2,4-2,9 h pour un joueur qui achète chaque jour de jeu (≈ 300 créations et 1 700 améliorations),
+   mais ≈ 6 h pour un joueur qui ne fait que quelques achats par visite. Le bouton « Réinvestir » fait en un clic jusqu'à RV_OPS opérations,
+   chacune la meilleure entre créer une société et améliorer une société détenue, au rendement net par euro investi (businessFinance),
+   en gardant de côté RV_DAYS jours de frais de vie. Mêmes règles que les boutons habituels : permis, recherche, emplacements libres, pays du profil.
+   Carte en tête de « Mes sociétés » et du Catalogue, bouton dans la carte « Ton argent dort ». Aucun rng(), rien de sauvegardé ;
+   ne change pas l'économie (raccourci de clics), donc disponible dans tous les modes. */
+const RV_OPS=20, RV_DAYS=15;
+function rvReserve(){try{return x6Legacy?0:Math.max(0,x6LifeCost()*RV_DAYS);}catch(e){return 0;}}
+function rvBestBuy(budget){
+ const c=s.profile.country;let bi=-1,bs=0,bc=0;
+ for(let i=0;i<companyCatalog.length;i++){
+  const k=freeCompany(i);if(k===undefined)continue;
+  if(companyCatalog[i][3]!==undefined&&!s.tech[companyCatalog[i][3]])continue;
+  if(s.t<permitSeconds(companyCatalog[i][1]))continue;
+  let cost;try{cost=companyCost(k,c);}catch(e){continue;}
+  if(!(cost>0)||cost>budget)continue;
+  let f;try{f=businessFinance({level:1,rep:0,stress:0,staff:[],automation:false,office:{...newOffice(c),cost}},k).net;}catch(e){continue;}
+  const sc=f/cost;if(sc>bs){bs=sc;bi=k;bc=cost;}
+ }
+ return {i:bi,score:bs,cost:bc};
+}
+function rvBestUp(budget){
+ let bi=-1,bs=0,bc=0;
+ s.businesses.forEach((b,i)=>{
+  if(!b||b.level>=20)return;
+  let c;try{c=upgradePrice(b,i);allowExpansion(c);}catch(e){return;}
+  if(!(c>0)||c>budget)return;
+  let d;try{d=businessFinance({...b,level:b.level+1},i).net-businessFinance(b,i).net;}catch(e){return;}
+  const sc=d/c;if(sc>bs){bs=sc;bi=i;bc=c;}
+ });
+ return {i:bi,score:bs,cost:bc};
+}
+/* exécute le plan ; renvoie {buys, ups, spent} */
+function rvRun(max=RV_OPS){
+ const r={buys:0,ups:0,spent:0},c0=s.cash;
+ for(let n=0;n<max;n++){
+  const budget=s.cash-rvReserve();if(budget<=0)break;
+  const b=rvBestBuy(budget),u=rvBestUp(budget);
+  try{
+   if(b.i>=0&&b.score>0&&b.score>=u.score){buyBusiness(b.i,s.profile.country);r.buys++;}
+   else if(u.i>=0&&u.score>0){actions.upgrade(u.i);r.ups++;}
+   else break;
+  }catch(e){break;}
+ }
+ r.spent=c0-s.cash;return r;
+}
+/* aperçu sans rien acheter : y a-t-il au moins une opération possible ? */
+function rvCan(){const budget=s.cash-rvReserve();if(budget<=0)return false;return rvBestBuy(budget).score>0||rvBestUp(budget).score>0;}
+Object.assign(actions,{
+ reinvest:()=>{
+  const r=rvRun();
+  if(!r.buys&&!r.ups)throw Error(s.cash-rvReserve()<=0?'Liquidités insuffisantes : '+compact(rvReserve())+' restent de côté pour '+RV_DAYS+' jours de frais de vie.':'Aucune création ni amélioration disponible pour l’instant (permis, recherche ou liquidités).');
+  const t=[r.buys?r.buys+(r.buys>1?' sociétés créées':' société créée'):'',r.ups?r.ups+(r.ups>1?' améliorations':' amélioration'):''].filter(Boolean).join(' et ');
+  log('Réinvestissement',t+' pour '+compact(r.spent)+'.','good');
+  if(typeof session!=='undefined'&&session&&!offlineRunning)notice('Réinvesti '+compact(r.spent)+' : '+t+'.','good');
+ }
+});
+function rvCard(){
+ if(!session||!s)return '';
+ const res=rvReserve(),ok=rvCan();
+ return '<section class="card rv-card"><div class="row"><div><h3>Réinvestir en un clic</h3><p class="muted">Jusqu’à '+RV_OPS+' créations ou améliorations, les plus rentables d’abord'
+  +(res>0?', en gardant '+compact(res)+' pour '+RV_DAYS+' jours de frais de vie':'')+'.</p></div>'
+  +button('Réinvestir','reinvest',0,0,!ok,'primary')+'</div></section>';
+}
+for(const k of ['owned','business']){
+ const orig=pages[k];if(typeof orig!=='function')continue;
+ pages[k]=function(){const h=orig.apply(this,arguments),at=h.indexOf('</p></div>');return at<0?rvCard()+h:h.slice(0,at+10)+rvCard()+h.slice(at+10);};
+}
 /* ===== Tableau de bord « salle de pilotage » =====
    Le centre de commande tient sur un écran, en trois colonnes :
    - gauche : fortune (nombre vivant, gain par seconde, barre vers le palier suivant, courbe), puis sa composition ;
@@ -13512,7 +13617,7 @@ function tpIdleCash(){
  const net=worth(),c=s.cash;if(net<1e7||c<5e6||c<.3*net)return '';
  let best=-1;try{properties.forEach((p,i)=>{if(i<estateCatalog.length&&estatePrice(i)<=c*.6&&(best<0||estatePrice(i)>estatePrice(best)))best=i;});}catch(e){best=-1;}
  const est=best>=0?' Par exemple : '+esc(properties[best][0])+' pour '+compact(estatePrice(best))+'.':'';
- return '<section class="card tp-next tp-idle"><small>Ton argent dort</small><h3>'+compact(c)+' de liquidités inutilisées</h3><p>Elles ne rapportent rien. Investis-les dans un bien qui verse des loyers, le rachat d’un groupe établi, une centrale qui réduit tes frais ou de nouvelles sociétés.'+est+'</p><div class="actions">'+jump('Immobilier','estate',true)+(typeof acqPage==='function'?jump('Grands rachats','acq'):'')+jump('Énergie','energy')+jump('Sociétés','business')+'</div></section>';
+ return '<section class="card tp-next tp-idle"><small>Ton argent dort</small><h3>'+compact(c)+' de liquidités inutilisées</h3><p>Elles ne rapportent rien. Investis-les dans un bien qui verse des loyers, le rachat d’un groupe établi, une centrale qui réduit tes frais ou de nouvelles sociétés.'+est+'</p><div class="actions">'+jump('Immobilier','estate',true)+(typeof rvCan==='function'&&rvCan()?button('Réinvestir','reinvest',0,0,false):'')+(typeof acqPage==='function'?jump('Grands rachats','acq'):'')+jump('Énergie','energy')+jump('Sociétés','business')+'</div></section>';
 }
 function tpDecision(){
  const q=qdCard();if(q)return {html:q,from:'qd'};

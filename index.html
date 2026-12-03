@@ -3278,7 +3278,7 @@ const renoCost=(p,i)=>round(properties[i][1]*(.12+p.level*.064));
 function bank(){
  ensureV4();
  const limit=loanLimit(), rate=s.credit>=650?.004:.0065;
- return heading('Banque & Livrets','Un jour bancaire dure 30 secondes de simulation. Gère tes livrets réglementés, ton épargne et tes investissements programmés.')
+ return heading('Banque & Livrets','Les intérêts sont versés chaque jour de jeu (30 secondes). Gère tes livrets réglementés, ton épargne et tes investissements programmés.')
  +'<div class="tiles">'+tile('Compte courant',compact(s.cash))+tile('Livret Réglementé',compact(s.v4.livretA)+' / 22 950 €')+tile('Épargne libre',compact(s.saving))+tile('Dette totale',compact(totalDebt()))+tile('Score de solvabilité',s.credit+' / 900')+'</div>'
  +'<div class="grid section">'
  +'<section class="card"><h2>Livret Réglementé (Taux garanti)</h2><p class="muted">Épargne sécurisée avec intérêts garantis de 0,045 % par jour bancaire (plafond 22 950 €).</p><label>Montant en € <input id="livretAmount" type="number" min="1" step="1" value="100"></label>'
@@ -6324,7 +6324,7 @@ function bankV2(){
  const limit=loanLimit(), rate=s.credit>=650?.004:.0065;
  const debts=s.debt.map((d,i)=>'<tr><td><strong>'+(d.collateral<0?'Prêt professionnel':esc(properties[d.collateral][0])+' · crédit immobilier')+'</strong></td><td>'+compact(d.balance)+'</td><td>'+compact(loanPayment(d))+'</td><td>'+Math.max(0,d.due-s.t)+' s</td><td class="'+(d.missed?'bad':'')+'">'+d.missed+' / 4</td><td>'+button('Rembourser','repay',i,0,s.cash<d.balance)+'</td></tr>');
  if(s.taxDue)debts.push('<tr><td><strong>Frais d’exploitation impayés</strong></td><td class="bad">'+compact(s.taxDue)+'</td><td>—</td><td>Immédiate</td><td>—</td><td>'+button('Régulariser','arrears',0,0,s.cash<=0,'primary')+'</td></tr>');
- return heading('Banque & livrets','Un jour bancaire dure 30 secondes de simulation. Place ton épargne, programme tes investissements et gère tes crédits.')
+ return heading('Banque & livrets','Les intérêts sont versés chaque jour de jeu (30 secondes). Place ton épargne, programme tes investissements et gère tes crédits.')
   +'<div class="tiles">'+tile('Compte courant',compact(s.cash-lifeArrears()),s.cash-lifeArrears()<0?'bad':'')+(lifeArrears()>0?tile('Dette de vie',compact(lifeArrears()),'bad'):'')+tile('Livret réglementé',compact(s.v4.livretA)+' / 22 950 €')+tile('Épargne libre',compact(s.saving))+tile('Dette totale',compact(totalDebt()),totalDebt()>0?'bad':'')+tile('Score de solvabilité',s.credit+' / 900')+'</div>'
   +'<h2 class="section">Épargne et placements</h2><div class="grid two">'
   +'<section class="card"><h3>Livret réglementé</h3><p class="muted">Intérêts garantis de 0,045 % par jour bancaire, plafond 22 950 €.</p><label>Montant en € <input id="livretAmount" type="number" min="1" step="1" value="100"></label>'
@@ -9806,12 +9806,12 @@ let gd={hidden:false,seen:null,last:0};
 try{const o=JSON.parse(localStorage.getItem(GD_KEY)||'{}');gd.hidden=!!o.hidden;gd.seen=Array.isArray(o.seen)?o.seen.filter(x=>typeof x==='string').slice(0,30):null;}catch(e){}
 const gdSave=()=>{try{localStorage.setItem(GD_KEY,JSON.stringify({hidden:gd.hidden,seen:gd.seen||[]}));}catch(e){}};
 const GD_STEPS=[
- ['job1','Décrocher ton premier contrat','Dans Revenus › Travail, choisis un contrat client et lance-le : c’est ton premier revenu.',()=>s.stats.jobs>=1,'work'],
+ ['job1','Décrocher ton premier contrat','Dans Revenus › Carrière, choisis un contrat client et lance-le : c’est ton premier revenu.',()=>s.stats.jobs>=1,'work'],
  ['job10','Terminer 10 contrats','Enchaîne les contrats pour monter en niveau et débloquer de meilleures missions.',()=>s.stats.jobs>=10,'work'],
- ['save','Placer un premier montant sur un livret','Dans Banque, ouvre un livret : ton argent y rapporte des intérêts sans risque.',()=>s.saving+(s.v4.livretA||0)+(s.fixedSaving?.amount||0)>0,'bank'],
  ['biz','Créer ta première société','Dans Entreprises › Catalogue, crée une activité : elle te rapporte des revenus passifs.',()=>s.businesses.some(Boolean),'business'],
  ['emp','Recruter un employé','Dans Entreprises › Employés, embauche quelqu’un pour faire grandir ta société.',()=>employeeCount()>=1,'staff'],
  ['stock','Acheter un premier titre','Dans Marchés › Bourse, achète une action : les cours bougent chaque seconde.',()=>s.hold.some(p=>p&&(p.qty+p.stake)>0),'stock'],
+ ['save','Placer un premier montant sur un livret','Dans Banque (le domaine s’ouvre en y allant), ouvre un livret : ton argent y rapporte des intérêts sans risque.',()=>s.saving+(s.v4.livretA||0)+(s.fixedSaving?.amount||0)>0,'bank'],
  ['estate','Acquérir un bien immobilier','Dans Patrimoine › Immobilier, achète un bien : il prend de la valeur et peut être loué.',()=>s.estates.some(Boolean),'estate'],
  ['million','Atteindre 1 M € de fortune','Fais travailler ton argent : sociétés, titres, immobilier. C’est ton premier grand palier.',()=>worth()>=1e6,'owned'],
  ['friends','Jouer avec tes amis (facultatif)','Dans Amis, crée une salle et compare ta fortune en direct.',()=>!!mp.room,'friends'],
@@ -13355,8 +13355,8 @@ function tpParts(){
  return [['Liquidités',v.cash,'c0'],['Entreprises',v.business,'c1'],['Immobilier',v.property,'c2'],['Marchés',v.market,'c3'],['Autres actifs',Math.max(0,v.net+v.debt-known),'c4']];
 }
 function tpCompo(){
- const P=tpParts(),tot=P.reduce((a,p)=>a+Math.max(0,p[1]),0)||1,debt=totalDebt();
- return '<section class="card tp-compo"><div class="row"><h2>Composition</h2><small class="muted">Patrimoine brut <b id="tpGross">'+compact(tot)+'</b></small></div>'
+ const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1,debt=totalDebt();
+ return '<section class="card tp-compo"><div class="row"><h2>Composition</h2><small class="muted">Patrimoine brut <b id="tpGross">'+compact(gross)+'</b></small></div>'
   +'<div class="tp-stack" aria-hidden="true">'+P.map((p,i)=>'<i class="'+p[2]+'" id="tpSeg'+i+'" style="flex-grow:'+(Math.max(0,p[1])/tot*1000).toFixed(0)+'"></i>').join('')+'</div>'
   +'<dl class="tp-kv">'+P.map((p,i)=>'<dt><i class="tp-sw '+p[2]+'"></i>'+p[0]+'</dt><dd id="tpV'+i+'">'+compact(p[1])+'</dd>').join('')
   +'<dt class="tp-debt">Dettes</dt><dd class="tp-debt'+(debt>0?' bad':'')+'" id="tpDebt">'+(debt>0?'−'+compact(debt):'Aucune')+'</dd></dl></section>';
@@ -13372,8 +13372,16 @@ function tpHero(){
   +tpSpark()+pvHeroLine()+'</section>';
 }
 /* carte de décision (style clair) : la plus urgente des trois sources */
+/* trésorerie qui s'épuise sans contrat en cours ni société : la priorité est de reprendre un contrat */
+function tpCashAlert(){
+ if(x6Legacy||!s.stats.jobs||s.businesses.some(Boolean))return '';
+ let x,cost;try{x=x6();cost=x6LifeCost();}catch(e){return '';}
+ if(!x||x.active.length||!(x.arrears>0||s.cash<cost*5))return '';
+ return '<section class="card tp-next tp-cash"><small>Priorité</small><h3>'+(x.arrears>0?'Rembourse ta dette de vie':'Ta trésorerie s’épuise')+'</h3><p>Aucun contrat en cours : tes frais de vie ('+compact(cost)+' par jour) tombent chaque jour'+(x.arrears>0?' et ta dette ('+compact(x.arrears)+') coûte des intérêts':'')+'. Accepte un nouveau contrat dans Revenus › Carrière.</p><div class="actions">'+jump('Voir les contrats','work',true)+'</div></section>';
+}
 function tpDecision(){
  const q=qdCard();if(q)return {html:q,from:'qd'};
+ const w=tpCashAlert();if(w)return {html:w,from:'cash'};
  const g=gdCard();if(g)return {html:g,from:'gd'};
  const a=dzAdvice()[0];
  if(a)return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>'+esc(a[1])+'</h3><p>'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],true)+'</div></section>',from:'adv'};
@@ -13409,9 +13417,9 @@ function tpLive(){
  const v=liveValues(),ms=dzMile(v.net),w=(ms.p*100).toFixed(1)+'%',b=byId('tpBar');
  if(b.style.width!==w)b.style.width=w;
  set('tpGoal',Math.round(ms.p*100)+' % vers '+ms.name+' · '+compact(ms.next));
- const P=tpParts(),tot=P.reduce((a,p)=>a+Math.max(0,p[1]),0)||1;
+ const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1;
  P.forEach((p,i)=>{set('tpV'+i,compact(p[1]));const e=byId('tpSeg'+i),g=(Math.max(0,p[1])/tot*1000).toFixed(0);if(e&&e.style.flexGrow!==g)e.style.flexGrow=g;});
- set('tpGross',compact(tot));
+ set('tpGross',compact(gross));
 }
 {const _dzLive=dzLive;dzLive=function(){_dzLive();tpLive();};}
 /* ===== Ouverture progressive des domaines (modes Détente et Normal) =====

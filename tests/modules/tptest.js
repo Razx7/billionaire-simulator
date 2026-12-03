@@ -45,7 +45,14 @@ const { chromium } = require('playwright');
  const P=await p.evaluate((setup)=>{eval('('+setup+')(false)');const ws=['.tp-hero','.tp-dec','.tp-center .em-scene','.tp-compo'].map(q=>document.querySelector(q).getBoundingClientRect());
   return {oneCol:ws.every(r=>Math.abs(r.left-ws[0].left)<2),noScroll:document.documentElement.scrollWidth<=window.innerWidth+1,order:ws[0].top<ws[1].top&&ws[1].top<ws[2].top};},setup.toString());
  await p.close();
- const all={...R,...M,...P};
+ // 4) trésorerie à sec après un premier contrat : la carte de décision pousse à reprendre un contrat
+ p=await page(1280,900);
+ const C=await p.evaluate(()=>{offlineRunning=true;s=fresh();session=true;s.paused=true;ensureV4();offlineRunning=false;navigate(tabIndex('dashboard'));render(true);
+  const g0=document.getElementById('tpGross').textContent===compact(0),a0=!document.querySelector('.tp-dec .tp-cash');
+  s.stats.jobs=1;x6().arrears=100;render(true);const c=document.querySelector('.tp-dec .tp-cash');
+  return {gross0:g0,noCashFirst:a0,cashAlert:!!c&&/dette/.test(c.textContent)&&!!c.querySelector('button[data-action="go"]')};});
+ await p.close();
+ const all={...R,...M,...P,...C};
  console.log(JSON.stringify(all),errs);
  const ok=Object.values(all).every(Boolean)&&!errs.length;
  console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);

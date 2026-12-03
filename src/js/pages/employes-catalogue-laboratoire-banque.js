@@ -70,7 +70,7 @@ function bankV2(){
  const limit=loanLimit(), rate=s.credit>=650?.004:.0065;
  const debts=s.debt.map((d,i)=>'<tr><td><strong>'+(d.collateral<0?'Prêt professionnel':esc(properties[d.collateral][0])+' · crédit immobilier')+'</strong></td><td>'+compact(d.balance)+'</td><td>'+compact(loanPayment(d))+'</td><td>'+Math.max(0,d.due-s.t)+' s</td><td class="'+(d.missed?'bad':'')+'">'+d.missed+' / 4</td><td>'+button('Rembourser','repay',i,0,s.cash<d.balance)+'</td></tr>');
  if(s.taxDue)debts.push('<tr><td><strong>Frais d’exploitation impayés</strong></td><td class="bad">'+compact(s.taxDue)+'</td><td>—</td><td>Immédiate</td><td>—</td><td>'+button('Régulariser','arrears',0,0,s.cash<=0,'primary')+'</td></tr>');
- return heading('Banque & livrets','Un jour bancaire dure 30 secondes de simulation. Place ton épargne, programme tes investissements et gère tes crédits.')
+ return heading('Banque & livrets','Les intérêts sont versés chaque jour de jeu (30 secondes). Place ton épargne, programme tes investissements et gère tes crédits.')
   +'<div class="tiles">'+tile('Compte courant',compact(s.cash-lifeArrears()),s.cash-lifeArrears()<0?'bad':'')+(lifeArrears()>0?tile('Dette de vie',compact(lifeArrears()),'bad'):'')+tile('Livret réglementé',compact(s.v4.livretA)+' / 22 950 €')+tile('Épargne libre',compact(s.saving))+tile('Dette totale',compact(totalDebt()),totalDebt()>0?'bad':'')+tile('Score de solvabilité',s.credit+' / 900')+'</div>'
   +'<h2 class="section">Épargne et placements</h2><div class="grid two">'
   +'<section class="card"><h3>Livret réglementé</h3><p class="muted">Intérêts garantis de 0,045 % par jour bancaire, plafond 22 950 €.</p><label>Montant en € <input id="livretAmount" type="number" min="1" step="1" value="100"></label>'

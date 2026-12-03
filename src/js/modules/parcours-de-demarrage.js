@@ -4,12 +4,12 @@ let gd={hidden:false,seen:null,last:0};
 try{const o=JSON.parse(localStorage.getItem(GD_KEY)||'{}');gd.hidden=!!o.hidden;gd.seen=Array.isArray(o.seen)?o.seen.filter(x=>typeof x==='string').slice(0,30):null;}catch(e){}
 const gdSave=()=>{try{localStorage.setItem(GD_KEY,JSON.stringify({hidden:gd.hidden,seen:gd.seen||[]}));}catch(e){}};
 const GD_STEPS=[
- ['job1','Décrocher ton premier contrat','Dans Revenus › Travail, choisis un contrat client et lance-le : c’est ton premier revenu.',()=>s.stats.jobs>=1,'work'],
+ ['job1','Décrocher ton premier contrat','Dans Revenus › Carrière, choisis un contrat client et lance-le : c’est ton premier revenu.',()=>s.stats.jobs>=1,'work'],
  ['job10','Terminer 10 contrats','Enchaîne les contrats pour monter en niveau et débloquer de meilleures missions.',()=>s.stats.jobs>=10,'work'],
- ['save','Placer un premier montant sur un livret','Dans Banque, ouvre un livret : ton argent y rapporte des intérêts sans risque.',()=>s.saving+(s.v4.livretA||0)+(s.fixedSaving?.amount||0)>0,'bank'],
  ['biz','Créer ta première société','Dans Entreprises › Catalogue, crée une activité : elle te rapporte des revenus passifs.',()=>s.businesses.some(Boolean),'business'],
  ['emp','Recruter un employé','Dans Entreprises › Employés, embauche quelqu’un pour faire grandir ta société.',()=>employeeCount()>=1,'staff'],
  ['stock','Acheter un premier titre','Dans Marchés › Bourse, achète une action : les cours bougent chaque seconde.',()=>s.hold.some(p=>p&&(p.qty+p.stake)>0),'stock'],
+ ['save','Placer un premier montant sur un livret','Dans Banque (le domaine s’ouvre en y allant), ouvre un livret : ton argent y rapporte des intérêts sans risque.',()=>s.saving+(s.v4.livretA||0)+(s.fixedSaving?.amount||0)>0,'bank'],
  ['estate','Acquérir un bien immobilier','Dans Patrimoine › Immobilier, achète un bien : il prend de la valeur et peut être loué.',()=>s.estates.some(Boolean),'estate'],
  ['million','Atteindre 1 M € de fortune','Fais travailler ton argent : sociétés, titres, immobilier. C’est ton premier grand palier.',()=>worth()>=1e6,'owned'],
  ['friends','Jouer avec tes amis (facultatif)','Dans Amis, crée une salle et compare ta fortune en direct.',()=>!!mp.room,'friends'],

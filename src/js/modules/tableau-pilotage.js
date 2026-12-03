@@ -19,8 +19,8 @@ function tpParts(){
  return [['Liquidités',v.cash,'c0'],['Entreprises',v.business,'c1'],['Immobilier',v.property,'c2'],['Marchés',v.market,'c3'],['Autres actifs',Math.max(0,v.net+v.debt-known),'c4']];
 }
 function tpCompo(){
- const P=tpParts(),tot=P.reduce((a,p)=>a+Math.max(0,p[1]),0)||1,debt=totalDebt();
- return '<section class="card tp-compo"><div class="row"><h2>Composition</h2><small class="muted">Patrimoine brut <b id="tpGross">'+compact(tot)+'</b></small></div>'
+ const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1,debt=totalDebt();
+ return '<section class="card tp-compo"><div class="row"><h2>Composition</h2><small class="muted">Patrimoine brut <b id="tpGross">'+compact(gross)+'</b></small></div>'
   +'<div class="tp-stack" aria-hidden="true">'+P.map((p,i)=>'<i class="'+p[2]+'" id="tpSeg'+i+'" style="flex-grow:'+(Math.max(0,p[1])/tot*1000).toFixed(0)+'"></i>').join('')+'</div>'
   +'<dl class="tp-kv">'+P.map((p,i)=>'<dt><i class="tp-sw '+p[2]+'"></i>'+p[0]+'</dt><dd id="tpV'+i+'">'+compact(p[1])+'</dd>').join('')
   +'<dt class="tp-debt">Dettes</dt><dd class="tp-debt'+(debt>0?' bad':'')+'" id="tpDebt">'+(debt>0?'−'+compact(debt):'Aucune')+'</dd></dl></section>';
@@ -36,8 +36,16 @@ function tpHero(){
   +tpSpark()+pvHeroLine()+'</section>';
 }
 /* carte de décision (style clair) : la plus urgente des trois sources */
+/* trésorerie qui s'épuise sans contrat en cours ni société : la priorité est de reprendre un contrat */
+function tpCashAlert(){
+ if(x6Legacy||!s.stats.jobs||s.businesses.some(Boolean))return '';
+ let x,cost;try{x=x6();cost=x6LifeCost();}catch(e){return '';}
+ if(!x||x.active.length||!(x.arrears>0||s.cash<cost*5))return '';
+ return '<section class="card tp-next tp-cash"><small>Priorité</small><h3>'+(x.arrears>0?'Rembourse ta dette de vie':'Ta trésorerie s’épuise')+'</h3><p>Aucun contrat en cours : tes frais de vie ('+compact(cost)+' par jour) tombent chaque jour'+(x.arrears>0?' et ta dette ('+compact(x.arrears)+') coûte des intérêts':'')+'. Accepte un nouveau contrat dans Revenus › Carrière.</p><div class="actions">'+jump('Voir les contrats','work',true)+'</div></section>';
+}
 function tpDecision(){
  const q=qdCard();if(q)return {html:q,from:'qd'};
+ const w=tpCashAlert();if(w)return {html:w,from:'cash'};
  const g=gdCard();if(g)return {html:g,from:'gd'};
  const a=dzAdvice()[0];
  if(a)return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>'+esc(a[1])+'</h3><p>'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],true)+'</div></section>',from:'adv'};
@@ -73,8 +81,8 @@ function tpLive(){
  const v=liveValues(),ms=dzMile(v.net),w=(ms.p*100).toFixed(1)+'%',b=byId('tpBar');
  if(b.style.width!==w)b.style.width=w;
  set('tpGoal',Math.round(ms.p*100)+' % vers '+ms.name+' · '+compact(ms.next));
- const P=tpParts(),tot=P.reduce((a,p)=>a+Math.max(0,p[1]),0)||1;
+ const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1;
  P.forEach((p,i)=>{set('tpV'+i,compact(p[1]));const e=byId('tpSeg'+i),g=(Math.max(0,p[1])/tot*1000).toFixed(0);if(e&&e.style.flexGrow!==g)e.style.flexGrow=g;});
- set('tpGross',compact(tot));
+ set('tpGross',compact(gross));
 }
 {const _dzLive=dzLive;dzLive=function(){_dzLive();tpLive();};}

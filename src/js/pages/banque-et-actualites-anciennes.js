@@ -1,7 +1,7 @@
 function bank(){
  ensureV4();
  const limit=loanLimit(), rate=s.credit>=650?.004:.0065;
- return heading('Banque & Livrets','Un jour bancaire dure 30 secondes de simulation. Gère tes livrets réglementés, ton épargne et tes investissements programmés.')
+ return heading('Banque & Livrets','Les intérêts sont versés chaque jour de jeu (30 secondes). Gère tes livrets réglementés, ton épargne et tes investissements programmés.')
  +'<div class="tiles">'+tile('Compte courant',compact(s.cash))+tile('Livret Réglementé',compact(s.v4.livretA)+' / 22 950 €')+tile('Épargne libre',compact(s.saving))+tile('Dette totale',compact(totalDebt()))+tile('Score de solvabilité',s.credit+' / 900')+'</div>'
  +'<div class="grid section">'
  +'<section class="card"><h2>Livret Réglementé (Taux garanti)</h2><p class="muted">Épargne sécurisée avec intérêts garantis de 0,045 % par jour bancaire (plafond 22 950 €).</p><label>Montant en € <input id="livretAmount" type="number" min="1" step="1" value="100"></label>'

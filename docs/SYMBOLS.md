@@ -1462,6 +1462,10 @@ flKey · const · modules/fluidite.js:6
 flIO · const · modules/fluidite.js:7
 flScan · fn · modules/fluidite.js:10
 
+## modules/eclat-visuel.js
+AX_DEFS · const · modules/eclat-visuel.js:4
+axDefs · fn · modules/eclat-visuel.js:8
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

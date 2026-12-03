@@ -1,0 +1,33 @@
+/* Éclat « Aurore d'empire » (css/99-eclat.css + js/modules/eclat-visuel.js) : dégradés SVG injectés une seule fois et conservés
+   après plusieurs rendus et changements de page, anneau et sol de la scène qui les utilisent, aurore de fond animée seulement
+   en thème Empire, animations coupées si l'utilisateur réduit les animations, aucune erreur de page. */
+const { chromium } = require('playwright');
+const path=require('path');
+(async()=>{
+ const url=(process.argv[2]||path.resolve(__dirname,'..','..','index.html'));
+ const b=await chromium.launch(),R={},errs=[];
+ const open=async motion=>{
+  const p=await b.newPage({viewport:{width:1100,height:760},reducedMotion:motion});p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('file://'+url);await p.waitForSelector('html[data-ready]');
+  await p.evaluate(()=>{offlineRunning=true;s=fresh();s.cash=5e8;session=true;s.paused=true;ensureV4();applyTheme('empire');offlineRunning=false;navigate(tabIndex('dashboard'));render(true);});
+  return p;};
+ const p=await open('no-preference');
+ Object.assign(R,await p.evaluate(()=>{
+  const R={};
+  for(const t of ['markets','firms','dashboard','friends','dashboard'])if(tabIndex(t)>=0){navigate(tabIndex(t));render(true);}
+  R.defsOnce=document.querySelectorAll('#axDefs').length===1&&!!document.getElementById('axAurora')&&!!document.getElementById('axGround');
+  const ring=document.getElementById('dzRingC');R.ring=!!ring&&/axAurora/.test(getComputedStyle(ring).stroke);
+  const g=document.querySelector('.em-scene polygon[fill="url(#emGround)"]');R.ground=!!g&&/axGround/.test(getComputedStyle(g).fill);
+  R.aurora=getComputedStyle(document.body,'::after').animationName==='axDrift';
+  const net=document.querySelector('.dz-net');R.sweep=!!net&&getComputedStyle(net).animationName==='axSweep'&&getComputedStyle(net).animationIterationCount==='1';
+  R.hub=getComputedStyle(document.querySelector('.hubs button[aria-current]')).backgroundImage.includes('gradient');
+  applyTheme('original');render(true);
+  R.otherTheme=getComputedStyle(document.body,'::after').animationName==='none'&&!/axAurora/.test(getComputedStyle(document.getElementById('dzRingC')).stroke);
+  applyTheme('empire');
+  return R;}));
+ const q=await open('reduce');
+ R.reduced=await q.evaluate(()=>getComputedStyle(document.body,'::after').animationName==='none'&&getComputedStyle(document.querySelector('.dz-net')).animationName==='none');
+ console.log(JSON.stringify(R),errs);
+ const ok=Object.values(R).every(Boolean)&&!errs.length;
+ console.log(ok?'OK':'ECHEC');await b.close();process.exit(ok?0:1);
+})();

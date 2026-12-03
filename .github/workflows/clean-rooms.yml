@@ -25,7 +25,7 @@ jobs:
             echo "room:$u" >> keys.txt
           done
           cat keys.txt
-          { echo 'CMDS<<EOF'; sed "s|.*|kv key delete \"&\" --namespace-id=$NS --remote|" keys.txt; echo EOF; } >> "$GITHUB_ENV"
+          { echo 'CMDS<<EOF'; sed "s|.*|kv key delete \"&\" --namespace-id=$NS|" keys.txt; echo EOF; } >> "$GITHUB_ENV"
       - name: Effacer
         uses: cloudflare/wrangler-action@v3
         with:

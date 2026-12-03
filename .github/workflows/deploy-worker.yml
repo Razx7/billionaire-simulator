@@ -35,4 +35,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: kv key delete "room:BS-CICHECK" --namespace-id=7ac5929760684e54b8574ceb6dce5059 --remote
+          command: kv key delete "room:BS-CICHECK" --namespace-id=7ac5929760684e54b8574ceb6dce5059

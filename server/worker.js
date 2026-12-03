@@ -3,7 +3,8 @@
 // POST /room/CODE  (JSON)    -> enregistre ton profil, renvoie { players: [...] }
 // Champs : name, logo, worth, aiName, aiQ, aiRev, year, dyn (rang de Dynastie 0-12), theme (thème -1 à 5), trp (trophées 0-999), thd (thèmes accomplis 0-6),
 // inv (Bourse des amis : jusqu'à 12 positions {id de l'ami, pct de son empire 0-0,1}),
-// duel (duels de croissance : jusqu'à 6 {id, op, by, stake, days, tc, ta, st 0-2, g, dd, cg}).
+// duel (duels de croissance : jusqu'à 6 {id, op, by, stake, days, tc, ta, st 0-2, g, dd, cg}),
+// jv (coentreprises : jusqu'à 4 {id, op, by, name, sector 0-5, cap, st 0-2, tc, ta}).
 // Après modification : copier ce fichier dans l'éditeur du Worker Cloudflare (il ne se met pas à jour tout seul).
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -53,6 +54,12 @@ export default {
               id: txt(x.id, 36), op: txt(x.op, 36), by: txt(x.by, 36), stake: Math.max(0, num(x.stake)),
               days: int(x.days, 1, 60, 15), tc: Math.max(0, num(x.tc, 4e12)), ta: Math.max(0, num(x.ta, 4e12)),
               st: int(x.st, 0, 2, 2), g: Math.max(0, num(x.g, 1e6)), dd: Math.max(0, num(x.dd, 60)), cg: Math.max(0, num(x.cg, 1e6)),
+            })).filter((x) => x.id && x.op)
+          : [],
+        jv: Array.isArray(b.jv)
+          ? b.jv.slice(0, 4).filter((x) => x && typeof x === 'object').map((x) => ({
+              id: txt(x.id, 36), op: txt(x.op, 36), by: txt(x.by, 36), name: txt(x.name, 24), sector: int(x.sector, 0, 5, 0),
+              cap: Math.max(0, num(x.cap)), st: int(x.st, 0, 2, 2), tc: Math.max(0, num(x.tc, 4e12)), ta: Math.max(0, num(x.ta, 4e12)),
             })).filter((x) => x.id && x.op)
           : [],
         ts: now,

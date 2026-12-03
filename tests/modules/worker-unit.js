@@ -16,6 +16,8 @@ const fs=require('fs'),path=require('path');
  r=await req({id:'v3',name:'Val',inv:'nope'});R.invBad=Array.isArray(r.j.players.find(x=>x.id==='v3').inv)&&r.j.players.find(x=>x.id==='v3').inv.length===0;
  r=await req({id:'v3',name:'Val',duel:[{id:'d1',op:'z1',by:'v3',stake:5e6,days:99,tc:1,ta:2,st:7,g:-1,dd:3,cg:1.2},{op:'x'},'x',{id:'d<2>',op:'y',st:1}]});const dv=r.j.players.find(x=>x.id==='v3').duel;
  R.duel=dv.length===2&&dv[0].days===60&&dv[0].st===2&&dv[0].g===0&&dv[0].cg===1.2&&dv[1].id==='d2'&&dv[1].st===1&&dv[1].days===15;
+ r=await req({id:'v3',name:'Val',jv:[{id:'j1',op:'z1',by:'v3',name:'Atlas<&>',sector:9,cap:-5,st:1,tc:1,ta:2},{op:'x'}]});const jv=r.j.players.find(x=>x.id==='v3').jv;
+ R.jv=jv.length===1&&jv[0].name==='Atlas'&&jv[0].sector===5&&jv[0].cap===0&&jv[0].st===1;
  R.get=(await req(null,'BS-UNIT1','GET')).j.players.length===3;
  R.noId=(await req({name:'x'})).st===400;
  for(let i=0;i<9;i++)await req({id:'p'+i,name:'P'});R.full=(await req({id:'trop',name:'T'})).st===409;

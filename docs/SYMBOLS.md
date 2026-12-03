@@ -1397,6 +1397,31 @@ duLeft · const · modules/duels-croissance.js:155
 duelsPage · fn · modules/duels-croissance.js:156
 duelCard · fn · modules/duels-croissance.js:202
 
+## modules/coentreprises.js
+JV_RATE · const · modules/coentreprises.js:12
+JV_SECT · const · modules/coentreprises.js:13
+JV_ID · const · modules/coentreprises.js:14
+jvNm · const · modules/coentreprises.js:15
+ensureJv · fn · modules/coentreprises.js:16
+jvList · const · modules/coentreprises.js:32
+jvWorth · fn · modules/coentreprises.js:33
+jvOpen · const · modules/coentreprises.js:34
+jvPlayer · const · modules/coentreprises.js:35
+jvFresh · const · modules/coentreprises.js:36
+jvSyn · const · modules/coentreprises.js:37
+jvPartnerActive · const · modules/coentreprises.js:38
+jvDaily · const · modules/coentreprises.js:40
+jvDay · fn · modules/coentreprises.js:41
+jvRelease · fn · modules/coentreprises.js:46
+jvTick · fn · modules/coentreprises.js:54
+jvView · let · modules/coentreprises.js:98
+jvSel · const · modules/coentreprises.js:99
+jvSw · const · modules/coentreprises.js:149
+jvPage · fn · modules/coentreprises.js:150
+duLeftJv · fn · modules/coentreprises.js:185
+jvCard · fn · modules/coentreprises.js:187
+jvProsper · fn · modules/coentreprises.js:196
+
 ## modules/retours-entreprises.js
 FB_MS · const · modules/retours-entreprises.js:8
 FB_TXT · const · modules/retours-entreprises.js:9
@@ -1571,6 +1596,12 @@ insure · ui/actions-etendues.js:160
 ipo · ui/actions-etendues.js:95
 issueCoin · ui/actions-etendues.js:151
 job · modules/revenus/actions.js:2
+jvAccept · modules/coentreprises.js:117
+jvAdd · modules/coentreprises.js:131
+jvCancel · modules/coentreprises.js:130
+jvDecline · modules/coentreprises.js:129
+jvLeave · modules/coentreprises.js:141
+jvPropose · modules/coentreprises.js:101
 lean · ui/actions-etendues.js:41
 lease · ui/actions-de-base.js:29
 legacyTech · ui/actions-etendues.js:208

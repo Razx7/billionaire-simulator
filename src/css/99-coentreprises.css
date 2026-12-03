@@ -1,0 +1,11 @@
+/* Coentreprises */
+.jv-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.jv-co{padding:12px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08))}
+.jv-co:last-of-type{border-bottom:0}
+.jv-split{height:8px;border-radius:6px;background:var(--blue,#7aa7ff);overflow:hidden;margin:8px 0}
+.jv-split i{display:block;height:100%;background:var(--gold,#e6c56b)}
+.jv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin:6px 0 10px}
+.jv-grid span{display:flex;justify-content:space-between;gap:8px;color:var(--muted,#9aa)}
+.jv-grid b{color:var(--text,#eee);font-weight:600}
+@media (max-width:700px){.jv-grid{grid-template-columns:1fr 1fr}}
+.jv-grid b.good{color:var(--green,#3ecf8e)}.jv-grid b.bad{color:var(--red,#ff6b6b)}

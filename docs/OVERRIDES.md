@@ -10,7 +10,7 @@ Le jeu est assemblé par couches : une action, une page ou une fonction peut êt
 
 ## Pages enregistrées plusieurs fois (pages.nom = …)
 
-- page `dashboard` : effective **modules/tableau-de-bord.js:162 → dashboardPage** · masquée(s) : ui/registre-pages-et-actions.js:1 → dashboardV2
+- page `dashboard` : effective **modules/tableau-pilotage.js:66 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → dashboardV2, modules/tableau-de-bord.js:162 → dashboardPage
 - page `news` : effective **ui/navigation-domaines.js:48 → newsV2** · masquée(s) : ui/registre-pages-et-actions.js:1 → newsV2
 
 ## Chaînes d'enveloppes (une fonction réaffectée appelle l'ancienne)
@@ -28,4 +28,5 @@ Ordre d'exécution : la **dernière** enveloppe est appelée en premier, puis el
 
 ## Fonctions de page remplacées (vérifier avant de modifier : probablement non utilisées)
 
+- `dashboardPage` (page `dashboard`, définie ailleurs puis remplacée)
 - `newsV2` (page `news`, définie ailleurs puis remplacée)

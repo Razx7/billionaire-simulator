@@ -16,7 +16,7 @@ const path=require('path');
   const R={};
   for(const t of ['markets','firms','dashboard','friends','dashboard'])if(tabIndex(t)>=0){navigate(tabIndex(t));render(true);}
   R.defsOnce=document.querySelectorAll('#axDefs').length===1&&!!document.getElementById('axAurora');
-  const ring=document.getElementById('dzRingC');R.ring=!!ring&&/axAurora/.test(getComputedStyle(ring).stroke);
+  const ring=document.getElementById('tpBar');R.ring=!!ring&&/gradient/.test(getComputedStyle(ring).backgroundImage);   /* barre de progression du tableau de bord */
   const g=document.querySelector('.em-scene polygon[fill="url(#emGround)"]');R.ground=!!g&&/emGround/.test(getComputedStyle(g).fill);
   R.aurora=getComputedStyle(document.body,'::after').animationName==='axDrift';
   const net=document.querySelector('.dz-net');R.sweep=!!net&&getComputedStyle(net).animationName==='axSweep'&&getComputedStyle(net).animationIterationCount==='1';
@@ -26,7 +26,7 @@ const path=require('path');
   const stops={};
   for(const t of VALID_THEMES){applyTheme(t);render(true);
    const c1=getComputedStyle(document.querySelector('#axAurora stop')).stopColor;stops[t]=c1;
-   if(getComputedStyle(document.body,'::after').animationName!=='axDrift'||!/axAurora/.test(getComputedStyle(document.getElementById('dzRingC')).stroke)
+   if(getComputedStyle(document.body,'::after').animationName!=='axDrift'||!/gradient/.test(getComputedStyle(document.getElementById('tpBar')).backgroundImage)
     ||!getComputedStyle(document.querySelector('.hubs button[aria-current]')).backgroundImage.includes('gradient'))stops[t]=null;}
   R.allThemes=Object.values(stops).every(Boolean)&&new Set(Object.values(stops)).size===VALID_THEMES.length;
   const ti=document.querySelector('.ti-bar i');R.title=!ti||getComputedStyle(ti).backgroundImage.includes('gradient');

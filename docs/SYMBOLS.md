@@ -1563,6 +1563,15 @@ nrgHist · fn · modules/energie/page.js:27
 nrgCard · fn · modules/energie/page.js:35
 energyPage · fn · modules/energie/page.js:50
 
+## modules/tableau-pilotage.js
+tpSpark · fn · modules/tableau-pilotage.js:10
+tpParts · fn · modules/tableau-pilotage.js:17
+tpCompo · fn · modules/tableau-pilotage.js:21
+tpHero · fn · modules/tableau-pilotage.js:28
+tpDecision · fn · modules/tableau-pilotage.js:39
+tpPage · fn · modules/tableau-pilotage.js:46
+tpLive · fn · modules/tableau-pilotage.js:70
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)

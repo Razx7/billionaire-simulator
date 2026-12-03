@@ -34,9 +34,12 @@ function updateCounter(el,target,format=compact){
   setTimeout(()=>el.classList.remove(cls),450);
  }
  if(!canAnimate()){el.textContent=format(target);return;}
+ /* gros écart : défilement plus long (chiffres-vivants.js) et éclat si la hausse dépasse 3 % */
+ const rel=Math.abs(target-prev)/Math.max(Math.abs(prev),1), dur=rel>.02?900:rel>.002?550:280;
+ if(target>prev&&rel>=.03&&typeof cvSurge==='function')cvSurge(el);
  const started=performance.now(), from=prev;
  const tick=now=>{
-  const p=Math.min(1,(now-started)/280);
+  const p=Math.min(1,(now-started)/dur);
   el.textContent=format(from+(target-from)*(1-(1-p)**3));
   if(p<1&&counterState.get(el)===target)requestAnimationFrame(tick);
   else el.textContent=format(target);

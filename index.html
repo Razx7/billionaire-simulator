@@ -1238,6 +1238,24 @@ body[data-theme] .ti-bar i{background:linear-gradient(90deg,var(--ax-c1),var(--a
   body[data-theme] .dz-net,body[data-theme] .hubs button[aria-current]{animation:none}
   body[data-theme] .primary,body[data-theme] .logo{transition:none}
 }
+/* ===== Chiffres vivants (modules/chiffres-vivants.js) : pièces qui volent, éclat des hausses et des paliers ===== */
+#cvCoins{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cv-coin{position:absolute;width:0;height:0;animation:cvX .75s cubic-bezier(.45,.05,.55,.95) var(--d) both}
+.cv-coin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff6cf 0,#ffd66b 35%,#e0a42a 70%,#a8741a 100%);
+ box-shadow:0 0 0 1.5px #b9841f inset,0 0 10px rgba(255,200,90,.65);animation:cvY .75s cubic-bezier(.3,0,.7,1) var(--d) both}
+.cv-coin i::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.2px solid rgba(150,100,20,.55)}
+@keyframes cvX{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@keyframes cvY{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1;transform:translateY(-18px) scale(1)}
+ 45%{transform:translateY(calc(var(--dy) * .35 - 46px)) scale(1) rotateY(180deg)}100%{transform:translateY(var(--dy)) scale(.55) rotateY(360deg);opacity:.15}}
+.cv-out i{filter:saturate(.8)}
+#balance.cv-hit{animation:cvHit .45s ease-out}
+@keyframes cvHit{40%{filter:brightness(1.6) drop-shadow(0 0 10px rgba(255,214,107,.9))}}
+.cv-surge{animation:cvSurge 1.1s ease-out}
+@keyframes cvSurge{25%{filter:brightness(1.45) drop-shadow(0 0 14px color-mix(in srgb,var(--green) 80%,transparent))}}
+.cv-tier{animation:cvTier 1.6s ease-out}
+@keyframes cvTier{0%{filter:none}20%{filter:brightness(1.8) drop-shadow(0 0 18px #ffd66b)}55%{filter:brightness(1.25) drop-shadow(0 0 26px color-mix(in srgb,var(--ax-c2,#8b5cf6) 70%,transparent))}100%{filter:none}}
+@media(prefers-reduced-motion:reduce){#cvCoins{display:none}.cv-surge,.cv-tier,#balance.cv-hit{animation:none}}
 /* ===== Passe mobile (≤ 700 px) : en-tête compact, onglets défilants, cibles tactiles, graphiques lisibles ===== */
 @media(max-width:700px){
  /* menu du haut : une seule ligne, titre sur une ligne */
@@ -1400,6 +1418,39 @@ body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,bo
 @keyframes emHit{0%,100%{filter:none}25%{filter:brightness(1.7) drop-shadow(0 0 6px #ffd76a)}}
 @media(max-width:700px){.em-svg{height:190px}.em-over{left:8px;right:8px;top:8px}.em-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.em-b.fb-hit{animation:none;filter:brightness(1.4)}}
+
+/* --- Scène vivante : ciel selon l'heure réelle, fenêtres, terrains à bâtir, quai, éoliennes, fumée, pousse des nouveaux bâtiments --- */
+.em-win{stroke:#9fb4d0;opacity:.3}
+.em-night .em-win.lit{stroke:#ffd98a;opacity:.95}
+.em-dusk .em-win.lit{stroke:#ffd3a0;opacity:.75}
+.em-day{background:linear-gradient(180deg,#4d8fd8 0%,#86b9ea 55%,#c9def2 100%)}
+.em-day .em-stars{display:none}
+.em-day .em-win{stroke:#e6f2ff;opacity:.5}
+.em-dusk{background:linear-gradient(180deg,#24305e 0%,#6b4c7d 48%,#e08a63 88%,#f2b37a 100%)}
+.em-dusk .em-stars circle{opacity:.3}
+.em-lot polygon{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.42);stroke-width:1;stroke-dasharray:4 3}
+.em-stake{stroke:#cfd5e2;stroke-width:1.2}
+.em-pen{fill:var(--ax-c1,#f2b84b)}
+.em-day .em-lot polygon{stroke:rgba(255,255,255,.7)}
+.em-water{fill:#1c4a86;opacity:.85}
+.em-day .em-water{fill:#3d86d6}
+.em-dusk .em-water{fill:#3b4f8f}
+.em-wake{fill:none;stroke:#a7d7ff;opacity:.6}
+.em-awn{stroke:#ff6b6b;stroke-width:3;stroke-dasharray:4 3;fill:none}
+.em-sign{fill:#ffd36a}
+.em-smoke circle{fill:#c7ccd6;opacity:.35;transform-box:fill-box;transform-origin:center;animation:emSmoke 5s ease-in-out infinite}
+.em-smoke circle:nth-child(2){animation-delay:-1.6s}.em-smoke circle:nth-child(3){animation-delay:-3.2s}
+@keyframes emSmoke{0%,100%{transform:translateY(0) scale(.9);opacity:.2}50%{transform:translateY(-4px) scale(1.15);opacity:.45}}
+.em-rot{transform-box:fill-box;transform-origin:center;animation:emSpin 5s linear infinite}
+.em-rot>circle:first-child{stroke:none}
+@keyframes emSpin{to{transform:rotate(360deg)}}
+.em-bob{transform-box:fill-box;transform-origin:center;animation:emBob 3.4s ease-in-out infinite alternate}
+@keyframes emBob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-1.6px) rotate(-1.6deg)}}
+.em-new{transform-box:fill-box;transform-origin:50% 100%;animation:emRise 1s cubic-bezier(.2,.9,.25,1.12) both}
+@keyframes emRise{0%{transform:scaleY(0);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.em-smoke circle,.em-rot,.em-bob,.em-new{animation:none}}
+/* la scène est un bouton : le fond des boutons du thème ne doit pas masquer le ciel */
+body[data-theme] .em-open,body[data-theme] .em-open:hover:not(:disabled){background:none;border:0;box-shadow:none}
 /* Multijoueur dans l'empire (modules/multijoueur-empire.js) : tours des amis dans la scène, carte « Salle » du tableau de bord. */
 .em-friend polygon{opacity:.82}
 .em-fname{font:700 9px var(--font-body,system-ui,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a1022;stroke-width:2.5px}
@@ -1469,7 +1520,7 @@ body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,bo
 @keyframes spRankIn{from{transform:scale(.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sp-rank{animation:none}}
 /* ===== Fluidité (voir modules/fluidite.js) : animations figées tant que leur zone est hors de l'écran ===== */
-body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-map] .world-map.wm *{animation-play-state:paused!important}
+body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-map] .world-map.wm *,body[data-fl-scene] .em-scene *{animation-play-state:paused!important}
 .gain-float{position:fixed;z-index:60;transform:translateX(-50%);pointer-events:none;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--green);text-shadow:0 2px 10px rgba(0,0,0,.45);animation:gainUp 1.5s ease-out forwards}
 @keyframes gainUp{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
 @media(prefers-reduced-motion:reduce){.gain-float{display:none}}
@@ -4243,9 +4294,12 @@ function updateCounter(el,target,format=compact){
   setTimeout(()=>el.classList.remove(cls),450);
  }
  if(!canAnimate()){el.textContent=format(target);return;}
+ /* gros écart : défilement plus long (chiffres-vivants.js) et éclat si la hausse dépasse 3 % */
+ const rel=Math.abs(target-prev)/Math.max(Math.abs(prev),1), dur=rel>.02?900:rel>.002?550:280;
+ if(target>prev&&rel>=.03&&typeof cvSurge==='function')cvSurge(el);
  const started=performance.now(), from=prev;
  const tick=now=>{
-  const p=Math.min(1,(now-started)/280);
+  const p=Math.min(1,(now-started)/dur);
   el.textContent=format(from+(target-from)*(1-(1-p)**3));
   if(p<1&&counterState.get(el)===target)requestAnimationFrame(tick);
   else el.textContent=format(target);
@@ -11157,8 +11211,12 @@ function dynThemeHint(){
 };}
 onDay(dynThemeDay);
 /* ===== Scène d'empire en tête du tableau de bord =====
-   Une vue isométrique en SVG, construite à chaque render (aucune animation permanente, aucun requestAnimationFrame) :
-   un immeuble par entreprise (hauteur selon le niveau, couleur du secteur — palette de la Vue Empire), une maison par bien immobilier,
+   Une vue isométrique en SVG, construite à chaque render (aucun requestAnimationFrame ; seules petites animations CSS : éoliennes, yachts,
+   fumée — figées hors écran par modules/fluidite.js, coupées si l'on réduit les animations) :
+   un bâtiment par entreprise dont la silhouette dépend du secteur (galerie, bureaux, usine, tour de verre, tour à gradins, éolienne,
+   entrepôt, clinique ; hauteur selon le niveau, couleur du secteur — palette de la Vue Empire), une maison (et parfois une voiture) par bien,
+   terrains à bâtir en pointillé sur les cases libres suivantes, quai avec les yachts, ciel jour / crépuscule / nuit selon l'heure réelle
+   (fenêtres allumées), un élément acheté pendant la session « pousse » en 1 s (classe em-new),
    un objet par pièce de luxe (véhicule, bateau, avion, demeure ou œuvre selon la gamme), un drapeau par pays d'implantation.
    La chaîne est mise en cache par une clé de contenu : si rien ne change, render() reçoit la même chaîne et morphInto ne touche pas le DOM.
    Toute la scène est un bouton vers la Vue Empire (pages/vue-empire-canvas.js, inchangée). Positions : fonction pure des index (hash32). */
@@ -11194,37 +11252,96 @@ const emP=(gx,gy)=>[(gx-gy)*20,(gx+gy)*10];   /* isométrie : case de 40 × 20 *
 const emF=n=>n.toFixed(1);
 const emPts=a=>a.map(p=>emF(p[0])+','+emF(p[1])).join(' ');
 const emShade=(hex,k)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.max(0,Math.min(255,v*k))));return 'rgb('+c.join(',')+')';};
-/* boîte isométrique posée sur la case (gx,gy), d'empreinte w (0..1) et de hauteur h ; renvoie les 3 faces */
-function emBox(gx,gy,w,h,col){
- const m=(1-w)/2,a=emP(gx+m,gy+m),b=emP(gx+1-m,gy+m),c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m),up=p=>[p[0],p[1]-h];
+/* boîte isométrique posée sur la case (gx,gy), d'empreinte w (0..1), de hauteur h, à l'altitude z (0 = sol) ; renvoie les 3 faces */
+function emBox(gx,gy,w,h,col,z=0){
+ const m=(1-w)/2,lift=p=>[p[0],p[1]-z],a=lift(emP(gx+m,gy+m)),b=lift(emP(gx+1-m,gy+m)),c=lift(emP(gx+1-m,gy+1-m)),d=lift(emP(gx+m,gy+1-m)),up=p=>[p[0],p[1]-h];
  return '<polygon points="'+emPts([d,c,up(c),up(d)])+'" fill="'+emShade(col,.62)+'"/>'
   +'<polygon points="'+emPts([c,b,up(b),up(c)])+'" fill="'+emShade(col,.85)+'"/>'
   +'<polygon points="'+emPts([up(a),up(b),up(c),up(d)])+'" fill="'+emShade(col,1.12)+'"/>';
 }
-function emBuilding(gx,gy,lvl,col,i){
- const h=14+Math.min(lvl,25)*3.6,w=.62;let g=emBox(gx,gy,w,h,col);
- const m=(1-w)/2,c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m),b=emP(gx+1-m,gy+m),rows=Math.max(1,Math.floor((h-8)/7));
- for(let r=0;r<rows;r++){const y=-6-r*7;   /* rangées de fenêtres sur les deux faces visibles */
-  g+='<path d="M'+emF(d[0]+3)+' '+emF(d[1]+y-1.5)+'L'+emF(c[0]-3)+' '+emF(c[1]+y+1.5)+'M'+emF(c[0]+3)+' '+emF(c[1]+y-1.5)+'L'+emF(b[0]-3)+' '+emF(b[1]+y+1.5)+'" class="em-win" stroke-dasharray="3 2.4"/>';}
- if(lvl>=6){const t=emP(gx+.5,gy+.5);g+='<path d="M'+emF(t[0])+' '+emF(t[1]-h)+'v-12" stroke="'+emShade(col,1.3)+'" stroke-width="1.4"/><circle cx="'+emF(t[0])+'" cy="'+emF(t[1]-h-12)+'" r="1.8" class="em-beacon"/>';}
- return '<g class="em-b" data-b="'+i+'">'+g+'</g>';
+/* rangées de fenêtres sur les deux faces visibles ; certaines allumées (tirage pur hash32, stable) */
+function emWin(gx,gy,w,h,z,i,step=7){
+ const m=(1-w)/2,c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m),b=emP(gx+1-m,gy+m),rows=Math.max(1,Math.floor((h-8)/step));let g='';
+ for(let r=0;r<rows;r++){const y=-z-6-r*step,lit=hash32(i,r,31)<.62?' lit':'';
+  g+='<path d="M'+emF(d[0]+3)+' '+emF(d[1]+y-1.5)+'L'+emF(c[0]-3)+' '+emF(c[1]+y+1.5)+'M'+emF(c[0]+3)+' '+emF(c[1]+y-1.5)+'L'+emF(b[0]-3)+' '+emF(b[1]+y+1.5)+'" class="em-win'+lit+'" stroke-dasharray="3 2.4"/>';}
+ return g;
 }
-function emHouse(gx,gy,hue){
+const emTop=(gx,gy,h)=>{const t=emP(gx+.5,gy+.5);return [t[0],t[1]-h];};
+/* une silhouette par secteur : Commerce, Services, Industrie, Technologie, Finance, Énergie, Transport, Santé */
+function emBuilding(gx,gy,lvl,col,i,sec,isNew){
+ const H=14+Math.min(lvl,25)*3.6;let g='',top=H;
+ if(sec===0){                                   /* commerce : galerie basse et large, auvent rayé, enseigne */
+  const h=Math.max(12,H*.55);g=emBox(gx,gy,.84,h,col)+emWin(gx,gy,.84,h,0,i,8);
+  const m=.08,c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m);
+  g+='<path d="M'+emF(d[0])+' '+emF(d[1]-5)+'L'+emF(c[0])+' '+emF(c[1]-5)+'" class="em-awn"/>';
+  const t=emTop(gx,gy,h);g+='<rect x="'+emF(t[0]-6)+'" y="'+emF(t[1]-7)+'" width="12" height="5" rx="1" class="em-sign"/>';top=h+7;
+ }else if(sec===2){                             /* industrie : usine à toit en dents de scie, cheminée et fumée */
+  const h=Math.max(12,H*.5);g=emBox(gx,gy,.8,h,col);
+  for(let k=0;k<3;k++){const p=emP(gx+.18+k*.22,gy+.5);g+='<path d="M'+emF(p[0]-7)+' '+emF(p[1]-h+3)+'l7 -7v7z" fill="'+emShade(col,1.25)+'"/>';}
+  g+=emBox(gx+.28,gy-.02,.16,h+18,'#6b6f7a');const ch=emTop(gx+.28,gy-.02,h+18);
+  g+='<g class="em-smoke"><circle cx="'+emF(ch[0])+'" cy="'+emF(ch[1]-4)+'" r="3"/><circle cx="'+emF(ch[0]+3)+'" cy="'+emF(ch[1]-10)+'" r="4"/><circle cx="'+emF(ch[0]+7)+'" cy="'+emF(ch[1]-17)+'" r="5"/></g>';top=h+22;
+ }else if(sec===3){                             /* technologie : tour de verre fine, antenne */
+  const h=H*1.15+6;g=emBox(gx,gy,.5,h,'#5fb7e8')+emWin(gx,gy,.5,h,0,i,5);
+  const t=emTop(gx,gy,h);g+='<path d="M'+emF(t[0])+' '+emF(t[1])+'v-10" stroke="#cfe8ff" stroke-width="1.2"/>';top=h+10;
+ }else if(sec===4){                             /* finance : tour à gradins et flèche */
+  const h1=H*.8+4,h2=H*.38+6;g=emBox(gx,gy,.66,h1,col)+emWin(gx,gy,.66,h1,0,i)+emBox(gx,gy,.42,h2,col,h1);
+  const t=emTop(gx,gy,h1+h2);g+='<path d="M'+emF(t[0])+' '+emF(t[1])+'l-2 0 2 -14 2 14z" fill="#f2d27a"/>';top=h1+h2+14;
+ }else if(sec===5){                             /* énergie : centrale basse + éolienne qui tourne */
+  const h=Math.max(12,H*.55);g=emBox(gx,gy,.5,h,col)+emWin(gx,gy,.5,h,0,i);
+  const p=emP(gx+.12,gy+.88),hub=[p[0],p[1]-40],L=13;
+  g+='<path d="M'+emF(p[0])+' '+emF(p[1])+'L'+emF(hub[0])+' '+emF(hub[1])+'" stroke="#e8edf5" stroke-width="1.6"/>';
+  g+='<g transform="translate('+emF(hub[0])+' '+emF(hub[1])+')"><g class="em-rot"><circle r="'+L+'" fill="none"/>'
+   +[0,120,240].map(a=>'<path d="M0 0L'+emF(Math.sin(a*Math.PI/180)*L)+' '+emF(-Math.cos(a*Math.PI/180)*L)+'" stroke="#f4f7fb" stroke-width="2" stroke-linecap="round"/>').join('')+'<circle r="1.6" fill="#cfd6e2"/></g></g>';
+  top=Math.max(h,40+L);
+ }else if(sec===6){                             /* transport : entrepôt, portes de quai, camion */
+  const h=Math.max(12,H*.45);g=emBox(gx,gy,.82,h,col);
+  const m=.09,c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m);
+  for(let k=1;k<=3;k++){const x=d[0]+(c[0]-d[0])*k/4,y=d[1]+(c[1]-d[1])*k/4;g+='<path d="M'+emF(x-3)+' '+emF(y-1.5)+'v-7l6 3v7z" fill="#1d2230" opacity=".75"/>';}
+  const p=emP(gx+1.02,gy+.5);g+='<path d="M'+emF(p[0]-6)+' '+emF(p[1]-6)+'h9v6h-9z" fill="#e9edf4"/><path d="M'+emF(p[0]+3)+' '+emF(p[1]-4)+'h4l1 4h-5z" fill="#ff7a59"/>';top=h;
+ }else if(sec===7){                             /* santé : bâtiment clair, croix sur le toit */
+  const h=H*.8+4;g=emBox(gx,gy,.64,h,'#dfe8f1')+emWin(gx,gy,.64,h,0,i);
+  const t=emTop(gx,gy,h);g+='<path d="M'+emF(t[0]-5)+' '+emF(t[1])+'h10M'+emF(t[0])+' '+emF(t[1]-2.5)+'v5" stroke="#e5484d" stroke-width="2.4"/>';top=h;
+ }else{                                          /* services : immeuble de bureaux */
+  g=emBox(gx,gy,.62,H,col)+emWin(gx,gy,.62,H,0,i);
+ }
+ if(lvl>=6){const t=emTop(gx,gy,top);g+='<path d="M'+emF(t[0])+' '+emF(t[1])+'v-12" stroke="'+emShade(col,1.3)+'" stroke-width="1.4"/><circle cx="'+emF(t[0])+'" cy="'+emF(t[1]-12)+'" r="1.8" class="em-beacon"/>';}
+ return '<g class="em-b'+(isNew?' em-new':'')+'" data-b="'+i+'">'+g+'</g>';
+}
+const EM_CARS=['#d93b3b','#f2f4f8','#2b2f3a','#5aa0ff','#f2c45a'];
+function emCar(x,y,col){
+ return '<g class="em-car"><path d="M'+emF(x-7)+' '+emF(y)+'l2 -4h8l3 4z" fill="'+col+'"/><path d="M'+emF(x-8)+' '+emF(y)+'h17v3h-17z" fill="'+col+'"/><circle cx="'+emF(x-4)+'" cy="'+emF(y+3)+'" r="1.6" fill="#111"/><circle cx="'+emF(x+5)+'" cy="'+emF(y+3)+'" r="1.6" fill="#111"/></g>';
+}
+function emHouse(gx,gy,hue,id,isNew){
  const col=['#c9b79c','#b9c4cf','#d4a98a','#a9c2a3'][hue%4],h=11,w=.56,m=(1-w)/2;
  const a=emP(gx+m,gy+m),b=emP(gx+1-m,gy+m),c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m),r1=[(a[0]+d[0])/2,(a[1]+d[1])/2-h-9],r2=[(b[0]+c[0])/2,(b[1]+c[1])/2-h-9];
- return '<g class="em-h">'+emBox(gx,gy,w,h,col)
-  +'<polygon points="'+emPts([[d[0],d[1]-h],[c[0],c[1]-h],r2,r1])+'" fill="#8d4a3a"/><polygon points="'+emPts([[c[0],c[1]-h],[b[0],b[1]-h],r2])+'" fill="#6f3a2e"/></g>';
+ const car=hash32(id,3,11)>.35?(()=>{const p=emP(gx+.92,gy+.82);return emCar(p[0],p[1]-2,EM_CARS[Math.floor(hash32(id,4,11)*EM_CARS.length)]);})():'';
+ const win=hash32(id,5,11)<.7?'<path d="M'+emF(d[0]+4)+' '+emF(d[1]-5)+'L'+emF(c[0]-4)+' '+emF(c[1]-5)+'" class="em-win lit" stroke-dasharray="3 3"/>':'';
+ return '<g class="em-h'+(isNew?' em-new':'')+'">'+emBox(gx,gy,w,h,col)+win
+  +'<polygon points="'+emPts([[d[0],d[1]-h],[c[0],c[1]-h],r2,r1])+'" fill="#8d4a3a"/><polygon points="'+emPts([[c[0],c[1]-h],[b[0],b[1]-h],r2])+'" fill="#6f3a2e"/>'+car+'</g>';
 }
-function emLux(gx,gy,i){
- const t=(luxuries[i]&&luxuries[i][0]||'').split(' ')[0],[x,y]=emP(gx+.5,gy+.5),G='#f2c45a',D='#b8862b';
+const emLuxType=i=>(luxuries[i]&&luxuries[i][0]||'').split(' ')[0];
+function emYacht(x,y,isNew){
+ return '<g class="em-l em-yacht'+(isNew?' em-new':'')+'"><g class="em-bob"><path d="M'+emF(x-14)+' '+emF(y-3)+'h28l-6 6h-17z" fill="#f4f6fb"/><path d="M'+emF(x-6)+' '+emF(y-3)+'v-6h12l3 6z" fill="#cfd8e6"/><path d="M'+emF(x-3)+' '+emF(y-9)+'v-5" stroke="#cfd8e6"/></g>'
+  +'<path d="M'+emF(x-17)+' '+emF(y+4)+'q17 4 34 0" class="em-wake"/></g>';
+}
+function emLux(gx,gy,i,isNew){
+ const t=emLuxType(i),[x,y]=emP(gx+.5,gy+.5),G='#f2c45a',D='#b8862b',cls='em-l'+(isNew?' em-new':'');
  let g;
  if(['Montre','Œuvre','Collection'].includes(t))g='<path d="M'+(x-6)+' '+y+'l6 3 6-3-6-3z" fill="#5b5f6b"/><rect x="'+(x-3)+'" y="'+(y-10)+'" width="6" height="10" fill="#cfd3dc"/><path d="M'+x+' '+(y-21)+'l5 5-5 6-5-6z" fill="'+G+'"/><path d="M'+x+' '+(y-21)+'l5 5h-10z" fill="#fff3c4"/>';
- else if(['Yacht'].includes(t))g='<path d="M'+(x-14)+' '+(y-3)+'h28l-6 6h-17z" fill="#f4f6fb"/><path d="M'+(x-6)+' '+(y-3)+'v-6h12l3 6z" fill="#cfd8e6"/><path d="M'+(x-16)+' '+(y+4)+'q16 4 32 0" stroke="#5aa0ff" fill="none" opacity=".6"/>';
  else if(['Jet','Hélicoptère'].includes(t))g='<path d="M'+(x-13)+' '+(y-16)+'l26 -5 2 2-26 7z" fill="#e7ebf3"/><path d="M'+(x-1)+' '+(y-18)+'l-6 -7h4l9 6z" fill="#b6bfcf"/><path d="M'+(x-1)+' '+(y-14)+'l-4 6h4l6-7z" fill="#b6bfcf"/><ellipse cx="'+x+'" cy="'+(y+2)+'" rx="10" ry="3" fill="#000" opacity=".25"/>';
- else if(['Villa','Château','Île'].includes(t))return '<g class="em-l">'+emBox(gx,gy,.6,14,G)+'<path d="M'+x+' '+(y-34)+'v-7" stroke="'+D+'"/><path d="M'+x+' '+(y-41)+'l7 2-7 2z" fill="#c8102e"/></g>';
+ else if(['Villa','Château','Île'].includes(t))return '<g class="'+cls+'">'+emBox(gx,gy,.6,14,G)+'<path d="M'+x+' '+(y-34)+'v-7" stroke="'+D+'"/><path d="M'+x+' '+(y-41)+'l7 2-7 2z" fill="#c8102e"/></g>';
  else g='<path d="M'+(x-11)+' '+(y-2)+'q2-7 9-8h7q5 1 6 8z" fill="#d93b3b"/><path d="M'+(x-5)+' '+(y-9)+'l3-4h6l2 4z" fill="#2b2f3a"/><circle cx="'+(x-6)+'" cy="'+(y-1)+'" r="2.4" fill="#111"/><circle cx="'+(x+7)+'" cy="'+(y-1)+'" r="2.4" fill="#111"/>';
- return '<g class="em-l">'+g+'</g>';
+ return '<g class="'+cls+'">'+g+'</g>';
 }
+/* terrain à bâtir : contour en pointillé et piquet */
+function emLot(gx,gy){
+ const m=.14,a=emP(gx+m,gy+m),b=emP(gx+1-m,gy+m),c=emP(gx+1-m,gy+1-m),d=emP(gx+m,gy+1-m),t=emP(gx+.5,gy+.5);
+ return '<g class="em-lot"><polygon points="'+emPts([a,b,c,d])+'"/><path d="M'+emF(t[0])+' '+emF(t[1])+'v-9" class="em-stake"/><path d="M'+emF(t[0])+' '+emF(t[1]-9)+'l6 2-6 2z" class="em-pen"/></g>';
+}
+/* moment de la journée selon l'heure réelle du joueur : nuit, aube/crépuscule, jour */
+function emPhase(){const h=new Date().getHours();return h>=21||h<6?'night':h<8||h>=18?'dusk':'day';}
+/* éléments déjà vus pendant la session : seuls les nouveaux poussent (rien n'est sauvegardé) */
+const emSeen=new Set();let emSeenInit=false,emGrowAt=0;
 /* cases autour du centre, de la plus proche à la plus éloignée (ordre fixe) */
 function emCells(N){
  const c=(N-1)/2,out=[];
@@ -11240,30 +11357,36 @@ function emScene(){
  const B=biz.slice(0,EM_MAX.biz),E=est.slice(0,EM_MAX.est),L=lux.slice(0,EM_MAX.lux),F=ctry.slice(0,EM_MAX.flag);
  const n=B.length+E.length+L.length,N=Math.max(5,Math.min(10,Math.ceil(Math.sqrt(n*1.7))+1));
  const FR=typeof mpSceneTowers==='function'?mpSceneTowers(N):{key:'',svg:'',top:0,n:0};   /* amis de la salle (multijoueur-empire.js) */
- const key=biz.map(b=>b.i+':'+b.l).join(',')+'|'+est.map(e=>e.i).join(',')+'|'+lux.join(',')+'|'+ctry.join(',')+'|'+FR.key;
- if(key===emCacheKey)return emCacheHTML;
- const cells=emCells(N);
+ const phase=emPhase(),key=biz.map(b=>b.i+':'+b.l).join(',')+'|'+est.map(e=>e.i).join(',')+'|'+lux.join(',')+'|'+ctry.join(',')+'|'+FR.key+'|'+phase;
+ if(key===emCacheKey&&!(emGrowAt&&Date.now()-emGrowAt>2500))return emCacheHTML;   /* après la pousse, on retire em-new */
+ /* nouveaux éléments depuis le dernier dessin : ils « poussent » (plus de 3 d'un coup = chargement d'une partie, rien n'anime) */
+ const ids=B.map(b=>'b'+b.i).concat(E.map(e=>'e'+e.i),L.map(i=>'l'+i)),fresh=emSeenInit?ids.filter(x=>!emSeen.has(x)):[];
+ const grow=new Set(fresh.length<=3?fresh:[]);ids.forEach(x=>emSeen.add(x));emSeenInit=true;emGrowAt=grow.size?Date.now():0;
+ const cells=emCells(N),LY=L.filter(i=>emLuxType(i)==='Yacht'),LC=L.filter(i=>emLuxType(i)!=='Yacht');
  const put=[];let k=0;
- B.forEach(b=>{const [x,y]=cells[k++];put.push({x,y,svg:emBuilding(x,y,b.l,EM_SECT[companies[b.i].sector%8],b.i)});});
- E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,svg:emHouse(x,y,e.i+j)});});
- L.forEach(i=>{const [x,y]=cells[k++];put.push({x,y,svg:emLux(x,y,i)});});
+ B.forEach(b=>{const [x,y]=cells[k++],sec=companies[b.i].sector%8;put.push({x,y,svg:emBuilding(x,y,b.l,EM_SECT[sec],b.i,sec,grow.has('b'+b.i))});});
+ E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,svg:emHouse(x,y,e.i+j,e.i,grow.has('e'+e.i))});});
+ LC.forEach(i=>{const [x,y]=cells[k++];put.push({x,y,svg:emLux(x,y,i,grow.has('l'+i))});});
+ const lots=cells.slice(k,k+Math.min(cells.length-k,n?3:6)).map(([x,y])=>emLot(x,y)).join('');
  put.sort((a,b)=>a.x+a.y-(b.x+b.y)||a.x-b.x);   /* peintre : de l'arrière vers l'avant */
  const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N);
  let grid='';for(let t=1;t<N;t++){const a=emP(t,0),b=emP(t,N),c=emP(0,t),d=emP(N,t);grid+='M'+a.join(' ')+'L'+b.join(' ')+'M'+c.join(' ')+'L'+d.join(' ');}
  const flags=F.map((c,j)=>{const [x,y]=emP(j*(N/Math.max(F.length,1))+.4,-.55);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><path d="M'+emF(x)+' '+emF(y)+'v-30" stroke="#cfd5e2" stroke-width="1.3"/>'+emFlag(c,+emF(x+.6),+emF(y-30))+'</g>';}).join('');
- const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,FR.top,F.length?44:20)+N*20+40;
+ const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,FR.top,F.length?44:20)+N*20+56;
  const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,FR.top,F.length?44:20)-34)+' '+emF(wid)+' '+emF(hgt);
  const stars=Array.from({length:22},(_,j)=>'<circle cx="'+emF((hash32(j,1,5)-.5)*wid)+'" cy="'+emF(-Math.max(top,44)+hash32(j,2,5)*40)+'" r="'+(hash32(j,3,5)>.8?1.3:.8)+'"/>').join('');
  const svg='<svg class="em-svg" viewBox="'+vb+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
   +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22302a"/><stop offset="1" stop-color="#131c18"/></linearGradient></defs>'
   +'<g class="em-stars">'+stars+'</g>'
   +'<polygon points="'+emPts([[g0[0],g0[1]+6],[g1[0]+8,g1[1]+6],[g2[0],g2[1]+14],[g3[0]-8,g3[1]+6]])+'" fill="#05070c" opacity=".55"/>'
-  +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)" stroke="#3b4a40" stroke-width="1"/><path d="'+grid+'" class="em-grid"/>'
+  +'<polygon points="'+emPts([g1,g2,emP(N+1.15,N),emP(N+1.15,0)])+'" class="em-water"/>'
+  +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)" stroke="#3b4a40" stroke-width="1"/><path d="'+grid+'" class="em-grid"/>'+lots
+  +LY.map((i,j)=>{const [x,y]=emP(N+.55,(j+.6)*N/Math.max(LY.length,1.4));return emYacht(x,y,grow.has('l'+i));}).join('')
   +FR.svg+flags+put.map(p=>p.svg).join('')+'</svg>';
  const more=(biz.length>B.length?' (+'+(biz.length-B.length)+')':'');
  const chip=(v,l)=>'<span class="em-chip"><b>'+v+'</b> '+l+'</span>';
  const pl=(v,a,b)=>v+' '+(v>1?b:a);
- emCacheHTML='<section class="em-scene'+(n?'':' em-empty')+'" aria-label="Ton empire en image">'
+ emCacheHTML='<section class="em-scene em-'+phase+(n?'':' em-empty')+'" aria-label="Ton empire en image">'
   +'<button class="em-open" data-action="go" data-i="'+tabIndex('empire')+'" aria-label="Ouvrir la Vue Empire">'+svg+'</button>'
   +'<div class="em-over"><div class="em-chips">'+chip(biz.length,(biz.length>1?'sociétés':'société')+more)+chip(est.length,est.length>1?'biens':'bien')+chip(lux.length,'luxe')+chip(ctry.length,'pays')+(FR.n?chip(FR.n,FR.n>1?'amis':'ami'):'')+'</div>'
   +(n?'<small class="em-hint">Vue Empire →</small>':'<p class="em-msg">Ton empire commence ici : chaque société, bien ou objet de luxe viendra s’y installer.</p>')+'</div></section>';
@@ -12119,7 +12242,7 @@ const permitEarly=limit=>(x6Legacy||limit>6700000)?1:PERMIT_EARLY;
    (galaxie du tableau de bord, aurore du bandeau, carte du monde). Rien ne change à l'écran : seules les zones invisibles
    sont figées, et elles reprennent exactement où elles en étaient. Le drapeau est posé sur <body> (data-fl-<clé>) et non
    sur l'élément, que morphInto() réécrit à chaque rendu. Style : css/99-fluidite.css. */
-const FL_TARGETS=[['galaxy','#dzGalaxy'],['aurora','.dz-aurora'],['map','.world-map.wm']];
+const FL_TARGETS=[['galaxy','#dzGalaxy'],['aurora','.dz-aurora'],['map','.world-map.wm'],['scene','.em-scene']];
 const flKey=new WeakMap(), flWatched=new Map();
 const flIO=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
  for(const e of entries){const k=flKey.get(e.target);if(k&&flWatched.get(k)===e.target)document.body.toggleAttribute('data-fl-'+k,!e.isIntersecting);}
@@ -12148,6 +12271,61 @@ function axDefs(){
  document.body.insertAdjacentHTML('afterbegin',AX_DEFS);
 }
 if(document.body)axDefs();else document.addEventListener('DOMContentLoaded',axDefs);
+/* ===== Chiffres vivants (style : css/99-chiffres-vivants.css) =====
+   - Les montants [data-live] et le solde défilent plus longtemps quand l'écart est grand (updateCounter, ui/helpers-calculs-affichage.js),
+     et s'illuminent (cvSurge) quand ils montent d'au moins 3 % d'un coup.
+   - Après un clic sur un bouton d'action qui change les liquidités, quelques pièces volent : du solde vers le bouton pour une dépense,
+     du bouton vers le solde pour une rentrée d'argent (le solde « encaisse » à l'arrivée).
+   - Passage à un nouveau palier de richesse (level()) : éclat doré sur le solde et la fortune nette.
+   Purement visuel : rien n'est sauvegardé, aucun tirage, aucune boucle requestAnimationFrame (animations CSS supprimées à la fin),
+   rien pendant le rattrapage hors connexion, coupé si l'on réduit les animations (canAnimate()). */
+const CV_MAX_COINS=7;
+function cvOk(){return typeof canAnimate==='function'&&canAnimate()&&!offlineRunning&&session;}
+function cvSurge(el){
+ if(!el||!cvOk())return;
+ el.classList.remove('cv-surge');void el.offsetWidth;el.classList.add('cv-surge');
+ clearTimeout(el._cvT);el._cvT=setTimeout(()=>el.classList.remove('cv-surge'),1200);
+}
+function cvLayer(){
+ let l=byId('cvCoins');
+ if(!l){l=document.createElement('div');l.id='cvCoins';l.setAttribute('aria-hidden','true');document.body.appendChild(l);}
+ return l;
+}
+/* n pièces de (x0,y0) vers (x1,y1) ; arc : la pièce extérieure avance en X, l'intérieure monte puis descend en Y */
+function cvFly(x0,y0,x1,y1,n,gain){
+ const l=cvLayer();
+ for(let k=0;k<n;k++){
+  const o=document.createElement('span'),c=document.createElement('i'),j=(hash32(k,n,Math.round(x0))-.5)*18;
+  o.className='cv-coin'+(gain?' cv-in':' cv-out');
+  o.style.cssText='left:'+(x0+j).toFixed(0)+'px;top:'+(y0+j*.6).toFixed(0)+'px;--dx:'+(x1-x0-j).toFixed(0)+'px;--dy:'+(y1-y0-j*.6).toFixed(0)+'px;--d:'+(k*55)+'ms';
+  o.appendChild(c);l.appendChild(o);
+  const end=()=>{o.remove();if(gain&&k===n-1){const b=byId('balance');if(b){b.classList.remove('cv-hit');void b.offsetWidth;b.classList.add('cv-hit');setTimeout(()=>b.classList.remove('cv-hit'),500);}}};
+  o.addEventListener('animationend',end,{once:true});setTimeout(()=>{if(o.isConnected)end();},1600);   /* filet de sécurité */
+ }
+}
+function cvCoins(btnRect,delta){
+ const b=byId('balance');if(!b||!btnRect||!btnRect.width)return;
+ const r=b.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height/2,ax=btnRect.left+btnRect.width/2,ay=btnRect.top+btnRect.height/2;
+ const n=Math.min(CV_MAX_COINS,3+Math.floor(Math.log10(Math.abs(delta)+1)/3));
+ if(delta>0)cvFly(ax,ay,bx,by,n,true);else cvFly(bx,by,ax,ay,n,false);
+}
+/* le clic est observé en phase de capture, avant dispatch() : on synchronise le temps d'abord pour ne mesurer que l'effet de l'action */
+window.addEventListener('click',e=>{
+ const btn=e.target.closest&&e.target.closest('button[data-action]');
+ if(!btn||btn.disabled||!cvOk()||!s||!canWrite())return;
+ try{syncTime(false);}catch(err){}
+ const c0=s.cash,rect=btn.getBoundingClientRect();
+ setTimeout(()=>{const d=s.cash-c0;if(Math.abs(d)>=1&&cvOk())cvCoins(rect,d);},0);
+},true);
+/* palier de richesse franchi : éclat doré (vérifié toutes les 2 s ; DOM touché seulement au changement) */
+let cvLevel=null,cvWorth=0;
+setInterval(()=>{
+ if(!session||offlineRunning||typeof level!=='function')return;
+ let lv,w;try{lv=level();w=worth();}catch(e){return;}
+ if(cvLevel!==null&&lv!==cvLevel&&w>cvWorth&&cvOk())
+  for(const el of [byId('balance'),document.querySelector('#view .dz-net')])if(el){el.classList.remove('cv-tier');void el.offsetWidth;el.classList.add('cv-tier');setTimeout(()=>el.classList.remove('cv-tier'),1700);}
+ cvLevel=lv;cvWorth=w;
+},2000);
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

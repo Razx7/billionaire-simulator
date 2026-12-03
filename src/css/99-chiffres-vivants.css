@@ -1,0 +1,18 @@
+/* ===== Chiffres vivants (modules/chiffres-vivants.js) : pièces qui volent, éclat des hausses et des paliers ===== */
+#cvCoins{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cv-coin{position:absolute;width:0;height:0;animation:cvX .75s cubic-bezier(.45,.05,.55,.95) var(--d) both}
+.cv-coin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff6cf 0,#ffd66b 35%,#e0a42a 70%,#a8741a 100%);
+ box-shadow:0 0 0 1.5px #b9841f inset,0 0 10px rgba(255,200,90,.65);animation:cvY .75s cubic-bezier(.3,0,.7,1) var(--d) both}
+.cv-coin i::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.2px solid rgba(150,100,20,.55)}
+@keyframes cvX{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@keyframes cvY{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1;transform:translateY(-18px) scale(1)}
+ 45%{transform:translateY(calc(var(--dy) * .35 - 46px)) scale(1) rotateY(180deg)}100%{transform:translateY(var(--dy)) scale(.55) rotateY(360deg);opacity:.15}}
+.cv-out i{filter:saturate(.8)}
+#balance.cv-hit{animation:cvHit .45s ease-out}
+@keyframes cvHit{40%{filter:brightness(1.6) drop-shadow(0 0 10px rgba(255,214,107,.9))}}
+.cv-surge{animation:cvSurge 1.1s ease-out}
+@keyframes cvSurge{25%{filter:brightness(1.45) drop-shadow(0 0 14px color-mix(in srgb,var(--green) 80%,transparent))}}
+.cv-tier{animation:cvTier 1.6s ease-out}
+@keyframes cvTier{0%{filter:none}20%{filter:brightness(1.8) drop-shadow(0 0 18px #ffd66b)}55%{filter:brightness(1.25) drop-shadow(0 0 26px color-mix(in srgb,var(--ax-c2,#8b5cf6) 70%,transparent))}100%{filter:none}}
+@media(prefers-reduced-motion:reduce){#cvCoins{display:none}.cv-surge,.cv-tier,#balance.cv-hit{animation:none}}

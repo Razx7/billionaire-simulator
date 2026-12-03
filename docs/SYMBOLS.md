@@ -1323,21 +1323,30 @@ dynThemeCard · fn · modules/dynastie-themes.js:87
 dynThemeHint · fn · modules/dynastie-themes.js:105
 
 ## modules/scene-empire.js
-EM_SECT · const · modules/scene-empire.js:7
-EM_MAX · const · modules/scene-empire.js:8
-EM_FLAGS · const · modules/scene-empire.js:10
-emFlag · fn · modules/scene-empire.js:21
-emP · const · modules/scene-empire.js:35
-emF · const · modules/scene-empire.js:36
-emPts · const · modules/scene-empire.js:37
-emShade · const · modules/scene-empire.js:38
-emBox · fn · modules/scene-empire.js:40
-emBuilding · fn · modules/scene-empire.js:46
-emHouse · fn · modules/scene-empire.js:54
-emLux · fn · modules/scene-empire.js:60
-emCells · fn · modules/scene-empire.js:71
-emCacheKey · let · modules/scene-empire.js:76
-emScene · fn · modules/scene-empire.js:77
+EM_SECT · const · modules/scene-empire.js:11
+EM_MAX · const · modules/scene-empire.js:12
+EM_FLAGS · const · modules/scene-empire.js:14
+emFlag · fn · modules/scene-empire.js:25
+emP · const · modules/scene-empire.js:39
+emF · const · modules/scene-empire.js:40
+emPts · const · modules/scene-empire.js:41
+emShade · const · modules/scene-empire.js:42
+emBox · fn · modules/scene-empire.js:44
+emWin · fn · modules/scene-empire.js:51
+emTop · const · modules/scene-empire.js:57
+emBuilding · fn · modules/scene-empire.js:59
+EM_CARS · const · modules/scene-empire.js:98
+emCar · fn · modules/scene-empire.js:99
+emHouse · fn · modules/scene-empire.js:102
+emLuxType · const · modules/scene-empire.js:110
+emYacht · fn · modules/scene-empire.js:111
+emLux · fn · modules/scene-empire.js:115
+emLot · fn · modules/scene-empire.js:125
+emPhase · fn · modules/scene-empire.js:130
+emSeen · const · modules/scene-empire.js:132
+emCells · fn · modules/scene-empire.js:134
+emCacheKey · let · modules/scene-empire.js:139
+emScene · fn · modules/scene-empire.js:140
 
 ## modules/multijoueur-empire.js
 MP_FRESH · const · modules/multijoueur-empire.js:11
@@ -1468,6 +1477,15 @@ flScan · fn · modules/fluidite.js:10
 ## modules/eclat-visuel.js
 AX_DEFS · const · modules/eclat-visuel.js:4
 axDefs · fn · modules/eclat-visuel.js:8
+
+## modules/chiffres-vivants.js
+CV_MAX_COINS · const · modules/chiffres-vivants.js:9
+cvOk · fn · modules/chiffres-vivants.js:10
+cvSurge · fn · modules/chiffres-vivants.js:11
+cvLayer · fn · modules/chiffres-vivants.js:16
+cvFly · fn · modules/chiffres-vivants.js:22
+cvCoins · fn · modules/chiffres-vivants.js:33
+cvLevel · let · modules/chiffres-vivants.js:48
 
 ## core/demarrage.js
 

@@ -18,3 +18,36 @@
 @keyframes emHit{0%,100%{filter:none}25%{filter:brightness(1.7) drop-shadow(0 0 6px #ffd76a)}}
 @media(max-width:700px){.em-svg{height:190px}.em-over{left:8px;right:8px;top:8px}.em-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.em-b.fb-hit{animation:none;filter:brightness(1.4)}}
+
+/* --- Scène vivante : ciel selon l'heure réelle, fenêtres, terrains à bâtir, quai, éoliennes, fumée, pousse des nouveaux bâtiments --- */
+.em-win{stroke:#9fb4d0;opacity:.3}
+.em-night .em-win.lit{stroke:#ffd98a;opacity:.95}
+.em-dusk .em-win.lit{stroke:#ffd3a0;opacity:.75}
+.em-day{background:linear-gradient(180deg,#4d8fd8 0%,#86b9ea 55%,#c9def2 100%)}
+.em-day .em-stars{display:none}
+.em-day .em-win{stroke:#e6f2ff;opacity:.5}
+.em-dusk{background:linear-gradient(180deg,#24305e 0%,#6b4c7d 48%,#e08a63 88%,#f2b37a 100%)}
+.em-dusk .em-stars circle{opacity:.3}
+.em-lot polygon{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.42);stroke-width:1;stroke-dasharray:4 3}
+.em-stake{stroke:#cfd5e2;stroke-width:1.2}
+.em-pen{fill:var(--ax-c1,#f2b84b)}
+.em-day .em-lot polygon{stroke:rgba(255,255,255,.7)}
+.em-water{fill:#1c4a86;opacity:.85}
+.em-day .em-water{fill:#3d86d6}
+.em-dusk .em-water{fill:#3b4f8f}
+.em-wake{fill:none;stroke:#a7d7ff;opacity:.6}
+.em-awn{stroke:#ff6b6b;stroke-width:3;stroke-dasharray:4 3;fill:none}
+.em-sign{fill:#ffd36a}
+.em-smoke circle{fill:#c7ccd6;opacity:.35;transform-box:fill-box;transform-origin:center;animation:emSmoke 5s ease-in-out infinite}
+.em-smoke circle:nth-child(2){animation-delay:-1.6s}.em-smoke circle:nth-child(3){animation-delay:-3.2s}
+@keyframes emSmoke{0%,100%{transform:translateY(0) scale(.9);opacity:.2}50%{transform:translateY(-4px) scale(1.15);opacity:.45}}
+.em-rot{transform-box:fill-box;transform-origin:center;animation:emSpin 5s linear infinite}
+.em-rot>circle:first-child{stroke:none}
+@keyframes emSpin{to{transform:rotate(360deg)}}
+.em-bob{transform-box:fill-box;transform-origin:center;animation:emBob 3.4s ease-in-out infinite alternate}
+@keyframes emBob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-1.6px) rotate(-1.6deg)}}
+.em-new{transform-box:fill-box;transform-origin:50% 100%;animation:emRise 1s cubic-bezier(.2,.9,.25,1.12) both}
+@keyframes emRise{0%{transform:scaleY(0);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.em-smoke circle,.em-rot,.em-bob,.em-new{animation:none}}
+/* la scène est un bouton : le fond des boutons du thème ne doit pas masquer le ciel */
+body[data-theme] .em-open,body[data-theme] .em-open:hover:not(:disabled){background:none;border:0;box-shadow:none}

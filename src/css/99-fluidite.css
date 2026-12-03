@@ -1,2 +1,2 @@
 /* ===== Fluidité (voir modules/fluidite.js) : animations figées tant que leur zone est hors de l'écran ===== */
-body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-map] .world-map.wm *{animation-play-state:paused!important}
+body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-map] .world-map.wm *,body[data-fl-scene] .em-scene *{animation-play-state:paused!important}

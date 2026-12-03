@@ -1,0 +1,19 @@
+/* Serveur des salles (server/worker.js) sans réseau : faux KV, assainissement des champs, salle pleine, identifiant manquant.
+   Lancé avant chaque déploiement (.github/workflows/deploy-worker.yml) ; aucune dépendance. */
+const fs=require('fs'),path=require('path');
+(async()=>{
+ const src=fs.readFileSync(path.resolve(__dirname,'..','..','server','worker.js'),'utf8').replace('export default','module.exports=');
+ const mod={};new Function('module',src)(mod);const W=mod.exports;
+ const store={},env={ROOMS:{get:async k=>store[k]||null,put:async(k,v)=>{store[k]=v;}}};
+ const req=async(body,room='BS-UNIT1',method='POST')=>{const r=await W.fetch(new Request('https://x/room/'+room,method==='POST'?{method,body:JSON.stringify(body)}:{method}),env);return {st:r.status,j:await r.json()};};
+ const R={};
+ let r=await req({id:'z1',name:'Zoé<b>',worth:5e6,dyn:3.7,theme:9,trp:'x',thd:-2});const z=r.j.players.find(x=>x.id==='z1');
+ R.clamp=z.dyn===3&&z.theme===5&&z.trp===0&&z.thd===0&&z.name==='Zoéb'&&z.worth===5e6;
+ r=await req({id:'y2',name:'Yan',worth:1});const y=r.j.players.find(x=>x.id==='y2');
+ R.defaults=y.dyn===0&&y.theme===-1&&y.trp===0&&y.thd===0&&r.j.players.length===2;
+ R.get=(await req(null,'BS-UNIT1','GET')).j.players.length===2;
+ R.noId=(await req({name:'x'})).st===400;
+ for(let i=0;i<10;i++)await req({id:'p'+i,name:'P'});R.full=(await req({id:'trop',name:'T'})).st===409;
+ R.badRoom=(await req(null,'x','GET')).st===404;
+ console.log(JSON.stringify(R));const ok=Object.values(R).every(Boolean);console.log(ok?'OK':'ECHEC');process.exit(ok?0:1);
+})();

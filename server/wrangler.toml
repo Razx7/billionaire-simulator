@@ -1,0 +1,10 @@
+# Déploiement du serveur des salles (Worker Cloudflare « billionaire-rooms »).
+# Utilisé par .github/workflows/deploy-worker.yml : chaque envoi sur main qui touche server/ redéploie le Worker.
+name = "billionaire-rooms"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "ROOMS"
+id = "7ac5929760684e54b8574ceb6dce5059"

@@ -1,0 +1,31 @@
+name: Serveur multijoueur
+# Redéploie le Worker Cloudflare (server/worker.js) quand server/ change sur main.
+# Secrets du dépôt nécessaires : CLOUDFLARE_API_TOKEN (modèle « Modifier les Workers Cloudflare ») et CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+    paths: ['server/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: deploy-worker
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier le Worker (assainissement des champs)
+        run: node tests/modules/worker-unit.js
+      - name: Déployer sur Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: server
+          command: deploy
+      - name: Vérifier le serveur en ligne
+        run: |
+          sleep 5
+          curl -sf -X POST -H 'Content-Type: application/json' -d '{"id":"ci-check","name":"CI","worth":1,"dyn":2,"theme":1,"trp":3}' \
+            https://billionaire-rooms.alebouteillier.workers.dev/room/BS-CICHECK | grep -q '"dyn":2'

@@ -64,6 +64,7 @@ body[data-theme] button:focus-visible,body[data-theme] input:focus-visible,body[
 body[data-theme] .dz-net{background:linear-gradient(100deg,transparent 40%,var(--ax-shine) 50%,transparent 60%) -120% 0/250% 100% no-repeat,var(--ax-fortune);
   -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px color-mix(in srgb,var(--ax-c2) 38%,transparent));
   animation:axSweep 1.6s .25s cubic-bezier(.3,.6,.2,1) both}
+body[data-theme] .dz-net{font-family:var(--font-display);font-weight:700}
 body[data-theme] .dz-net.bad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--red,#ff5d5d);filter:none;animation:none}
 @keyframes axSweep{from{background-position:-120% 0,0 0}to{background-position:220% 0,0 0}}
 

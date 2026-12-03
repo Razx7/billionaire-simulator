@@ -1570,10 +1570,11 @@ tpSpark · fn · modules/tableau-pilotage.js:10
 tpParts · fn · modules/tableau-pilotage.js:17
 tpCompo · fn · modules/tableau-pilotage.js:21
 tpHero · fn · modules/tableau-pilotage.js:28
-tpCashAlert · fn · modules/tableau-pilotage.js:40
-tpDecision · fn · modules/tableau-pilotage.js:46
-tpPage · fn · modules/tableau-pilotage.js:54
-tpLive · fn · modules/tableau-pilotage.js:78
+tpDebtAll · fn · modules/tableau-pilotage.js:41
+tpCashAlert · fn · modules/tableau-pilotage.js:42
+tpDecision · fn · modules/tableau-pilotage.js:48
+tpPage · fn · modules/tableau-pilotage.js:56
+tpLive · fn · modules/tableau-pilotage.js:80
 
 ## modules/ouverture-progressive.js
 OP_MODES · const · modules/ouverture-progressive.js:8

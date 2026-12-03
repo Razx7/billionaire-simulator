@@ -13355,7 +13355,7 @@ function tpParts(){
  return [['Liquidités',v.cash,'c0'],['Entreprises',v.business,'c1'],['Immobilier',v.property,'c2'],['Marchés',v.market,'c3'],['Autres actifs',Math.max(0,v.net+v.debt-known),'c4']];
 }
 function tpCompo(){
- const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1,debt=totalDebt();
+ const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1,debt=tpDebtAll();
  return '<section class="card tp-compo"><div class="row"><h2>Composition</h2><small class="muted">Patrimoine brut <b id="tpGross">'+compact(gross)+'</b></small></div>'
   +'<div class="tp-stack" aria-hidden="true">'+P.map((p,i)=>'<i class="'+p[2]+'" id="tpSeg'+i+'" style="flex-grow:'+(Math.max(0,p[1])/tot*1000).toFixed(0)+'"></i>').join('')+'</div>'
   +'<dl class="tp-kv">'+P.map((p,i)=>'<dt><i class="tp-sw '+p[2]+'"></i>'+p[0]+'</dt><dd id="tpV'+i+'">'+compact(p[1])+'</dd>').join('')
@@ -13373,6 +13373,8 @@ function tpHero(){
 }
 /* carte de décision (style clair) : la plus urgente des trois sources */
 /* trésorerie qui s'épuise sans contrat en cours ni société : la priorité est de reprendre un contrat */
+/* dettes affichées : crédits + dette de vie (frais de vie impayés) */
+function tpDebtAll(){let a=0;try{a=x6Legacy?0:Math.max(0,x6().arrears||0);}catch(e){}return totalDebt()+a;}
 function tpCashAlert(){
  if(x6Legacy||!s.stats.jobs||s.businesses.some(Boolean))return '';
  let x,cost;try{x=x6();cost=x6LifeCost();}catch(e){return '';}

@@ -1,6 +1,6 @@
 /* ---------- Écran titre : intro courte puis menu principal ----------
    Le HTML (#title) est dans le corps de la page : il s'affiche pendant le chargement du fichier. Ici : étapes réelles (sauvegarde lue, images
-   décodées, polices prêtes), skyline qui s'allume, puis menu (Continuer, Nouvelle partie, Charger, Paramètres, emplacements).
+   décodées, polices prêtes), skyline qui s'allume, puis menu (Continuer, Nouvelle partie, Charger, Paramètres (panneau dans le menu : thème et son, sans lancer la partie), emplacements).
    Ignoré automatiquement en test automatisé (navigator.webdriver) sauf avec ?titre. Aucune donnée de sauvegarde. */
 const TI_TIPS=[
  'Ton énergie limite le travail : repose-toi avant de lancer un gros contrat.',
@@ -68,6 +68,41 @@ function tiNewOpen(){
  el.classList.add('ti-newmode');
  setTimeout(()=>{const i=form.querySelector('input[name="tiName"]');if(i&&tiOpen)i.focus({preventScroll:true});},120);
 }
+/* [id, libellé, fond, panneau, bordure, texte, discret, accent, gain, perte] : copie des variables des thèmes pour l'aperçu */
+const TI_THEMES=[['empire','Empire (nuit vitrée)','#050b1f','#0b1533','#1f3270','#eaf1ff','#93a6d8','#4da3ff','#36e0a0','#ff7a90'],
+ ['original','Original (vert & or)','#0b100f','#111b19','#283c35','#f2f3ed','#9eb2a9','#e9c47d','#6ee5ae','#ff9c9c'],
+ ['slate','Galerie (clair)','#eef0f6','#ffffff','#d6dae8','#0a0e2a','#566079','#1b2cf0','#0b7a4f','#c4203d'],
+ ['emerald','Nuit (bleu)','#070a1c','#0e1330','#252d5c','#eceeff','#9ba4d8','#8a98ff','#4fe3a1','#ff8097'],
+ ['terminal','Terminal','#050705','#0a0f0a','#1e381e','#d8f8d8','#78a878','#ffb000','#33ff33','#ff4d4d'],
+ ['neon','Néon','#090914','#121326','#2d325a','#f4f5ff','#9ba2d1','#f7b955','#00f5a0','#ff5c8a']];
+function tiPreview(k){
+ const c=TI_THEMES.find(x=>x[0]===k)||TI_THEMES[0];
+ return '<div class="ti-pv" style="background:'+c[2]+';border-color:'+c[4]+'"><div class="ti-pv-card" style="background:'+c[3]+';border-color:'+c[4]+';color:'+c[5]+'"><strong>Aperçu : '+esc(c[1])+'</strong><small style="color:'+c[6]+'">Texte secondaire</small>'
+  +'<div class="ti-pv-row"><span class="ti-pv-btn" style="background:'+c[7]+';color:'+c[2]+'">Bouton</span><b style="color:'+c[8]+'">+12,4 %</b><b style="color:'+c[9]+'">−3,1 %</b></div></div></div>';
+}
+function tiSettingsOpen(){
+ const el=byId('title'),box=byId('tiNew');if(!box)return;
+ const cur=document.body.dataset.theme||'empire',p=AMB.prefs;
+ box.innerHTML='<form id="tiForm" autocomplete="off"><h2>Paramètres</h2>'
+  +'<fieldset class="ti-f"><legend>Thème visuel</legend><div class="ti-chips">'+TI_THEMES.map(([k,n,c2,c3,c4,c5,c6,c7,c8])=>'<label class="ti-chip"><input type="radio" name="tiTheme" value="'+k+'"'+(k===cur?' checked':'')+'><span><i class="ti-sw" style="background:linear-gradient(90deg,'+c2+' 0 34%,'+c7+' 34% 67%,'+c8+' 67%)"></i>'+n+'</span></label>').join('')+'</div></fieldset><div id="tiPv" aria-live="polite">'+tiPreview(cur)+'</div>'
+  +'<fieldset class="ti-f"><legend>Son</legend><div class="ti-chips"><label class="ti-chip"><input type="checkbox" name="tiMusic"'+(p.music?' checked':'')+'><span>Musique</span></label></div></fieldset>'
+  +'<label class="ti-f"><span>Volume de la musique</span><input type="range" name="tiMv" min="0" max="100" value="'+Math.round(p.mv*100)+'"></label>'
+  +'<label class="ti-f"><span>Volume des effets</span><input type="range" name="tiSv" min="0" max="100" value="'+Math.round(p.sv*100)+'"></label>'
+  +'<div class="ti-actions"><button type="button" class="ti-btn ti-main" data-ti="back"><span class="ti-t"><strong>Retour au menu</strong></span></button></div></form>';
+ const form=byId('tiForm');
+ form.addEventListener('change',e=>{
+  const n=e.target.name;
+  if(n==='tiTheme'){try{applyTheme(e.target.value);writeThemePreference(e.target.value);}catch{}byId('tiPv').innerHTML=tiPreview(e.target.value);}
+  else if(n==='tiMusic')AMB.toggleMusic(e.target.checked);
+ });
+ form.addEventListener('input',e=>{
+  if(e.target.name==='tiMv')AMB.setVol('music',e.target.value/100);
+  else if(e.target.name==='tiSv')AMB.setVol('sfx',e.target.value/100);
+ });
+ form.addEventListener('submit',e=>e.preventDefault());
+ el.classList.add('ti-newmode');
+ setTimeout(()=>{const b=form.querySelector('input[name="tiTheme"]:checked');if(b&&tiOpen)b.focus({preventScroll:true});},120);
+}
 function tiNewClose(){
  const el=byId('title');if(!el)return;
  el.classList.remove('ti-newmode');
@@ -91,7 +126,7 @@ function tiAct(what){
  else if(what==='new')tiNewOpen();
  else if(what==='back')tiNewClose();
  else if(what==='import'){byId('import').click();}
- else if(what==='settings'){tiClose();navigate(tabIndex('settings'));}
+ else if(what==='settings')tiSettingsOpen();
 }
 function titleStart(){
  const el=byId('title');if(!el)return;

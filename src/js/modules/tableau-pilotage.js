@@ -51,7 +51,7 @@ function tpIdleCash(){
  const net=worth(),c=s.cash;if(net<1e7||c<5e6||c<.3*net)return '';
  let best=-1;try{properties.forEach((p,i)=>{if(i<estateCatalog.length&&estatePrice(i)<=c*.6&&(best<0||estatePrice(i)>estatePrice(best)))best=i;});}catch(e){best=-1;}
  const est=best>=0?' Par exemple : '+esc(properties[best][0])+' pour '+compact(estatePrice(best))+'.':'';
- return '<section class="card tp-next tp-idle"><small>Ton argent dort</small><h3>'+compact(c)+' de liquidités inutilisées</h3><p>Elles ne rapportent rien. Investis-les dans un bien qui verse des loyers, une centrale qui réduit tes frais ou de nouvelles sociétés.'+est+'</p><div class="actions">'+jump('Immobilier','estate',true)+jump('Énergie','energy')+jump('Sociétés','business')+'</div></section>';
+ return '<section class="card tp-next tp-idle"><small>Ton argent dort</small><h3>'+compact(c)+' de liquidités inutilisées</h3><p>Elles ne rapportent rien. Investis-les dans un bien qui verse des loyers, le rachat d’un groupe établi, une centrale qui réduit tes frais ou de nouvelles sociétés.'+est+'</p><div class="actions">'+jump('Immobilier','estate',true)+(typeof acqPage==='function'?jump('Grands rachats','acq'):'')+jump('Énergie','energy')+jump('Sociétés','business')+'</div></section>';
 }
 function tpDecision(){
  const q=qdCard();if(q)return {html:q,from:'qd'};

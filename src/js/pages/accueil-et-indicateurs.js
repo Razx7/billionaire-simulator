@@ -20,7 +20,8 @@ function browserSlotLabel(key,i){
  return (key==='sandbox'?'Sandbox':'Partie '+(i+1))+' · '+group;
 }
 function liveValues(){
- const f=operating(), net=worth(), debt=totalDebt();
+ /* affichage seulement : la dette de vie (frais de vie impayés, x6) est retirée de la fortune nette et ajoutée aux dettes ; worth() est inchangé */
+ const life=typeof lifeArrears==='function'?lifeArrears():0, f=operating(), net=worth()-life, debt=totalDebt()+life;
  return {cash:s.cash,net,gross:net+debt+s.publicShare,passive:f.net,revenue:f.revenue,expense:f.expense,taxes:f.tax,debt,
   business:sum(s.businesses,businessValue),market:stakeValue(),returns:stakeValue()-sum(s.hold,p=>p.basis),
   saving:s.saving+(s.v4?.livretA||0),property:sum(s.estates,(p,i)=>p?estateValue(p,i):0)};

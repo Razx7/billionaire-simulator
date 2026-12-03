@@ -194,6 +194,7 @@
   "js/modules/energie/etat-et-calcul.js",
   "js/modules/energie/modeles-3d.js",
   "js/modules/energie/page.js",
+  "js/modules/grands-rachats.js",
   "js/modules/tableau-pilotage.js",
   "js/modules/ouverture-progressive.js",
   "js/core/demarrage.js",

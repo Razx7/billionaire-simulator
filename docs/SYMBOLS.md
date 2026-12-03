@@ -373,10 +373,10 @@ filters · fn · ui/helpers-formulaires.js:22
 homeV2 · fn · pages/accueil-et-indicateurs.js:1
 browserSlotLabel · fn · pages/accueil-et-indicateurs.js:16
 liveValues · fn · pages/accueil-et-indicateurs.js:22
-fiscalCards · fn · pages/accueil-et-indicateurs.js:28
-quickStats · fn · pages/accueil-et-indicateurs.js:35
-graphTools · const · pages/accueil-et-indicateurs.js:43
-reportPanel · fn · pages/accueil-et-indicateurs.js:44
+fiscalCards · fn · pages/accueil-et-indicateurs.js:29
+quickStats · fn · pages/accueil-et-indicateurs.js:36
+graphTools · const · pages/accueil-et-indicateurs.js:44
+reportPanel · fn · pages/accueil-et-indicateurs.js:45
 
 ## pages/tableau-de-bord-classique.js
 dashboardV2 · fn · pages/tableau-de-bord-classique.js:2
@@ -1568,6 +1568,20 @@ nrgHist · fn · modules/energie/page.js:27
 nrgCard · fn · modules/energie/page.js:35
 energyPage · fn · modules/energie/page.js:50
 
+## modules/grands-rachats.js
+ACQ_MIN · const · modules/grands-rachats.js:10
+ACQ_CAT · const · modules/grands-rachats.js:11
+ensureAcq · fn · modules/grands-rachats.js:16
+acqState · const · modules/grands-rachats.js:39
+acqSalt · const · modules/grands-rachats.js:40
+acqNice · const · modules/grands-rachats.js:41
+acqMargin · const · modules/grands-rachats.js:42
+acqDaily · const · modules/grands-rachats.js:44
+acqWorth · fn · modules/grands-rachats.js:45
+acqOffers · fn · modules/grands-rachats.js:46
+acqDay · fn · modules/grands-rachats.js:56
+acqPage · fn · modules/grands-rachats.js:88
+
 ## modules/tableau-pilotage.js
 tpSpark · fn · modules/tableau-pilotage.js:10
 tpParts · fn · modules/tableau-pilotage.js:17
@@ -1600,6 +1614,8 @@ opCard · fn · modules/ouverture-progressive.js:71
 
 Format : `action · fichier:ligne`
 
+acqBuy · modules/grands-rachats.js:68
+acqSell · modules/grands-rachats.js:79
 aiBuildDC · modules/ia/actions-de-base.js:22
 aiBuyChips · modules/ia/actions-de-base.js:43
 aiBuyback · modules/ia/actions-extensions.js:111

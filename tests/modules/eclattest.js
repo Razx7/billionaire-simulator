@@ -15,9 +15,9 @@ const path=require('path');
  Object.assign(R,await p.evaluate(()=>{
   const R={};
   for(const t of ['markets','firms','dashboard','friends','dashboard'])if(tabIndex(t)>=0){navigate(tabIndex(t));render(true);}
-  R.defsOnce=document.querySelectorAll('#axDefs').length===1&&!!document.getElementById('axAurora')&&!!document.getElementById('axGround');
+  R.defsOnce=document.querySelectorAll('#axDefs').length===1&&!!document.getElementById('axAurora');
   const ring=document.getElementById('dzRingC');R.ring=!!ring&&/axAurora/.test(getComputedStyle(ring).stroke);
-  const g=document.querySelector('.em-scene polygon[fill="url(#emGround)"]');R.ground=!!g&&/axGround/.test(getComputedStyle(g).fill);
+  const g=document.querySelector('.em-scene polygon[fill="url(#emGround)"]');R.ground=!!g&&/emGround/.test(getComputedStyle(g).fill);
   R.aurora=getComputedStyle(document.body,'::after').animationName==='axDrift';
   const net=document.querySelector('.dz-net');R.sweep=!!net&&getComputedStyle(net).animationName==='axSweep'&&getComputedStyle(net).animationIterationCount==='1';
   R.hub=getComputedStyle(document.querySelector('.hubs button[aria-current]')).backgroundImage.includes('gradient');

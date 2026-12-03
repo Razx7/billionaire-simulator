@@ -94,6 +94,7 @@
   "js/ui/helpers-calculs-affichage.js",
   "js/pages/societe-detail-et-alertes.js",
   "js/ui/registre-pages-et-actions.js",
+  "js/modules/style-3d.js",
   "js/pages/vue-empire-canvas.js",
   "js/modules/ext/etat.js",
   "js/core/hash32.js",

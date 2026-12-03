@@ -441,58 +441,67 @@ alertsPage · fn · pages/societe-detail-et-alertes.js:17
 ## ui/registre-pages-et-actions.js
 prevNav · const · ui/registre-pages-et-actions.js:30
 
+## modules/style-3d.js
+ART3D · const · modules/style-3d.js:10
+art3dRgb · const · modules/style-3d.js:24
+art3dShade · fn · modules/style-3d.js:26
+art3dHex · const · modules/style-3d.js:31
+
 ## pages/vue-empire-canvas.js
 _plot · const · pages/vue-empire-canvas.js:3
 styleEl · const · pages/vue-empire-canvas.js:6
 HEX · const · pages/vue-empire-canvas.js:16
-COL · const · pages/vue-empire-canvas.js:17
-ESTATE · const · pages/vue-empire-canvas.js:18
-STAGES · const · pages/vue-empire-canvas.js:19
-ACCENT · const · pages/vue-empire-canvas.js:20
-DIST · const · pages/vue-empire-canvas.js:21
-TW · const · pages/vue-empire-canvas.js:22
-P · const · pages/vue-empire-canvas.js:23
-mixC · const · pages/vue-empire-canvas.js:24
-rgb · const · pages/vue-empire-canvas.js:25
-hash · const · pages/vue-empire-canvas.js:26
-poly · const · pages/vue-empire-canvas.js:27
-mode · let · pages/vue-empire-canvas.js:29
-parts · let · pages/vue-empire-canvas.js:30
-view · let · pages/vue-empire-canvas.js:31
-accMap · const · pages/vue-empire-canvas.js:32
-stars · const · pages/vue-empire-canvas.js:33
-build · fn · pages/vue-empire-canvas.js:35
-colorOf · fn · pages/vue-empire-canvas.js:84
-windows · fn · pages/vue-empire-canvas.js:91
-drawNode · fn · pages/vue-empire-canvas.js:102
-drawPlates · fn · pages/vue-empire-canvas.js:166
-drawLinks · fn · pages/vue-empire-canvas.js:213
-expCtrl · const · pages/vue-empire-canvas.js:225
-expPoint · fn · pages/vue-empire-canvas.js:226
-drawExports · fn · pages/vue-empire-canvas.js:230
-drawHub · fn · pages/vue-empire-canvas.js:239
-drawParticles · fn · pages/vue-empire-canvas.js:252
-update · fn · pages/vue-empire-canvas.js:276
-drawSky · fn · pages/vue-empire-canvas.js:302
-pick · fn · pages/vue-empire-canvas.js:334
-tipHTML · fn · pages/vue-empire-canvas.js:340
-LIGHT · let · pages/vue-empire-canvas.js:353
-uz · let · pages/vue-empire-canvas.js:354
-frame · fn · pages/vue-empire-canvas.js:355
-day_ · const · pages/vue-empire-canvas.js:426
-looping · let · pages/vue-empire-canvas.js:429
-wake · fn · pages/vue-empire-canvas.js:430
-loop · fn · pages/vue-empire-canvas.js:431
-empirePage · fn · pages/vue-empire-canvas.js:442
-franchiseCard · fn · pages/vue-empire-canvas.js:467
-_holdingPage · const · pages/vue-empire-canvas.js:478
-V · const · pages/vue-empire-canvas.js:483
-setMouse · const · pages/vue-empire-canvas.js:484
-zoomAt · fn · pages/vue-empire-canvas.js:502
-resetView · const · pages/vue-empire-canvas.js:508
-touches · const · pages/vue-empire-canvas.js:516
-pinchDist · const · pages/vue-empire-canvas.js:517
-endTouch · const · pages/vue-empire-canvas.js:531
+A3 · const · pages/vue-empire-canvas.js:17
+COL · const · pages/vue-empire-canvas.js:18
+ESTATE · const · pages/vue-empire-canvas.js:19
+STAGES · const · pages/vue-empire-canvas.js:20
+ACCENT · const · pages/vue-empire-canvas.js:21
+DIST · const · pages/vue-empire-canvas.js:22
+TW · const · pages/vue-empire-canvas.js:23
+P · const · pages/vue-empire-canvas.js:24
+mixC · const · pages/vue-empire-canvas.js:25
+rgb · const · pages/vue-empire-canvas.js:26
+hash · const · pages/vue-empire-canvas.js:27
+poly · const · pages/vue-empire-canvas.js:28
+mode · let · pages/vue-empire-canvas.js:30
+trees · let · pages/vue-empire-canvas.js:31
+view · let · pages/vue-empire-canvas.js:32
+accMap · const · pages/vue-empire-canvas.js:33
+stars · const · pages/vue-empire-canvas.js:34
+build · fn · pages/vue-empire-canvas.js:36
+colorOf · fn · pages/vue-empire-canvas.js:93
+windows · fn · pages/vue-empire-canvas.js:100
+drawNode · fn · pages/vue-empire-canvas.js:111
+drawPlates · fn · pages/vue-empire-canvas.js:175
+drawPlateLabels · fn · pages/vue-empire-canvas.js:222
+drawTree · fn · pages/vue-empire-canvas.js:241
+drawLinks · fn · pages/vue-empire-canvas.js:249
+expCtrl · const · pages/vue-empire-canvas.js:261
+expPoint · fn · pages/vue-empire-canvas.js:262
+drawExports · fn · pages/vue-empire-canvas.js:266
+drawHub · fn · pages/vue-empire-canvas.js:275
+drawParticles · fn · pages/vue-empire-canvas.js:288
+update · fn · pages/vue-empire-canvas.js:312
+drawSky · fn · pages/vue-empire-canvas.js:338
+pick · fn · pages/vue-empire-canvas.js:370
+tipHTML · fn · pages/vue-empire-canvas.js:376
+LIGHT · let · pages/vue-empire-canvas.js:389
+uz · let · pages/vue-empire-canvas.js:390
+frame · fn · pages/vue-empire-canvas.js:391
+day_ · const · pages/vue-empire-canvas.js:463
+looping · let · pages/vue-empire-canvas.js:466
+wake · fn · pages/vue-empire-canvas.js:467
+loop · fn · pages/vue-empire-canvas.js:468
+empirePage · fn · pages/vue-empire-canvas.js:479
+franchiseCard · fn · pages/vue-empire-canvas.js:504
+_holdingPage · const · pages/vue-empire-canvas.js:515
+V · const · pages/vue-empire-canvas.js:520
+setMouse · const · pages/vue-empire-canvas.js:521
+zoomAt · fn · pages/vue-empire-canvas.js:539
+resetView · const · pages/vue-empire-canvas.js:545
+touches · const · pages/vue-empire-canvas.js:553
+pinchDist · const · pages/vue-empire-canvas.js:554
+endTouch · const · pages/vue-empire-canvas.js:568
 
 ## modules/ext/etat.js
 extChecked · var · modules/ext/etat.js:5
@@ -1332,21 +1341,23 @@ emF · const · modules/scene-empire.js:40
 emPts · const · modules/scene-empire.js:41
 emShade · const · modules/scene-empire.js:42
 emBox · fn · modules/scene-empire.js:44
-emWin · fn · modules/scene-empire.js:51
-emTop · const · modules/scene-empire.js:57
-emBuilding · fn · modules/scene-empire.js:59
-EM_CARS · const · modules/scene-empire.js:98
-emCar · fn · modules/scene-empire.js:99
-emHouse · fn · modules/scene-empire.js:102
-emLuxType · const · modules/scene-empire.js:110
-emYacht · fn · modules/scene-empire.js:111
-emLux · fn · modules/scene-empire.js:115
-emLot · fn · modules/scene-empire.js:125
-emPhase · fn · modules/scene-empire.js:130
-emSeen · const · modules/scene-empire.js:132
-emCells · fn · modules/scene-empire.js:134
-emCacheKey · let · modules/scene-empire.js:139
-emScene · fn · modules/scene-empire.js:140
+emShadow · fn · modules/scene-empire.js:53
+emTree · fn · modules/scene-empire.js:58
+emWin · fn · modules/scene-empire.js:66
+emTop · const · modules/scene-empire.js:72
+emBuilding · fn · modules/scene-empire.js:74
+EM_CARS · const · modules/scene-empire.js:113
+emCar · fn · modules/scene-empire.js:114
+emHouse · fn · modules/scene-empire.js:117
+emLuxType · const · modules/scene-empire.js:125
+emYacht · fn · modules/scene-empire.js:126
+emLux · fn · modules/scene-empire.js:130
+emLot · fn · modules/scene-empire.js:140
+emPhase · fn · modules/scene-empire.js:145
+emSeen · const · modules/scene-empire.js:147
+emCells · fn · modules/scene-empire.js:149
+emCacheKey · let · modules/scene-empire.js:154
+emScene · fn · modules/scene-empire.js:155
 
 ## modules/multijoueur-empire.js
 MP_FRESH · const · modules/multijoueur-empire.js:11
@@ -1476,7 +1487,7 @@ flScan · fn · modules/fluidite.js:10
 
 ## modules/eclat-visuel.js
 AX_DEFS · const · modules/eclat-visuel.js:4
-axDefs · fn · modules/eclat-visuel.js:8
+axDefs · fn · modules/eclat-visuel.js:7
 
 ## modules/chiffres-vivants.js
 CV_MAX_COINS · const · modules/chiffres-vivants.js:9
@@ -1511,21 +1522,22 @@ nrgEsg · fn · modules/energie/etat-et-calcul.js:93
 nrgLocked · const · modules/energie/etat-et-calcul.js:99
 
 ## modules/energie/modeles-3d.js
-NRG_MODELS · const · modules/energie/modeles-3d.js:8
-nrg3dGL · let · modules/energie/modeles-3d.js:83
-nrg3dCache · const · modules/energie/modeles-3d.js:84
-nrgLin · const · modules/energie/modeles-3d.js:85
-nrg3dInit · fn · modules/energie/modeles-3d.js:86
-nrg3dMesh · fn · modules/energie/modeles-3d.js:114
-nrgSpinMat · fn · modules/energie/modeles-3d.js:124
-nrg3dDraw · fn · modules/energie/modeles-3d.js:130
-nrg3dThumbRender · fn · modules/energie/modeles-3d.js:151
-nrg3dThumb · fn · modules/energie/modeles-3d.js:157
-nrg3dPump · fn · modules/energie/modeles-3d.js:163
-nrgView · const · modules/energie/modeles-3d.js:171
-nrgStageOk · fn · modules/energie/modeles-3d.js:172
-nrgStageFrame · fn · modules/energie/modeles-3d.js:175
-nrgStageKick · fn · modules/energie/modeles-3d.js:187
+NRG_GRASS · const · modules/energie/modeles-3d.js:9
+NRG_MODELS · const · modules/energie/modeles-3d.js:10
+nrg3dGL · let · modules/energie/modeles-3d.js:87
+nrg3dCache · const · modules/energie/modeles-3d.js:88
+nrgLin · const · modules/energie/modeles-3d.js:89
+nrg3dInit · fn · modules/energie/modeles-3d.js:90
+nrg3dMesh · fn · modules/energie/modeles-3d.js:118
+nrgSpinMat · fn · modules/energie/modeles-3d.js:128
+nrg3dDraw · fn · modules/energie/modeles-3d.js:134
+nrg3dThumbRender · fn · modules/energie/modeles-3d.js:155
+nrg3dThumb · fn · modules/energie/modeles-3d.js:161
+nrg3dPump · fn · modules/energie/modeles-3d.js:167
+nrgView · const · modules/energie/modeles-3d.js:175
+nrgStageOk · fn · modules/energie/modeles-3d.js:176
+nrgStageFrame · fn · modules/energie/modeles-3d.js:179
+nrgStageKick · fn · modules/energie/modeles-3d.js:191
 
 ## modules/energie/page.js
 nrgFmt · const · modules/energie/page.js:4

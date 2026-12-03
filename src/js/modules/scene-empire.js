@@ -8,7 +8,7 @@
    un objet par pièce de luxe (véhicule, bateau, avion, demeure ou œuvre selon la gamme), un drapeau par pays d'implantation.
    La chaîne est mise en cache par une clé de contenu : si rien ne change, render() reçoit la même chaîne et morphInto ne touche pas le DOM.
    Toute la scène est un bouton vers la Vue Empire (pages/vue-empire-canvas.js, inchangée). Positions : fonction pure des index (hash32). */
-const EM_SECT=['#e8a33d','#3fc1b0','#8b97ab','#5aa0ff','#b48af2','#f1cf3a','#ff7a59','#58d38c'];   /* = HEX de la Vue Empire */
+const EM_SECT=ART3D.sect;   /* palette commune (modules/style-3d.js), identique à la Vue Empire */
 const EM_MAX={biz:42,est:14,lux:12,flag:12};
 /* drapeaux simplifiés (bandes, canton, croix, disque) */
 const EM_FLAGS=[
@@ -39,13 +39,28 @@ function emFlag(c,x,y){
 const emP=(gx,gy)=>[(gx-gy)*20,(gx+gy)*10];   /* isométrie : case de 40 × 20 */
 const emF=n=>n.toFixed(1);
 const emPts=a=>a.map(p=>emF(p[0])+','+emF(p[1])).join(' ');
-const emShade=(hex,k)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.max(0,Math.min(255,v*k))));return 'rgb('+c.join(',')+')';};
+const emShade=art3dShade;
 /* boîte isométrique posée sur la case (gx,gy), d'empreinte w (0..1), de hauteur h, à l'altitude z (0 = sol) ; renvoie les 3 faces */
 function emBox(gx,gy,w,h,col,z=0){
  const m=(1-w)/2,lift=p=>[p[0],p[1]-z],a=lift(emP(gx+m,gy+m)),b=lift(emP(gx+1-m,gy+m)),c=lift(emP(gx+1-m,gy+1-m)),d=lift(emP(gx+m,gy+1-m)),up=p=>[p[0],p[1]-h];
- return '<polygon points="'+emPts([d,c,up(c),up(d)])+'" fill="'+emShade(col,.62)+'"/>'
-  +'<polygon points="'+emPts([c,b,up(b),up(c)])+'" fill="'+emShade(col,.85)+'"/>'
-  +'<polygon points="'+emPts([up(a),up(b),up(c),up(d)])+'" fill="'+emShade(col,1.12)+'"/>';
+ return ''
+  +'<polygon points="'+emPts([d,c,up(c),up(d)])+'" fill="'+emShade(col,ART3D.light.left)+'"/>'
+  +'<polygon points="'+emPts([c,b,up(b),up(c)])+'" fill="'+emShade(col,ART3D.light.right)+'"/>'
+  +'<polygon points="'+emPts([up(a),up(b),up(c),up(d)])+'" fill="'+emShade(col,ART3D.light.top)+'"/>'
+  +'<path d="M'+emPts([up(d),up(a),up(b)]).replace(/ /g,'L')+'" class="em-rim"/>';
+}
+/* ombre portée douce (lumière en haut à gauche : l'ombre file vers +gx, en bas à droite de l'écran) */
+function emShadow(gx,gy,w,h){
+ const m=(1-w)/2,s=Math.min(1.5,h/42),a=emP(gx+m,gy+m),b=emP(gx+1-m+s,gy+m),c=emP(gx+1-m+s,gy+1-m),d=emP(gx+m,gy+1-m);
+ return '<polygon points="'+emPts([a,b,c,d])+'" class="em-sh"/>';
+}
+/* arbre stylisé de maquette : tronc, houppier rond éclairé à gauche */
+function emTree(gx,gy,k){
+ const [x,y]=emP(gx+.5,gy+.5),r=4.2+hash32(gx,gy,43)*2.4,L=ART3D.tree.leaf[k%3];
+ return '<g class="em-t"><ellipse cx="'+emF(x+4)+'" cy="'+emF(y+1)+'" rx="'+emF(r+2)+'" ry="'+emF(r*.45)+'" class="em-shf"/>'
+  +'<path d="M'+emF(x)+' '+emF(y)+'v-'+emF(r+2)+'" stroke="'+ART3D.tree.trunk+'" stroke-width="1.6"/>'
+  +'<circle cx="'+emF(x)+'" cy="'+emF(y-r-4)+'" r="'+emF(r)+'" fill="'+emShade(L,.82)+'"/>'
+  +'<circle cx="'+emF(x-r*.28)+'" cy="'+emF(y-r-4-r*.28)+'" r="'+emF(r*.62)+'" fill="'+emShade(L,1.18)+'"/></g>';
 }
 /* rangées de fenêtres sur les deux faces visibles ; certaines allumées (tirage pur hash32, stable) */
 function emWin(gx,gy,w,h,z,i,step=7){
@@ -152,23 +167,31 @@ function emScene(){
  const grow=new Set(fresh.length<=3?fresh:[]);ids.forEach(x=>emSeen.add(x));emSeenInit=true;emGrowAt=grow.size?Date.now():0;
  const cells=emCells(N),LY=L.filter(i=>emLuxType(i)==='Yacht'),LC=L.filter(i=>emLuxType(i)!=='Yacht');
  const put=[];let k=0;
- B.forEach(b=>{const [x,y]=cells[k++],sec=companies[b.i].sector%8;put.push({x,y,svg:emBuilding(x,y,b.l,EM_SECT[sec],b.i,sec,grow.has('b'+b.i))});});
- E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,svg:emHouse(x,y,e.i+j,e.i,grow.has('e'+e.i))});});
+ B.forEach(b=>{const [x,y]=cells[k++],sec=companies[b.i].sector%8;put.push({x,y,sh:emShadow(x,y,.7,14+Math.min(b.l,25)*3.6),svg:emBuilding(x,y,b.l,EM_SECT[sec],b.i,sec,grow.has('b'+b.i))});});
+ E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,sh:emShadow(x,y,.56,16),svg:emHouse(x,y,e.i+j,e.i,grow.has('e'+e.i))});});
  LC.forEach(i=>{const [x,y]=cells[k++];put.push({x,y,svg:emLux(x,y,i,grow.has('l'+i))});});
- const lots=cells.slice(k,k+Math.min(cells.length-k,n?3:6)).map(([x,y])=>emLot(x,y)).join('');
+ const nl=Math.min(cells.length-k,n?3:6),lots=cells.slice(k,k+nl).map(([x,y])=>emLot(x,y)).join('');
+ cells.slice(k+nl).filter(([x,y])=>hash32(x,y,41)<.42).slice(0,14).forEach(([x,y],j)=>put.push({x,y,svg:emTree(x,y,j),tree:1}));
+ const shadows=put.map(p=>p.sh||'').join('');
  put.sort((a,b)=>a.x+a.y-(b.x+b.y)||a.x-b.x);   /* peintre : de l'arrière vers l'avant */
- const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N);
+ const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N),w1=emP(N+1.15,0),w2=emP(N+1.15,N),G=ART3D.ground,T=9;
+ const f0=emP(-1.7,0),f1=emP(-.25,0),f2=emP(-.25,N),f3=emP(-1.7,N);   /* parcelle voisine des amis (multijoueur) */
+ const side=(p,q,col)=>'<polygon points="'+emPts([p,q,[q[0],q[1]+T],[p[0],p[1]+T]])+'" fill="'+col+'"/>';
  let grid='';for(let t=1;t<N;t++){const a=emP(t,0),b=emP(t,N),c=emP(0,t),d=emP(N,t);grid+='M'+a.join(' ')+'L'+b.join(' ')+'M'+c.join(' ')+'L'+d.join(' ');}
- const flags=F.map((c,j)=>{const [x,y]=emP(j*(N/Math.max(F.length,1))+.4,-.55);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><path d="M'+emF(x)+' '+emF(y)+'v-30" stroke="#cfd5e2" stroke-width="1.3"/>'+emFlag(c,+emF(x+.6),+emF(y-30))+'</g>';}).join('');
+ const flags=F.map((c,j)=>{const [x,y]=emP(.35+j*((N-.7)/Math.max(F.length,1)),.16);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><ellipse cx="'+emF(x)+'" cy="'+emF(y)+'" rx="2.6" ry="1.1" class="em-shf"/><path d="M'+emF(x)+' '+emF(y)+'v-26" class="em-pole"/>'+emFlag(c,+emF(x+.7),+emF(y-26))+'</g>';}).join('');
  const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,FR.top,F.length?44:20)+N*20+56;
  const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,FR.top,F.length?44:20)-34)+' '+emF(wid)+' '+emF(hgt);
  const stars=Array.from({length:22},(_,j)=>'<circle cx="'+emF((hash32(j,1,5)-.5)*wid)+'" cy="'+emF(-Math.max(top,44)+hash32(j,2,5)*40)+'" r="'+(hash32(j,3,5)>.8?1.3:.8)+'"/>').join('');
  const svg='<svg class="em-svg" viewBox="'+vb+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
-  +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22302a"/><stop offset="1" stop-color="#131c18"/></linearGradient></defs>'
+  +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G.top+'"/><stop offset="1" stop-color="'+G.top2+'"/></linearGradient>'
+  +'<linearGradient id="emWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+ART3D.water.top+'"/><stop offset="1" stop-color="'+ART3D.water.deep+'"/></linearGradient></defs>'
   +'<g class="em-stars">'+stars+'</g>'
-  +'<polygon points="'+emPts([[g0[0],g0[1]+6],[g1[0]+8,g1[1]+6],[g2[0],g2[1]+14],[g3[0]-8,g3[1]+6]])+'" fill="#05070c" opacity=".55"/>'
-  +'<polygon points="'+emPts([g1,g2,emP(N+1.15,N),emP(N+1.15,0)])+'" class="em-water"/>'
-  +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)" stroke="#3b4a40" stroke-width="1"/><path d="'+grid+'" class="em-grid"/>'+lots
+  +'<ellipse cx="'+emF(((FR.n?f3:g3)[0]+w1[0])/2)+'" cy="'+emF(g2[1]+T+4)+'" rx="'+emF((w1[0]-(FR.n?f3:g3)[0])*.5)+'" ry="'+emF(N*3+6)+'" class="em-drop"/>'
+  +side(g3,g2,G.left)+side(g2,w2,ART3D.water.deep)+side(w2,w1,emShade(ART3D.water.deep,.7))
+  +(FR.n?side(f3,f2,G.left)+'<polygon points="'+emPts([f0,f1,f2,f3])+'" fill="url(#emGround)"/><path d="M'+emPts([f3,f0,f1]).replace(/ /g,'L')+'" class="em-edge"/>':'')
+  +'<polygon points="'+emPts([g1,g2,w2,w1])+'" fill="url(#emWater)" class="em-water"/>'
+  +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)"/><path d="'+grid+'" class="em-grid"/>'
+  +'<path d="M'+emPts([g3,g0,g1]).replace(/ /g,'L')+'" class="em-edge"/>'+lots+shadows
   +LY.map((i,j)=>{const [x,y]=emP(N+.55,(j+.6)*N/Math.max(LY.length,1.4));return emYacht(x,y,grow.has('l'+i));}).join('')
   +FR.svg+flags+put.map(p=>p.svg).join('')+'</svg>';
  const more=(biz.length>B.length?' (+'+(biz.length-B.length)+')':'');

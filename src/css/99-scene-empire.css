@@ -1,11 +1,11 @@
 /* Scène d'empire du tableau de bord (modules/scene-empire.js) : SVG statique, aucune animation permanente. */
 .em-scene{position:relative;margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.1));
- background:radial-gradient(ellipse at 50% 120%,#2b2a3a 0%,#1a2440 45%,#0a1022 100%)}
+ background:radial-gradient(60% 70% at 50% 78%,rgba(77,163,255,.16),transparent 70%),linear-gradient(180deg,#050914 0%,#0b1430 55%,#16244a 100%)}
 .em-open{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:0}
 .em-svg{display:block;width:100%;height:clamp(190px,27vw,300px)}
 .em-open:focus-visible{outline:2px solid var(--gold,#f2b84b);outline-offset:-3px}
 .em-stars circle{fill:#dfe7ff;opacity:.55}
-.em-grid{stroke:#3e5146;stroke-width:.6;fill:none;opacity:.55}
+.em-grid{stroke:#6aa97a;stroke-width:.5;fill:none;opacity:.35}
 .em-win{stroke:#ffe6a6;stroke-width:1.6;opacity:.55;fill:none}
 .em-beacon{fill:#ff6b6b}
 .em-over{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
@@ -23,18 +23,16 @@
 .em-win{stroke:#9fb4d0;opacity:.3}
 .em-night .em-win.lit{stroke:#ffd98a;opacity:.95}
 .em-dusk .em-win.lit{stroke:#ffd3a0;opacity:.75}
-.em-day{background:linear-gradient(180deg,#4d8fd8 0%,#86b9ea 55%,#c9def2 100%)}
-.em-day .em-stars{display:none}
+.em-day{background:radial-gradient(60% 70% at 50% 78%,rgba(120,190,255,.2),transparent 70%),linear-gradient(180deg,#0e1f45 0%,#1d3a6e 58%,#4a75a6 100%)}
+.em-day .em-stars circle{opacity:.12}
 .em-day .em-win{stroke:#e6f2ff;opacity:.5}
-.em-dusk{background:linear-gradient(180deg,#24305e 0%,#6b4c7d 48%,#e08a63 88%,#f2b37a 100%)}
+.em-dusk{background:radial-gradient(70% 60% at 50% 100%,rgba(255,150,100,.22),transparent 70%),linear-gradient(180deg,#0a1230 0%,#2a2552 60%,#7a4f6c 100%)}
 .em-dusk .em-stars circle{opacity:.3}
 .em-lot polygon{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.42);stroke-width:1;stroke-dasharray:4 3}
 .em-stake{stroke:#cfd5e2;stroke-width:1.2}
 .em-pen{fill:var(--ax-c1,#f2b84b)}
-.em-day .em-lot polygon{stroke:rgba(255,255,255,.7)}
-.em-water{fill:#1c4a86;opacity:.85}
-.em-day .em-water{fill:#3d86d6}
-.em-dusk .em-water{fill:#3b4f8f}
+.em-day .em-lot polygon{stroke:rgba(255,255,255,.6)}
+.em-water{opacity:.95}
 .em-wake{fill:none;stroke:#a7d7ff;opacity:.6}
 .em-awn{stroke:#ff6b6b;stroke-width:3;stroke-dasharray:4 3;fill:none}
 .em-sign{fill:#ffd36a}
@@ -51,3 +49,11 @@
 @media(prefers-reduced-motion:reduce){.em-smoke circle,.em-rot,.em-bob,.em-new{animation:none}}
 /* la scène est un bouton : le fond des boutons du thème ne doit pas masquer le ciel */
 body[data-theme] .em-open,body[data-theme] .em-open:hover:not(:disabled){background:none;border:0;box-shadow:none}
+/* --- Direction artistique commune (modules/style-3d.js) : ombres douces, arêtes éclairées, socle de maquette --- */
+.em-sh{fill:rgba(3,6,16,.3)}
+.em-shf{fill:rgba(3,6,16,.28)}
+.em-drop{fill:rgba(0,0,0,.35);filter:blur(6px)}
+.em-rim{fill:none;stroke:rgba(255,255,255,.28);stroke-width:.7;stroke-linejoin:round}
+.em-edge{fill:none;stroke:#7dbb8c;stroke-width:1;opacity:.55;stroke-linejoin:round}
+.em-pole{stroke:#dfe4ec;stroke-width:1.2}
+.em-day .em-win.lit{stroke:#e6f2ff;opacity:.45}

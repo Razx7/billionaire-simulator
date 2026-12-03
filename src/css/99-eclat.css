@@ -1,24 +1,24 @@
 /* ===== Éclat (tous les thèmes) : chaque thème donne un trio de couleurs --ax-c1 → --ax-c2 → --ax-c3, tout le reste en dérive.
    Le dégradé est réservé aux états actifs (menu, sous-onglets, boutons principaux, anneau et barres de progression) et à la fortune ;
    aurore de fond qui dérive lentement (transform seul), balayage de lumière unique à l'apparition de la fortune, retours d'appui.
-   Dégradés SVG partagés (#axAurora, #axGround) : js/modules/eclat-visuel.js (leurs couleurs suivent ces variables).
+   Dégradé SVG partagé (#axAurora ; le sol de la scène suit la direction 3D commune, modules/style-3d.js) : js/modules/eclat-visuel.js (leurs couleurs suivent ces variables).
    Écran titre : css/97-ecran-titre.css lit les mêmes variables. Tout est coupé si l'utilisateur réduit les animations. ===== */
 body{
   /* valeurs par défaut = thème d'origine « Or et jade » */
   --ax-c1:#f3d38a;--ax-c2:#e9a35d;--ax-c3:#6ee5ae;--ax-on:#171911;--ax-aur:13%;
   --ax-money:#ffe3a6;--ax-shine:rgba(255,240,205,.95);--ax-shadow:rgba(0,0,0,.7);
-  --ax-g1:#22302a;--ax-g2:#182520;--ax-g3:#131c18;--ax-gl:#3b4a40;
+  --ax-gl:#3b4a40;
 }
 body[data-theme="empire"]{--ax-c1:#2d8cff;--ax-c2:#8b5cf6;--ax-c3:#22d3ee;--ax-on:#fff;--ax-aur:15%;--ax-money:#ffe3a6;--ax-shine:rgba(255,236,190,.95);
-  --ax-g1:#1b2d63;--ax-g2:#121d47;--ax-g3:#0c1434;--ax-gl:#2f4a8f}
+  --ax-gl:#2f4a8f}
 body[data-theme="slate"]{--ax-c1:#1b2cf0;--ax-c2:#7c3aed;--ax-c3:#0ea5e9;--ax-on:#fff;--ax-aur:9%;--ax-money:#1b2cf0;--ax-shine:rgba(124,58,237,.9);--ax-shadow:rgba(20,30,80,.2);
-  --ax-g1:#dfe4f4;--ax-g2:#d0d7ee;--ax-g3:#c3cbe6;--ax-gl:#a9b3d6}
+  --ax-gl:#a9b3d6}
 body[data-theme="emerald"]{--ax-c1:#8a98ff;--ax-c2:#c084fc;--ax-c3:#4fe3a1;--ax-on:#070a1c;--ax-aur:14%;--ax-money:#d8dcff;--ax-shine:rgba(225,215,255,.95);
-  --ax-g1:#1c2250;--ax-g2:#151a40;--ax-g3:#0e1330;--ax-gl:#353f86}
+  --ax-gl:#353f86}
 body[data-theme="terminal"]{--ax-c1:#ffb000;--ax-c2:#ff7a00;--ax-c3:#33ff33;--ax-on:#140c00;--ax-aur:8%;--ax-money:#ffd27a;--ax-shine:rgba(200,255,200,.95);
-  --ax-g1:#0f2410;--ax-g2:#0b1a0b;--ax-g3:#071107;--ax-gl:#1e5a1e}
+  --ax-gl:#1e5a1e}
 body[data-theme="neon"]{--ax-c1:#ff3d8b;--ax-c2:#a855f7;--ax-c3:#00d9f5;--ax-on:#fff;--ax-aur:16%;--ax-money:#ffd38a;--ax-shine:rgba(255,220,250,.95);
-  --ax-g1:#241a4d;--ax-g2:#1a1438;--ax-g3:#110e26;--ax-gl:#4a3a8f}
+  --ax-gl:#4a3a8f}
 body[data-theme]{
   --ax-aurora:linear-gradient(115deg,var(--ax-c1) 0%,color-mix(in srgb,var(--ax-c1) 50%,var(--ax-c2)) 42%,var(--ax-c2) 62%,var(--ax-c3) 100%);
   --ax-soft:linear-gradient(115deg,color-mix(in srgb,var(--ax-c1) 24%,transparent),color-mix(in srgb,var(--ax-c2) 18%,transparent) 60%,color-mix(in srgb,var(--ax-c3) 14%,transparent));
@@ -74,8 +74,6 @@ body[data-theme] progress::-webkit-progress-value{background:linear-gradient(90d
 body[data-theme] progress::-moz-progress-bar{background:linear-gradient(90deg,var(--ax-c1),var(--ax-c2) 60%,var(--ax-c3));border-radius:99px}
 
 /* --- Scène de l'empire : sol accordé au thème --- */
-body[data-theme] .em-scene polygon[fill="url(#emGround)"]{fill:url(#axGround);stroke:var(--ax-gl)}
-body[data-theme]:not([data-theme="original"]) .em-grid{stroke:var(--ax-gl);opacity:.6}
 
 /* --- Cartes : reflet en haut, liseré dégradé au survol --- */
 body[data-theme] .card,body[data-theme] .table{box-shadow:0 14px 34px -18px var(--ax-shadow),inset 0 1px 0 rgba(255,255,255,.06)}

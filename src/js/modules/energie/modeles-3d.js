@@ -5,13 +5,17 @@
      La boucle requestAnimationFrame ne tourne que sur la page Énergie, onglet visible, vitrine à l'écran ; elle s'arrête d'elle-même
      dès qu'une de ces conditions manque (relancée par render). Si l'on réduit les animations : une image fixe.
    Sans WebGL : icône SVG. Aucun rng(), rien n'est sauvegardé. */
+/* le vert du socle, un peu assombri : l'éclairage WebGL l'avive par rapport aux scènes dessinées */
+const NRG_GRASS='#3f6a4c';
 const NRG_MODELS=(()=>{
  const PI=Math.PI;
  const B=(w,h,d,x,y,z,o)=>T3.xf(T3.box(w,h,d,Math.min(w,h,d)*.08,0),Object.assign({t:[x,y+h/2,z]},o||{}));
  const C=(r,h,x,y,z,seg)=>T3.xf(T3.cyl(r,h,seg||24,0),{t:[x,y,z]});
  const S=(r,x,y,z)=>T3.xf(T3.sphere(r,12,0),{t:[x,y,z]});
  const base=(col,w)=>({g:T3.xf(T3.extrude(T3.rrect(w||2.7,w||2.7,.28,6),.09,.035,0),{rx:-PI/2,t:[0,-.09,0]}),c:col});
- const skirt=w=>({g:T3.xf(T3.extrude(T3.rrect((w||2.7)+.06,(w||2.7)+.06,.3,6),.06,.02,0),{rx:-PI/2,t:[0,-.2,0]}),c:'#3a3128'});
+ const skirt=w=>({g:T3.xf(T3.extrude(T3.rrect((w||2.7)+.06,(w||2.7)+.06,.3,6),.06,.02,0),{rx:-PI/2,t:[0,-.2,0]}),c:ART3D.ground.left});
+ /* arbres de maquette (direction 3D commune, modules/style-3d.js) */
+ const trees=l=>l.map(([x,z,s0],k,_,s=(s0||1)*1.25)=>[{g:C(.028*(s||1),.16*(s||1),x,0,z,8),c:ART3D.tree.trunk},{g:S(.12*(s||1),x,.2*(s||1),z),c:ART3D.tree.leaf[k%3],m:.05}]).flat();
  function turbine(x,z,sc,sp){
   const P=[],H=2.0*sc,L=.62*sc;
   P.push({g:T3.xf(T3.lathe([[0,0],[.075*sc,0],[.075*sc,0],[.04*sc,H],[.04*sc,H],[0,H]],20,0),{t:[x,0,z]}),c:'#eef2f6',m:.15});
@@ -27,7 +31,7 @@ const NRG_MODELS=(()=>{
  }
  return [
   /* 0 · ferme solaire : 4 × 3 panneaux inclinés sur pieds, onduleur */
-  ()=>{const P=[base('#4f9a5c'),skirt()];
+  ()=>{const P=[base(NRG_GRASS),skirt()].concat(trees([[-1.12,1.1],[-.7,1.16,.8],[.25,1.14,.9]]));
    for(let r=0;r<3;r++)for(let c=0;c<4;c++){
     const x=-.9+c*.6,z=-.75+r*.66,o={rx:-.5};
     P.push({g:T3.xf(T3.box(.54,.024,.38,.006,0),{rx:-.5,t:[x,.32,z]}),c:'#c9d2de',m:.7});
@@ -37,10 +41,10 @@ const NRG_MODELS=(()=>{
    P.push({g:B(.34,.26,.24,1.05,0,1.0),c:'#f2f4f7',m:.1},{g:B(.36,.04,.26,1.05,.26,1.0),c:'#ffc94a',m:.3});
    return {parts:P,yaw:.5};},
   /* 1 · parc éolien : trois éoliennes */
-  ()=>{const P=[base('#5aa564'),skirt()].concat(turbine(-.7,-.55,.8,1.6),turbine(.65,-.2,.95,1.25),turbine(-.05,.6,.7,1.9));
+  ()=>{const P=[base(NRG_GRASS),skirt()].concat(trees([[-1.1,.95],[1.1,-1.0,.9],[.35,1.12,.8],[-1.12,-1.1,.85]]),turbine(-.7,-.55,.8,1.6),turbine(.65,-.2,.95,1.25),turbine(-.05,.6,.7,1.9));
    P.push({g:B(.3,.2,.22,.9,0,.95),c:'#e9edf2'});return {parts:P,yaw:.35};},
   /* 2 · barrage : retenue, mur, déversoirs, usine, rivière */
-  ()=>{const P=[base('#5d7d4f'),skirt()];
+  ()=>{const P=[base('#3c5c45'),skirt()];
    P.push({g:B(.34,1.05,1.5,-1.15,0,-.55),c:'#4f8a4c'},{g:B(.34,1.05,1.5,1.15,0,-.55),c:'#4f8a4c'});
    P.push({g:B(2.0,.72,1.15,0,0,-.66),c:'#2f7fd6',m:.6});
    P.push({g:B(2.3,.95,.26,0,0,0),c:'#cfd0cb',m:.05},{g:B(2.32,.06,.3,0,.95,0),c:'#b4b6b0'});
@@ -59,7 +63,7 @@ const NRG_MODELS=(()=>{
    P.push({g:T3.xf(T3.cyl(.045,1.0,12,0),{rz:PI/2,t:[.4,.18,-.15]}),c:'#c0c6cf',m:.7});
    return {parts:P,yaw:.55};},
   /* 4 · nucléaire : deux tours de refroidissement, dôme, salle des machines, vapeur */
-  ()=>{const P=[base('#55a061'),skirt()];
+  ()=>{const P=[base(NRG_GRASS),skirt()].concat(trees([[-1.15,1.12],[1.12,-1.0,.9],[1.15,1.1,.85],[.55,1.15,.75]]));
    const tower=(x,z,s)=>{P.push({g:T3.xf(T3.lathe([[.55*s,0],[.47*s,.4*s],[.37*s,.9*s],[.35*s,1.15*s],[.39*s,1.38*s],[.42*s,1.45*s]],40,0),{t:[x,0,z]}),c:'#d3cec6'});
     P.push({g:T3.xf(T3.torus(.42*s,.025,40,6,0,2*PI,0),{rx:PI/2,t:[x,1.45*s,z]}),c:'#b9b3aa'});
     [[0,.2,.3],[.12,.4,.26],[-.1,.55,.22]].forEach(([dx,dy,r])=>P.push({g:S(r*s,x+dx*s,1.45*s+dy*s,z),c:'#f4f7fb',e:.25,pulse:.08}));};

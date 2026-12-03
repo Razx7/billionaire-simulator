@@ -1117,24 +1117,24 @@ button.primary:hover:not(:disabled){box-shadow:0 0 22px -4px var(--accent)}
 /* ===== Éclat (tous les thèmes) : chaque thème donne un trio de couleurs --ax-c1 → --ax-c2 → --ax-c3, tout le reste en dérive.
    Le dégradé est réservé aux états actifs (menu, sous-onglets, boutons principaux, anneau et barres de progression) et à la fortune ;
    aurore de fond qui dérive lentement (transform seul), balayage de lumière unique à l'apparition de la fortune, retours d'appui.
-   Dégradés SVG partagés (#axAurora, #axGround) : js/modules/eclat-visuel.js (leurs couleurs suivent ces variables).
+   Dégradé SVG partagé (#axAurora ; le sol de la scène suit la direction 3D commune, modules/style-3d.js) : js/modules/eclat-visuel.js (leurs couleurs suivent ces variables).
    Écran titre : css/97-ecran-titre.css lit les mêmes variables. Tout est coupé si l'utilisateur réduit les animations. ===== */
 body{
   /* valeurs par défaut = thème d'origine « Or et jade » */
   --ax-c1:#f3d38a;--ax-c2:#e9a35d;--ax-c3:#6ee5ae;--ax-on:#171911;--ax-aur:13%;
   --ax-money:#ffe3a6;--ax-shine:rgba(255,240,205,.95);--ax-shadow:rgba(0,0,0,.7);
-  --ax-g1:#22302a;--ax-g2:#182520;--ax-g3:#131c18;--ax-gl:#3b4a40;
+  --ax-gl:#3b4a40;
 }
 body[data-theme="empire"]{--ax-c1:#2d8cff;--ax-c2:#8b5cf6;--ax-c3:#22d3ee;--ax-on:#fff;--ax-aur:15%;--ax-money:#ffe3a6;--ax-shine:rgba(255,236,190,.95);
-  --ax-g1:#1b2d63;--ax-g2:#121d47;--ax-g3:#0c1434;--ax-gl:#2f4a8f}
+  --ax-gl:#2f4a8f}
 body[data-theme="slate"]{--ax-c1:#1b2cf0;--ax-c2:#7c3aed;--ax-c3:#0ea5e9;--ax-on:#fff;--ax-aur:9%;--ax-money:#1b2cf0;--ax-shine:rgba(124,58,237,.9);--ax-shadow:rgba(20,30,80,.2);
-  --ax-g1:#dfe4f4;--ax-g2:#d0d7ee;--ax-g3:#c3cbe6;--ax-gl:#a9b3d6}
+  --ax-gl:#a9b3d6}
 body[data-theme="emerald"]{--ax-c1:#8a98ff;--ax-c2:#c084fc;--ax-c3:#4fe3a1;--ax-on:#070a1c;--ax-aur:14%;--ax-money:#d8dcff;--ax-shine:rgba(225,215,255,.95);
-  --ax-g1:#1c2250;--ax-g2:#151a40;--ax-g3:#0e1330;--ax-gl:#353f86}
+  --ax-gl:#353f86}
 body[data-theme="terminal"]{--ax-c1:#ffb000;--ax-c2:#ff7a00;--ax-c3:#33ff33;--ax-on:#140c00;--ax-aur:8%;--ax-money:#ffd27a;--ax-shine:rgba(200,255,200,.95);
-  --ax-g1:#0f2410;--ax-g2:#0b1a0b;--ax-g3:#071107;--ax-gl:#1e5a1e}
+  --ax-gl:#1e5a1e}
 body[data-theme="neon"]{--ax-c1:#ff3d8b;--ax-c2:#a855f7;--ax-c3:#00d9f5;--ax-on:#fff;--ax-aur:16%;--ax-money:#ffd38a;--ax-shine:rgba(255,220,250,.95);
-  --ax-g1:#241a4d;--ax-g2:#1a1438;--ax-g3:#110e26;--ax-gl:#4a3a8f}
+  --ax-gl:#4a3a8f}
 body[data-theme]{
   --ax-aurora:linear-gradient(115deg,var(--ax-c1) 0%,color-mix(in srgb,var(--ax-c1) 50%,var(--ax-c2)) 42%,var(--ax-c2) 62%,var(--ax-c3) 100%);
   --ax-soft:linear-gradient(115deg,color-mix(in srgb,var(--ax-c1) 24%,transparent),color-mix(in srgb,var(--ax-c2) 18%,transparent) 60%,color-mix(in srgb,var(--ax-c3) 14%,transparent));
@@ -1190,8 +1190,6 @@ body[data-theme] progress::-webkit-progress-value{background:linear-gradient(90d
 body[data-theme] progress::-moz-progress-bar{background:linear-gradient(90deg,var(--ax-c1),var(--ax-c2) 60%,var(--ax-c3));border-radius:99px}
 
 /* --- Scène de l'empire : sol accordé au thème --- */
-body[data-theme] .em-scene polygon[fill="url(#emGround)"]{fill:url(#axGround);stroke:var(--ax-gl)}
-body[data-theme]:not([data-theme="original"]) .em-grid{stroke:var(--ax-gl);opacity:.6}
 
 /* --- Cartes : reflet en haut, liseré dégradé au survol --- */
 body[data-theme] .card,body[data-theme] .table{box-shadow:0 14px 34px -18px var(--ax-shadow),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -1476,12 +1474,12 @@ body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,bo
 .dth-hint p{margin:4px 0 8px}
 /* Scène d'empire du tableau de bord (modules/scene-empire.js) : SVG statique, aucune animation permanente. */
 .em-scene{position:relative;margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.1));
- background:radial-gradient(ellipse at 50% 120%,#2b2a3a 0%,#1a2440 45%,#0a1022 100%)}
+ background:radial-gradient(60% 70% at 50% 78%,rgba(77,163,255,.16),transparent 70%),linear-gradient(180deg,#050914 0%,#0b1430 55%,#16244a 100%)}
 .em-open{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:0}
 .em-svg{display:block;width:100%;height:clamp(190px,27vw,300px)}
 .em-open:focus-visible{outline:2px solid var(--gold,#f2b84b);outline-offset:-3px}
 .em-stars circle{fill:#dfe7ff;opacity:.55}
-.em-grid{stroke:#3e5146;stroke-width:.6;fill:none;opacity:.55}
+.em-grid{stroke:#6aa97a;stroke-width:.5;fill:none;opacity:.35}
 .em-win{stroke:#ffe6a6;stroke-width:1.6;opacity:.55;fill:none}
 .em-beacon{fill:#ff6b6b}
 .em-over{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
@@ -1499,18 +1497,16 @@ body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,bo
 .em-win{stroke:#9fb4d0;opacity:.3}
 .em-night .em-win.lit{stroke:#ffd98a;opacity:.95}
 .em-dusk .em-win.lit{stroke:#ffd3a0;opacity:.75}
-.em-day{background:linear-gradient(180deg,#4d8fd8 0%,#86b9ea 55%,#c9def2 100%)}
-.em-day .em-stars{display:none}
+.em-day{background:radial-gradient(60% 70% at 50% 78%,rgba(120,190,255,.2),transparent 70%),linear-gradient(180deg,#0e1f45 0%,#1d3a6e 58%,#4a75a6 100%)}
+.em-day .em-stars circle{opacity:.12}
 .em-day .em-win{stroke:#e6f2ff;opacity:.5}
-.em-dusk{background:linear-gradient(180deg,#24305e 0%,#6b4c7d 48%,#e08a63 88%,#f2b37a 100%)}
+.em-dusk{background:radial-gradient(70% 60% at 50% 100%,rgba(255,150,100,.22),transparent 70%),linear-gradient(180deg,#0a1230 0%,#2a2552 60%,#7a4f6c 100%)}
 .em-dusk .em-stars circle{opacity:.3}
 .em-lot polygon{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.42);stroke-width:1;stroke-dasharray:4 3}
 .em-stake{stroke:#cfd5e2;stroke-width:1.2}
 .em-pen{fill:var(--ax-c1,#f2b84b)}
-.em-day .em-lot polygon{stroke:rgba(255,255,255,.7)}
-.em-water{fill:#1c4a86;opacity:.85}
-.em-day .em-water{fill:#3d86d6}
-.em-dusk .em-water{fill:#3b4f8f}
+.em-day .em-lot polygon{stroke:rgba(255,255,255,.6)}
+.em-water{opacity:.95}
 .em-wake{fill:none;stroke:#a7d7ff;opacity:.6}
 .em-awn{stroke:#ff6b6b;stroke-width:3;stroke-dasharray:4 3;fill:none}
 .em-sign{fill:#ffd36a}
@@ -1527,6 +1523,14 @@ body[data-tier="3"] #view .tiles>.card,body[data-tier="4"] #view .tiles>.card,bo
 @media(prefers-reduced-motion:reduce){.em-smoke circle,.em-rot,.em-bob,.em-new{animation:none}}
 /* la scène est un bouton : le fond des boutons du thème ne doit pas masquer le ciel */
 body[data-theme] .em-open,body[data-theme] .em-open:hover:not(:disabled){background:none;border:0;box-shadow:none}
+/* --- Direction artistique commune (modules/style-3d.js) : ombres douces, arêtes éclairées, socle de maquette --- */
+.em-sh{fill:rgba(3,6,16,.3)}
+.em-shf{fill:rgba(3,6,16,.28)}
+.em-drop{fill:rgba(0,0,0,.35);filter:blur(6px)}
+.em-rim{fill:none;stroke:rgba(255,255,255,.28);stroke-width:.7;stroke-linejoin:round}
+.em-edge{fill:none;stroke:#7dbb8c;stroke-width:1;opacity:.55;stroke-linejoin:round}
+.em-pole{stroke:#dfe4ec;stroke-width:1.2}
+.em-day .em-win.lit{stroke:#e6f2ff;opacity:.45}
 /* Multijoueur dans l'empire (modules/multijoueur-empire.js) : tours des amis dans la scène, carte « Salle » du tableau de bord. */
 .em-friend polygon{opacity:.82}
 .em-fname{font:700 9px var(--font-body,system-ui,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a1022;stroke-width:2.5px}
@@ -4451,6 +4455,37 @@ onChange(function(target){
  return false;
 });
 $('view').addEventListener('input',e=>{if(e.target.id==='globalSearchInput')handleChange(e.target);});
+/* ===== Direction artistique 3D commune (« maquette nocturne ») =====
+   Un seul langage pour toutes les vues en volume : scène d'empire du tableau de bord (SVG, scene-empire.js), Vue Empire
+   (canvas 2D, pages/vue-empire-canvas.js), centrales d'énergie (WebGL, energie/modeles-3d.js) et statuettes (trophees-3d.js).
+   - Lumière principale en haut à gauche, légèrement de face : face du dessus la plus claire, face gauche éclairée, face droite dans l'ombre
+     (mêmes rapports partout : ART3D.light) ; ombre portée douce vers le bas à droite (ART3D.shadow).
+   - Socle de maquette : dessus vert sauge, tranche en terre (gauche éclairée, droite sombre), liseré clair.
+   - Ciel bleu nuit profond (jour = heure bleue, crépuscule = touche chaude à l'horizon), eau bleu franc, arbres stylisés.
+   - Couleurs des secteurs : ART3D.sect (Commerce, Services, Industrie, Technologie, Finance, Énergie, Transport, Santé).
+   Chargé avant la Vue Empire (manifeste) : ne contient que des constantes et des fonctions pures. */
+const ART3D={
+ sect:['#e3a046','#3fb9a8','#8f9bb0','#5a9ef5','#a98cec','#e8c64a','#f07a5a','#5cc98a'],
+ light:{top:1.1,left:.86,right:.6},
+ shadow:'rgba(3,6,16,.34)',
+ ground:{top:'#4a8a5c',top2:'#3b7350',line:'#6aa97a',left:'#4b3d30',right:'#30271e',edge:'#7dbb8c'},
+ water:{top:'#2f7fd6',deep:'#1b4f97',foam:'#a9d6ff'},
+ tree:{leaf:['#3f8f5a','#4fa266','#367c4e'],trunk:'#5b4636'},
+ sky:{
+  night:['#050914','#0b1430','#16244a'],
+  dusk:['#0a1230','#2a2552','#7a4f6c'],
+  day:['#0e1f45','#1d3a6e','#4a75a6']
+ },
+ glow:'#4da3ff'
+};
+const art3dRgb=hex=>{const n=parseInt(hex.slice(1),16);return [n>>16,n>>8&255,n&255];};
+/* teinte d'une couleur multipliée par k (k < 1 assombrit, k > 1 éclaircit en restant dans la même teinte) */
+function art3dShade(hex,k){
+ const c=art3dRgb(hex).map(v=>Math.round(Math.max(0,Math.min(255,k<=1?v*k:v+(255-v)*(k-1)*.9))));
+ return 'rgb('+c.join(',')+')';
+}
+/* même teinte au format #rrggbb (le rendu WebGL n'accepte que l'hexadécimal) */
+const art3dHex=(hex,k)=>'#'+art3dShade(hex,k).slice(4,-1).split(',').map(v=>(+v).toString(16).padStart(2,'0')).join('');
 /* === V4.6 : VUE EMPIRE ANIMÉE (isométrique, canvas) === */
 (function(){
 const _plot=plot;
@@ -4466,7 +4501,8 @@ styleEl.textContent=
  +'.empire-legend .ramp{display:inline-block;width:160px;height:9px;border-radius:6px;margin:0 6px}';
 document.head.appendChild(styleEl);
 
-const HEX=['#e8a33d','#3fc1b0','#8b97ab','#5aa0ff','#b48af2','#f1cf3a','#ff7a59','#58d38c'];
+const HEX=ART3D.sect;   /* direction 3D commune : modules/style-3d.js */
+const A3=k=>art3dRgb(k);
 const COL=HEX.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
 const ESTATE=[155,176,131], RED=[235,92,92], AMBER=[233,196,125], GREEN=[70,220,150];
 const STAGES=['Extraction','Transformation','Industrie','Distribution','Immobilier'];
@@ -4480,7 +4516,7 @@ const hash=(a,b,c)=>{let h=Math.imul(a+1,374761393)^Math.imul(b+7,668265263)^Mat
 const poly=(ctx,pts)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();};
 
 let mode='sector',cacheKey='',nodes=[],byI=new Map(),links=[],exportsL=[],plates=[],layout=null,hub=[0,0];
-let parts=[],floats=[],smoke=[],rain=[],sel=null,mouse=null,ptype='mouse',tipKey='';
+let trees=[],parts=[],floats=[],smoke=[],rain=[],sel=null,mouse=null,ptype='mouse',tipKey='';
 let view={sc:1,tx:0,ty:0},animT=0,clockF=0,lastTs=0;
 const accMap=new Map();
 const stars=Array.from({length:70},(_,i)=>({x:Math.sin(i*91.7)*.5+.5,y:(Math.sin(i*37.3+1)*.5+.5)*.55,p:i*1.7}));
@@ -4515,6 +4551,14 @@ function build(){
  }));
  nodes.sort((a,b)=>a.depth-b.depth);
  plates=DIST.map(([dx,dy],st)=>({st,x:dx*PX,y:dy*PY,w:PW,d:PD,n:items[st].length}));
+ /* arbres de maquette sur les cases libres des quartiers (positions pures : hash) */
+ trees=[];
+ DIST.forEach(([dx,dy],st)=>{for(let k=items[st].length;k<PER*rows;k++){
+  if(hash(k,st,19)>.55)continue;
+  const gx=dx*PX+(k%PER)*STEP+.35+.43+(hash(k,st,23)-.5)*.5,gy=dy*PY+Math.floor(k/PER)*STEP+.35+.43+(hash(k,st,29)-.5)*.5;
+  trees.push({gx,gy,r:5+hash(k,st,31)*3.5,c:k%3,depth:gx+gy+.1});
+ }});
+ trees.sort((a,b)=>a.depth-b.depth);
  plates.push({st:5,x:2*PX,y:PY,w:PW,d:PD,sea:true,n:0});
  {const pl=plates[5],c=P(pl.x+pl.w/2,pl.y+pl.d/2);hub=[c[0],c[1]-34];}
  const W=3*PX-GAP, D=2*PY-GAP, maxH=Math.max(70,...nodes.map(n=>n.h));
@@ -4620,20 +4664,22 @@ function drawPlates(ctx,day,time){
  plates.forEach(pl=>{
   const a=P(pl.x,pl.y),b=P(pl.x+pl.w,pl.y),c=P(pl.x+pl.w,pl.y+pl.d),d=P(pl.x,pl.y+pl.d);
   const lift=p=>[p[0],p[1]+9];
-  ctx.fillStyle=LIGHT?'#e2e2e2':pl.sea?rgb([14,50,84],.6+.5*day):rgb([20,34,30],.7+.5*day);
+  const lk=.62+.38*day;
+  ctx.fillStyle=LIGHT?'#e2e2e2':pl.sea?rgb(A3(ART3D.water.deep),lk):rgb(A3(ART3D.ground.left),lk);
   poly(ctx,[d,c,lift(c),lift(d)]);ctx.fill();
-  ctx.fillStyle=LIGHT?'#cfcfcf':pl.sea?rgb([10,38,66],.6+.5*day):rgb([14,26,22],.7+.5*day);
+  ctx.fillStyle=LIGHT?'#cfcfcf':pl.sea?rgb(A3(ART3D.water.deep),lk*.7):rgb(A3(ART3D.ground.right),lk);
   poly(ctx,[c,b,lift(b),lift(c)]);ctx.fill();
   if(LIGHT)ctx.fillStyle='#f5f5f5';
   else{
    const cc=P(pl.x+pl.w/2,pl.y+pl.d/2),rr=Math.hypot(b[0]-d[0],b[1]-d[1])/2,g=ctx.createRadialGradient(cc[0],cc[1],4,cc[0],cc[1],rr);
-   const base=pl.sea?[30,100,150]:[30,56,48],k=pl.sea?.55+.5*day:.6+.6*day;
-   g.addColorStop(0,rgb(base,k*1.35));g.addColorStop(1,rgb(base,k*.8));ctx.fillStyle=g;
+   const base=A3(pl.sea?ART3D.water.top:ART3D.ground.top),k=.6+.4*day;
+   g.addColorStop(0,rgb(base,k*1.08));g.addColorStop(1,rgb(base,k*.82));ctx.fillStyle=g;
   }
   poly(ctx,[a,b,c,d]);ctx.fill();
-  ctx.strokeStyle=ACCENT[pl.st];ctx.globalAlpha=.7;ctx.lineWidth=1.6;
-  if(!LIGHT){ctx.shadowColor=ACCENT[pl.st];ctx.shadowBlur=14*(1-.5*day);}
-  poly(ctx,[a,b,c,d]);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;
+  /* liseré clair sur les arêtes arrière (lumière en haut à gauche), fil d'accent du maillon de la chaîne sur le pourtour */
+  ctx.strokeStyle=LIGHT?'#bbb':pl.sea?ART3D.water.foam:ART3D.ground.edge;ctx.globalAlpha=.55;ctx.lineWidth=1.2;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(d[0],d[1]);ctx.lineTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  ctx.strokeStyle=ACCENT[pl.st];ctx.globalAlpha=.4;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();ctx.globalAlpha=1;
   if(pl.sea){
    ctx.lineWidth=1;
    for(let i=0;i<7;i++){
@@ -4649,7 +4695,7 @@ function drawPlates(ctx,day,time){
    ctx.fillStyle='#e8e2d0';poly(ctx,[[sp[0]-9,sp[1]-3+bob],[sp[0]+9,sp[1]-3+bob],[sp[0]+5,sp[1]+2+bob],[sp[0]-5,sp[1]+2+bob]]);ctx.fill();
    ctx.fillStyle='#fff';poly(ctx,[[sp[0],sp[1]-3+bob],[sp[0],sp[1]-14+bob],[sp[0]+7,sp[1]-3+bob]]);ctx.fill();
   }else{
-   ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;
+   ctx.strokeStyle='rgba(170,220,185,.1)';ctx.lineWidth=1;
    for(let i=1;i<PER;i++){
     const p=P(pl.x+i*STEP,pl.y),q=P(pl.x+i*STEP,pl.y+pl.d);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
    }
@@ -4657,10 +4703,35 @@ function drawPlates(ctx,day,time){
     const p=P(pl.x,pl.y+j*STEP),q=P(pl.x+pl.w,pl.y+j*STEP);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
    }
   }
-  const lp=P(pl.x+pl.w/2,pl.y+pl.d);
-  ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillStyle=LIGHT?'#222':'rgba(235,240,230,.85)';
-  ctx.fillText(pl.sea?'Marché mondial':STAGES[pl.st]+(pl.n?' · '+pl.n:''),lp[0],lp[1]+26);
  });
+}
+/* étiquettes des quartiers : dessinées en dernier, sur une pastille ; chacune essaie plusieurs places autour de son plateau
+   (bord avant, coin avant, bord droit, coin arrière) et garde la première qui ne recouvre ni un bâtiment ni une autre étiquette */
+function drawPlateLabels(ctx){
+ ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ const used=[],hit=(r,q)=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1];
+ plates.forEach(pl=>{
+  const txt=pl.sea?'Marché mondial':STAGES[pl.st]+(pl.n?' · '+pl.n:''),w=ctx.measureText(txt).width+18;
+  const c=P(pl.x+pl.w,pl.y+pl.d),m=P(pl.x+pl.w/2,pl.y+pl.d),r=P(pl.x+pl.w,pl.y+pl.d/2),a=P(pl.x,pl.y);
+  const cand=[[m[0],m[1]+22],[c[0],c[1]+20],[r[0]+w/2+6,r[1]+16],[a[0],a[1]-16],[m[0],m[1]-14]];
+  let pos=cand[0];
+  for(const p of cand){const rc=[p[0]-w/2,p[1]-11,p[0]+w/2,p[1]+11];if(!nodes.some(n=>hit(rc,n.bb))&&!used.some(u=>hit(rc,u))){pos=p;break;}}
+  used.push([pos[0]-w/2,pos[1]-11,pos[0]+w/2,pos[1]+11]);
+  const [x,y]=pos;
+  ctx.fillStyle=LIGHT?'rgba(255,255,255,.9)':'rgba(6,10,24,.72)';ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x-w/2,y-10,w,20,10);else ctx.rect(x-w/2,y-10,w,20);ctx.fill();
+  ctx.strokeStyle=ACCENT[pl.st];ctx.globalAlpha=.6;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
+  ctx.fillStyle=LIGHT?'#222':'rgba(235,242,236,.92)';ctx.fillText(txt,x,y+.5);
+ });
+ ctx.textBaseline='alphabetic';
+}
+/* arbre de maquette : ombre portée, tronc, houppier éclairé en haut à gauche */
+function drawTree(ctx,tr,day){
+ const [x,y]=P(tr.gx,tr.gy),r=tr.r,lk=.62+.38*day,L=A3(ART3D.tree.leaf[tr.c]);
+ ctx.fillStyle='rgba(3,6,16,.3)';ctx.beginPath();ctx.ellipse(x+r*.9,y+1.5,r*1.3,r*.45,0,0,6.283);ctx.fill();
+ ctx.strokeStyle=rgb(A3(ART3D.tree.trunk),lk);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-r-2);ctx.stroke();
+ ctx.fillStyle=rgb(L,.8*lk);ctx.beginPath();ctx.arc(x,y-r-5,r,0,6.283);ctx.fill();
+ ctx.fillStyle=rgb(L,1.2*lk);ctx.beginPath();ctx.arc(x-r*.3,y-r-5-r*.3,r*.6,0,6.283);ctx.fill();
 }
 
 function drawLinks(ctx,time){
@@ -4754,7 +4825,7 @@ function update(dt){
 
 function drawSky(ctx,cw,ch,day,time){
  const phase=(clockF%240)/240;
- let top=mixC([6,9,20],[34,78,112],day),bot=mixC([10,14,26],[96,146,156],day);
+ const SK=ART3D.sky;let top=mixC(A3(SK.night[0]),A3(SK.day[0]),day),bot=mixC(A3(SK.night[2]),A3(SK.day[2]),day);
  if(LIGHT){top=[246,246,246];bot=[222,222,222];}
  const tint={3:[[130,30,40],.38],4:[[90,80,96],.26],2:[[130,62,150],.2],1:[[40,130,86],.16],5:[[60,120,140],.12]}[s.cycle];
  if(tint){top=mixC(top,tint[0],tint[1]);bot=mixC(bot,tint[0],tint[1]);}
@@ -4763,7 +4834,7 @@ function drawSky(ctx,cw,ch,day,time){
  ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
  if(!LIGHT){
   const hk=Math.max(0,1-Math.abs(day-.42)*3.2);
-  if(hk>.02){const hg=ctx.createRadialGradient(cw/2,ch*.62,10,cw/2,ch*.62,cw*.7);hg.addColorStop(0,'rgba(255,150,90,'+.34*hk+')');hg.addColorStop(1,'rgba(255,150,90,0)');ctx.fillStyle=hg;ctx.fillRect(0,0,cw,ch);}
+  if(hk>.02){const hg=ctx.createRadialGradient(cw/2,ch*.62,10,cw/2,ch*.62,cw*.7);hg.addColorStop(0,'rgba(255,150,100,'+.22*hk+')');hg.addColorStop(1,'rgba(255,150,90,0)');ctx.fillStyle=hg;ctx.fillRect(0,0,cw,ch);}
   if(day>.25)for(let i=0;i<5;i++){
    const cx=((i*.23+time*.004*(1+i*.2))%1.3-.15)*cw,cy=ch*(.1+.09*i%.4),al=.07*day;
    ctx.fillStyle='rgba(255,255,255,'+al+')';for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(cx+k*26-40,cy+(k%2)*5,44+k*6,12,0,0,6.283);ctx.fill();}
@@ -4778,10 +4849,10 @@ function drawSky(ctx,cw,ch,day,time){
  if(sa>.02)stars.forEach(st=>{ctx.fillStyle='rgba(255,255,255,'+sa*(.6+.4*Math.sin(time*1.5+st.p))+')';ctx.fillRect(st.x*cw,st.y*ch,1.6,1.6);});
  const a=(phase-.25)*6.2832,sun=Math.sin(a)>=0,ba=sun?a:a-Math.PI;
  const bx=cw/2-Math.cos(ba)*cw*.42,by=ch*.4-Math.sin(ba)*ch*.32;
- const gl=ctx.createRadialGradient(bx,by,2,bx,by,sun?70:46);
- gl.addColorStop(0,sun?'rgba(255,226,150,.75)':'rgba(200,220,255,.4)');gl.addColorStop(1,'rgba(255,255,255,0)');
- ctx.fillStyle=gl;ctx.beginPath();ctx.arc(bx,by,sun?70:46,0,6.283);ctx.fill();
- ctx.fillStyle=sun?'#ffe9a8':'#dfe8f6';ctx.beginPath();ctx.arc(bx,by,sun?15:11,0,6.283);ctx.fill();
+ const gl=ctx.createRadialGradient(bx,by,2,bx,by,sun?52:40);
+ gl.addColorStop(0,sun?'rgba(255,236,200,.38)':'rgba(200,220,255,.3)');gl.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=gl;ctx.beginPath();ctx.arc(bx,by,sun?52:40,0,6.283);ctx.fill();
+ ctx.fillStyle=sun?'#fff3dc':'#e4ecf8';ctx.beginPath();ctx.arc(bx,by,sun?10:8,0,6.283);ctx.fill();
 }
 
 function pick(){
@@ -4824,9 +4895,9 @@ function frame(c,dt){
  ctx.save();ctx.translate(view.tx,view.ty);ctx.scale(sc,sc);
  drawPlates(ctx,day,time);
  drawLinks(ctx,time);
- ctx.fillStyle='rgba(0,0,0,.28)';
+ ctx.fillStyle=LIGHT?'rgba(0,0,0,.12)':'rgba(3,6,16,.32)';
  nodes.forEach(n=>{
-  const q=.08;poly(ctx,[P(n.gx-q,n.gy-q),P(n.gx+n.w+q+.12,n.gy-q),P(n.gx+n.w+q+.12,n.gy+n.w+q+.12),P(n.gx-q,n.gy+n.w+q+.12)]);ctx.fill();
+  const s=Math.min(1.6,n.h/55);poly(ctx,[P(n.gx,n.gy),P(n.gx+n.w+s,n.gy),P(n.gx+n.w+s,n.gy+n.w),P(n.gx,n.gy+n.w)]);ctx.fill();
  });
  if(day<.6){
   ctx.globalCompositeOperation='lighter';
@@ -4838,10 +4909,11 @@ function frame(c,dt){
   });
   ctx.globalCompositeOperation='source-over';
  }
- nodes.forEach(n=>drawNode(ctx,n,day,time,n===hv));
+ {let ti=0;nodes.forEach(n=>{while(ti<trees.length&&trees[ti].depth<n.depth)drawTree(ctx,trees[ti++],day);drawNode(ctx,n,day,time,n===hv);});while(ti<trees.length)drawTree(ctx,trees[ti++],day);}
  drawExports(ctx,time);
  drawHub(ctx,time,day);
  drawParticles(ctx);
+ drawPlateLabels(ctx);
  ctx.restore();
  if(s.cycle===3||s.cycle===4){
   if(!rain.length)for(let i=0;i<140;i++)rain.push({x:Math.random()*cw,y:Math.random()*ch,v:380+Math.random()*220});
@@ -11296,7 +11368,7 @@ onDay(dynThemeDay);
    un objet par pièce de luxe (véhicule, bateau, avion, demeure ou œuvre selon la gamme), un drapeau par pays d'implantation.
    La chaîne est mise en cache par une clé de contenu : si rien ne change, render() reçoit la même chaîne et morphInto ne touche pas le DOM.
    Toute la scène est un bouton vers la Vue Empire (pages/vue-empire-canvas.js, inchangée). Positions : fonction pure des index (hash32). */
-const EM_SECT=['#e8a33d','#3fc1b0','#8b97ab','#5aa0ff','#b48af2','#f1cf3a','#ff7a59','#58d38c'];   /* = HEX de la Vue Empire */
+const EM_SECT=ART3D.sect;   /* palette commune (modules/style-3d.js), identique à la Vue Empire */
 const EM_MAX={biz:42,est:14,lux:12,flag:12};
 /* drapeaux simplifiés (bandes, canton, croix, disque) */
 const EM_FLAGS=[
@@ -11327,13 +11399,28 @@ function emFlag(c,x,y){
 const emP=(gx,gy)=>[(gx-gy)*20,(gx+gy)*10];   /* isométrie : case de 40 × 20 */
 const emF=n=>n.toFixed(1);
 const emPts=a=>a.map(p=>emF(p[0])+','+emF(p[1])).join(' ');
-const emShade=(hex,k)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.max(0,Math.min(255,v*k))));return 'rgb('+c.join(',')+')';};
+const emShade=art3dShade;
 /* boîte isométrique posée sur la case (gx,gy), d'empreinte w (0..1), de hauteur h, à l'altitude z (0 = sol) ; renvoie les 3 faces */
 function emBox(gx,gy,w,h,col,z=0){
  const m=(1-w)/2,lift=p=>[p[0],p[1]-z],a=lift(emP(gx+m,gy+m)),b=lift(emP(gx+1-m,gy+m)),c=lift(emP(gx+1-m,gy+1-m)),d=lift(emP(gx+m,gy+1-m)),up=p=>[p[0],p[1]-h];
- return '<polygon points="'+emPts([d,c,up(c),up(d)])+'" fill="'+emShade(col,.62)+'"/>'
-  +'<polygon points="'+emPts([c,b,up(b),up(c)])+'" fill="'+emShade(col,.85)+'"/>'
-  +'<polygon points="'+emPts([up(a),up(b),up(c),up(d)])+'" fill="'+emShade(col,1.12)+'"/>';
+ return ''
+  +'<polygon points="'+emPts([d,c,up(c),up(d)])+'" fill="'+emShade(col,ART3D.light.left)+'"/>'
+  +'<polygon points="'+emPts([c,b,up(b),up(c)])+'" fill="'+emShade(col,ART3D.light.right)+'"/>'
+  +'<polygon points="'+emPts([up(a),up(b),up(c),up(d)])+'" fill="'+emShade(col,ART3D.light.top)+'"/>'
+  +'<path d="M'+emPts([up(d),up(a),up(b)]).replace(/ /g,'L')+'" class="em-rim"/>';
+}
+/* ombre portée douce (lumière en haut à gauche : l'ombre file vers +gx, en bas à droite de l'écran) */
+function emShadow(gx,gy,w,h){
+ const m=(1-w)/2,s=Math.min(1.5,h/42),a=emP(gx+m,gy+m),b=emP(gx+1-m+s,gy+m),c=emP(gx+1-m+s,gy+1-m),d=emP(gx+m,gy+1-m);
+ return '<polygon points="'+emPts([a,b,c,d])+'" class="em-sh"/>';
+}
+/* arbre stylisé de maquette : tronc, houppier rond éclairé à gauche */
+function emTree(gx,gy,k){
+ const [x,y]=emP(gx+.5,gy+.5),r=4.2+hash32(gx,gy,43)*2.4,L=ART3D.tree.leaf[k%3];
+ return '<g class="em-t"><ellipse cx="'+emF(x+4)+'" cy="'+emF(y+1)+'" rx="'+emF(r+2)+'" ry="'+emF(r*.45)+'" class="em-shf"/>'
+  +'<path d="M'+emF(x)+' '+emF(y)+'v-'+emF(r+2)+'" stroke="'+ART3D.tree.trunk+'" stroke-width="1.6"/>'
+  +'<circle cx="'+emF(x)+'" cy="'+emF(y-r-4)+'" r="'+emF(r)+'" fill="'+emShade(L,.82)+'"/>'
+  +'<circle cx="'+emF(x-r*.28)+'" cy="'+emF(y-r-4-r*.28)+'" r="'+emF(r*.62)+'" fill="'+emShade(L,1.18)+'"/></g>';
 }
 /* rangées de fenêtres sur les deux faces visibles ; certaines allumées (tirage pur hash32, stable) */
 function emWin(gx,gy,w,h,z,i,step=7){
@@ -11440,23 +11527,31 @@ function emScene(){
  const grow=new Set(fresh.length<=3?fresh:[]);ids.forEach(x=>emSeen.add(x));emSeenInit=true;emGrowAt=grow.size?Date.now():0;
  const cells=emCells(N),LY=L.filter(i=>emLuxType(i)==='Yacht'),LC=L.filter(i=>emLuxType(i)!=='Yacht');
  const put=[];let k=0;
- B.forEach(b=>{const [x,y]=cells[k++],sec=companies[b.i].sector%8;put.push({x,y,svg:emBuilding(x,y,b.l,EM_SECT[sec],b.i,sec,grow.has('b'+b.i))});});
- E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,svg:emHouse(x,y,e.i+j,e.i,grow.has('e'+e.i))});});
+ B.forEach(b=>{const [x,y]=cells[k++],sec=companies[b.i].sector%8;put.push({x,y,sh:emShadow(x,y,.7,14+Math.min(b.l,25)*3.6),svg:emBuilding(x,y,b.l,EM_SECT[sec],b.i,sec,grow.has('b'+b.i))});});
+ E.forEach((e,j)=>{const [x,y]=cells[k++];put.push({x,y,sh:emShadow(x,y,.56,16),svg:emHouse(x,y,e.i+j,e.i,grow.has('e'+e.i))});});
  LC.forEach(i=>{const [x,y]=cells[k++];put.push({x,y,svg:emLux(x,y,i,grow.has('l'+i))});});
- const lots=cells.slice(k,k+Math.min(cells.length-k,n?3:6)).map(([x,y])=>emLot(x,y)).join('');
+ const nl=Math.min(cells.length-k,n?3:6),lots=cells.slice(k,k+nl).map(([x,y])=>emLot(x,y)).join('');
+ cells.slice(k+nl).filter(([x,y])=>hash32(x,y,41)<.42).slice(0,14).forEach(([x,y],j)=>put.push({x,y,svg:emTree(x,y,j),tree:1}));
+ const shadows=put.map(p=>p.sh||'').join('');
  put.sort((a,b)=>a.x+a.y-(b.x+b.y)||a.x-b.x);   /* peintre : de l'arrière vers l'avant */
- const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N);
+ const g0=emP(0,0),g1=emP(N,0),g2=emP(N,N),g3=emP(0,N),w1=emP(N+1.15,0),w2=emP(N+1.15,N),G=ART3D.ground,T=9;
+ const f0=emP(-1.7,0),f1=emP(-.25,0),f2=emP(-.25,N),f3=emP(-1.7,N);   /* parcelle voisine des amis (multijoueur) */
+ const side=(p,q,col)=>'<polygon points="'+emPts([p,q,[q[0],q[1]+T],[p[0],p[1]+T]])+'" fill="'+col+'"/>';
  let grid='';for(let t=1;t<N;t++){const a=emP(t,0),b=emP(t,N),c=emP(0,t),d=emP(N,t);grid+='M'+a.join(' ')+'L'+b.join(' ')+'M'+c.join(' ')+'L'+d.join(' ');}
- const flags=F.map((c,j)=>{const [x,y]=emP(j*(N/Math.max(F.length,1))+.4,-.55);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><path d="M'+emF(x)+' '+emF(y)+'v-30" stroke="#cfd5e2" stroke-width="1.3"/>'+emFlag(c,+emF(x+.6),+emF(y-30))+'</g>';}).join('');
+ const flags=F.map((c,j)=>{const [x,y]=emP(.35+j*((N-.7)/Math.max(F.length,1)),.16);return '<g class="em-f"><title>'+esc(place(c).name)+'</title><ellipse cx="'+emF(x)+'" cy="'+emF(y)+'" rx="2.6" ry="1.1" class="em-shf"/><path d="M'+emF(x)+' '+emF(y)+'v-26" class="em-pole"/>'+emFlag(c,+emF(x+.7),+emF(y-26))+'</g>';}).join('');
  const top=14+Math.min(25,B.reduce((m,b)=>Math.max(m,b.l),0))*3.6+(B.some(b=>b.l>=6)?16:0)+(B.length?0:10),hgt=Math.max(top,FR.top,F.length?44:20)+N*20+56;
  const wid=Math.max(N*40+60,hgt*2.4),vb=emF(-wid/2)+' '+emF(-Math.max(top,FR.top,F.length?44:20)-34)+' '+emF(wid)+' '+emF(hgt);
  const stars=Array.from({length:22},(_,j)=>'<circle cx="'+emF((hash32(j,1,5)-.5)*wid)+'" cy="'+emF(-Math.max(top,44)+hash32(j,2,5)*40)+'" r="'+(hash32(j,3,5)>.8?1.3:.8)+'"/>').join('');
  const svg='<svg class="em-svg" viewBox="'+vb+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
-  +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22302a"/><stop offset="1" stop-color="#131c18"/></linearGradient></defs>'
+  +'<defs><linearGradient id="emGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G.top+'"/><stop offset="1" stop-color="'+G.top2+'"/></linearGradient>'
+  +'<linearGradient id="emWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+ART3D.water.top+'"/><stop offset="1" stop-color="'+ART3D.water.deep+'"/></linearGradient></defs>'
   +'<g class="em-stars">'+stars+'</g>'
-  +'<polygon points="'+emPts([[g0[0],g0[1]+6],[g1[0]+8,g1[1]+6],[g2[0],g2[1]+14],[g3[0]-8,g3[1]+6]])+'" fill="#05070c" opacity=".55"/>'
-  +'<polygon points="'+emPts([g1,g2,emP(N+1.15,N),emP(N+1.15,0)])+'" class="em-water"/>'
-  +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)" stroke="#3b4a40" stroke-width="1"/><path d="'+grid+'" class="em-grid"/>'+lots
+  +'<ellipse cx="'+emF(((FR.n?f3:g3)[0]+w1[0])/2)+'" cy="'+emF(g2[1]+T+4)+'" rx="'+emF((w1[0]-(FR.n?f3:g3)[0])*.5)+'" ry="'+emF(N*3+6)+'" class="em-drop"/>'
+  +side(g3,g2,G.left)+side(g2,w2,ART3D.water.deep)+side(w2,w1,emShade(ART3D.water.deep,.7))
+  +(FR.n?side(f3,f2,G.left)+'<polygon points="'+emPts([f0,f1,f2,f3])+'" fill="url(#emGround)"/><path d="M'+emPts([f3,f0,f1]).replace(/ /g,'L')+'" class="em-edge"/>':'')
+  +'<polygon points="'+emPts([g1,g2,w2,w1])+'" fill="url(#emWater)" class="em-water"/>'
+  +'<polygon points="'+emPts([g0,g1,g2,g3])+'" fill="url(#emGround)"/><path d="'+grid+'" class="em-grid"/>'
+  +'<path d="M'+emPts([g3,g0,g1]).replace(/ /g,'L')+'" class="em-edge"/>'+lots+shadows
   +LY.map((i,j)=>{const [x,y]=emP(N+.55,(j+.6)*N/Math.max(LY.length,1.4));return emYacht(x,y,grow.has('l'+i));}).join('')
   +FR.svg+flags+put.map(p=>p.svg).join('')+'</svg>';
  const more=(biz.length>B.length?' (+'+(biz.length-B.length)+')':'');
@@ -12337,10 +12432,9 @@ function flScan(){
 setInterval(flScan,1000);
 /* Éclat visuel (tous les thèmes, style dans css/99-eclat.css ; couleurs des dégradés = variables --ax-* du thème) : dégradés SVG partagés, injectés une seule fois hors de #view
    (render() ne les touche jamais) — #axAurora (--ax-c1 → --ax-c2 → --ax-c3 : anneau de progression du tableau de bord)
-   et #axGround (sol de la scène de l'empire). Aucun état sauvegardé, aucune boucle, aucun tirage. */
+   (le sol de la scène de l'empire suit modules/style-3d.js). Aucun état sauvegardé, aucune boucle, aucun tirage. */
 const AX_DEFS='<svg id="axDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>'
  +'<linearGradient id="axAurora" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ax-c1)"/><stop offset=".55" style="stop-color:var(--ax-c2)"/><stop offset="1" style="stop-color:var(--ax-c3)"/></linearGradient>'
- +'<linearGradient id="axGround" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ax-g1)"/><stop offset=".6" style="stop-color:var(--ax-g2)"/><stop offset="1" style="stop-color:var(--ax-g3)"/></linearGradient>'
  +'</defs></svg>';
 function axDefs(){
  if(!document.body||document.getElementById('axDefs'))return;
@@ -12525,13 +12619,17 @@ onEnsure(ensureNrg);onDay(nrgDaily);onWorth(nrgWorth);
      La boucle requestAnimationFrame ne tourne que sur la page Énergie, onglet visible, vitrine à l'écran ; elle s'arrête d'elle-même
      dès qu'une de ces conditions manque (relancée par render). Si l'on réduit les animations : une image fixe.
    Sans WebGL : icône SVG. Aucun rng(), rien n'est sauvegardé. */
+/* le vert du socle, un peu assombri : l'éclairage WebGL l'avive par rapport aux scènes dessinées */
+const NRG_GRASS='#3f6a4c';
 const NRG_MODELS=(()=>{
  const PI=Math.PI;
  const B=(w,h,d,x,y,z,o)=>T3.xf(T3.box(w,h,d,Math.min(w,h,d)*.08,0),Object.assign({t:[x,y+h/2,z]},o||{}));
  const C=(r,h,x,y,z,seg)=>T3.xf(T3.cyl(r,h,seg||24,0),{t:[x,y,z]});
  const S=(r,x,y,z)=>T3.xf(T3.sphere(r,12,0),{t:[x,y,z]});
  const base=(col,w)=>({g:T3.xf(T3.extrude(T3.rrect(w||2.7,w||2.7,.28,6),.09,.035,0),{rx:-PI/2,t:[0,-.09,0]}),c:col});
- const skirt=w=>({g:T3.xf(T3.extrude(T3.rrect((w||2.7)+.06,(w||2.7)+.06,.3,6),.06,.02,0),{rx:-PI/2,t:[0,-.2,0]}),c:'#3a3128'});
+ const skirt=w=>({g:T3.xf(T3.extrude(T3.rrect((w||2.7)+.06,(w||2.7)+.06,.3,6),.06,.02,0),{rx:-PI/2,t:[0,-.2,0]}),c:ART3D.ground.left});
+ /* arbres de maquette (direction 3D commune, modules/style-3d.js) */
+ const trees=l=>l.map(([x,z,s0],k,_,s=(s0||1)*1.25)=>[{g:C(.028*(s||1),.16*(s||1),x,0,z,8),c:ART3D.tree.trunk},{g:S(.12*(s||1),x,.2*(s||1),z),c:ART3D.tree.leaf[k%3],m:.05}]).flat();
  function turbine(x,z,sc,sp){
   const P=[],H=2.0*sc,L=.62*sc;
   P.push({g:T3.xf(T3.lathe([[0,0],[.075*sc,0],[.075*sc,0],[.04*sc,H],[.04*sc,H],[0,H]],20,0),{t:[x,0,z]}),c:'#eef2f6',m:.15});
@@ -12547,7 +12645,7 @@ const NRG_MODELS=(()=>{
  }
  return [
   /* 0 · ferme solaire : 4 × 3 panneaux inclinés sur pieds, onduleur */
-  ()=>{const P=[base('#4f9a5c'),skirt()];
+  ()=>{const P=[base(NRG_GRASS),skirt()].concat(trees([[-1.12,1.1],[-.7,1.16,.8],[.25,1.14,.9]]));
    for(let r=0;r<3;r++)for(let c=0;c<4;c++){
     const x=-.9+c*.6,z=-.75+r*.66,o={rx:-.5};
     P.push({g:T3.xf(T3.box(.54,.024,.38,.006,0),{rx:-.5,t:[x,.32,z]}),c:'#c9d2de',m:.7});
@@ -12557,10 +12655,10 @@ const NRG_MODELS=(()=>{
    P.push({g:B(.34,.26,.24,1.05,0,1.0),c:'#f2f4f7',m:.1},{g:B(.36,.04,.26,1.05,.26,1.0),c:'#ffc94a',m:.3});
    return {parts:P,yaw:.5};},
   /* 1 · parc éolien : trois éoliennes */
-  ()=>{const P=[base('#5aa564'),skirt()].concat(turbine(-.7,-.55,.8,1.6),turbine(.65,-.2,.95,1.25),turbine(-.05,.6,.7,1.9));
+  ()=>{const P=[base(NRG_GRASS),skirt()].concat(trees([[-1.1,.95],[1.1,-1.0,.9],[.35,1.12,.8],[-1.12,-1.1,.85]]),turbine(-.7,-.55,.8,1.6),turbine(.65,-.2,.95,1.25),turbine(-.05,.6,.7,1.9));
    P.push({g:B(.3,.2,.22,.9,0,.95),c:'#e9edf2'});return {parts:P,yaw:.35};},
   /* 2 · barrage : retenue, mur, déversoirs, usine, rivière */
-  ()=>{const P=[base('#5d7d4f'),skirt()];
+  ()=>{const P=[base('#3c5c45'),skirt()];
    P.push({g:B(.34,1.05,1.5,-1.15,0,-.55),c:'#4f8a4c'},{g:B(.34,1.05,1.5,1.15,0,-.55),c:'#4f8a4c'});
    P.push({g:B(2.0,.72,1.15,0,0,-.66),c:'#2f7fd6',m:.6});
    P.push({g:B(2.3,.95,.26,0,0,0),c:'#cfd0cb',m:.05},{g:B(2.32,.06,.3,0,.95,0),c:'#b4b6b0'});
@@ -12579,7 +12677,7 @@ const NRG_MODELS=(()=>{
    P.push({g:T3.xf(T3.cyl(.045,1.0,12,0),{rz:PI/2,t:[.4,.18,-.15]}),c:'#c0c6cf',m:.7});
    return {parts:P,yaw:.55};},
   /* 4 · nucléaire : deux tours de refroidissement, dôme, salle des machines, vapeur */
-  ()=>{const P=[base('#55a061'),skirt()];
+  ()=>{const P=[base(NRG_GRASS),skirt()].concat(trees([[-1.15,1.12],[1.12,-1.0,.9],[1.15,1.1,.85],[.55,1.15,.75]]));
    const tower=(x,z,s)=>{P.push({g:T3.xf(T3.lathe([[.55*s,0],[.47*s,.4*s],[.37*s,.9*s],[.35*s,1.15*s],[.39*s,1.38*s],[.42*s,1.45*s]],40,0),{t:[x,0,z]}),c:'#d3cec6'});
     P.push({g:T3.xf(T3.torus(.42*s,.025,40,6,0,2*PI,0),{rx:PI/2,t:[x,1.45*s,z]}),c:'#b9b3aa'});
     [[0,.2,.3],[.12,.4,.26],[-.1,.55,.22]].forEach(([dx,dy,r])=>P.push({g:S(r*s,x+dx*s,1.45*s+dy*s,z),c:'#f4f7fb',e:.25,pulse:.08}));};

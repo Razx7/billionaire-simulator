@@ -1,0 +1,72 @@
+/* ===== Boutique de téléphones (modules/revente-appli/boutique.js) : apparence selon le modèle =====
+   data-model="m0".."m5" sur #lbcPhone, #lbcFab et les miniatures .phs-mini. m0 = Basic S (style d'origine, plastique gris). */
+#lbcPhone[data-model="m0"] .lbc-frame{background:linear-gradient(150deg,#5b6170,#3a3f4a);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #6d7382,inset 0 0 0 5px #2b2f37}
+#lbcPhone[data-model="m0"] .lbc-notch{width:130px;margin-left:-65px;height:26px}
+/* Nova 12 : coque bleu océan, fond lagon */
+#lbcPhone[data-model="m1"] .lbc-frame{background:linear-gradient(150deg,#2f7df6,#1446a8);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #6aa6ff,inset 0 0 0 4px #0c2f73}
+#lbcPhone[data-model="m1"] .lbc-notch{width:70px;margin-left:-35px;height:18px}
+#lbcPhone[data-model="m1"] .lbc-homeapp{background:linear-gradient(170deg,#0b3b7a 0%,#1172b8 50%,#2ec5d3 100%)}
+/* Nova 15 Pro : aluminium brossé, pilule */
+#lbcPhone[data-model="m2"] .lbc-frame{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(150deg,#c9ced6,#7d838e 55%,#aeb4bd);
+ box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #e6e9ee,inset 0 0 0 4px #15171b}
+#lbcPhone[data-model="m2"] .lbc-notch{top:17px;width:78px;margin-left:-39px;height:20px;border-radius:12px}
+#lbcPhone[data-model="m2"] .lbc-homeapp{background:linear-gradient(160deg,#241a54 0%,#5b2a86 45%,#d9488f 100%)}
+/* Fold X : titane, écran large avec pli */
+#lbcPhone[data-model="m3"]{width:400px}
+#lbcPhone[data-model="m3"] .lbc-frame{border-radius:28px;background:linear-gradient(150deg,#8a8f86,#4c5049 60%,#6d7268);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #a9ad9f,inset 0 0 0 4px #1a1c19}
+#lbcPhone[data-model="m3"] .lbc-notch{top:16px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+#lbcPhone[data-model="m3"] .lbc-app{position:relative;border-radius:0 0 18px 18px}
+#lbcPhone[data-model="m3"] .lbc-sb{border-radius:18px 18px 0 0}
+#lbcPhone[data-model="m3"] .lbc-app::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.07),transparent)}
+#lbcPhone[data-model="m3"] .lbc-homeapp{background:linear-gradient(170deg,#1d2b22 0%,#2f5a45 50%,#7fae8b 100%)}
+#lbcPhone[data-model="m3"].ph-in{animation:phUnfold .45s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes phUnfold{from{opacity:0;transform:scaleX(.5) translateY(20px)}to{opacity:1;transform:none}}
+/* Aurum Édition Or */
+#lbcPhone[data-model="m4"] .lbc-frame{background:linear-gradient(135deg,#f6e3a1,#c99a2e 35%,#8a6416 60%,#e8c766);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 30px rgba(230,190,90,.25),inset 0 0 0 2px #fff1c4,inset 0 0 0 4px #1a1206}
+#lbcPhone[data-model="m4"] .lbc-notch{top:17px;width:78px;margin-left:-39px;height:20px;border-radius:12px;background:#120d04}
+#lbcPhone[data-model="m4"] .lbc-sb{background:#120d04;color:#f3d98a}
+#lbcPhone[data-model="m4"] .lbc-homeapp{background:radial-gradient(circle at 50% 18%,rgba(240,200,100,.35),transparent 55%),linear-gradient(170deg,#0d0a05 0%,#2a1f0a 55%,#6b4f17 100%)}
+#lbcPhone[data-model="m4"] .ph-widget .ph-time{color:#f3d98a}
+/* Diamant Royal : platine serti, facettes */
+#lbcPhone[data-model="m5"] .lbc-frame{background:linear-gradient(135deg,#fbfcff,#c7cdd8 30%,#eef1f6 50%,#9aa3b2 75%,#f4f6fa);
+ box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 36px rgba(180,210,255,.35),inset 0 0 0 2px #fff,inset 0 0 0 4px #10131a}
+#lbcPhone[data-model="m5"] .lbc-frame::before{content:"";position:absolute;inset:3px;border-radius:38px;pointer-events:none;
+ background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 0 0/22px 22px;opacity:.85;-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:5px}
+#lbcPhone[data-model="m5"].ph-in .lbc-frame::before{animation:phSpark 1.4s ease-in-out 2}
+@keyframes phSpark{0%,100%{opacity:.85}50%{opacity:.35}}
+#lbcPhone[data-model="m5"] .lbc-notch{top:17px;width:78px;margin-left:-39px;height:20px;border-radius:12px}
+#lbcPhone[data-model="m5"] .lbc-homeapp{background:conic-gradient(from 210deg at 50% 30%,#1b2440,#3a4f86,#9fb7ea,#2b3762,#6d86c8,#1b2440)}
+/* bouton flottant */
+#lbcFab[data-model="m0"]{background:linear-gradient(160deg,#17c3b2,#0b8f8a)}
+#lbcFab[data-model="m1"]{background:linear-gradient(160deg,#4a95ff,#1446a8)}
+#lbcFab[data-model="m2"]{background:linear-gradient(160deg,#c9ced6,#6d737e);color:#16181c}
+#lbcFab[data-model="m3"]{background:linear-gradient(160deg,#9aa092,#4c5049)}
+#lbcFab[data-model="m4"]{background:linear-gradient(160deg,#f6e3a1,#b8861f);color:#2a1d05;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 16px rgba(230,190,90,.45)}
+#lbcFab[data-model="m5"]{background:linear-gradient(160deg,#ffffff,#a9b2c2);color:#18203a;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 18px rgba(180,210,255,.6)}
+/* changement de modèle */
+.lbc-app.ph-a-model{animation:phModel .45s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes phModel{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* icône de l'appli Boutique */
+.ph-bq{background-color:#8b5cf6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E"),linear-gradient(160deg,#a78bfa,#6d28d9)}
+/* fiches (appli et page Luxe) */
+.phs-list{display:flex;flex-direction:column;gap:8px}
+.phs-page .phs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.phs-card{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#fff;color:#1d2330;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.phs-page .phs-card{background:var(--panel2,rgba(255,255,255,.04));color:inherit;border:1px solid var(--line,rgba(255,255,255,.1));box-shadow:none}
+.phs-card.on{outline:2px solid #17c3b2}
+.phs-c{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.phs-c b{font-size:.92rem}.phs-c small{font-size:.74rem;opacity:.75;line-height:1.3}
+.phs-p{font-weight:800;color:#0b8f8a}.phs-page .phs-p{color:var(--gold,#e0b552)}
+.phs-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+#lbcPhone .phs-act button{min-height:32px;padding:5px 10px;border-radius:10px;font-size:.78rem;border:1px solid #d6dae2;background:#fff;color:#1d2330;box-shadow:none;background-image:none}
+#lbcPhone .phs-act button.primary{background:#17c3b2;border-color:#17c3b2;color:#fff}
+#lbcPhone .phs-act button:disabled{opacity:.5}
+.phs-cur{font-size:.76rem;font-weight:700;color:#0f7a4c}
+.phs-mini{flex:none;position:relative;width:34px;height:62px;border-radius:9px;padding:3px;background:#5b6170;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.phs-mini i{display:block;width:100%;height:100%;border-radius:6px;background:linear-gradient(170deg,#123a4a,#1a8f7f)}
+.phs-mini[data-model="m1"]{background:linear-gradient(150deg,#2f7df6,#1446a8)}.phs-mini[data-model="m1"] i{background:linear-gradient(170deg,#0b3b7a,#2ec5d3)}
+.phs-mini[data-model="m2"]{background:linear-gradient(150deg,#c9ced6,#7d838e)}.phs-mini[data-model="m2"] i{background:linear-gradient(160deg,#241a54,#d9488f)}
+.phs-mini[data-model="m3"]{width:52px;background:linear-gradient(150deg,#8a8f86,#4c5049)}.phs-mini[data-model="m3"] i{background:linear-gradient(90deg,#2f5a45 49%,rgba(0,0,0,.25) 50%,#2f5a45 51%)}
+.phs-mini[data-model="m4"]{background:linear-gradient(135deg,#f6e3a1,#c99a2e 40%,#8a6416)}.phs-mini[data-model="m4"] i{background:linear-gradient(170deg,#0d0a05,#6b4f17)}
+.phs-mini[data-model="m5"]{background:linear-gradient(135deg,#fff,#c7cdd8 40%,#9aa3b2);box-shadow:0 3px 8px rgba(0,0,0,.25),0 0 10px rgba(180,210,255,.6)}.phs-mini[data-model="m5"] i{background:conic-gradient(from 210deg,#1b2440,#9fb7ea,#2b3762,#6d86c8,#1b2440)}
+@media(max-width:700px){#lbcPhone[data-model="m3"]{width:auto}}

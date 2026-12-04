@@ -133,7 +133,7 @@ const { chromium } = require('playwright');
   const T={};
   T.fabBadge=await p.evaluate(()=>+document.querySelector('#lbcFab em').textContent>=4);
   await p.click('#lbcFab');T.home=await p.isVisible('#lbcPhone .ph-home');
-  T.apps=await p.evaluate(()=>document.querySelectorAll('#lbcPhone .ph-app').length===3);
+  T.apps=await p.evaluate(()=>document.querySelectorAll('#lbcPhone .ph-app').length===PHONE_APPS.length&&PHONE_APPS.length>=3);
   await p.click('#lbcPhone .ph-app >> nth=1');T.immo=await p.isVisible('#lbcPhone .app-2');
   await p.click('#lbcPhone button.lbc-conv.due >> nth=0');T.chat=await p.isVisible('#lbcPhone .lbc-chat .lbc-w0');
   const cash=await p.evaluate(()=>s.cash);

@@ -1754,6 +1754,18 @@ alItems · fn · modules/revente-appli/alertes.js:8
 alDue · const · modules/revente-appli/alertes.js:17
 alHtml · fn · modules/revente-appli/alertes.js:18
 
+## modules/revente-appli/boutique.js
+PH_RESALE · const · modules/revente-appli/boutique.js:8
+PH_MODELS · const · modules/revente-appli/boutique.js:10
+ensurePhs · fn · modules/revente-appli/boutique.js:18
+phsOwn · const · modules/revente-appli/boutique.js:25
+phsCur · const · modules/revente-appli/boutique.js:26
+phsWorth · const · modules/revente-appli/boutique.js:27
+phsApply · fn · modules/revente-appli/boutique.js:29
+phsMini · const · modules/revente-appli/boutique.js:34
+phsCards · fn · modules/revente-appli/boutique.js:35
+phsHtml · fn · modules/revente-appli/boutique.js:47
+
 ## core/demarrage.js
 
 # Actions (boutons data-action)
@@ -1954,6 +1966,9 @@ period · ui/actions-etendues.js:209
 periodic · ui/actions-etendues.js:192
 phHome · modules/revente-appli/telephone.js:150
 phOpen · modules/revente-appli/telephone.js:151
+phsBuy · modules/revente-appli/boutique.js:60
+phsEquip · modules/revente-appli/boutique.js:69
+phsSell · modules/revente-appli/boutique.js:70
 premium · ui/actions-de-base.js:12
 prestige · ui/actions-etendues.js:197
 qdChoose · modules/decisions-rapides.js:70

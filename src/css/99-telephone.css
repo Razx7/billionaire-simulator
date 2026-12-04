@@ -80,3 +80,54 @@
 .lbc-tabs{align-items:stretch;padding:0;gap:0}
 #lbcPhone .lbc-tab em{position:static;margin-left:5px}
 .lbc-notch{width:70px;margin-left:-35px;height:20px}
+/* ===== écran d'accueil + applis Immo et Alertes ===== */
+.lbc-frame{padding-bottom:20px}
+#lbcPhone button.lbc-homebar{position:absolute;left:50%;bottom:3px;width:120px;height:15px;margin-left:-60px;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;display:grid;place-items:center}
+.lbc-homebar span{display:block;width:108px;height:5px;border-radius:3px;background:#e8eaee;opacity:.75;transition:opacity .2s}
+.lbc-homebar:hover span{opacity:1}
+#lbcPhone button.lbc-hm{min-width:0;width:32px;height:32px;padding:0;margin-right:8px;border-radius:10px;background:#eef0f4;border:0;box-shadow:none;display:grid;place-items:center;color:#0b8f8a}
+.lbc-hm svg{width:16px;height:16px;fill:currentColor}
+.lbc-homeapp{background:linear-gradient(170deg,#123a4a 0%,#0e5d63 45%,#1a8f7f 100%);color:#fff}
+.ph-home{position:relative;padding:18px 16px}
+#lbcPhone button.ph-x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.18);color:#fff}
+.ph-widget{display:flex;flex-direction:column;align-items:center;margin:14px 0 22px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ph-time{font:300 3.4rem/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.03em}
+.ph-widget small{margin-top:6px;font-size:.86rem;opacity:.9;text-transform:capitalize}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-bottom:20px}
+#lbcPhone button.ph-app{min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;cursor:pointer}
+.ph-app small{font-size:.7rem;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.ph-ico{position:relative;width:54px;height:54px;border-radius:15px;box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);background-position:center;background-repeat:no-repeat;background-size:30px;transition:transform .15s}
+.ph-app:hover .ph-ico{transform:scale(1.06)}
+.ph-ico em{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff4d5e;color:#fff;font:700 .7rem/20px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.ph-rv{background-color:#17c3b2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 12V4h8l10 10-8 8z'/%3E%3Ccircle cx='7.5' cy='8' r='1.5' fill='white'/%3E%3C/svg%3E"),linear-gradient(160deg,#17c3b2,#0b8f8a)}
+.ph-im{background-color:#f59e0b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7'/%3E%3Cpath d='M5.5 9.5V20h13V9.5'/%3E%3Cpath d='M10 20v-5.5h4V20'/%3E%3C/svg%3E"),linear-gradient(160deg,#fbbf24,#ea7a0c)}
+.ph-al{background-color:#ef4444;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z'/%3E%3Cpath d='M10 20.5a2 2 0 0 0 4 0'/%3E%3C/svg%3E"),linear-gradient(160deg,#fb7185,#dc2626)}
+.ph-sum{display:flex;flex-direction:column;gap:6px}
+.ph-home .lbc-empty{color:rgba(255,255,255,.85)}
+#lbcPhone button.ph-line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:10px 14px;border-radius:14px;border:0;background:rgba(255,255,255,.92);color:#1d2330;box-shadow:0 4px 12px rgba(0,0,0,.18);font-size:.84rem;text-align:left}
+.ph-line span{color:#c2410c;font-weight:700}
+.lbc-app:not(.lbc-homeapp) button.ph-line{background:#fff;box-shadow:0 1px 3px rgba(20,30,60,.08);margin-bottom:6px}
+.imo-ph{background:linear-gradient(150deg,#fff0dc,#fbdcb4)}.imo-ph::after{content:"🏡"}
+.imo-mini{padding:8px 10px}
+.imo-box{display:flex;flex-direction:column;gap:6px;padding:10px;margin-bottom:10px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.imo-box>b{font-size:.9rem}.imo-box>small{font-size:.72rem;color:#6a7385}
+.imo-box .lbc-b{max-width:100%}
+.imo-cand{display:flex;gap:8px;align-items:center;padding:8px;border-radius:12px;background:#f4f5f7}
+.imo-cand>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.imo-cand b{font-size:.8rem}.imo-cand small{font-size:.7rem;color:#6a7385;line-height:1.25}
+.imo-note{font-size:.7rem;font-weight:800;color:#0b8f8a}
+#lbcPhone .imo-box button{min-height:34px;padding:6px 12px;border-radius:10px;font-size:.8rem;border:1px solid #d6dae2;background:#fff;color:#1d2330;box-shadow:none;background-image:none}
+#lbcPhone .imo-box button.primary{background:#0b8f8a;border-color:#0b8f8a;color:#fff}
+#lbcPhone .imo-box button:disabled{opacity:.45}
+.imo-box .lbc-row button.primary{flex:1}
+.imo-bar{display:block;height:5px;border-radius:3px;background:#e3e6ec;overflow:hidden;margin-top:3px}.imo-bar i{display:block;height:100%;background:#0b8f8a;border-radius:3px}
+.al-tag{align-self:flex-start;padding:2px 8px;border-radius:999px;font-size:.66rem!important;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#eef0f4;color:#4a5263!important}
+.al-evt .al-tag{background:#ffe2e6;color:#b4232f!important}.al-qd .al-tag{background:#dff6f3;color:#0b8f8a!important}.al-du .al-tag,.al-jv .al-tag{background:#ece3ff;color:#6d3fd8!important}
+.al-txt{margin:0;font-size:.8rem;color:#4a5263;line-height:1.35}
+.al-ch{display:flex;flex-direction:column;gap:6px}
+#lbcPhone button.al-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:0;padding:8px 11px;border-radius:12px;border:1px solid #d6dae2;background:#fff;color:#1d2330;text-align:left;box-shadow:none}
+#lbcPhone button.al-btn:hover:not(:disabled){border-color:#0b8f8a}
+.al-btn strong{font-size:.82rem}.al-btn small{font-size:.7rem;color:#6a7385}
+.al-up{color:#0f7a4c!important}.al-down{color:#c2410c!important}
+.imo-card-page{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.imo-card-page p{margin:4px 0 0}

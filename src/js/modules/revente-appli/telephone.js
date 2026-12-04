@@ -4,7 +4,13 @@
    Rafraîchi toutes les secondes : n'écrit dans le DOM que si le contenu change, jamais pendant une saisie dans le téléphone.
    La section « Achat-revente d'occasion » de la page Revente & projets devient une carte qui ouvre l'appli ; les anciennes actions
    buyResale/sellResale sont refusées hors x6Legacy. Rien d'autre que s.v4.lbc et s.v4.resaleStock n'est modifié. */
-const lbcView={open:false,tab:0,ad:0,k:-1};
+/* app : 0 écran d'accueil, sinon l'identifiant d'une appli de PHONE_APPS (1 Revendo, 2 Immo, 3 Alertes) */
+const lbcView={open:false,app:0,tab:0,ad:0,k:-1};
+/* applis du téléphone : {id, name, cls (icône), badge() → nombre à traiter, html() → contenu de .lbc-app (en-tête, corps .lbc-body, onglets)} */
+const PHONE_APPS=[];
+const phBadge=()=>PHONE_APPS.reduce((n,a)=>{try{return n+(a.badge()|0);}catch(e){return n;}},0);
+const phHead=title=>'<div class="lbc-head"><button class="lbc-hm" data-action="phHome" data-i="0" data-j="0" aria-label="Écran d’accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6.5" height="6.5" rx="1.8"/><rect x="11.5" y="2" width="6.5" height="6.5" rx="1.8"/><rect x="2" y="11.5" width="6.5" height="6.5" rx="1.8"/><rect x="11.5" y="11.5" width="6.5" height="6.5" rx="1.8"/></svg></button>'
+ +'<b>'+title+'</b><span class="lbc-cash">'+compact(s.cash)+'</span>'+button('×','lbcToggle',0,0,false,'lbc-x')+'</div>';
 const lbcDraft={};
 let lbcLast='',lbcFabLast='';
 const lbcEsc=x=>typeof esc==='function'?esc(x):String(x);
@@ -72,11 +78,24 @@ function lbcClock(){
 }
 let lbcClkLast='';
 function lbcPhoneHtml(){
+ const app=lbcView.app?PHONE_APPS.find(a=>a.id===lbcView.app):null;
+ if(lbcView.app&&!app)lbcView.app=0;
+ return '<div class="lbc-frame"><div class="lbc-notch"></div><div class="lbc-sb"><span class="lbc-clk">'+lbcClock()+'</span><span class="lbc-ic">'+LBC_SB_ICONS+'</span></div>'
+  +'<div class="lbc-app'+(app?' app-'+app.id:' lbc-homeapp')+'">'+(app?app.html():phHome())+'</div>'
+  +'<button class="lbc-homebar" data-action="phHome" data-i="0" data-j="0" aria-label="Écran d’accueil"><span></span></button>'+'</div>';
+}
+function lbcRevendoHtml(){
  const L=s.v4.lbc,due=L.ads.reduce((n,a)=>n+(a.st===0?a.cv.filter(c=>c.st===0).length:0),0);
  const tabs=['Annonces','Vendre','Messages'].map((t,i)=>'<button class="lbc-tab'+(lbcView.tab===i?' on':'')+'" data-action="lbcTab" data-i="'+i+'">'+t+(i===2&&due?'<em>'+due+'</em>':'')+'</button>').join('');
- return '<div class="lbc-frame"><div class="lbc-notch"></div><div class="lbc-sb"><span class="lbc-clk">'+lbcClock()+'</span><span class="lbc-ic">'+LBC_SB_ICONS+'</span></div>'
-  +'<div class="lbc-app"><div class="lbc-head"><b>Revendo</b><span class="lbc-cash">'+compact(s.cash)+'</span>'+button('×','lbcToggle',0,0,false,'lbc-x')+'</div>'
-  +'<div class="lbc-body">'+lbcScreen()+'</div><nav class="lbc-tabs">'+tabs+'</nav></div></div>';
+ return phHead('Revendo')+'<div class="lbc-body">'+lbcScreen()+'</div><nav class="lbc-tabs">'+tabs+'</nav>';
+}
+/* écran d'accueil : grande horloge (vraie heure), applis avec pastilles, résumé de ce qui attend */
+function phHome(){
+ const d=new Date();let dt='';try{dt=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}catch(e){}
+ const todo=PHONE_APPS.map(a=>{let n=0;try{n=a.badge()|0;}catch(e){}return [a,n];});
+ return '<div class="lbc-body ph-home">'+button('×','lbcToggle',0,0,false,'lbc-x ph-x')+'<div class="ph-widget"><b class="ph-time">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</b><small>'+dt+'</small></div>'
+  +'<div class="ph-grid">'+todo.map(([a,n])=>'<button class="ph-app" data-action="phOpen" data-i="'+a.id+'" data-j="0" aria-label="'+a.name+(n?' ('+n+')':'')+'"><span class="ph-ico ph-'+a.cls+'">'+(n?'<em>'+Math.min(n,99)+'</em>':'')+'</span><small>'+a.name+'</small></button>').join('')+'</div>'
+  +'<div class="ph-sum">'+(todo.some(x=>x[1])?todo.filter(x=>x[1]).map(([a,n])=>'<button class="ph-line" data-action="phOpen" data-i="'+a.id+'" data-j="0"><b>'+a.name+'</b><span>'+n+' à traiter</span></button>').join(''):'<p class="lbc-empty">Rien à traiter pour l’instant.</p>')+'</div></div>';
 }
 function lbcPaint(){
  if(!lbcOn()||typeof session==='undefined')return;
@@ -84,13 +103,13 @@ function lbcPaint(){
  const show=!!session&&!(typeof tiOpen!=='undefined'&&tiOpen)&&!!s&&!!s.v4&&!!s.v4.lbc;
  if(!fab){
   if(!show)return;
-  fab=document.createElement('button');fab.id='lbcFab';fab.type='button';fab.setAttribute('data-action','lbcToggle');fab.setAttribute('aria-label','Ouvrir Revendo (téléphone)');
+  fab=document.createElement('button');fab.id='lbcFab';fab.type='button';fab.setAttribute('data-action','lbcToggle');fab.setAttribute('aria-label','Ouvrir le téléphone');
   fab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><em></em>';
   document.body.appendChild(fab);
-  const ph=document.createElement('div');ph.id='lbcPhone';ph.setAttribute('role','dialog');ph.setAttribute('aria-label','Revendo');ph.hidden=true;document.body.appendChild(ph);
+  const ph=document.createElement('div');ph.id='lbcPhone';ph.setAttribute('role','dialog');ph.setAttribute('aria-label','Téléphone');ph.hidden=true;document.body.appendChild(ph);
   ph.addEventListener('input',e=>{if(e.target.id)lbcDraft[e.target.id]=e.target.value;});
  }
- const L=s.v4.lbc,u=show&&L?L.u:0;
+ const u=show?phBadge():0;
  const fk=(show?1:0)+'|'+u+'|'+lbcView.open;
  if(fk!==lbcFabLast){lbcFabLast=fk;fab.hidden=!show;fab.querySelector('em').textContent=u?String(Math.min(u,99)):'';fab.classList.toggle('has',u>0);fab.classList.toggle('on',lbcView.open);}
  const ph=byId('lbcPhone');
@@ -99,16 +118,20 @@ function lbcPaint(){
  if(!open)return;
  {const c=ph.querySelector('.lbc-clk'),v=lbcClock();if(c&&v!==lbcClkLast){lbcClkLast=v;c.innerHTML=v;}}
  if(ph.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
- const h=lbcPhoneHtml(),hk=h.replace(/<span class="lbc-clk">[\s\S]*?<\/span>/,'');
+ const h=lbcPhoneHtml(),hk=h.replace(/<span class="lbc-clk">[\s\S]*?<\/span>/,'').replace(/<b class="ph-time">[\s\S]*?<\/small>/,'');
  if(hk!==lbcLast){lbcLast=hk;lbcClkLast=lbcClock();const sc=ph.querySelector('.lbc-body');const top=sc?sc.scrollTop:0;ph.innerHTML=h;const nb=ph.querySelector('.lbc-body');if(nb){nb.scrollTop=lbcView.k>=0?nb.scrollHeight:top;}}
 }
 /* lecture : ouvrir une conversation ou l'onglet Messages remet les non-lus à zéro */
-function lbcRead(){if(s.v4.lbc&&lbcView.open&&lbcView.tab===2)s.v4.lbc.u=0;}
+function lbcRead(){if(s.v4.lbc&&lbcView.open&&lbcView.app===1&&lbcView.tab===2)s.v4.lbc.u=0;PHONE_APPS.forEach(a=>{if(a.read&&lbcView.open&&lbcView.app===a.id)try{a.read();}catch(e){}});}
 const lbcVal=id=>{const el=byId(id);const v=Math.round(Number(el?el.value:lbcDraft[id]));if(!Number.isFinite(v)||v<1)throw Error('Saisis un prix valide.');return v;};
 Object.assign(actions,{
- lbcToggle:()=>{lbcView.open=!lbcView.open;if(lbcView.open){lbcSync();if(s.v4.lbc.u&&lbcView.tab!==2){lbcView.tab=2;lbcView.k=-1;}lbcRead();}lbcLast='';lbcPaint();},
+ lbcToggle:()=>{lbcView.open=!lbcView.open;if(lbcView.open){lbcSync();if(lbcView.app===1&&s.v4.lbc.u&&lbcView.tab!==2){lbcView.tab=2;lbcView.k=-1;}lbcRead();}lbcLast='';lbcPaint();},
+ phHome:()=>{lbcView.app=0;lbcView.k=-1;lbcLast='';lbcPaint();},
+ phOpen:(i,j)=>{const a=PHONE_APPS.find(x=>x.id===(i|0));lbcView.open=true;lbcView.app=a?a.id:0;lbcView.tab=0;lbcView.k=-1;
+  if(a&&a.open)a.open(j|0);else if(a&&a.id===1){lbcSync();if(s.v4.lbc.u){lbcView.tab=2;}}
+  lbcRead();lbcLast='';lbcPaint();},
  lbcTab:i=>{lbcView.tab=clip(i|0,0,2);lbcView.k=-1;lbcRead();lbcLast='';lbcPaint();},
- lbcConv:(i,j)=>{lbcView.tab=2;lbcView.ad=i;lbcView.k=j;lbcRead();lbcLast='';lbcPaint();},
+ lbcConv:(i,j)=>{lbcView.app=1;lbcView.tab=2;lbcView.ad=i;lbcView.k=j;lbcRead();lbcLast='';lbcPaint();},
  lbcBack:()=>{lbcView.k=-1;lbcLast='';lbcPaint();},
  lbcBuy:i=>{
   lbcSync();const L=s.v4.lbc,d=L.deals.find(x=>x.id===i);
@@ -153,7 +176,8 @@ Object.assign(actions,{
   lbcMsg(c,1,32,v);c.c=v;c.st=1;c.ts=s.t+Math.max(1,Math.round(LBC_PS[c.ps][4]*DAY));delete lbcDraft[id];lbcLast='';
  }
 });
-uiActions('lbcToggle','lbcTab','lbcConv','lbcBack');
+uiActions('lbcToggle','lbcTab','lbcConv','lbcBack','phHome','phOpen');
+PHONE_APPS.push({id:1,name:'Revendo',cls:'rv',badge:()=>s.v4.lbc?s.v4.lbc.u:0,html:lbcRevendoHtml});
 /* ancienne revente instantanée : remplacée par l'appli (sauf x6Legacy) */
 {const b=actions.buyResale,se=actions.sellResale;
  actions.buyResale=function(){if(lbcOn())throw Error('Les lots s’achètent maintenant sur Revendo (bouton téléphone en bas à droite).');return b.apply(this,arguments);};
@@ -164,7 +188,7 @@ function lbcCard(){
  return '<h2 class="section">Achat-revente d’occasion : appli Revendo</h2><article class="card lbc-card-page"><div class="lbc-pic" aria-hidden="true"></div><div>'
   +'<p>Achète des lots dans les annonces du jour, publie-les au prix de ton choix et <b>négocie avec les acheteurs</b> sur ton téléphone. Trop cher, personne ne vient ; trop lent à répondre, ils partent.</p>'
   +metrics([['Annonces du jour',String(L.deals.length)],['Lots en stock',String(s.v4.resaleStock.length)],['Annonces en ligne',String(ads)],['Offres à traiter',String(due)],['Bénéfice Revendo',(L.gain>=0?'+':'')+compact(L.gain)]])
-  +'<div class="actions">'+button('Ouvrir Revendo','lbcToggle',0,0,false,'primary')+'</div></div></article>';
+  +'<div class="actions">'+button('Ouvrir Revendo','phOpen',1,0,false,'primary')+'</div></div></article>';
 }
 {const _p=pages.sidehustle;pages.sidehustle=function(){
  const h=_p.apply(this,arguments);if(!lbcOn())return h;

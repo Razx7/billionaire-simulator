@@ -13696,12 +13696,14 @@ function tutTarget(st){
 /* haut de la zone utile : sous l'en-tête collant du téléphone */
 const tutTop=()=>{if(!tutMob())return 70;const a=byId('sidebar');return a?Math.max(0,a.getBoundingClientRect().bottom)+8:60;};
 /* la cible est-elle mal placée (cachée par l'en-tête, le bas de l'écran ou la bulle du bas sur téléphone) ? */
-function tutBadZone(r,bh){
- if(tutMob())return r.top<tutTop()||r.bottom>innerHeight-bh-24;
- return r.top<70||r.bottom>innerHeight-40;
-}
+const tutBadX=r=>r.left<4||r.right>innerWidth-4;
+const tutBadY=(r,bh)=>tutMob()?r.top<tutTop()||r.bottom>innerHeight-bh-24:r.top<70||r.bottom>innerHeight-40;
+/* (horizontalement aussi : onglet coupé au bord d'une barre d'onglets qui défile, sur téléphone) */
+const tutBadZone=(r,bh)=>tutBadX(r)||tutBadY(r,bh);
 function tutScroll(el){
  try{
+  const r0=el.getBoundingClientRect(),bh0=(byId('tut')&&byId('tut').lastChild.offsetHeight)||240;
+  if(!tutBadY(r0,tutMob()?bh0:0)){el.scrollIntoView({block:'nearest',inline:'center'});return;}
   if(tutMob()){
    /* juste au-dessus de la bulle du bas, pour garder visible ce qui précède (ex. le détail d'une offre) */
    el.scrollIntoView({block:'start',inline:'center'});const r=el.getBoundingClientRect(),bh=(byId('tut')&&byId('tut').lastChild.offsetHeight)||240;
@@ -13717,7 +13719,8 @@ function tutLayer(){
  if(!el){el=document.createElement('div');el.id='tut';el.setAttribute('aria-live','polite');el.innerHTML='<div class="tut-spot" hidden></div><div class="tut-bub" role="dialog" aria-label="Tutoriel"></div>';document.body.appendChild(el);}
  return el;
 }
-function tutHide(){const el=byId('tut');if(el&&!el.hidden){el.hidden=true;tutKey='';}}
+/* masqué (écran plein cadre, titre…) : à son retour, l'étape est reprise comme nouvelle (défilement jusqu'à la cible relancé) */
+function tutHide(){const el=byId('tut');if(el&&!el.hidden){el.hidden=true;tutKey='';}tutStepSeen=-1;}
 function tutSync(){
  if(!tutAllowed()){tutHide();return;}
  const v=tutState();let adv=tutAdvance();
@@ -13750,9 +13753,12 @@ function tutSync(){
   if(tgt&&!tutViaMenu&&tutScrollUntil){
    const r=tgt.getBoundingClientRect(),inFixed=!!tgt.closest('#sidebar, header, .bar, #topbar');
    if(!inFixed&&tutBadZone(r,tutMob()?(bub.offsetHeight||240):0)&&Date.now()<tutScrollUntil&&tutScrollTries<4){
-    clearTimeout(tutScrollT);const el=tgt;tutScrollT=setTimeout(()=>{tutScrollTries++;tutScroll(el);tutKey='';tutSync();},60);
+    clearTimeout(tutScrollT);const el=tgt;tutScrollT=setTimeout(()=>{tutScrollTries++;tutScroll(el);tutKey='';tutSync();},60+tutScrollTries*300);
    }else if(!tutBadZone(r,tutMob()?(bub.offsetHeight||240):0))tutScrollUntil=0;
   }
+  /* onglet coupé au bord de la rangée défilante (téléphone) : la rangée est recentrée sur l'onglet actif à chaque rendu
+     (icones-et-animations), on la décale juste assez pour montrer la cible ; n'écrit que si l'onglet est coupé */
+  if(tgt){const sn=tgt.closest('.subnav');if(sn){const r=tgt.getBoundingClientRect();if(r.left<4)sn.scrollLeft-=12-r.left;else if(r.right>innerWidth-4)sn.scrollLeft+=r.right-innerWidth+12;}}
   if(tutViaMenu)html=html.replace('</p>',' <b>Sur téléphone : ouvre d’abord le menu ≡ (éclairé).</b></p>');
  }
  /* positions */

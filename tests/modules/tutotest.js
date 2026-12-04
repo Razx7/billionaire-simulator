@@ -92,7 +92,7 @@ const { chromium } = require('playwright');
  await p.close();
  // 5. parcours « joueur » : à chaque étape, clic souris au centre du projecteur (la cible doit être visible et non cachée par la bulle),
  //    sinon « Suivant » ; menu ≡ sur téléphone ; défilement automatique jusqu'à la cible. Ordinateur 1280×800 et téléphone 390×844.
- for(const [nm,vp,mob] of [['desk',{width:1280,height:800},false],['phone',{width:390,height:844},true]]){
+ for(const [nm,vp,mob] of [['desk',{width:1280,height:800},false],['phone',{width:390,height:844},true],['small',{width:360,height:640},true]]){
   const ctx=await b.newContext({viewport:vp,isMobile:mob,hasTouch:mob});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
   await p.goto('file://'+url+'?tuto=1');await p.waitForSelector('html[data-ready]');
   await p.evaluate(()=>{offlineRunning=true;s=fresh();s.cash=0;session=true;s.profile.mode='normal';ensureV4();for(let k=0;k<DAY;k++)step();offlineRunning=false;s.paused=true;navigate(tabIndex('dashboard'));render(true);});
@@ -103,7 +103,7 @@ const { chromium } = require('playwright');
    const S=await p.evaluate(()=>{const v=s.v4.tut,st=TUT_STEPS[v.st],sp=document.querySelector('#tut .tut-spot');
     if(sp.hidden)return {st:v.st,done:!!st.done,last:!!st.last};
     const r=sp.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,el=document.elementFromPoint(cx,cy);
-    return {st:v.st,done:!!st.done,last:!!st.last,cx,cy,inView:r.top>=-8&&r.bottom<=innerHeight+8&&r.left>=-8&&r.right<=innerWidth+8,onBub:!!(el&&el.closest('#tut')),menu:typeof tutViaMenu!=="undefined"&&tutViaMenu};});
+    return {st:v.st,done:!!st.done,last:!!st.last,cx,cy,inView:r.top>=-8&&r.bottom<=innerHeight+8&&r.left>=-4&&r.right<=innerWidth+4,onBub:!!(el&&el.closest('#tut')),menu:typeof tutViaMenu!=="undefined"&&tutViaMenu};});
    if(S.last){await btn(p,'Terminer');continue;}
    if(S.cx!==undefined&&(!S.inView||S.onBub))bad.push(S.st+(S.onBub?':bulle':':horsEcran'));
    if(S.st===7)await p.evaluate(()=>{offlineRunning=true;for(let k=0;k<DAY*15&&x6().exp<1;k++)step();offlineRunning=false;render(true);});

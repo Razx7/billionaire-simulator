@@ -1617,14 +1617,16 @@ tutMenuOpen · const · modules/tutoriel-guide.js:90
 tutViaMenu · let · modules/tutoriel-guide.js:91
 tutTarget · fn · modules/tutoriel-guide.js:92
 tutTop · const · modules/tutoriel-guide.js:105
-tutBadZone · fn · modules/tutoriel-guide.js:107
+tutBadX · const · modules/tutoriel-guide.js:107
+tutBadY · const · modules/tutoriel-guide.js:108
+tutBadZone · const · modules/tutoriel-guide.js:110
 tutScroll · fn · modules/tutoriel-guide.js:111
-tutStepSeen · let · modules/tutoriel-guide.js:121
-tutKey · let · modules/tutoriel-guide.js:122
-tutLayer · fn · modules/tutoriel-guide.js:123
-tutHide · fn · modules/tutoriel-guide.js:128
-tutSync · fn · modules/tutoriel-guide.js:129
-tutCard · fn · modules/tutoriel-guide.js:205
+tutStepSeen · let · modules/tutoriel-guide.js:123
+tutKey · let · modules/tutoriel-guide.js:124
+tutLayer · fn · modules/tutoriel-guide.js:125
+tutHide · fn · modules/tutoriel-guide.js:131
+tutSync · fn · modules/tutoriel-guide.js:132
+tutCard · fn · modules/tutoriel-guide.js:211
 
 ## modules/tableau-pilotage.js
 tpSpark · fn · modules/tableau-pilotage.js:10
@@ -1889,12 +1891,12 @@ tradeFleet · modules/x3/actions.js:28
 tradePick · modules/x3/actions.js:35
 tradeShip · modules/x3/actions.js:36
 train · ui/actions-etendues.js:16
-tutNext · modules/tutoriel-guide.js:200
-tutPrev · modules/tutoriel-guide.js:201
-tutRestart · modules/tutoriel-guide.js:203
-tutShow · modules/tutoriel-guide.js:202
-tutSkip · modules/tutoriel-guide.js:199
-tutStart · modules/tutoriel-guide.js:198
+tutNext · modules/tutoriel-guide.js:206
+tutPrev · modules/tutoriel-guide.js:207
+tutRestart · modules/tutoriel-guide.js:209
+tutShow · modules/tutoriel-guide.js:208
+tutSkip · modules/tutoriel-guide.js:205
+tutStart · modules/tutoriel-guide.js:204
 tutorial · ui/actions-etendues.js:213
 unstake · ui/actions-de-base.js:19
 upgrade · ui/actions-de-base.js:5

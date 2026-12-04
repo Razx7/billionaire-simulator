@@ -14,6 +14,7 @@ Le jeu est assemblé par couches : une action, une page ou une fonction peut êt
 - page `flip` : effective **modules/revente-appli/immo.js:282 → function()** · masquée(s) : modules/ext/pages.js:71 → flipPage
 - page `luxury` : effective **modules/revente-appli/boutique.js:53 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → luxuryV2
 - page `news` : effective **ui/navigation-domaines.js:48 → newsV2** · masquée(s) : ui/registre-pages-et-actions.js:1 → newsV2
+- page `owned` : effective **modules/synergies.js:95 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → ownedCompaniesPage
 - page `settings` : effective **modules/ouverture-progressive.js:79 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → settingsV2, modules/tutoriel-guide.js:216 → function()
 - page `sidehustle` : effective **modules/revente-appli/telephone.js:214 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → sideHustlePage
 
@@ -36,5 +37,6 @@ Ordre d'exécution : la **dernière** enveloppe est appelée en premier, puis el
 - `flipPage` (page `flip`, définie ailleurs puis remplacée)
 - `luxuryV2` (page `luxury`, définie ailleurs puis remplacée)
 - `newsV2` (page `news`, définie ailleurs puis remplacée)
+- `ownedCompaniesPage` (page `owned`, définie ailleurs puis remplacée)
 - `settingsV2` (page `settings`, définie ailleurs puis remplacée)
 - `sideHustlePage` (page `sidehustle`, définie ailleurs puis remplacée)

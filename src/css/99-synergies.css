@@ -1,0 +1,23 @@
+/* ===== Synergies (modules/synergies.js) : liens entre activités ===== */
+.syn-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.syn-row{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel-alt) 70%,transparent)}
+.syn-row.on{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.syn-row p{margin:0;font-size:.86rem}
+.syn-link{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1rem}
+.syn-arrow{color:var(--gold);font-weight:700}
+.syn-val{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.syn-val strong{font-size:1.15rem}.syn-val small{color:var(--muted)}
+.syn-bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
+.syn-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 50%,#fff))}
+.syn-act{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.syn-act small{color:var(--muted)}
+.syn-full{font-weight:700;color:var(--green);font-size:.85rem}
+.syn-sect{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.syn-sect>div{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.syn-sect small{color:var(--muted)}
+.syn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.syn-chip{padding:4px 10px;border-radius:99px;font-size:.82rem;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.syn-chip b{color:var(--green)}
+.syn-next{margin:8px 0 0;font-size:.85rem}
+@media(max-width:700px){.syn-list{grid-template-columns:1fr}}
+.syn-act button{flex:none;white-space:nowrap}

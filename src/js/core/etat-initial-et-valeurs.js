@@ -66,7 +66,7 @@ function businessFinance(b,i){
  const supply=industrial(i)?linked?1.08:1-(s.macroData.materials-1)*.31:1;
  const esgBoost=1+((s.v4?.esg??60)-60)*.0015;
  const revenue=unit*2.8*b.level**1.15*efficiency*tech*macro()[1]*demand*o.price*(.85+reputation(b)/155)
-  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*dynThemeBoost(sector,b)*evtBoost()*qdBoost()*(typeof bxBoost==='function'?bxBoost():1)*elanBoost()*esgBoost;
+  *capacity*exportBoost*supply*techOutput[sector]*aiSectorBoost(sector)*modes().margin*(s.prestigeTech?1.05:1)*(1+.04*s.prestige)*dynJalonBoost()*dynThemeBoost(sector,b)*evtBoost()*qdBoost()*(typeof bxBoost==='function'?bxBoost():1)*(typeof synBoost==='function'?synBoost(sector):1)*elanBoost()*esgBoost;
  const payroll=sum(b.staff,e=>unit*roles[e.role].pay*(1+(e.premium?.22:0)+Math.min(e.xp,1000)/8500)*workerRate(e))*c.wage;
  const fixed=unit*1.15*b.level**1.1*(ev?ev[5]:1)*(s.tech[0]?.88:1)*(.76+.24*c.energy*(typeof nrgCut==='function'?nrgCut():1))
   *(s.tech[4]?(sector===6?.75:.95):1)*(s.tech[5]&&sector===5?.78:1)*(hasRole(b,5)?.84:1)
@@ -84,7 +84,7 @@ const businessProceeds=(b,i)=>round(Math.min(businessValue(b,i)*.89,b.level===1?
 const estateValue=(p,i)=>round(properties[i][1]*(1+p.level*.19)*macro()[3]*(activeEvent()?.[6]||1)*p.factor*(place(p.country).demand*.65+.35)*(p.ready>s.t?.76:1));
 function estateFinance(p,i){
  const value=properties[i][1], c=place(p.country), occupied=p.lease&&p.empty<=0&&p.ready<=s.t;
- const raw=occupied?value/5700*(1+p.level*.21)*c.demand*(.85+p.tenant*.0015)*(p.manager?1.045:1):0;
+ const raw=occupied?value/5700*(1+p.level*.21)*c.demand*(.85+p.tenant*.0015)*(p.manager?1.045:1)*(typeof synRent==='function'?synRent():1):0;
  const tax=Math.max(0,raw)*effectiveTax(c)*.51;
  return {rent:raw-tax,fee:value/25200*(activeEvent()?.[5]||1)*(1+p.level*.04+(p.manager?.21:0)+(p.insured?.14:0)),tax};
 }

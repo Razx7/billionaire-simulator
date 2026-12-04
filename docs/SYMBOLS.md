@@ -1604,6 +1604,25 @@ rvRun · fn · modules/reinvestir.js:35
 rvCan · fn · modules/reinvestir.js:49
 rvCard · fn · modules/reinvestir.js:59
 
+## modules/synergies.js
+synOn · const · modules/synergies.js:9
+SYN_CAP · const · modules/synergies.js:10
+synSect · const · modules/synergies.js:11
+synCo · const · modules/synergies.js:12
+synLevels · const · modules/synergies.js:14
+SYN · const · modules/synergies.js:16
+synCache · let · modules/synergies.js:32
+synCalc · fn · modules/synergies.js:35
+synBoost · fn · modules/synergies.js:46
+synRent · fn · modules/synergies.js:47
+ensureSyn · fn · modules/synergies.js:48
+synCheck · fn · modules/synergies.js:54
+synTotal · const · modules/synergies.js:61
+synBar · fn · modules/synergies.js:62
+synRow · fn · modules/synergies.js:63
+synPage · fn · modules/synergies.js:72
+synCard · fn · modules/synergies.js:84
+
 ## modules/tutoriel-guide.js
 TUT_FORCE · const · modules/tutoriel-guide.js:11
 tutHub · const · modules/tutoriel-guide.js:12

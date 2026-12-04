@@ -6,7 +6,7 @@ function dispatch(name,i=0,j=0){
  sfx.play('click');
  try{
   actions[name](i,j);
-  if(!readOnly&&!['import','save','newGame'].includes(name)){ensureV4();s.v4.esg=computeESG();refreshLuxury();technologyBonuses();save();render(true);}
+  if(!readOnly&&!['import','save','newGame'].includes(name)){ensureV4();s.v4.esg=computeESG();refreshLuxury();technologyBonuses();render(true);if(typeof saveSoon==='function')saveSoon();else save();}
  }catch(err){notice(err.message,'bad');}
 }
 function syncTime(repaint=true){

@@ -1563,9 +1563,11 @@ nrg3dThumbRender · fn · modules/energie/modeles-3d.js:396
 nrg3dThumb · fn · modules/energie/modeles-3d.js:402
 nrg3dPump · fn · modules/energie/modeles-3d.js:408
 nrgView · const · modules/energie/modeles-3d.js:416
-nrgStageOk · fn · modules/energie/modeles-3d.js:417
-nrgStageFrame · fn · modules/energie/modeles-3d.js:420
-nrgStageKick · fn · modules/energie/modeles-3d.js:432
+nrgIO · let · modules/energie/modeles-3d.js:418
+nrgWatch · fn · modules/energie/modeles-3d.js:419
+nrgStageOk · fn · modules/energie/modeles-3d.js:424
+nrgStageFrame · fn · modules/energie/modeles-3d.js:427
+nrgStageKick · fn · modules/energie/modeles-3d.js:439
 
 ## modules/energie/page.js
 nrgFmt · const · modules/energie/page.js:4
@@ -1662,6 +1664,16 @@ opRefreshNav · const · modules/ouverture-progressive.js:40
 opCheck · fn · modules/ouverture-progressive.js:42
 opDay · fn · modules/ouverture-progressive.js:52
 opCard · fn · modules/ouverture-progressive.js:71
+
+## modules/boutons-a-jour.js
+btnSig · let · modules/boutons-a-jour.js:6
+btnSignature · fn · modules/boutons-a-jour.js:7
+btnCheck · fn · modules/boutons-a-jour.js:12
+
+## modules/sauvegarde-differee.js
+saveDue · let · modules/sauvegarde-differee.js:6
+saveFlush · fn · modules/sauvegarde-differee.js:7
+saveSoon · fn · modules/sauvegarde-differee.js:8
 
 ## core/demarrage.js
 

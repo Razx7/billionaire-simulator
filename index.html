@@ -1255,9 +1255,10 @@ body[data-theme] .ti-bar i{background:linear-gradient(90deg,var(--ax-c1),var(--a
 @keyframes cvTier{0%{filter:none}20%{filter:brightness(1.8) drop-shadow(0 0 18px #ffd66b)}55%{filter:brightness(1.25) drop-shadow(0 0 26px color-mix(in srgb,var(--ax-c2,#8b5cf6) 70%,transparent))}100%{filter:none}}
 @media(prefers-reduced-motion:reduce){#cvCoins{display:none}.cv-surge,.cv-tier,#balance.cv-hit{animation:none}}
 /* clignotement des prix : seule la couleur du nombre change (aucun fond), en douceur */
-[data-live],#balance,.dz-net{transition:color .7s ease}
+/* transition seulement sur les deux grands montants : sur tous les [data-live] elle recalcule les styles à chaque image (≈ ×2 de CPU) */
+#balance,.dz-net{transition:color .7s ease}
 .cv-surge{animation-duration:2s}
-@media(prefers-reduced-motion:reduce){[data-live],#balance,.dz-net{transition:none}}
+@media(prefers-reduced-motion:reduce){#balance,.dz-net{transition:none}}
 /* ===== Énergie (modules/energie/page.js) : vitrine 3D, jauge d'autonomie, mix, cartes de centrales ===== */
 .nrg-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;margin:0 0 16px}
 .nrg-stage{position:relative;border-radius:20px;overflow:hidden;min-height:300px;border:1px solid color-mix(in srgb,var(--ax-c1,#4da3ff) 30%,transparent);
@@ -1612,8 +1613,9 @@ body[data-theme] .em-open,body[data-theme] .em-open:hover:not(:disabled){backgro
 @media(prefers-reduced-motion:reduce){.sp-rank{animation:none}}
 /* ===== Fluidité (voir modules/fluidite.js) : animations figées tant que leur zone est hors de l'écran ===== */
 body[data-fl-galaxy] #dzGalaxy *,body[data-fl-aurora] .dz-aurora,body[data-fl-map] .world-map.wm *,body[data-fl-scene] .em-scene *{animation-play-state:paused!important}
-.gain-float{position:fixed;z-index:60;transform:translateX(-50%);pointer-events:none;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--green);text-shadow:0 2px 10px rgba(0,0,0,.45);animation:gainUp 1.5s ease-out forwards}
-@keyframes gainUp{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.gain-float{position:fixed;will-change:transform,opacity;z-index:60;transform:translateX(-50%);pointer-events:none;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--green);text-shadow:0 2px 10px rgba(0,0,0,.45);animation:gainUp 1.5s ease-out forwards}
+/* transform + opacity seulement : animé par le compositeur, sans recalcul de mise en page à chaque image */
+@keyframes gainUp{0%{opacity:0;transform:translate(-50%,0)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
 @media(prefers-reduced-motion:reduce){.gain-float{display:none}}
 #goal-chip{cursor:pointer;white-space:nowrap;border:1px solid color-mix(in srgb,var(--gold,#f2b84b) 45%,transparent);color:var(--gold,#f2b84b);background:color-mix(in srgb,var(--gold,#f2b84b) 10%,transparent)}
 #goal-chip:hover{background:color-mix(in srgb,var(--gold,#f2b84b) 22%,transparent)}
@@ -3696,7 +3698,7 @@ function dispatch(name,i=0,j=0){
  sfx.play('click');
  try{
   actions[name](i,j);
-  if(!readOnly&&!['import','save','newGame'].includes(name)){ensureV4();s.v4.esg=computeESG();refreshLuxury();technologyBonuses();save();render(true);}
+  if(!readOnly&&!['import','save','newGame'].includes(name)){ensureV4();s.v4.esg=computeESG();refreshLuxury();technologyBonuses();render(true);if(typeof saveSoon==='function')saveSoon();else save();}
  }catch(err){notice(err.message,'bad');}
 }
 function syncTime(repaint=true){
@@ -13465,7 +13467,14 @@ function nrg3dPump(){
 
 /* ---------- vitrine animée (page Énergie seulement) ---------- */
 const nrgView={sel:0,yaw:0,drag:null,raf:0,t0:0,last:0};
-function nrgStageOk(cv){return cv&&cv.isConnected&&typeof tab!=='undefined'&&tab==='energy'&&!document.hidden;}
+/* vitrine hors de l'écran (page défilée vers les cartes d'achat) : boucle arrêtée, relancée quand elle revient (IntersectionObserver) */
+let nrgIO=null;
+function nrgWatch(cv){
+ if(!('IntersectionObserver' in window)||cv.dataset.io)return;cv.dataset.io='1';
+ if(!nrgIO)nrgIO=new IntersectionObserver(es=>{es.forEach(e=>{e.target.dataset.vis=e.isIntersecting?'1':'0';if(e.isIntersecting)try{nrgStageKick();}catch(err){}});});
+ nrgIO.observe(cv);
+}
+function nrgStageOk(cv){return cv&&cv.isConnected&&typeof tab!=='undefined'&&tab==='energy'&&!document.hidden&&cv.dataset.vis!=='0';}
 /* le graphique générique (plot) dessine dans le premier <canvas> de la page : pas sur la vitrine */
 {const _plot=plot;plot=function(){if(tab==='energy')return;_plot();};}
 function nrgStageFrame(now){
@@ -13482,6 +13491,7 @@ function nrgStageFrame(now){
 }
 function nrgStageKick(){
  const cv=document.getElementById('nrgStage');
+ if(cv)nrgWatch(cv);
  if(!nrgStageOk(cv)||nrgView.raf)return;
  if(!cv.dataset.bound){cv.dataset.bound='1';
   cv.addEventListener('pointerdown',e=>{nrgView.drag={x:e.clientX,y:nrgView.yaw};try{cv.setPointerCapture(e.pointerId);}catch(err){}});
@@ -14171,6 +14181,45 @@ Object.assign(actions,{opAll:()=>{ensureOp();s.v4.op.all=!s.v4.op.all;opRefreshN
 setInterval(()=>{if(session&&!offlineRunning&&opActive()&&s.v4.op.on.length<OP_RULES.length)opCheck();},3000);
 onEnsure(ensureOp);
 onDay(opDay);
+/* ===== Boutons à jour : un bouton grisé faute d'argent se réactive tout seul dès que l'argent arrive (et inversement) =====
+   refreshLive (1×/s) ne met à jour que les nombres ; l'état « disabled » des boutons n'était recalculé qu'au prochain rendu
+   (changement de page, clic). Ici, à chaque refreshLive, on régénère le HTML de la page (chaîne, sans toucher au DOM) et on
+   compare la suite des boutons grisés à celle de la dernière vérification : si elle a changé, render(true) (fusion du DOM,
+   la page ne saute pas). Aucun effet de jeu, rien de sauvegardé, aucun rng(). Coupé au rattrapage. Test btnlivetest.js. */
+let btnSig=null,btnSigTab=null;
+function btnSignature(html){
+ let out='';const re=/<button\b[^>]*>/g;let m;
+ while((m=re.exec(html)))out+=/\sdisabled[\s>=]/.test(m[0])?'1':'0';
+ return out;
+}
+function btnCheck(){
+ if(offlineRunning||!session||typeof pages[tab]!=='function')return false;
+ let html='';try{html=pages[tab]();}catch(e){return false;}
+ const sig=btnSignature(html),same=btnSigTab===tab;
+ const changed=same&&btnSig!==null&&sig!==btnSig;
+ btnSig=sig;btnSigTab=tab;
+ if(changed){render(true);return true;}
+ return false;
+}
+{const _rl=refreshLive;refreshLive=function(){const r=_rl.apply(this,arguments);try{btnCheck();}catch(e){}return r;};}
+/* ===== Sauvegarde différée après un clic : l'écran d'abord, la sauvegarde juste après =====
+   Après 100 jours de jeu, l'historique des marchés est plein et la sauvegarde encodée (encodeSave) coûte ~50 ms ; dispatch la faisait
+   avant le rendu, à chaque clic. saveSoon() la lance après l'image suivante (ou 250 ms au plus, onglet caché) et regroupe les clics
+   rapides en une seule sauvegarde. saveFlush() la force (fermeture de page, changement d'onglet du navigateur, avant toute autre save()).
+   Rien ne change dans la partie : même contenu sauvegardé, même moment à quelques millisecondes près. Test sauvegardetest.js. */
+let saveDue=0;
+function saveFlush(){if(!saveDue)return false;saveDue=0;return save();}
+function saveSoon(){
+ if(saveDue)return;
+ saveDue=1;
+ const go=()=>{if(saveDue)saveFlush();};
+ try{requestAnimationFrame(()=>setTimeout(go,0));}catch(e){}
+ setTimeout(go,250);
+}
+/* toute sauvegarde immédiate (tick de 20 s, export, nouvelle partie…) absorbe celle en attente */
+{const _save=save;save=function(){saveDue=0;return _save.apply(this,arguments);};}
+window.addEventListener('pagehide',saveFlush,{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveFlush();},{capture:true});
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

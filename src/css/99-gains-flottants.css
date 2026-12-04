@@ -1,3 +1,4 @@
-.gain-float{position:fixed;z-index:60;transform:translateX(-50%);pointer-events:none;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--green);text-shadow:0 2px 10px rgba(0,0,0,.45);animation:gainUp 1.5s ease-out forwards}
-@keyframes gainUp{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.gain-float{position:fixed;will-change:transform,opacity;z-index:60;transform:translateX(-50%);pointer-events:none;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--green);text-shadow:0 2px 10px rgba(0,0,0,.45);animation:gainUp 1.5s ease-out forwards}
+/* transform + opacity seulement : animé par le compositeur, sans recalcul de mise en page à chaque image */
+@keyframes gainUp{0%{opacity:0;transform:translate(-50%,0)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
 @media(prefers-reduced-motion:reduce){.gain-float{display:none}}

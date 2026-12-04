@@ -203,6 +203,8 @@
   "js/modules/tutoriel-guide.js",
   "js/modules/tableau-pilotage.js",
   "js/modules/ouverture-progressive.js",
+  "js/modules/boutons-a-jour.js",
+  "js/modules/sauvegarde-differee.js",
   "js/core/demarrage.js",
   "html/20-polices-et-fermeture.html",
   "assets/photos-immobilier.html",

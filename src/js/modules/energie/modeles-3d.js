@@ -414,7 +414,14 @@ function nrg3dPump(){
 
 /* ---------- vitrine animée (page Énergie seulement) ---------- */
 const nrgView={sel:0,yaw:0,drag:null,raf:0,t0:0,last:0};
-function nrgStageOk(cv){return cv&&cv.isConnected&&typeof tab!=='undefined'&&tab==='energy'&&!document.hidden;}
+/* vitrine hors de l'écran (page défilée vers les cartes d'achat) : boucle arrêtée, relancée quand elle revient (IntersectionObserver) */
+let nrgIO=null;
+function nrgWatch(cv){
+ if(!('IntersectionObserver' in window)||cv.dataset.io)return;cv.dataset.io='1';
+ if(!nrgIO)nrgIO=new IntersectionObserver(es=>{es.forEach(e=>{e.target.dataset.vis=e.isIntersecting?'1':'0';if(e.isIntersecting)try{nrgStageKick();}catch(err){}});});
+ nrgIO.observe(cv);
+}
+function nrgStageOk(cv){return cv&&cv.isConnected&&typeof tab!=='undefined'&&tab==='energy'&&!document.hidden&&cv.dataset.vis!=='0';}
 /* le graphique générique (plot) dessine dans le premier <canvas> de la page : pas sur la vitrine */
 {const _plot=plot;plot=function(){if(tab==='energy')return;_plot();};}
 function nrgStageFrame(now){
@@ -431,6 +438,7 @@ function nrgStageFrame(now){
 }
 function nrgStageKick(){
  const cv=document.getElementById('nrgStage');
+ if(cv)nrgWatch(cv);
  if(!nrgStageOk(cv)||nrgView.raf)return;
  if(!cv.dataset.bound){cv.dataset.bound='1';
   cv.addEventListener('pointerdown',e=>{nrgView.drag={x:e.clientX,y:nrgView.yaw};try{cv.setPointerCapture(e.pointerId);}catch(err){}});

@@ -22,7 +22,7 @@ const { chromium } = require('playwright');
   navigate(tabIndex('rank'));render(true);
   dispatch('rkSel',0);dispatch('rkScale',1);dispatch('mkMode',1);dispatch('wmLayer',0);dispatch('dzRange',30);dispatch('estOpen',0);
   R.uiSaves=n;R.uiSet=['rkSel','rkScale','rvSel','mkMode','wmLayer','dzRange','dzClassic','estOpen'].every(x=>uiOnly.has(x));
-  s.cash=1e9;dispatch('luxury',0);R.gameSaves=n-R.uiSaves;save=so;
+  s.cash=1e9;dispatch('luxury',0);/* sauvegarde différée (sauvegarde-differee.js) : programmée, puis écrite */if(typeof saveFlush==='function')saveFlush();R.gameSaves=n-R.uiSaves;save=so;
   return R;
  }).catch(e=>({ERR:e.message}));
  console.log(JSON.stringify(R),errs);

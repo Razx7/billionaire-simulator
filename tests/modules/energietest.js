@@ -54,6 +54,9 @@ const { chromium } = require('playwright');
   R.shadows=!nrg3dOk||!!(nrg3dGL&&nrg3dGL.fbOk);
   actions.nrgPick(4);R.pick=nrgView.sel===4&&document.querySelector('.nrg-sel-b.on').textContent==='Nucléaire'&&document.querySelector('.nrg-card.sel')!=null;
   R.inHub=HUBS.some(h=>h[0]==='firms'&&h[3].some(x=>x[0]==='energy'));
+  // vitrine sortie de l'écran (page défilée) : la boucle s'arrête, et repart quand elle revient
+  if(nrg3dOk){window.scrollTo(0,document.body.scrollHeight);document.getElementById('nrgStage').dataset.vis='0';await wait(400);const q0=window.__raf;await wait(800);R.offStop=window.__raf-q0===0;
+   window.scrollTo(0,0);await wait(600);const q1=window.__raf;await wait(800);R.backOn=window.__raf-q1>0;}
   navigate(tabIndex('dashboard'));render(true);await wait(400);const r0=window.__raf;await wait(1200);R.noRafOff=window.__raf-r0===0;
   return R;
  });

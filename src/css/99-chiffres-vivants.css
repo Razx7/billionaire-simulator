@@ -17,6 +17,7 @@
 @keyframes cvTier{0%{filter:none}20%{filter:brightness(1.8) drop-shadow(0 0 18px #ffd66b)}55%{filter:brightness(1.25) drop-shadow(0 0 26px color-mix(in srgb,var(--ax-c2,#8b5cf6) 70%,transparent))}100%{filter:none}}
 @media(prefers-reduced-motion:reduce){#cvCoins{display:none}.cv-surge,.cv-tier,#balance.cv-hit{animation:none}}
 /* clignotement des prix : seule la couleur du nombre change (aucun fond), en douceur */
-[data-live],#balance,.dz-net{transition:color .7s ease}
+/* transition seulement sur les deux grands montants : sur tous les [data-live] elle recalcule les styles à chaque image (≈ ×2 de CPU) */
+#balance,.dz-net{transition:color .7s ease}
 .cv-surge{animation-duration:2s}
-@media(prefers-reduced-motion:reduce){[data-live],#balance,.dz-net{transition:none}}
+@media(prefers-reduced-motion:reduce){#balance,.dz-net{transition:none}}

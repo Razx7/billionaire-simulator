@@ -88,3 +88,8 @@ body[data-theme] #title .ti-bar i,#title .ti-bar i{background:linear-gradient(90
 .mp-name{color:#e9d6a6;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,240,200,.12)}
 @media(max-width:760px){#title .ti-w2{letter-spacing:.48em}#title .ti-ed::before,#title .ti-ed::after{width:28px}}
 @media(prefers-reduced-motion:reduce){.mp-dust{display:none}#title .mp-card{transition:none}}
+/* une seule page : pas de barre de défilement au milieu (colonne du menu, défilement conservé à la molette et au doigt)
+   ni à droite (le jeu derrière l'écran titre ne défile pas tant qu'il est ouvert) */
+#title .ti-stage{scrollbar-width:none;-ms-overflow-style:none}
+#title .ti-stage::-webkit-scrollbar{display:none;width:0;height:0}
+html:has(#title:not(.ti-out)),html:has(#title:not(.ti-out)) body{overflow:hidden}

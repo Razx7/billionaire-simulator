@@ -10,6 +10,8 @@ const { chromium } = require('playwright');
  // 1. sans partie
  let p=await b.newPage({viewport:{width:1280,height:760}});p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+url+'?titre=1');await p.waitForSelector('#title.ti-ready',{timeout:15000});await p.waitForTimeout(1600);
+ /* une seule page : aucune barre de défilement (colonne du menu, ni page derrière) */
+ R.oneBar=await p.evaluate(()=>{const st=document.querySelector('#title .ti-stage');return st.offsetWidth-st.clientWidth===0&&innerWidth-document.documentElement.clientWidth===0&&getComputedStyle(document.documentElement).overflow==='hidden';});
  R.decor=await p.evaluate(()=>document.querySelectorAll('#title .mp-dust i').length===16&&document.querySelectorAll('#title .mp-card').length===1);
  R.cardEmpty=await p.evaluate(()=>/Ta place est réservée/.test(document.querySelector('.mp-card').textContent)&&getComputedStyle(document.querySelector('.mp-card')).display!=='none');
  R.newGold=await p.evaluate(new Function('return ('+gold+')(document.querySelector(\'#title [data-ti="new"]\'))'));
@@ -25,7 +27,7 @@ const { chromium } = require('playwright');
  R.contGold=await p.evaluate(new Function('return ('+gold+')(document.getElementById("tiContinue"))&&!document.getElementById("tiContinue").disabled'));
  R.quiet=await p.evaluate(async()=>{const c=document.querySelector('.mp-card');let n=0;const o=new MutationObserver(m=>n+=m.length);o.observe(c,{subtree:true,childList:true,characterData:true});tiRefresh();await new Promise(r=>setTimeout(r,100));o.disconnect();return n===0;});
  R.wordGold=await p.evaluate(()=>/gradient/.test(getComputedStyle(document.querySelector('.ti-w1')).backgroundImage)&&getComputedStyle(document.querySelector('.ti-w1')).opacity==='1');
- await p.click('#tiContinue');await p.waitForTimeout(900);R.play=await p.evaluate(()=>!document.getElementById('title')&&session===true);
+ await p.click('#tiContinue');await p.waitForTimeout(900);R.play=await p.evaluate(()=>!document.getElementById('title')&&session===true&&getComputedStyle(document.documentElement).overflow!=='hidden');
  await p.close();
  // 3. téléphone : carte masquée, pas de débordement
  const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));

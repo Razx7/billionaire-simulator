@@ -71,3 +71,12 @@
  .lbc-card-page{flex-direction:column;align-items:stretch}.lbc-pic{display:none}
 }
 @media(prefers-reduced-motion:reduce){#lbcPhone,#lbcFab.has{animation:none}#lbcFab,#lbcFab em{transition:none}}
+/* barre d'état : vraie heure + date ; onglets du bas centrés et de même largeur */
+.lbc-sb{align-items:center;padding:4px 18px 6px 22px;min-height:24px}
+.lbc-clk{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.lbc-clk b{font-size:.78rem}.lbc-clk small{font-size:.66rem;font-weight:500;opacity:.8}
+.lbc-ic{display:flex;align-items:center;gap:5px}.lbc-ic svg{height:10px;width:auto;fill:currentColor}
+.lbc-cash{margin-left:auto;margin-right:10px;font-size:.8rem;font-weight:700;color:#4a5263}
+#lbcPhone button.lbc-tab{flex:1 1 0;min-width:0;width:auto;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:0;line-height:1.1}
+.lbc-tabs{align-items:stretch;padding:0;gap:0}
+#lbcPhone .lbc-tab em{position:static;margin-left:5px}
+.lbc-notch{width:70px;margin-left:-35px;height:20px}

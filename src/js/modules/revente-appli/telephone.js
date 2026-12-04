@@ -62,11 +62,20 @@ function lbcScreen(){
    +'<span>'+lbcEsc(last?lbcText(last,a):'')+'</span>'+(c.st===0&&a.st===0?'<i>Offre '+compact(c.off)+'</i>':'')+'</button>';}).join('')
   :'<p class="lbc-empty">Pas encore de message. Publie une annonce dans « Vendre ».</p>';
 }
+/* barre d'état : vraie heure et vraie date de l'appareil (pas l'horloge du jeu), comme un vrai téléphone */
+const LBC_SB_ICONS='<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>'
+ +'<svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.6"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>';
+function lbcClock(){
+ const d=new Date();let dt='';
+ try{dt=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});}catch(e){}
+ return '<b>'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</b> <small>'+dt+'</small>';
+}
+let lbcClkLast='';
 function lbcPhoneHtml(){
  const L=s.v4.lbc,due=L.ads.reduce((n,a)=>n+(a.st===0?a.cv.filter(c=>c.st===0).length:0),0);
  const tabs=['Annonces','Vendre','Messages'].map((t,i)=>'<button class="lbc-tab'+(lbcView.tab===i?' on':'')+'" data-action="lbcTab" data-i="'+i+'">'+t+(i===2&&due?'<em>'+due+'</em>':'')+'</button>').join('');
- return '<div class="lbc-frame"><div class="lbc-notch"></div><div class="lbc-sb"><span>Jour '+day()+'</span><span>'+compact(s.cash)+'</span></div>'
-  +'<div class="lbc-app"><div class="lbc-head"><b>Revendo</b>'+button('×','lbcToggle',0,0,false,'lbc-x')+'</div>'
+ return '<div class="lbc-frame"><div class="lbc-notch"></div><div class="lbc-sb"><span class="lbc-clk">'+lbcClock()+'</span><span class="lbc-ic">'+LBC_SB_ICONS+'</span></div>'
+  +'<div class="lbc-app"><div class="lbc-head"><b>Revendo</b><span class="lbc-cash">'+compact(s.cash)+'</span>'+button('×','lbcToggle',0,0,false,'lbc-x')+'</div>'
   +'<div class="lbc-body">'+lbcScreen()+'</div><nav class="lbc-tabs">'+tabs+'</nav></div></div>';
 }
 function lbcPaint(){
@@ -88,9 +97,10 @@ function lbcPaint(){
  const open=show&&lbcView.open;
  if(ph.hidden===open)ph.hidden=!open;
  if(!open)return;
+ {const c=ph.querySelector('.lbc-clk'),v=lbcClock();if(c&&v!==lbcClkLast){lbcClkLast=v;c.innerHTML=v;}}
  if(ph.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
- const h=lbcPhoneHtml();
- if(h!==lbcLast){lbcLast=h;const sc=ph.querySelector('.lbc-body');const top=sc?sc.scrollTop:0;ph.innerHTML=h;const nb=ph.querySelector('.lbc-body');if(nb){nb.scrollTop=lbcView.k>=0?nb.scrollHeight:top;}}
+ const h=lbcPhoneHtml(),hk=h.replace(/<span class="lbc-clk">[\s\S]*?<\/span>/,'');
+ if(hk!==lbcLast){lbcLast=hk;lbcClkLast=lbcClock();const sc=ph.querySelector('.lbc-body');const top=sc?sc.scrollTop:0;ph.innerHTML=h;const nb=ph.querySelector('.lbc-body');if(nb){nb.scrollTop=lbcView.k>=0?nb.scrollHeight:top;}}
 }
 /* lecture : ouvrir une conversation ou l'onglet Messages remet les non-lus à zéro */
 function lbcRead(){if(s.v4.lbc&&lbcView.open&&lbcView.tab===2)s.v4.lbc.u=0;}

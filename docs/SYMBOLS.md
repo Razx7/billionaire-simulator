@@ -1703,11 +1703,14 @@ lbcEsc · const · modules/revente-appli/telephone.js:10
 lbcStatus · fn · modules/revente-appli/telephone.js:11
 lbcDealTag · fn · modules/revente-appli/telephone.js:19
 lbcScreen · fn · modules/revente-appli/telephone.js:20
-lbcPhoneHtml · fn · modules/revente-appli/telephone.js:65
-lbcPaint · fn · modules/revente-appli/telephone.js:72
-lbcRead · fn · modules/revente-appli/telephone.js:96
-lbcVal · const · modules/revente-appli/telephone.js:97
-lbcCard · fn · modules/revente-appli/telephone.js:152
+LBC_SB_ICONS · const · modules/revente-appli/telephone.js:66
+lbcClock · fn · modules/revente-appli/telephone.js:68
+lbcClkLast · let · modules/revente-appli/telephone.js:73
+lbcPhoneHtml · fn · modules/revente-appli/telephone.js:74
+lbcPaint · fn · modules/revente-appli/telephone.js:81
+lbcRead · fn · modules/revente-appli/telephone.js:106
+lbcVal · const · modules/revente-appli/telephone.js:107
+lbcCard · fn · modules/revente-appli/telephone.js:162
 
 ## core/demarrage.js
 
@@ -1851,16 +1854,16 @@ jvCancel · modules/coentreprises.js:130
 jvDecline · modules/coentreprises.js:129
 jvLeave · modules/coentreprises.js:141
 jvPropose · modules/coentreprises.js:101
-lbcAccept · modules/revente-appli/telephone.js:128
-lbcBack · modules/revente-appli/telephone.js:102
-lbcBuy · modules/revente-appli/telephone.js:103
-lbcConv · modules/revente-appli/telephone.js:101
-lbcCounter · modules/revente-appli/telephone.js:137
-lbcList · modules/revente-appli/telephone.js:113
-lbcRefuse · modules/revente-appli/telephone.js:133
-lbcTab · modules/revente-appli/telephone.js:100
-lbcToggle · modules/revente-appli/telephone.js:99
-lbcWithdraw · modules/revente-appli/telephone.js:121
+lbcAccept · modules/revente-appli/telephone.js:138
+lbcBack · modules/revente-appli/telephone.js:112
+lbcBuy · modules/revente-appli/telephone.js:113
+lbcConv · modules/revente-appli/telephone.js:111
+lbcCounter · modules/revente-appli/telephone.js:147
+lbcList · modules/revente-appli/telephone.js:123
+lbcRefuse · modules/revente-appli/telephone.js:143
+lbcTab · modules/revente-appli/telephone.js:110
+lbcToggle · modules/revente-appli/telephone.js:109
+lbcWithdraw · modules/revente-appli/telephone.js:131
 lean · ui/actions-etendues.js:41
 lease · ui/actions-de-base.js:29
 legacyTech · ui/actions-etendues.js:208

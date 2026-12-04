@@ -53,8 +53,8 @@ main{margin-left:236px;padding:0 clamp(16px,3.2vw,56px) 32px;max-width:1720px}
 .bar strong{order:5;margin-left:auto;min-width:0;padding:2px 8px;font:700 clamp(24px,3vw,34px)/1.1 var(--font-display);letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:6px}
 #pause{order:6;display:inline-flex;align-items:center;gap:7px}
 #pause svg{width:14px;height:14px}
-.flash-up{background:color-mix(in srgb,var(--green) 18%,transparent)!important;color:var(--green)!important}
-.flash-down{background:color-mix(in srgb,var(--red) 18%,transparent)!important;color:var(--red)!important}
+.flash-up{color:var(--green)!important}
+.flash-down{color:var(--red)!important}
 
 /* --- Panneaux : plats, filet fin, aucune ombre --- */
 .card,.hero{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:18px}

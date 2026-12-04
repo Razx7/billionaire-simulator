@@ -31,7 +31,7 @@ function updateCounter(el,target,format=compact){
   // le reflow forcé ne sert qu'à relancer un flash encore affiché : inutile (et coûteux) quand il est déjà retombé
   if(el.classList.contains('flash-up')||el.classList.contains('flash-down')){el.classList.remove('flash-up','flash-down');void el.offsetWidth;}
   el.classList.add(cls);
-  setTimeout(()=>el.classList.remove(cls),450);
+  setTimeout(()=>el.classList.remove(cls),1400);
  }
  if(!canAnimate()){el.textContent=format(target);return;}
  /* gros écart : défilement plus long (chiffres-vivants.js) et éclat si la hausse dépasse 3 % */

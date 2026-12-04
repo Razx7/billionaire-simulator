@@ -65,8 +65,8 @@ main{margin-left:228px;padding:26px clamp(14px,3vw,48px);max-width:1800px}
 .bar,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .bar{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
 .bar strong{color:var(--green);min-width:12ch;text-align:right;font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:6px;transition:background-color .35s,color .35s}
-.flash-up{background:rgba(110,229,174,.22)!important;color:var(--green)!important}
-.flash-down{background:rgba(255,156,156,.22)!important;color:var(--red)!important}
+.flash-up{color:var(--green)!important}
+.flash-down{color:var(--red)!important}
 .right{margin-left:auto}.muted,small{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}.cyan{color:var(--cyan)}
 h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(26px,4vw,41px);line-height:1.1;letter-spacing:-.04em;font-weight:780}h2{font-size:19px}h3{font-size:16px}
 .heading{margin-bottom:20px}
@@ -268,8 +268,8 @@ main{margin-left:236px;padding:0 clamp(16px,3.2vw,56px) 32px;max-width:1720px}
 .bar strong{order:5;margin-left:auto;min-width:0;padding:2px 8px;font:700 clamp(24px,3vw,34px)/1.1 var(--font-display);letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:6px}
 #pause{order:6;display:inline-flex;align-items:center;gap:7px}
 #pause svg{width:14px;height:14px}
-.flash-up{background:color-mix(in srgb,var(--green) 18%,transparent)!important;color:var(--green)!important}
-.flash-down{background:color-mix(in srgb,var(--red) 18%,transparent)!important;color:var(--red)!important}
+.flash-up{color:var(--green)!important}
+.flash-down{color:var(--red)!important}
 
 /* --- Panneaux : plats, filet fin, aucune ombre --- */
 .card,.hero{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:18px}
@@ -1254,6 +1254,10 @@ body[data-theme] .ti-bar i{background:linear-gradient(90deg,var(--ax-c1),var(--a
 .cv-tier{animation:cvTier 1.6s ease-out}
 @keyframes cvTier{0%{filter:none}20%{filter:brightness(1.8) drop-shadow(0 0 18px #ffd66b)}55%{filter:brightness(1.25) drop-shadow(0 0 26px color-mix(in srgb,var(--ax-c2,#8b5cf6) 70%,transparent))}100%{filter:none}}
 @media(prefers-reduced-motion:reduce){#cvCoins{display:none}.cv-surge,.cv-tier,#balance.cv-hit{animation:none}}
+/* clignotement des prix : seule la couleur du nombre change (aucun fond), en douceur */
+[data-live],#balance,.dz-net{transition:color .7s ease}
+.cv-surge{animation-duration:2s}
+@media(prefers-reduced-motion:reduce){[data-live],#balance,.dz-net{transition:none}}
 /* ===== Énergie (modules/energie/page.js) : vitrine 3D, jauge d'autonomie, mix, cartes de centrales ===== */
 .nrg-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;margin:0 0 16px}
 .nrg-stage{position:relative;border-radius:20px;overflow:hidden;min-height:300px;border:1px solid color-mix(in srgb,var(--ax-c1,#4da3ff) 30%,transparent);
@@ -4601,7 +4605,7 @@ function updateCounter(el,target,format=compact){
   // le reflow forcé ne sert qu'à relancer un flash encore affiché : inutile (et coûteux) quand il est déjà retombé
   if(el.classList.contains('flash-up')||el.classList.contains('flash-down')){el.classList.remove('flash-up','flash-down');void el.offsetWidth;}
   el.classList.add(cls);
-  setTimeout(()=>el.classList.remove(cls),450);
+  setTimeout(()=>el.classList.remove(cls),1400);
  }
  if(!canAnimate()){el.textContent=format(target);return;}
  /* gros écart : défilement plus long (chiffres-vivants.js) et éclat si la hausse dépasse 3 % */

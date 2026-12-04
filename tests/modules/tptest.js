@@ -35,7 +35,7 @@ const { chromium } = require('playwright');
   /* fortune nette : même police et même graisse que le solde du haut ; rouge si négative */
   R.netLikeBar=(()=>{const n=getComputedStyle(document.querySelector('.dz-net')),b=getComputedStyle(document.getElementById('balance'));
    return ['fontFamily','fontWeight'].every(k=>n[k]===b[k])&&/gradient/.test(n.backgroundImage)&&n.color==='rgba(0, 0, 0, 0)';})();
-  s.cash=-1e13;render(true);refreshLive();{const n=document.querySelector('.dz-net');R.netBad=n.classList.contains('bad')&&getComputedStyle(n).color!=='rgba(0, 0, 0, 0)';}
+  s.cash=-1e13;render(true);refreshLive();await new Promise(r=>setTimeout(r,900));{const n=document.querySelector('.dz-net');R.netBad=n.classList.contains('bad')&&getComputedStyle(n).color!=='rgba(0, 0, 0, 0)';}
   gd.hidden=false;
   return R;},setup.toString());
  await p.close();

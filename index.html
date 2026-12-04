@@ -1745,6 +1745,96 @@ body.nav-compact .op-more{display:none}
 #tut .tut-bub[data-arrow="right"]::after{right:-7px;top:22px;border-bottom:0;border-left:0}
 @media (max-width:700px){#tut .tut-bub.tut-center{width:auto;left:12px!important;right:12px;top:auto!important;bottom:12px;transform:none}}
 @media (prefers-reduced-motion:reduce){#tut .tut-spot,#tut .tut-bub{transition:none;animation:none}}
+/* ===== Menu principal « Luxe et prestige » (modules/menu-prestige.js) : noir laqué et or =====
+   Sélecteurs #title : priment sur l'habillage des thèmes (99-eclat.css). Tout coupé par prefers-reduced-motion. */
+#title.ti{--mp-gold:#e3c27a;--mp-gold-hi:#fff1c9;--mp-gold-lo:#a9772a;--mp-line:rgba(227,194,122,.34);--mp-ink:#f6efe0;--mp-mute:#b7a98c;
+ --ti-base:#070605;--ti-ink:var(--mp-ink);--ti-mute:var(--mp-mute);--ti-line:var(--mp-line);background:#070605;font-feature-settings:"lnum"}
+/* fond : photo réchauffée, voile noir, halo doré, poussière d'or */
+#title .ti-img{filter:saturate(.72) sepia(.32) hue-rotate(-10deg) brightness(.8) contrast(1.06)}
+#title .ti-shade{background:linear-gradient(90deg,rgba(7,6,5,.97) 0,rgba(7,6,5,.92) 30%,rgba(7,6,5,.55) 50%,rgba(7,6,5,.14) 70%,rgba(7,6,5,0) 88%),linear-gradient(0deg,rgba(7,6,5,.92) 0,rgba(7,6,5,0) 30%),linear-gradient(180deg,rgba(7,6,5,.55) 0,rgba(7,6,5,0) 22%)}
+body[data-theme] #title .ti-bg::after,#title .ti-bg::after{content:"";position:absolute;inset:0;pointer-events:none;animation:none;mix-blend-mode:screen;opacity:1;
+ background:radial-gradient(60% 55% at 12% 30%,rgba(227,194,122,.16),transparent 70%),radial-gradient(40% 40% at 85% 75%,rgba(255,200,120,.10),transparent 70%)}
+.mp-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mp-dust i{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff3cf,#e3c27a 45%,transparent 70%);
+ box-shadow:0 0 6px rgba(240,200,120,.7);opacity:0;animation:mpRise var(--t) linear var(--d) infinite}
+@keyframes mpRise{0%{transform:translate(0,0);opacity:0}12%{opacity:var(--o)}50%{transform:translate(18px,-50vh)}85%{opacity:calc(var(--o)*.7)}100%{transform:translate(-10px,-105vh);opacity:0}}
+/* marque : couronne dorée, « Billionaire » en lettres d'or à empattements, filets et losanges */
+#title .ti-crown path{stroke:var(--mp-gold)}#title .ti-crown circle{fill:var(--mp-gold-hi)}
+body[data-theme] #title .ti-w1,#title .ti-w1{font-family:"Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(3.3rem,9vw,7.4rem);
+ background-image:linear-gradient(100deg,#b8862f 0,#f3d58a 20%,#fff4cf 29%,#e9c46a 38%,#a9772a 58%,#f1d48a 78%,#c99a45 100%);background-size:220% 100%}
+#title.ti-go .ti-w1{animation:tiWord 1.25s cubic-bezier(.2,.7,.2,1) .55s forwards,tiSweep 2.4s ease 1.5s 1 forwards}
+#title .ti-w2{font-size:clamp(.95rem,2vw,1.4rem);letter-spacing:.62em;text-transform:uppercase;color:var(--mp-gold);font-weight:500;margin-top:14px}
+#title .ti-ed{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--mp-mute);font-size:.78rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+#title .ti-ed::before,#title .ti-ed::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--mp-gold))}
+#title .ti-ed::after{background:linear-gradient(90deg,var(--mp-gold),transparent)}
+/* boutons : laque noire, filet d'or, reflet qui passe au survol */
+#title button.ti-btn{position:relative;overflow:hidden;border-radius:6px;color:var(--mp-ink);background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(10,9,7,.92));border:1px solid var(--mp-line);
+ box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.07);backdrop-filter:blur(6px)}
+#title button.ti-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,236,190,.16) 48%,transparent 66%);transform:translateX(-110%);transition:transform .7s ease;pointer-events:none}
+#title button.ti-btn:hover:not(:disabled)::after{transform:translateX(110%)}
+#title button.ti-btn:not(.ti-main):hover:not(:disabled){color:#fff;border-color:rgba(227,194,122,.8);background:linear-gradient(180deg,rgba(36,31,23,.9),rgba(14,12,9,.94));box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 0 1px rgba(227,194,122,.25),0 0 26px rgba(227,194,122,.14)}
+#title .ti-btn svg{color:var(--mp-gold)}
+#title .ti-t strong{font-weight:600;letter-spacing:.03em}
+#title .ti-t small{color:var(--mp-mute)}
+/* bouton principal en or (Continuer, ou Nouvelle partie quand il n'y a pas de partie) */
+#title button.ti-main,#title:has(#tiContinue:disabled) button[data-ti="new"]{color:#1d1407;border-color:rgba(255,236,190,.85);
+ background:linear-gradient(180deg,#f7e2a6 0,#e3c27a 38%,#c99a45 72%,#e8c983 100%);box-shadow:0 16px 42px rgba(201,154,69,.38),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(120,80,20,.4)}
+#title button.ti-main:hover:not(:disabled),#title:has(#tiContinue:disabled) button[data-ti="new"]:hover{color:#1d1407;background:linear-gradient(180deg,#fff0c4 0,#ecd08f 38%,#d4a656 72%,#f0d595 100%);box-shadow:0 18px 50px rgba(220,170,80,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+#title button.ti-main svg,#title:has(#tiContinue:disabled) button[data-ti="new"] svg{color:#1d1407}
+#title .ti-main .ti-t small,body[data-theme] #title .ti-main .ti-t small{color:rgba(29,20,7,.72)}
+#title:has(#tiContinue:disabled) button[data-ti="new"] .ti-t strong{font-size:1.3rem}
+#title:has(#tiContinue:disabled) button[data-ti="new"]{padding:18px 20px}
+#title button.ti-main:disabled{color:var(--mp-mute);background:linear-gradient(180deg,rgba(26,23,18,.7),rgba(10,9,7,.8));border-color:rgba(227,194,122,.18);box-shadow:none;opacity:.6}
+#title button.ti-main:disabled svg{color:var(--mp-mute)}
+#title button.ti-main:disabled .ti-t small{color:var(--mp-mute)}
+#title button.ti-btn:focus-visible,#title button.ti-slot:focus-visible{outline:2px solid var(--mp-gold);outline-offset:3px}
+/* emplacements, chargement */
+#title button.ti-slot{border-radius:4px;color:var(--mp-mute);background:rgba(12,10,8,.7);border-color:var(--mp-line);letter-spacing:.02em}
+#title button.ti-slot:hover{color:#fff;border-color:rgba(227,194,122,.75)}
+#title button.ti-slot[aria-pressed="true"],body[data-theme] #title button.ti-slot[aria-pressed="true"]{color:#1d1407;background:var(--mp-gold);border-color:var(--mp-gold-hi);box-shadow:none}
+#title .ti-status b{color:var(--mp-gold)}
+body[data-theme] #title .ti-bar i,#title .ti-bar i{background:linear-gradient(90deg,#a9772a,#f3d58a 60%,#fff1c9);box-shadow:0 0 12px rgba(227,194,122,.7)}
+#title .ti-bar{background:rgba(227,194,122,.14)}
+/* formulaires « Nouvelle partie » et « Paramètres » */
+#title .ti-newbox form{border-radius:10px;border-color:var(--mp-line);background:linear-gradient(180deg,rgba(22,19,15,.9),rgba(9,8,6,.94));box-shadow:0 20px 54px rgba(0,0,0,.6)}
+#title .ti-newbox h2{font-family:"Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,serif;font-weight:400;color:var(--mp-gold)}
+#title .ti-f input:not([type=radio]),#title .ti-f select{background:rgba(8,7,5,.85);border-color:var(--mp-line);border-radius:6px}
+#title .ti-f input:focus-visible,#title .ti-f select:focus-visible{outline-color:var(--mp-gold)}
+#title .ti-chip span,#title .ti-card span{background:rgba(12,10,8,.8);border-color:var(--mp-line);border-radius:6px}
+#title .ti-logo span{color:var(--mp-gold)}
+#title .ti-chip input:checked+span,#title .ti-card input:checked+span,body[data-theme] #title .ti-chip input:checked+span,body[data-theme] #title .ti-card input:checked+span{color:#fff;border-color:var(--mp-gold);background:rgba(227,194,122,.16);box-shadow:0 0 0 1px var(--mp-gold) inset}
+#title .ti-chip input:focus-visible+span,#title .ti-card input:focus-visible+span{outline-color:var(--mp-gold)}
+#title .ti-warn{color:var(--mp-gold)}
+/* carte de membre noire (grands écrans) */
+.mp-card{display:none}
+@media(min-width:1100px) and (min-height:640px){
+ #title .mp-card{--mx:0;--my:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;position:absolute;z-index:1;right:clamp(40px,7vw,130px);bottom:clamp(90px,16vh,170px);width:clamp(320px,26vw,400px);aspect-ratio:1.586;padding:22px 24px;
+  border-radius:18px;color:#e9d6a6;pointer-events:none;
+  background:radial-gradient(120% 90% at calc(30% + var(--mx)*60%) calc(20% + var(--my)*60%),rgba(255,240,200,.13),transparent 55%),
+   repeating-linear-gradient(100deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),linear-gradient(135deg,#1d1a15,#0b0a08 52%,#17140f);
+  border:1px solid rgba(227,194,122,.45);box-shadow:0 40px 80px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.12);
+  transform:perspective(900px) rotateY(calc(var(--mx)*-14deg - 8deg)) rotateX(calc(var(--my)*10deg + 4deg));transition:transform .25s ease-out;
+  opacity:0;translate:0 26px}
+ #title.ti-ready .mp-card{animation:mpCardIn 1s cubic-bezier(.2,.7,.2,1) .35s forwards}
+ #title.ti-newmode .mp-card{opacity:.92}
+}
+@keyframes mpCardIn{to{opacity:1;translate:0 0}}
+.mp-top{display:flex;justify-content:space-between;align-items:flex-start}
+.mp-brand{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:#b7a98c}.mp-brand b{color:var(--mp-gold,#e3c27a);font-weight:700}
+.mp-logo{font-size:1.9rem;line-height:1;color:var(--mp-gold,#e3c27a);text-shadow:0 0 14px rgba(227,194,122,.35)}
+.mp-chip{margin-top:14px;width:46px;height:34px;border-radius:7px;display:grid;align-content:space-evenly;padding:0 6px;
+ background:linear-gradient(135deg,#f6e3a6,#c99a45 55%,#e8c983);box-shadow:inset 0 0 0 1px rgba(120,80,20,.5)}
+.mp-chip i{display:block;height:1px;background:rgba(90,60,15,.55)}
+.mp-mid{align-self:end;display:grid;gap:2px;margin-top:10px;min-width:0}
+.mp-mid em{font-style:normal;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mp-gold,#e3c27a);opacity:.85}
+.mp-mid small{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#9c8f74}
+.mp-mid strong{font-family:"Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:.02em;
+ background:linear-gradient(180deg,#fff4cf,#e3c27a 55%,#b8862f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mp-bot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#b7a98c;white-space:nowrap}
+.mp-bot span{overflow:hidden;text-overflow:ellipsis;min-width:0}.mp-bot span:last-child{flex:0 0 auto}
+.mp-name{color:#e9d6a6;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,240,200,.12)}
+@media(max-width:760px){#title .ti-w2{letter-spacing:.48em}#title .ti-ed::before,#title .ti-ed::after{width:28px}}
+@media(prefers-reduced-motion:reduce){.mp-dust{display:none}#title .mp-card{transition:none}}
 </style>
 </head>
 <body>
@@ -10310,6 +10400,47 @@ function titleStart(){
   setTimeout(()=>{if(!tiOpen||el.classList.contains('ti-ready'))return;tiSet(1,'Prêt');setTimeout(tiMenuReady,reduce?0:450);},wait);
  });
 }
+/* ===== Menu principal « Luxe et prestige » : habillage noir et or de l'écran titre (#title) =====
+   Ajoute au menu existant (modules/ecran-titre.js, inchangé) : poussière d'or qui monte lentement (16 grains, CSS seul), et sur grand écran
+   une carte de membre noire (.mp-card) au nom du groupe : logo, fortune nette, jour, mode ; sans partie : « Ta place est réservée ».
+   La carte s'incline vers la souris (variables CSS écrites seulement au mouvement du pointeur, jamais périodiquement).
+   Rien de sauvegardé, aucun rng() ; tout disparaît avec l'écran titre. Style css/99-menu-prestige.css (sélecteurs #title : prime sur les thèmes). */
+const MP_MODES={relax:'Détente',normal:'Normal',expert:'Expert',hardcore:'Hardcore',sandbox:'Sandbox'};
+function mpTitleDecor(){
+ const el=byId('title');if(!el||el.dataset.mp)return;
+ el.dataset.mp='1';
+ const bg=el.querySelector('.ti-bg');
+ if(bg){const d=document.createElement('div');d.className='mp-dust';d.setAttribute('aria-hidden','true');
+  /* positions fixes et variées sans tirage : suites décalées */
+  d.innerHTML=Array.from({length:16},(_,i)=>'<i style="--x:'+((i*37+11)%97)+'%;--s:'+(2+(i*7)%4)+'px;--t:'+(11+(i*5)%9)+'s;--d:-'+((i*13)%17)+'s;--o:'+(.35+((i*3)%5)/10)+'"></i>').join('');
+  bg.appendChild(d);}
+ const card=document.createElement('div');card.className='mp-card';card.setAttribute('aria-hidden','true');el.appendChild(card);
+ el.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  const x=(e.clientX/innerWidth-.5).toFixed(2),y=(e.clientY/innerHeight-.5).toFixed(2);
+  if(card.style.getPropertyValue('--mx')!==x)card.style.setProperty('--mx',x);
+  if(card.style.getPropertyValue('--my')!==y)card.style.setProperty('--my',y);
+ },{passive:true});
+}
+function mpCardHtml(){
+ const chip='<span class="mp-chip"><i></i><i></i><i></i></span>';
+ if(typeof session==='undefined'||!session||!s||!s.profile)
+  return '<div class="mp-top"><span class="mp-brand">Billionaire <b>Black</b></span><span class="mp-logo">♛</span></div>'+chip
+   +'<div class="mp-mid"><small>Membre</small><strong>Ta place est réservée</strong></div>'
+   +'<div class="mp-bot"><span>Nouvelle partie</span><span>N° 0001</span></div>';
+ let net=0;try{net=liveValues().net;}catch(e){try{net=worth();}catch(e2){}}
+ let lv='';try{lv=level();}catch(e){}
+ const d=typeof day==='function'?day():Math.floor(s.t/DAY);
+ return '<div class="mp-top"><span class="mp-brand">Billionaire <b>Black</b></span><span class="mp-logo">'+esc(s.profile.logo||'♛')+'</span></div>'+chip
+  +'<div class="mp-mid"><small>Fortune nette</small><strong>'+compact(net)+'</strong>'+(lv?'<em>'+esc(lv)+'</em>':'')+'</div>'
+  +'<div class="mp-bot"><span class="mp-name">'+esc(s.profile.group||'')+'</span><span>Jour '+d+' · '+esc(MP_MODES[s.profile.mode]||'')+'</span></div>';
+}
+function mpCardSync(){
+ const c=document.querySelector('#title .mp-card');if(!c)return;
+ const h=mpCardHtml();if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h;}
+}
+{const _r=tiRefresh;tiRefresh=function(){const r=_r.apply(this,arguments);try{mpTitleDecor();mpCardSync();}catch(e){}return r;};}
+try{mpTitleDecor();}catch(e){}
 /* Icônes vectorielles pour les pages / sous-onglets / statuts, et effets de fête (confettis aux paliers de fortune).
    Les animations d'entrée, de survol et d'appui sont en CSS pur : css/99-animations.css. */
 Object.assign(NAV_ICONS,{

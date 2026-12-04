@@ -1194,6 +1194,12 @@ tiLaunch · fn · modules/ecran-titre.js:111
 tiAct · fn · modules/ecran-titre.js:124
 titleStart · fn · modules/ecran-titre.js:131
 
+## modules/menu-prestige.js
+MP_MODES · const · modules/menu-prestige.js:6
+mpTitleDecor · fn · modules/menu-prestige.js:7
+mpCardHtml · fn · modules/menu-prestige.js:23
+mpCardSync · fn · modules/menu-prestige.js:36
+
 ## modules/icones-et-animations.js
 TAB_ICON · const · modules/icones-et-animations.js:30
 tabIco · fn · modules/icones-et-animations.js:36

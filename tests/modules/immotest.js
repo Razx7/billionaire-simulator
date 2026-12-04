@@ -101,6 +101,27 @@ const { chromium } = require('playwright');
   R.legacy=JSON.stringify(s.v4.imo)===before&&alItems().length===0&&imoDue()===0&&!pages.flip().includes('Vendre à l’agence');x6Legacy=false;
   return R;});
  await p.close();
+ // 12 bis. animations du téléphone : ouverture, appli, conversation, nouvelle bulle seule, bannière, fermeture animée ; tout visible si animations réduites
+ for(const rm of ['no-preference','reduce']){
+  const cx=await b.newContext({viewport:{width:1280,height:860},reducedMotion:rm});p=await cx.newPage();p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('file://'+url);await p.waitForSelector('html[data-ready]');
+  await p.evaluate(()=>{offlineRunning=true;s=fresh();s.seed=31;s.profile.mode='normal';s.cash=5e6;session=true;s.paused=true;ensureV4();offlineRunning=false;s.t=DAY*20;
+   extRefresh();actions.renoBuy(0,s.v4.ext.reno.bucket);s.v4.ext.reno.projects[0].end=s.t;imoSync();s.t+=DAY*2;imoSync();navigate(tabIndex('dashboard'));render(true);const m=document.getElementById('moment');if(m)m.remove();});
+  const A={};
+  await p.click('#lbcFab');A.openAnim=await p.evaluate(()=>document.getElementById('lbcPhone').classList.contains('ph-in'));
+  await p.click('#lbcPhone .ph-app >> nth=1');A.appAnim=await p.evaluate(()=>!!document.querySelector('#lbcPhone .lbc-app.ph-a-app'));
+  await p.click('#lbcPhone button.lbc-conv.due >> nth=0');A.fwdAnim=await p.evaluate(()=>!!document.querySelector('#lbcPhone .lbc-app.ph-a-fwd'));
+  A.newBubble=await p.evaluate(()=>{const a=s.v4.imo.sales[0],c=a.cv.find(x=>x.k===imoView.k);lbcMsg(c,0,14,c.off);lbcPaint();
+   const bs=[...document.querySelectorAll('#lbcPhone .lbc-chat .lbc-b')];return bs.length>=2&&bs[bs.length-1].classList.contains('lbc-pop')&&!bs[0].classList.contains('lbc-pop');});
+  A.banner=await p.evaluate(async()=>{phNotify('Immo','Test',2);await new Promise(r=>setTimeout(r,400));const n=document.getElementById('phNotif');return !n.hidden&&n.classList.contains('on')&&getComputedStyle(n).opacity==='1';});
+  A.visible=await p.evaluate(async()=>{await new Promise(r=>setTimeout(r,500));return [...document.querySelectorAll('#lbcPhone .lbc-app,#lbcPhone .lbc-body,#lbcPhone .lbc-b')].every(e=>getComputedStyle(e).opacity==='1');});
+  await p.click('#lbcPhone button.lbc-x');
+  A.closing=rm==='reduce'||await p.evaluate(()=>{const ph=document.getElementById('lbcPhone');return !ph.hidden&&ph.classList.contains('ph-out');});
+  A.closed=await p.waitForSelector('#lbcPhone',{state:'hidden',timeout:3000}).then(()=>true,()=>false);
+  A.reopen=await p.click('#lbcFab').then(()=>p.isVisible('#lbcPhone .lbc-app'));
+  Object.entries(A).forEach(([k,v])=>R['anim_'+rm+'_'+k]=v);
+  await cx.close();
+ }
  // 13. vrais clics : accueil → Immo → accepter ; Locataires → choisir ; Alertes → décision ; ordinateur et téléphone
  for(const [w,h,tag] of [[1280,860,'desk'],[390,844,'mob']]){
   p=await page(w,h);
@@ -127,7 +148,7 @@ const { chromium } = require('playwright');
   T.quiet=await p.evaluate(async()=>{let n=0;const ph=document.getElementById('lbcPhone');const mo=new MutationObserver(l=>n+=l.filter(m=>{const el=m.target.nodeType===1?m.target:m.target.parentElement;return !(el&&el.closest('.lbc-clk,.ph-widget'));}).length);   /* l'horloge peut changer de minute */mo.observe(ph,{subtree:true,childList:true,characterData:true});
    lbcPaint();lbcPaint();await new Promise(r=>setTimeout(r,1300));mo.disconnect();return n===0;});
   await p.screenshot({path:require('path').join(process.env.LBC_SHOT||require('os').tmpdir(),'immo-'+tag+'.png')}).catch(()=>{});
-  await p.click('#lbcPhone .lbc-hm');await p.click('#lbcPhone button.ph-x');T.close=await p.isHidden('#lbcPhone');
+  await p.click('#lbcPhone .lbc-hm');await p.click('#lbcPhone button.ph-x');T.close=await p.waitForSelector('#lbcPhone',{state:'hidden',timeout:3000}).then(()=>true,()=>false);
   Object.entries(T).forEach(([k,v])=>R[tag+'_'+k]=v);
   await p.close();
  }

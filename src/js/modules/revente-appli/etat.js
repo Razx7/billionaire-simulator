@@ -80,6 +80,7 @@ function lbcSell(a,c,price){
  L.sold++;L.gain+=profit;a.st=1;c.st=3;lbcMsg(c,2,0,price);
  a.cv.forEach(o=>{if(o!==c&&o.st<2){o.st=4;lbcMsg(o,2,1,0);}});
  if(!offlineRunning&&typeof notice==='function'&&s.notifications!==false)notice('Revendo : '+name+' vendu '+compact(price)+' ('+(profit>=0?'+':'')+compact(profit)+').','good');
+ try{if(typeof phNotify==='function')phNotify('Vendu !',name+' · '+(profit>=0?'+':'')+compact(profit),1,'ok');}catch(e){}
 }
 let lbcNewMsgs=0;
 /* fait avancer l'appli jusqu'à s.t (idempotent : rien ne dépend du moment de l'appel) */

@@ -35,9 +35,9 @@ function lbcScreen(){
     +'<div class="lbc-row">'+button('Accepter '+compact(c.off),'lbcAccept',a.id,c.k,false,'primary')+button('Refuser','lbcRefuse',a.id,c.k)+'</div>'
     +'<div class="lbc-row"><input id="'+id+'" class="lbc-in" type="number" min="1" step="1" inputmode="numeric" value="'+lbcEsc(dv)+'" aria-label="Contre-offre en euros">'
     +button('Contre-offre','lbcCounter',a.id,c.k)+'</div></div>'
-   :c.st===1?'<div class="lbc-wait">'+LBC_NAMES[c.nm]+' réfléchit…</div>':'';
+   :c.st===1?'<div class="lbc-wait">'+LBC_NAMES[c.nm]+' réfléchit<span class="ph-dots"><i></i><i></i><i></i></span></div>':'';
   return '<div class="lbc-top">'+button('‹','lbcBack',0,0,false,'lbc-back')+'<div><b>'+LBC_NAMES[c.nm]+'</b><small>'+P[0]+' · '+lbcEsc(name)+' · affiché '+compact(a.ask)+'</small></div></div>'
-   +'<div class="lbc-chat">'+bub+'</div>'+act;
+   +'<div class="lbc-chat" data-ck="r'+a.id+'-'+c.k+'">'+bub+'</div>'+act;
  }
  if(lbcView.tab===0){
   const ds=L.deals;
@@ -94,7 +94,7 @@ function phHome(){
  const d=new Date();let dt='';try{dt=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}catch(e){}
  const todo=PHONE_APPS.map(a=>{let n=0;try{n=a.badge()|0;}catch(e){}return [a,n];});
  return '<div class="lbc-body ph-home">'+button('×','lbcToggle',0,0,false,'lbc-x ph-x')+'<div class="ph-widget"><b class="ph-time">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</b><small>'+dt+'</small></div>'
-  +'<div class="ph-grid">'+todo.map(([a,n])=>'<button class="ph-app" data-action="phOpen" data-i="'+a.id+'" data-j="0" aria-label="'+a.name+(n?' ('+n+')':'')+'"><span class="ph-ico ph-'+a.cls+'">'+(n?'<em>'+Math.min(n,99)+'</em>':'')+'</span><small>'+a.name+'</small></button>').join('')+'</div>'
+  +'<div class="ph-grid">'+todo.map(([a,n],q)=>'<button class="ph-app" style="--i:'+q+'" data-action="phOpen" data-i="'+a.id+'" data-j="0" aria-label="'+a.name+(n?' ('+n+')':'')+'"><span class="ph-ico ph-'+a.cls+'">'+(n?'<em>'+Math.min(n,99)+'</em>':'')+'</span><small>'+a.name+'</small></button>').join('')+'</div>'
   +'<div class="ph-sum">'+(todo.some(x=>x[1])?todo.filter(x=>x[1]).map(([a,n])=>'<button class="ph-line" data-action="phOpen" data-i="'+a.id+'" data-j="0"><b>'+a.name+'</b><span>'+n+' à traiter</span></button>').join(''):'<p class="lbc-empty">Rien à traiter pour l’instant.</p>')+'</div></div>';
 }
 function lbcPaint(){
@@ -106,33 +106,54 @@ function lbcPaint(){
   fab=document.createElement('button');fab.id='lbcFab';fab.type='button';fab.setAttribute('data-action','lbcToggle');fab.setAttribute('aria-label','Ouvrir le téléphone');
   fab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><em></em>';
   document.body.appendChild(fab);
-  const ph=document.createElement('div');ph.id='lbcPhone';ph.setAttribute('role','dialog');ph.setAttribute('aria-label','Téléphone');ph.hidden=true;document.body.appendChild(ph);
+  const ph=document.createElement('div');ph.id='lbcPhone';ph.setAttribute('role','dialog');ph.setAttribute('aria-label','Téléphone');ph.hidden=true;
+  ph.innerHTML='<div id="phMain"></div><div id="phNotif" hidden></div>';document.body.appendChild(ph);
   ph.addEventListener('input',e=>{if(e.target.id)lbcDraft[e.target.id]=e.target.value;});
  }
  const u=show?phBadge():0;
  const fk=(show?1:0)+'|'+u+'|'+lbcView.open;
- if(fk!==lbcFabLast){lbcFabLast=fk;fab.hidden=!show;fab.querySelector('em').textContent=u?String(Math.min(u,99)):'';fab.classList.toggle('has',u>0);fab.classList.toggle('on',lbcView.open);}
- const ph=byId('lbcPhone');
+ if(fk!==lbcFabLast){lbcFabLast=fk;fab.hidden=!show;fab.querySelector('em').textContent=u?String(Math.min(u,99)):'';fab.classList.toggle('has',u>0);fab.classList.toggle('on',lbcView.open);
+  if(u>phFabU&&show)phRestart(fab,'bump');phFabU=u;}
+ const ph=byId('lbcPhone'),main=byId('phMain');
  const open=show&&lbcView.open;
- if(ph.hidden===open)ph.hidden=!open;
+ /* ouverture : animation d'entrée ; fermeture : glissement vers le bas, puis masqué */
+ if(open){if(ph.hidden||ph.classList.contains('ph-out')){clearTimeout(phOutT);ph.classList.remove('ph-out');ph.hidden=false;phRestart(ph,'ph-in');setTimeout(()=>ph.classList.remove('ph-in'),800);}}
+ else if(!ph.hidden&&!ph.classList.contains('ph-out')){ph.classList.add('ph-out');phOutT=setTimeout(()=>{ph.classList.remove('ph-out');if(!(lbcView.open&&show))ph.hidden=true;},220);}
  if(!open)return;
  {const c=ph.querySelector('.lbc-clk'),v=lbcClock();if(c&&v!==lbcClkLast){lbcClkLast=v;c.innerHTML=v;}}
  if(ph.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
  const h=lbcPhoneHtml(),hk=h.replace(/<span class="lbc-clk">[\s\S]*?<\/span>/,'').replace(/<b class="ph-time">[\s\S]*?<\/small>/,'');
- if(hk!==lbcLast){lbcLast=hk;lbcClkLast=lbcClock();const sc=ph.querySelector('.lbc-body');const top=sc?sc.scrollTop:0;ph.innerHTML=h;const nb=ph.querySelector('.lbc-body');if(nb){nb.scrollTop=lbcView.k>=0?nb.scrollHeight:top;}}
+ if(hk!==lbcLast){lbcLast=hk;lbcClkLast=lbcClock();const sc=main.querySelector('.lbc-body');const top=phAnim?0:sc?sc.scrollTop:0;main.innerHTML=h;
+  const app=main.querySelector('.lbc-app');if(app&&phAnim)app.classList.add('ph-a-'+phAnim);phAnim='';
+  /* nouveaux messages d'une conversation déjà ouverte : seules les nouvelles bulles apparaissent */
+  const ch=main.querySelector('.lbc-chat');
+  if(ch){const k=ch.dataset.ck,bs=ch.querySelectorAll('.lbc-b'),was=phSeen.get(k);if(was!=null&&bs.length>was)for(let i=was;i<bs.length;i++)bs[i].classList.add('lbc-pop');phSeen.set(k,bs.length);}
+  const nb=main.querySelector('.lbc-body');if(nb){nb.scrollTop=lbcView.k>=0||(lbcView.app===2&&typeof imoView!=='undefined'&&imoView.k>=0)?nb.scrollHeight:top;}}
+}
+/* ---------- animations d'ensemble (transform/opacity seulement ; coupées par prefers-reduced-motion) ----------
+   phAnim : transition à jouer au prochain affichage (app : appli ouverte depuis l'accueil, home : retour à l'accueil, fwd : conversation,
+   back : retour, tab : onglet). phNotify : bannière en haut du téléphone (nouveau message, vente). */
+let phAnim='',phOutT=0,phFabU=0,phNotifT=0;
+const phSeen=new Map();
+function phRestart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function phNotify(title,text,app,tone){
+ const n=byId('phNotif');if(!n||!lbcView.open||offlineRunning)return;
+ n.innerHTML='<button class="ph-nt'+(tone==='ok'?' ok':'')+'" data-action="phOpen" data-i="'+(app|0)+'" data-j="0"><span class="ph-ico ph-'+({1:'rv',2:'im',3:'al'}[app]||'al')+'"></span><span><b>'+lbcEsc(title)+'</b><small>'+lbcEsc(text)+'</small></span></button>';
+ n.hidden=false;phRestart(n,'on');clearTimeout(phNotifT);
+ phNotifT=setTimeout(()=>{n.classList.remove('on');n.classList.add('off');setTimeout(()=>{n.classList.remove('off');if(!n.classList.contains('on'))n.hidden=true;},260);},3200);
 }
 /* lecture : ouvrir une conversation ou l'onglet Messages remet les non-lus à zéro */
 function lbcRead(){if(s.v4.lbc&&lbcView.open&&lbcView.app===1&&lbcView.tab===2)s.v4.lbc.u=0;PHONE_APPS.forEach(a=>{if(a.read&&lbcView.open&&lbcView.app===a.id)try{a.read();}catch(e){}});}
 const lbcVal=id=>{const el=byId(id);const v=Math.round(Number(el?el.value:lbcDraft[id]));if(!Number.isFinite(v)||v<1)throw Error('Saisis un prix valide.');return v;};
 Object.assign(actions,{
  lbcToggle:()=>{lbcView.open=!lbcView.open;if(lbcView.open){lbcSync();if(lbcView.app===1&&s.v4.lbc.u&&lbcView.tab!==2){lbcView.tab=2;lbcView.k=-1;}lbcRead();}lbcLast='';lbcPaint();},
- phHome:()=>{lbcView.app=0;lbcView.k=-1;lbcLast='';lbcPaint();},
- phOpen:(i,j)=>{const a=PHONE_APPS.find(x=>x.id===(i|0));lbcView.open=true;lbcView.app=a?a.id:0;lbcView.tab=0;lbcView.k=-1;
+ phHome:()=>{if(lbcView.app)phAnim='home';lbcView.app=0;lbcView.k=-1;lbcLast='';lbcPaint();},
+ phOpen:(i,j)=>{const a=PHONE_APPS.find(x=>x.id===(i|0));phAnim=lbcView.open&&lbcView.app!==(a?a.id:0)?'app':'';lbcView.open=true;lbcView.app=a?a.id:0;lbcView.tab=0;lbcView.k=-1;
   if(a&&a.open)a.open(j|0);else if(a&&a.id===1){lbcSync();if(s.v4.lbc.u){lbcView.tab=2;}}
   lbcRead();lbcLast='';lbcPaint();},
- lbcTab:i=>{lbcView.tab=clip(i|0,0,2);lbcView.k=-1;lbcRead();lbcLast='';lbcPaint();},
- lbcConv:(i,j)=>{lbcView.app=1;lbcView.tab=2;lbcView.ad=i;lbcView.k=j;lbcRead();lbcLast='';lbcPaint();},
- lbcBack:()=>{lbcView.k=-1;lbcLast='';lbcPaint();},
+ lbcTab:i=>{if((i|0)!==lbcView.tab||lbcView.k>=0)phAnim='tab';lbcView.tab=clip(i|0,0,2);lbcView.k=-1;lbcRead();lbcLast='';lbcPaint();},
+ lbcConv:(i,j)=>{phAnim='fwd';lbcView.app=1;lbcView.tab=2;lbcView.ad=i;lbcView.k=j;lbcRead();lbcLast='';lbcPaint();},
+ lbcBack:()=>{phAnim='back';lbcView.k=-1;lbcLast='';lbcPaint();},
  lbcBuy:i=>{
   lbcSync();const L=s.v4.lbc,d=L.deals.find(x=>x.id===i);
   if(!d)throw Error('Cette annonce n’est plus disponible.');
@@ -196,5 +217,5 @@ function lbcCard(){
  return a>=0&&b>a?h.slice(0,a)+lbcCard()+h.slice(b):h+lbcCard();
 };}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{lbcPaint();}catch(e){}return r;};}
-setInterval(()=>{try{if(typeof session!=='undefined'&&session&&!offlineRunning&&lbcOn()){const n0=lbcNewMsgs;lbcSync();if(lbcNewMsgs>n0&&!lbcView.open&&s.notifications!==false)notice('Revendo : nouveau message d’un acheteur.','info');lbcRead();lbcPaint();}}catch(e){}},1000);
+setInterval(()=>{try{if(typeof session!=='undefined'&&session&&!offlineRunning&&lbcOn()){const n0=lbcNewMsgs;lbcSync();if(lbcNewMsgs>n0&&!lbcView.open&&s.notifications!==false)notice('Revendo : nouveau message d’un acheteur.','info');if(lbcNewMsgs>n0&&lbcView.open&&!(lbcView.app===1&&lbcView.tab===2))phNotify('Revendo','Nouveau message d’un acheteur',1);lbcRead();lbcPaint();}}catch(e){}},1000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lbcView.open){lbcView.open=false;lbcPaint();}});

@@ -13,7 +13,7 @@
 #lbcFab.has{animation:lbcRing 1.2s ease-in-out 2}
 @keyframes lbcRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
 #lbcPhone{position:fixed;right:22px;bottom:142px;z-index:47;width:340px;height:min(640px,calc(100vh - 170px));animation:lbcUp .28s cubic-bezier(.2,.8,.2,1)}
-#lbcPhone[hidden]{display:none}
+#lbcPhone[hidden],#lbcFab[hidden]{display:none!important}
 @keyframes lbcUp{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 .lbc-frame{position:relative;height:100%;padding:12px 10px 14px;border-radius:40px;background:linear-gradient(150deg,#2a2d35,#0d0f13);
  box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #3a3e48,inset 0 0 0 4px #0b0c0f;display:flex;flex-direction:column}
@@ -131,3 +131,61 @@
 .al-up{color:#0f7a4c!important}.al-down{color:#c2410c!important}
 .imo-card-page{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .imo-card-page p{margin:4px 0 0}
+/* ===== animations d'ensemble du téléphone (transform/opacity ; aucune boucle permanente ; état de départ dans les images clés seulement,
+   pour qu'avec prefers-reduced-motion (animations coupées) tout reste visible) ===== */
+#phMain{height:100%}
+#lbcPhone{animation:none;transform-origin:85% 100%}
+#lbcPhone.ph-in{animation:phIn .34s cubic-bezier(.2,.9,.25,1.08) both}
+#lbcPhone.ph-out{animation:phOut .22s cubic-bezier(.4,0,.8,.4) both;pointer-events:none}
+@keyframes phIn{from{opacity:0;transform:translateY(40px) scale(.86) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes phOut{to{opacity:0;transform:translateY(36px) scale(.9) rotate(1.5deg)}}
+/* applis : ouverture depuis l'icône, retour à l'accueil, conversations, onglets */
+.lbc-app.ph-a-app{animation:phApp .32s cubic-bezier(.2,.8,.2,1) both;transform-origin:30% 30%}
+@keyframes phApp{from{opacity:0;transform:scale(.6);border-radius:30px}to{opacity:1;transform:none}}
+.lbc-app.ph-a-home .ph-widget{animation:phDrop .4s cubic-bezier(.2,.8,.2,1) both}
+.lbc-app.ph-a-home{animation:phHomeIn .3s ease both}
+@keyframes phHomeIn{from{opacity:.4;transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes phDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.lbc-app.ph-a-fwd .lbc-body{animation:phFwd .28s cubic-bezier(.2,.8,.2,1) both}
+.lbc-app.ph-a-back .lbc-body{animation:phBack .28s cubic-bezier(.2,.8,.2,1) both}
+.lbc-app.ph-a-tab .lbc-body{animation:phTab .24s ease both}
+@keyframes phFwd{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes phBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes phTab{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* accueil : icônes en cascade à l'ouverture du téléphone et au retour */
+#lbcPhone.ph-in .ph-app,.lbc-app.ph-a-home .ph-app{animation:phIcon .42s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.08s + var(--i,0)*.06s)}
+#lbcPhone.ph-in .ph-line,.lbc-app.ph-a-home .ph-line{animation:phTab .35s ease both;animation-delay:.25s}
+@keyframes phIcon{from{opacity:0;transform:translateY(16px) scale(.6)}to{opacity:1;transform:none}}
+.ph-ico em{animation:phBadge .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes phBadge{from{transform:scale(0)}to{transform:none}}
+/* bulles : seules les nouvelles apparaissent */
+.lbc-b.lbc-pop{animation:phPop .34s cubic-bezier(.3,1.4,.5,1) both}
+.lbc-w0.lbc-pop{transform-origin:0 100%}.lbc-w1.lbc-pop{transform-origin:100% 100%}
+@keyframes phPop{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
+/* « réfléchit… » : trois points (seulement pendant qu'une conversation attend, téléphone ouvert) */
+.ph-dots{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}
+.ph-dots i{width:5px;height:5px;border-radius:50%;background:#8a93a5;animation:phDot 1.1s ease-in-out infinite}
+.ph-dots i:nth-child(2){animation-delay:.15s}.ph-dots i:nth-child(3){animation-delay:.3s}
+@keyframes phDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+/* boutons qui s'enfoncent */
+#lbcPhone button{transition:transform .12s ease,box-shadow .2s,background-color .2s}
+#lbcPhone button:active:not(:disabled){transform:scale(.95)}
+#lbcPhone button.ph-app:active .ph-ico{transform:scale(.88)}
+/* bouton flottant : rebond quand un nouvel élément arrive */
+#lbcFab.bump{animation:phBump .5s cubic-bezier(.3,1.6,.5,1)}
+#lbcFab.bump em{animation:phBadge .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes phBump{0%{transform:none}30%{transform:scale(1.18)}60%{transform:scale(.94)}100%{transform:none}}
+/* bannière de notification en haut du téléphone */
+#phNotif{position:absolute;left:18px;right:18px;top:44px;z-index:5;transform:translateY(-130%);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.25,1.1),opacity .25s}
+#phNotif.on{transform:none;opacity:1}
+#phNotif.off{transform:translateY(-130%);opacity:0}
+#phNotif[hidden]{display:none}
+#lbcPhone button.ph-nt{display:flex;align-items:center;gap:10px;width:100%;min-height:0;padding:9px 12px;border-radius:16px;border:0;text-align:left;
+ background:rgba(250,251,253,.96);color:#1d2330;box-shadow:0 12px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.ph-nt .ph-ico{flex:none;width:34px;height:34px;border-radius:10px;background-size:20px;box-shadow:none}
+.ph-nt>span:last-child{display:flex;flex-direction:column;min-width:0}
+.ph-nt b{font-size:.8rem}.ph-nt small{font-size:.74rem;color:#4a5263;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbcPhone button.ph-nt.ok{background:linear-gradient(135deg,#e3fbf0,#fff)}
+.ph-nt.ok b{color:#0f7a4c}
+@media(max-width:700px){#phNotif{left:14px;right:14px;top:40px}}
+@media(prefers-reduced-motion:reduce){#phNotif{transform:none}#phNotif.off{opacity:0}}

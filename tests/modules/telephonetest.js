@@ -105,7 +105,7 @@ const { chromium } = require('playwright');
    const sb=document.querySelector('#lbcPhone .lbc-sb').textContent;return /^\d\d:\d\d$/.test(hm)&&(hm===want||d.getSeconds()<2)&&!/Jour/.test(sb)&&sb.includes(String(d.getDate()));});
   T.inside=await p.evaluate(()=>{const r=document.querySelector('#lbcPhone .lbc-frame').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth+1;});
   await p.screenshot({path:require('path').join(process.env.LBC_SHOT||require('os').tmpdir(),'lbc-'+tag+'.png')}).catch(()=>{});
-  await p.click('#lbcPhone button.lbc-x');T.close=await p.isHidden('#lbcPhone');
+  await p.click('#lbcPhone button.lbc-x');T.close=await p.waitForSelector('#lbcPhone',{state:'hidden',timeout:3000}).then(()=>true,()=>false);
   Object.entries(T).forEach(([k,v])=>R[tag+'_'+k]=v);
   await p.close();
  }

@@ -93,6 +93,7 @@ function imoSell(a,c,price){
  a.st=1;c.st=3;lbcMsg(c,2,0,price);
  a.cv.forEach(o=>{if(o!==c&&o.st<2){o.st=4;lbcMsg(o,2,1,0);}});
  if(!offlineRunning&&typeof notice==='function'&&s.notifications!==false)notice('Immo : '+imoName(p.type)+' vendu '+compact(price)+' à '+IMO_NAMES[c.nm]+'.','good');
+ try{phNotify('Vendu !',imoName(p.type)+' · '+compact(price),2,'ok');}catch(e){}
  return true;
 }
 const imoOcc=p=>p&&p.lease&&!(p.empty>0)&&p.ready<=s.t;
@@ -195,9 +196,9 @@ function imoScreen(){
     +'<div class="lbc-row">'+button('Accepter '+compact(c.off),'imoAccept',a.id,c.k,false,'primary')+button('Refuser','imoRefuse',a.id,c.k)+'</div>'
     +'<div class="lbc-row"><input id="'+id+'" class="lbc-in" type="number" min="1" step="1" inputmode="numeric" value="'+lbcEsc(dv)+'" aria-label="Contre-offre en euros">'
     +button('Contre-offre','imoCounter',a.id,c.k)+'</div></div>'
-   :c.st===1?'<div class="lbc-wait">'+IMO_NAMES[c.nm]+' réfléchit…</div>':'';
+   :c.st===1?'<div class="lbc-wait">'+IMO_NAMES[c.nm]+' réfléchit<span class="ph-dots"><i></i><i></i><i></i></span></div>':'';
   return '<div class="lbc-top">'+button('‹','imoBack',0,0,false,'lbc-back')+'<div><b>'+IMO_NAMES[c.nm]+'</b><small>'+P[0]+' · '+lbcEsc(imoName(a.ty))+' · affiché '+compact(a.ask)+'</small></div></div>'
-   +'<div class="lbc-chat">'+bub+'</div>'+act;
+   +'<div class="lbc-chat" data-ck="i'+a.id+'-'+c.k+'">'+bub+'</div>'+act;
  }
  if(imoView.tab===0){
   const P=s.v4.ext.reno.projects,works=P.filter(p=>p&&p.end>s.t);
@@ -243,9 +244,9 @@ PHONE_APPS.push({id:2,name:'Immo',cls:'im',badge:imoDue,html:imoHtml,open:j=>{im
 
 const imoFind=(i,j)=>{imoSync();const a=s.v4.imo.sales.find(x=>x.id===i&&x.st===0),c=a&&a.cv.find(x=>x.k===j&&x.st===0);return [a,c];};
 Object.assign(actions,{
- imoTab:i=>{imoView.tab=clip(i|0,0,1);imoView.k=-1;lbcLast='';lbcPaint();},
- imoConv:(i,j)=>{lbcView.app=2;imoView.tab=0;imoView.ad=i;imoView.k=j;lbcLast='';lbcPaint();},
- imoBack:()=>{imoView.k=-1;lbcLast='';lbcPaint();},
+ imoTab:i=>{if((i|0)!==imoView.tab||imoView.k>=0)phAnim='tab';imoView.tab=clip(i|0,0,1);imoView.k=-1;lbcLast='';lbcPaint();},
+ imoConv:(i,j)=>{phAnim='fwd';lbcView.app=2;imoView.tab=0;imoView.ad=i;imoView.k=j;lbcLast='';lbcPaint();},
+ imoBack:()=>{phAnim='back';imoView.k=-1;lbcLast='';lbcPaint();},
  imoAccept:(i,j)=>{
   const [a,c]=imoFind(i,j);if(!c)throw Error('Cette offre n’est plus valable.');
   lbcMsg(c,1,30,c.off);if(!imoSell(a,c,c.off))throw Error('Ce bien a déjà été vendu.');lbcLast='';
@@ -289,4 +290,4 @@ uiActions('imoTab','imoConv','imoBack');
 onEnsure(ensureImo);
 onDay(()=>{try{imoSync();}catch(e){}});
 setInterval(()=>{try{if(typeof session!=='undefined'&&session&&!offlineRunning&&lbcOn()){const n0=imoNew;imoSync();
- if(imoNew>n0&&!lbcView.open&&s.notifications!==false)notice(imoNewTxt,'info');}}catch(e){}},1000);
+ if(imoNew>n0&&!lbcView.open&&s.notifications!==false)notice(imoNewTxt,'info');if(imoNew>n0&&lbcView.open)phNotify('Immo',imoNewTxt.replace(/^Immo : /,''),2);}}catch(e){}},1000);

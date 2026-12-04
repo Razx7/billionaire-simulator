@@ -1690,10 +1690,10 @@ lbcStockCount · const · modules/revente-appli/etat.js:64
 lbcDeals · fn · modules/revente-appli/etat.js:66
 lbcMsg · fn · modules/revente-appli/etat.js:74
 lbcSell · fn · modules/revente-appli/etat.js:76
-lbcNewMsgs · let · modules/revente-appli/etat.js:84
-lbcSync · fn · modules/revente-appli/etat.js:86
-lbcText · fn · modules/revente-appli/etat.js:126
-lbcWorth · const · modules/revente-appli/etat.js:134
+lbcNewMsgs · let · modules/revente-appli/etat.js:85
+lbcSync · fn · modules/revente-appli/etat.js:87
+lbcText · fn · modules/revente-appli/etat.js:127
+lbcWorth · const · modules/revente-appli/etat.js:135
 
 ## modules/revente-appli/telephone.js
 lbcView · const · modules/revente-appli/telephone.js:8
@@ -1713,9 +1713,13 @@ lbcPhoneHtml · fn · modules/revente-appli/telephone.js:80
 lbcRevendoHtml · fn · modules/revente-appli/telephone.js:87
 phHome · fn · modules/revente-appli/telephone.js:93
 lbcPaint · fn · modules/revente-appli/telephone.js:100
-lbcRead · fn · modules/revente-appli/telephone.js:125
-lbcVal · const · modules/revente-appli/telephone.js:126
-lbcCard · fn · modules/revente-appli/telephone.js:186
+phAnim · let · modules/revente-appli/telephone.js:136
+phSeen · const · modules/revente-appli/telephone.js:137
+phRestart · fn · modules/revente-appli/telephone.js:138
+phNotify · fn · modules/revente-appli/telephone.js:139
+lbcRead · fn · modules/revente-appli/telephone.js:146
+lbcVal · const · modules/revente-appli/telephone.js:147
+lbcCard · fn · modules/revente-appli/telephone.js:207
 
 ## modules/revente-appli/immo.js
 IMO_BUYERS · const · modules/revente-appli/immo.js:14
@@ -1734,15 +1738,15 @@ imoFirst · const · modules/revente-appli/immo.js:72
 imoText · fn · modules/revente-appli/immo.js:73
 imoEvent · fn · modules/revente-appli/immo.js:81
 imoSell · fn · modules/revente-appli/immo.js:83
-imoOcc · const · modules/revente-appli/immo.js:98
-imoSync · fn · modules/revente-appli/immo.js:100
-imoCand · fn · modules/revente-appli/immo.js:175
-imoReqCost · fn · modules/revente-appli/immo.js:176
-imoDue · const · modules/revente-appli/immo.js:181
-imoView · const · modules/revente-appli/immo.js:185
-imoScreen · fn · modules/revente-appli/immo.js:186
-imoHtml · fn · modules/revente-appli/immo.js:235
-imoFind · const · modules/revente-appli/immo.js:244
+imoOcc · const · modules/revente-appli/immo.js:99
+imoSync · fn · modules/revente-appli/immo.js:101
+imoCand · fn · modules/revente-appli/immo.js:176
+imoReqCost · fn · modules/revente-appli/immo.js:177
+imoDue · const · modules/revente-appli/immo.js:182
+imoView · const · modules/revente-appli/immo.js:186
+imoScreen · fn · modules/revente-appli/immo.js:187
+imoHtml · fn · modules/revente-appli/immo.js:236
+imoFind · const · modules/revente-appli/immo.js:245
 
 ## modules/revente-appli/alertes.js
 alIncoming · fn · modules/revente-appli/alertes.js:7
@@ -1881,14 +1885,14 @@ hrFocus · ui/registre-pages-et-actions.js:5
 hrHire · modules/responsable-rh.js:47
 hrSelectAll · ui/registre-pages-et-actions.js:7
 hrToggle · modules/responsable-rh.js:48
-imoAccept · modules/revente-appli/immo.js:249
-imoBack · modules/revente-appli/immo.js:248
-imoConv · modules/revente-appli/immo.js:247
-imoCounter · modules/revente-appli/immo.js:254
-imoRefuse · modules/revente-appli/immo.js:253
-imoReq · modules/revente-appli/immo.js:270
-imoTab · modules/revente-appli/immo.js:246
-imoTenant · modules/revente-appli/immo.js:261
+imoAccept · modules/revente-appli/immo.js:250
+imoBack · modules/revente-appli/immo.js:249
+imoConv · modules/revente-appli/immo.js:248
+imoCounter · modules/revente-appli/immo.js:255
+imoRefuse · modules/revente-appli/immo.js:254
+imoReq · modules/revente-appli/immo.js:271
+imoTab · modules/revente-appli/immo.js:247
+imoTenant · modules/revente-appli/immo.js:262
 import · ui/actions-de-base.js:143
 insure · ui/actions-etendues.js:160
 ipo · ui/actions-etendues.js:95
@@ -1900,16 +1904,16 @@ jvCancel · modules/coentreprises.js:130
 jvDecline · modules/coentreprises.js:129
 jvLeave · modules/coentreprises.js:141
 jvPropose · modules/coentreprises.js:101
-lbcAccept · modules/revente-appli/telephone.js:161
-lbcBack · modules/revente-appli/telephone.js:135
-lbcBuy · modules/revente-appli/telephone.js:136
-lbcConv · modules/revente-appli/telephone.js:134
-lbcCounter · modules/revente-appli/telephone.js:170
-lbcList · modules/revente-appli/telephone.js:146
-lbcRefuse · modules/revente-appli/telephone.js:166
-lbcTab · modules/revente-appli/telephone.js:133
-lbcToggle · modules/revente-appli/telephone.js:128
-lbcWithdraw · modules/revente-appli/telephone.js:154
+lbcAccept · modules/revente-appli/telephone.js:182
+lbcBack · modules/revente-appli/telephone.js:156
+lbcBuy · modules/revente-appli/telephone.js:157
+lbcConv · modules/revente-appli/telephone.js:155
+lbcCounter · modules/revente-appli/telephone.js:191
+lbcList · modules/revente-appli/telephone.js:167
+lbcRefuse · modules/revente-appli/telephone.js:187
+lbcTab · modules/revente-appli/telephone.js:154
+lbcToggle · modules/revente-appli/telephone.js:149
+lbcWithdraw · modules/revente-appli/telephone.js:175
 lean · ui/actions-etendues.js:41
 lease · ui/actions-de-base.js:29
 legacyTech · ui/actions-etendues.js:208
@@ -1948,8 +1952,8 @@ patentLicense · modules/ext/actions.js:40
 pause · ui/actions-de-base.js:136
 period · ui/actions-etendues.js:209
 periodic · ui/actions-etendues.js:192
-phHome · modules/revente-appli/telephone.js:129
-phOpen · modules/revente-appli/telephone.js:130
+phHome · modules/revente-appli/telephone.js:150
+phOpen · modules/revente-appli/telephone.js:151
 premium · ui/actions-de-base.js:12
 prestige · ui/actions-etendues.js:197
 qdChoose · modules/decisions-rapides.js:70

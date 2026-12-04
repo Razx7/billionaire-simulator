@@ -13,6 +13,7 @@ Le jeu est assemblé par couches : une action, une page ou une fonction peut êt
 - page `dashboard` : effective **modules/tableau-pilotage.js:101 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → dashboardV2, modules/tableau-de-bord.js:162 → dashboardPage
 - page `news` : effective **ui/navigation-domaines.js:48 → newsV2** · masquée(s) : ui/registre-pages-et-actions.js:1 → newsV2
 - page `settings` : effective **modules/ouverture-progressive.js:79 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → settingsV2, modules/tutoriel-guide.js:216 → function()
+- page `sidehustle` : effective **modules/revente-appli/telephone.js:159 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → sideHustlePage
 
 ## Chaînes d'enveloppes (une fonction réaffectée appelle l'ancienne)
 
@@ -32,3 +33,4 @@ Ordre d'exécution : la **dernière** enveloppe est appelée en premier, puis el
 - `dashboardPage` (page `dashboard`, définie ailleurs puis remplacée)
 - `newsV2` (page `news`, définie ailleurs puis remplacée)
 - `settingsV2` (page `settings`, définie ailleurs puis remplacée)
+- `sideHustlePage` (page `sidehustle`, définie ailleurs puis remplacée)

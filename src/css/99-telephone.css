@@ -1,0 +1,73 @@
+/* ===== Revendo : téléphone flottant (modules/revente-appli/telephone.js) =====
+   Bouton rond en bas à droite (au-dessus de la barre d'actions rapides), téléphone par-dessus la page ; l'appli a sa propre
+   palette claire (comme une vraie appli), quel que soit le thème. Animations : transform/opacity seulement. */
+#lbcFab{position:fixed;right:18px;bottom:78px;z-index:46;width:54px;height:54px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+ color:#fff;background:linear-gradient(160deg,#17c3b2,#0b8f8a);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:transform .2s ease}
+#lbcFab:hover{transform:translateY(-2px) scale(1.04)}
+#lbcFab.on{transform:scale(.92)}
+#lbcFab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#lbcFab em{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff4d5e;color:#fff;font:700 .72rem/20px system-ui,sans-serif;font-style:normal;text-align:center;
+ box-shadow:0 0 0 2px #0b1533;opacity:0;transform:scale(.4);transition:opacity .2s,transform .2s}
+#lbcFab.has em{opacity:1;transform:scale(1)}
+#lbcFab.has{animation:lbcRing 1.2s ease-in-out 2}
+@keyframes lbcRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+#lbcPhone{position:fixed;right:22px;bottom:142px;z-index:47;width:340px;height:min(640px,calc(100vh - 170px));animation:lbcUp .28s cubic-bezier(.2,.8,.2,1)}
+#lbcPhone[hidden]{display:none}
+@keyframes lbcUp{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.lbc-frame{position:relative;height:100%;padding:12px 10px 14px;border-radius:40px;background:linear-gradient(150deg,#2a2d35,#0d0f13);
+ box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #3a3e48,inset 0 0 0 4px #0b0c0f;display:flex;flex-direction:column}
+.lbc-notch{position:absolute;top:12px;left:50%;width:96px;height:22px;margin-left:-48px;border-radius:0 0 14px 14px;background:#0b0c0f;z-index:2}
+.lbc-sb{display:flex;justify-content:space-between;padding:4px 20px 6px;font:600 .72rem system-ui,sans-serif;color:#e8eaee;background:#0f1115;border-radius:30px 30px 0 0}
+.lbc-app{flex:1;min-height:0;display:flex;flex-direction:column;background:#f4f5f7;color:#1d2330;border-radius:0 0 30px 30px;overflow:hidden;font-family:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+.lbc-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid #e3e6ec}
+.lbc-head b{font-size:1.15rem;letter-spacing:-.02em;color:#0b8f8a}
+#lbcPhone button.lbc-x,#lbcPhone button.lbc-back{min-width:0;width:32px;height:32px;padding:0;border-radius:50%;background:#eef0f4;color:#1d2330;border:0;font-size:1.2rem;line-height:1;box-shadow:none}
+.lbc-body{flex:1;min-height:0;overflow-y:auto;padding:10px 12px;overscroll-behavior:contain}
+.lbc-body h4{margin:12px 2px 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#6a7385}
+.lbc-hint{margin:2px 2px 10px;font-size:.78rem;color:#6a7385}.lbc-hint.warn{color:#c2410c}
+.lbc-empty{margin:30px 8px;text-align:center;color:#6a7385;font-size:.86rem}
+.lbc-card{display:flex;gap:10px;padding:10px;margin-bottom:8px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.lbc-c{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lbc-c b{font-size:.86rem;line-height:1.2;color:#1d2330}
+.lbc-c small{font-size:.72rem;color:#6a7385}
+.lbc-p{font-weight:800;font-size:1rem;color:#0b8f8a}
+.lbc-ph{flex:none;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(150deg,#dff6f3,#c2ebe6)}
+.lbc-ph0::after{content:"👕"}.lbc-ph1::after{content:"🎮"}.lbc-ph2::after{content:"📱"}.lbc-ph3::after{content:"🚲"}.lbc-ph4::after{content:"🖥"}
+.lbc-ph1{background:linear-gradient(150deg,#ece3ff,#d6c8fb)}.lbc-ph2{background:linear-gradient(150deg,#e2ecff,#c6d7fb)}.lbc-ph3{background:linear-gradient(150deg,#fff0dc,#fbdcb4)}.lbc-ph4{background:linear-gradient(150deg,#ffe2e6,#f9c4cc)}
+.lbc-tag{align-self:flex-start;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:700;background:#eef0f4;color:#4a5263}
+.lbc-tag.ok{background:#dcf7ea;color:#0f7a4c}.lbc-tag.warn{background:#ffeedd;color:#b4530b}.lbc-tag.hot{background:#dff6f3;color:#0b8f8a}
+#lbcPhone .lbc-c>button,#lbcPhone .lbc-row button,#lbcPhone .lbc-act button{min-height:34px;padding:6px 12px;border-radius:10px;font-size:.82rem;border:1px solid #d6dae2;background:#fff;color:#1d2330;box-shadow:none;background-image:none}
+#lbcPhone .lbc-c>button{align-self:flex-start;margin-top:3px}
+#lbcPhone button.primary{background:#0b8f8a;border-color:#0b8f8a;color:#fff}
+#lbcPhone button:disabled{opacity:.45}
+.lbc-row{display:flex;gap:6px;align-items:center;margin-top:4px}
+.lbc-in{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:10px;border:1px solid #cfd4dd;background:#fff;color:#1d2330;font:600 .86rem system-ui,sans-serif}
+.lbc-tabs{display:flex;background:#fff;border-top:1px solid #e3e6ec}
+#lbcPhone button.lbc-tab{flex:1;position:relative;min-height:46px;padding:6px 2px;border:0;border-radius:0;background:none;color:#6a7385;font-size:.78rem;font-weight:700;box-shadow:none}
+#lbcPhone button.lbc-tab.on{color:#0b8f8a;box-shadow:inset 0 3px 0 #0b8f8a}
+.lbc-tab em{position:absolute;top:6px;right:18%;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff4d5e;color:#fff;font:700 .64rem/16px system-ui;font-style:normal}
+#lbcPhone button.lbc-conv{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border-radius:14px;border:1px solid transparent;background:#fff;color:#1d2330;box-shadow:0 1px 3px rgba(20,30,60,.08);min-height:0}
+.lbc-conv b{font-size:.88rem}.lbc-conv small{grid-column:2;grid-row:1;font-size:.7rem;color:#6a7385;text-align:right;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbc-conv span{grid-column:1/-1;font-size:.78rem;color:#4a5263;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbc-conv i{grid-column:1/-1;font-style:normal;font-size:.74rem;font-weight:800;color:#0b8f8a}
+#lbcPhone button.lbc-conv.due{border-color:#17c3b2}
+.lbc-top{display:flex;align-items:center;gap:10px;margin:-10px -12px 8px;padding:8px 12px;background:#fff;border-bottom:1px solid #e3e6ec;position:sticky;top:-10px;z-index:1}
+.lbc-top b{display:block;font-size:.92rem}.lbc-top small{font-size:.7rem;color:#6a7385}
+.lbc-chat{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.lbc-b{max-width:82%;padding:8px 11px;border-radius:16px;font-size:.84rem;line-height:1.3}
+.lbc-w0{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(20,30,60,.08)}
+.lbc-w1{align-self:flex-end;background:#0b8f8a;color:#fff;border-bottom-right-radius:4px}
+.lbc-w2{align-self:center;max-width:92%;background:#e8ebf0;color:#4a5263;font-size:.74rem;border-radius:10px}
+.lbc-act{position:sticky;bottom:-10px;margin:4px -12px -10px;padding:8px 12px 10px;background:#f4f5f7;border-top:1px solid #e3e6ec}
+.lbc-act .lbc-row button.primary{flex:1}
+.lbc-wait{margin:6px 0;text-align:center;font-size:.78rem;color:#6a7385;font-style:italic}
+.lbc-card-page{display:flex;gap:16px;align-items:center}
+.lbc-pic{flex:none;width:64px;height:100px;border-radius:14px;background:linear-gradient(160deg,#17c3b2,#0b8f8a);box-shadow:inset 0 0 0 3px #10141c,0 8px 20px rgba(0,0,0,.35)}
+@media(max-width:700px){
+ #lbcFab{right:12px;bottom:70px;width:50px;height:50px}
+ #lbcPhone{left:8px;right:8px;bottom:8px;top:8px;width:auto;height:auto}
+ .lbc-frame{border-radius:30px}
+ .lbc-card-page{flex-direction:column;align-items:stretch}.lbc-pic{display:none}
+}
+@media(prefers-reduced-motion:reduce){#lbcPhone,#lbcFab.has{animation:none}#lbcFab,#lbcFab em{transition:none}}

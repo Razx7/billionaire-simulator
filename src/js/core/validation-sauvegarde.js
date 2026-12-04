@@ -1,5 +1,6 @@
 function validate(data){
  data=migrate(data);
+ if(data&&typeof data==='object')for(const k of ['cash','saving','taxDue','mined'])if(typeof data[k]==='number'&&data[k]>LIMIT)data[k]=LIMIT; /* plafond du jeu : on ramène au lieu de rejeter la partie */
  const ensure=(ok)=>{if(!ok)throw Error('Sauvegarde invalide ou incompatible.');};
  const numeric=(n,min=0,max=LIMIT)=>ensure(typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max);
  const integer=(n,min,max)=>{numeric(n,min,max);ensure(Number.isInteger(n));};

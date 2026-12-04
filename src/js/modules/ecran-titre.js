@@ -69,7 +69,8 @@ function tiNewOpen(){
  setTimeout(()=>{const i=form.querySelector('input[name="tiName"]');if(i&&tiOpen)i.focus({preventScroll:true});},120);
 }
 /* [id, libellé, fond, panneau, bordure, texte, discret, accent, gain, perte] : copie des variables des thèmes pour l'aperçu */
-const TI_THEMES=[['empire','Empire (nuit vitrée)','#050b1f','#0b1533','#1f3270','#eaf1ff','#93a6d8','#4da3ff','#36e0a0','#ff7a90'],
+const TI_THEMES=[['prestige','Prestige (noir et or)','#070605','#16130e','#5a4a2c','#f6efe0','#b7a98c','#e3c27a','#8fd9a8','#ff8f80'],
+ ['empire','Empire (nuit vitrée)','#050b1f','#0b1533','#1f3270','#eaf1ff','#93a6d8','#4da3ff','#36e0a0','#ff7a90'],
  ['original','Original (vert & or)','#0b100f','#111b19','#283c35','#f2f3ed','#9eb2a9','#e9c47d','#6ee5ae','#ff9c9c'],
  ['slate','Galerie (clair)','#eef0f6','#ffffff','#d6dae8','#0a0e2a','#566079','#1b2cf0','#0b7a4f','#c4203d'],
  ['emerald','Nuit (bleu)','#070a1c','#0e1330','#252d5c','#eceeff','#9ba4d8','#8a98ff','#4fe3a1','#ff8097'],
@@ -82,7 +83,7 @@ function tiPreview(k){
 }
 function tiSettingsOpen(){
  const el=byId('title'),box=byId('tiNew');if(!box)return;
- const cur=document.body.dataset.theme||'empire',p=AMB.prefs;
+ const cur=document.body.dataset.theme||'prestige',p=AMB.prefs;
  box.innerHTML='<form id="tiForm" autocomplete="off"><h2>Paramètres</h2>'
   +'<fieldset class="ti-f"><legend>Thème visuel</legend><div class="ti-chips">'+TI_THEMES.map(([k,n,c2,c3,c4,c5,c6,c7,c8])=>'<label class="ti-chip"><input type="radio" name="tiTheme" value="'+k+'"'+(k===cur?' checked':'')+'><span><i class="ti-sw" style="background:linear-gradient(90deg,'+c2+' 0 34%,'+c7+' 34% 67%,'+c8+' 67%)"></i>'+n+'</span></label>').join('')+'</div></fieldset><div id="tiPv" aria-live="polite">'+tiPreview(cur)+'</div>'
   +'<fieldset class="ti-f"><legend>Son</legend><div class="ti-chips"><label class="ti-chip"><input type="checkbox" name="tiMusic"'+(p.music?' checked':'')+'><span>Musique</span></label></div></fieldset>'

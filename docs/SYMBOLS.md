@@ -43,8 +43,8 @@ SAVE_GROUP · const · core/emplacements-et-themes.js:3
 THEME_KEY · const · core/emplacements-et-themes.js:4
 VALID_THEMES · const · core/emplacements-et-themes.js:5
 readThemePreference · fn · core/emplacements-et-themes.js:6
-writeThemePreference · fn · core/emplacements-et-themes.js:16
-applyTheme · fn · core/emplacements-et-themes.js:20
+writeThemePreference · fn · core/emplacements-et-themes.js:18
+applyTheme · fn · core/emplacements-et-themes.js:22
 
 ## data/onglets-pays-regions.js
 tabs · const · data/onglets-pays-regions.js:1
@@ -1187,12 +1187,12 @@ tiMenuReady · fn · modules/ecran-titre.js:41
 TI_DIFF · const · modules/ecran-titre.js:46
 tiNewOpen · fn · modules/ecran-titre.js:47
 TI_THEMES · const · modules/ecran-titre.js:72
-tiPreview · fn · modules/ecran-titre.js:78
-tiSettingsOpen · fn · modules/ecran-titre.js:83
-tiNewClose · fn · modules/ecran-titre.js:106
-tiLaunch · fn · modules/ecran-titre.js:111
-tiAct · fn · modules/ecran-titre.js:124
-titleStart · fn · modules/ecran-titre.js:131
+tiPreview · fn · modules/ecran-titre.js:79
+tiSettingsOpen · fn · modules/ecran-titre.js:84
+tiNewClose · fn · modules/ecran-titre.js:107
+tiLaunch · fn · modules/ecran-titre.js:112
+tiAct · fn · modules/ecran-titre.js:125
+titleStart · fn · modules/ecran-titre.js:132
 
 ## modules/menu-prestige.js
 MP_MODES · const · modules/menu-prestige.js:6

@@ -10,7 +10,7 @@ function homeV2(){
   +entry('Budget Sandbox','sandboxCash',25000,'number','min="0" max="10000000000000" step="1"')
   +select('Emplacement de la nouvelle partie','newSlot',populated,newSlot)+'</div><div class="actions">'+button('Lancer une nouvelle partie','newGame',0,0,false,'primary')+'</div></section>'
   +'<section class="card"><h2>Emplacements & Thème</h2><div class="actions">'+populated.map(([k,label],i)=>button(label,'gotoSlot',i,0,false,slot===k?'primary':'')).join('')+'</div>'
-  +'<div class="section">'+select('Thème visuel','themeSelect',[['empire','Empire (nuit vitrée)'],['original','Original (vert & or)'],['slate','Galerie (clair)'],['emerald','Nuit (bleu)'],['terminal','Terminal'],['neon','Néon']],s.theme||'original')+'</div>'
+  +'<div class="section">'+select('Thème visuel','themeSelect',[['prestige','Prestige (noir et or)'],['empire','Empire (nuit vitrée)'],['original','Original (vert & or)'],['slate','Galerie (clair)'],['emerald','Nuit (bleu)'],['terminal','Terminal'],['neon','Néon']],s.theme||'original')+'</div>'
   +'<p class="muted section">Compatibilité totale avec les sauvegardes précédentes.</p></section></div><div class="section">'+guide+'</div>';
 }
 function browserSlotLabel(key,i){

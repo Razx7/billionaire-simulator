@@ -1,0 +1,97 @@
+/* ===== Thème « Prestige » (par défaut) : le noir laqué et l'or du menu principal (css/99-menu-prestige.css) appliqués à tout le jeu =====
+   Mêmes couleurs que l'écran titre : fond #070605, or #e3c27a (clair #fff1c9, sombre #a9772a), texte ivoire #f6efe0, discret #b7a98c,
+   filets d'or, titres à empattements. Chargé après 99-eclat.css : le trio --ax-* est doré et les règles ci-dessous priment. */
+body[data-theme="prestige"]{
+  color-scheme:dark;
+  --base:#070605;--panel:#110f0b;--panel-alt:#1a1711;--line:#3b3222;--ink:#f6efe0;--muted:#b7a98c;
+  --gold:#e3c27a;--accent:#e3c27a;--on-accent:#1d1407;--text:#f6efe0;
+  --green:#8fd9a8;--red:#ff8f80;--cyan:#f0d595;--accent-glow:#e3c27a3d;
+  --bg-grad:radial-gradient(1100px 560px at 10% -10%,rgba(227,194,122,.13),transparent 62%),radial-gradient(800px 480px at 100% 100%,rgba(201,154,69,.08),transparent 62%),#070605;
+  --hero-grad:linear-gradient(135deg,#221c12,#0d0b08);
+  --glass:linear-gradient(180deg,rgba(26,23,18,.86),rgba(10,9,7,.92));--glass-line:rgba(227,194,122,.26);
+  --font-ui:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --font-serif:"Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --font-display:var(--font-serif);
+  --ax-c1:#e3c27a;--ax-c2:#c99a45;--ax-c3:#f7e2a6;--ax-on:#1d1407;--ax-aur:9%;--ax-money:#f3d58a;--ax-shine:rgba(255,241,201,.95);--ax-shadow:rgba(0,0,0,.75);--ax-gl:#4a3c22;
+  --ax-glow:rgba(201,154,69,.45);
+  --ax-aurora:linear-gradient(180deg,#f7e2a6 0,#e3c27a 38%,#c99a45 72%,#e8c983 100%);
+  --ax-soft:linear-gradient(115deg,rgba(227,194,122,.16),rgba(201,154,69,.08));
+  --ax-edge:linear-gradient(135deg,rgba(227,194,122,.55),rgba(227,194,122,.12) 45%,rgba(169,119,42,.1) 75%,rgba(227,194,122,.35));
+  --ax-fortune:linear-gradient(100deg,#b8862f 0,#f3d58a 22%,#fff4cf 32%,#e9c46a 45%,#c99a45 70%,#f1d48a 100%);
+  background:var(--bg-grad);background-attachment:fixed;font-feature-settings:"lnum"
+}
+/* aurore de fond : halos dorés discrets */
+body[data-theme="prestige"]::after{background:radial-gradient(38vmax 26vmax at 18% 26%,rgba(227,194,122,.09),transparent 70%),radial-gradient(34vmax 24vmax at 82% 76%,rgba(255,200,120,.06),transparent 70%)}
+/* menu latéral : skyline réchauffée sous un voile noir */
+body[data-theme="prestige"] aside{background:linear-gradient(180deg,rgba(7,6,5,.96) 0,rgba(7,6,5,.86) 42%,rgba(7,6,5,.45) 100%),linear-gradient(#6b4a18,#6b4a18),var(--img-menu) center bottom/cover no-repeat,#070605;
+  background-blend-mode:normal,color,normal;border-right:1px solid rgba(227,194,122,.18)}
+body[data-theme="prestige"] .logo{color:#1d1407;background:linear-gradient(180deg,#f7e2a6,#e3c27a 40%,#a9772a);box-shadow:0 0 22px rgba(227,194,122,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+body[data-theme="prestige"] .brand strong,body[data-theme="prestige"] .brand b{font-family:var(--font-serif);font-weight:400;letter-spacing:.02em;color:var(--gold)}
+body[data-theme="prestige"] .brand small{color:var(--muted);letter-spacing:.14em}
+body[data-theme="prestige"] .hubs button{border-radius:6px;color:var(--ink);background:transparent;border-color:transparent}
+body[data-theme="prestige"] .hubs .ico{color:var(--gold)}
+body[data-theme="prestige"] .hubs button:hover:not(:disabled):not([aria-current]){background:rgba(227,194,122,.09);border-color:rgba(227,194,122,.2)}
+body[data-theme="prestige"] .hubs button[aria-current]{background:linear-gradient(180deg,#f7e2a6 0,#e3c27a 38%,#c99a45 72%,#e8c983 100%);color:#1d1407;border-color:rgba(255,236,190,.85);
+  box-shadow:0 10px 26px rgba(201,154,69,.3),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(120,80,20,.4);animation:none}
+body[data-theme="prestige"] .hubs button[aria-current] .ico{color:#1d1407}
+body[data-theme="prestige"] .badge{background:#c0392b;color:#fff;box-shadow:0 0 0 1px rgba(255,241,201,.4)}
+/* barre du haut, cartes : laque noire, filet d'or */
+body[data-theme="prestige"] .bar{border-radius:10px;padding:10px 16px;margin-bottom:20px;border:1px solid var(--glass-line);background:linear-gradient(180deg,rgba(26,23,18,.9),rgba(10,9,7,.94));backdrop-filter:blur(8px);
+  box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.07)}
+body[data-theme="prestige"] .bar strong{background:linear-gradient(180deg,#fff4cf 10%,#e3c27a 70%,#c99a45 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(227,194,122,.25))}
+body[data-theme="prestige"] .card,body[data-theme="prestige"] .hero,body[data-theme="prestige"] .table,body[data-theme="prestige"] .dz-hero{border-color:var(--glass-line);border-radius:10px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.06)}
+body[data-theme="prestige"] .card,body[data-theme="prestige"] .hero,body[data-theme="prestige"] .table{background:var(--glass)}
+body[data-theme="prestige"] .card{backdrop-filter:blur(6px)}
+body[data-theme="prestige"] table{background:transparent}
+body[data-theme="prestige"] table th{color:var(--muted);letter-spacing:.06em}
+/* titres à empattements, en or */
+body[data-theme="prestige"] #view .heading h1{font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em;
+  background:linear-gradient(100deg,#b8862f 0,#f3d58a 22%,#fff4cf 32%,#e9c46a 45%,#c99a45 70%,#f1d48a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme="prestige"] #view h2{font-family:var(--font-serif);font-weight:400;letter-spacing:.01em;color:var(--gold)}
+body[data-theme="prestige"] h2.section{display:flex;align-items:center;gap:12px}
+body[data-theme="prestige"] h2.section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(227,194,122,.5),transparent)}
+/* boutons : laque noire à filet d'or ; principal en or */
+body[data-theme="prestige"] button,body[data-theme="prestige"] input,body[data-theme="prestige"] select{border-radius:6px;color:var(--ink);background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(10,9,7,.92));border-color:rgba(227,194,122,.3)}
+body[data-theme="prestige"] input,body[data-theme="prestige"] select{background:rgba(8,7,5,.85)}
+body[data-theme="prestige"] button:hover:not(:disabled){color:#fff;border-color:rgba(227,194,122,.8);background:linear-gradient(180deg,rgba(36,31,23,.9),rgba(14,12,9,.94));box-shadow:0 0 0 1px rgba(227,194,122,.2),0 0 18px rgba(227,194,122,.12)}
+body[data-theme="prestige"] .primary,body[data-theme="prestige"] button.primary{color:#1d1407;border-color:rgba(255,236,190,.85);background:linear-gradient(180deg,#f7e2a6 0,#e3c27a 38%,#c99a45 72%,#e8c983 100%);
+  box-shadow:0 8px 22px rgba(201,154,69,.28),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(120,80,20,.4)}
+body[data-theme="prestige"] .primary:hover:not(:disabled),body[data-theme="prestige"] button.primary:hover:not(:disabled){color:#1d1407;background:linear-gradient(180deg,#fff0c4 0,#ecd08f 38%,#d4a656 72%,#f0d595 100%);box-shadow:0 10px 30px rgba(220,170,80,.42),inset 0 1px 0 rgba(255,255,255,.7)}
+body[data-theme="prestige"] .primary:disabled,body[data-theme="prestige"] button:disabled{color:var(--muted);background:linear-gradient(180deg,rgba(26,23,18,.7),rgba(10,9,7,.8));border-color:rgba(227,194,122,.16);box-shadow:none}
+body[data-theme="prestige"] :focus-visible{outline-color:var(--gold)}
+/* sous-onglets : filet d'or */
+body[data-theme="prestige"] .subtab{background:transparent;border-color:transparent;border-radius:6px 6px 0 0;color:var(--muted)}
+body[data-theme="prestige"] .subtab:hover:not(:disabled){background:rgba(227,194,122,.07);border-color:transparent;color:var(--ink)}
+body[data-theme="prestige"] .subtab[aria-current]{color:var(--gold);background:linear-gradient(90deg,#a9772a,#f3d58a 50%,#a9772a) bottom/100% 2px no-repeat,rgba(227,194,122,.07)}
+body[data-theme="prestige"] .pill{background:rgba(12,10,8,.8);border-color:rgba(227,194,122,.3);color:var(--ink)}
+/* fortune : or (même dessin que le solde) */
+body[data-theme="prestige"] .dz-net{text-shadow:0 0 28px rgba(227,194,122,.25)}
+body[data-theme="prestige"] .dz-hero{background:linear-gradient(90deg,rgba(7,6,5,.94) 0,rgba(7,6,5,.6) 34%,rgba(7,6,5,.1) 62%),linear-gradient(#6b4a18,#6b4a18),var(--img-hero) right 58%/clamp(560px,58%,900px) auto no-repeat,#070605;background-blend-mode:normal,color,normal}
+body[data-theme="prestige"] .tp .tp-hero{background:linear-gradient(180deg,rgba(7,6,5,.78),rgba(7,6,5,.95)),linear-gradient(#6b4a18,#6b4a18),var(--img-hero) 70% 40%/cover no-repeat,#070605;background-blend-mode:normal,color,normal}
+body[data-theme="prestige"] .dz-ring{background:radial-gradient(circle,rgba(7,6,5,.85) 0,rgba(7,6,5,.72) 62%,rgba(7,6,5,0) 74%)}
+body[data-theme="prestige"] progress::-webkit-progress-value{background:linear-gradient(90deg,#a9772a,#f3d58a 60%,#fff1c9)}
+body[data-theme="prestige"] progress::-moz-progress-bar{background:linear-gradient(90deg,#a9772a,#f3d58a 60%,#fff1c9)}
+body[data-theme="prestige"] #quick-dock{background:rgba(9,8,6,.92);border-top:1px solid var(--glass-line)}
+body[data-theme="prestige"] .toast{background:linear-gradient(#16130e,#16130e) padding-box,var(--ax-edge) border-box;box-shadow:0 12px 30px -10px rgba(0,0,0,.75),inset 3px 0 0 var(--gold)}
+body[data-theme="prestige"] ::-webkit-scrollbar{width:10px;height:10px}
+body[data-theme="prestige"] ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a9772a,#e3c27a);border:2px solid transparent;background-clip:padding-box;border-radius:8px}
+body[data-theme="prestige"] ::-webkit-scrollbar-track{background:transparent}
+body[data-theme="prestige"] ::selection{background:rgba(227,194,122,.35);color:#fff}
+/* carte de décision du tableau de bord (claire dans les autres thèmes) : laque noire à filet d'or, comme les boutons du menu */
+body[data-theme="prestige"] .tp-dec>section{background:linear-gradient(180deg,#1c1812,#0c0a07)!important;color:var(--ink);border:1px solid rgba(227,194,122,.45)!important;border-radius:10px;
+  box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 0 1px rgba(227,194,122,.08),inset 0 1px 0 rgba(255,240,200,.08)}
+body[data-theme="prestige"] .tp-dec h2,body[data-theme="prestige"] .tp-dec h3{color:#f6efe0;font-family:var(--font-serif);font-weight:400}
+body[data-theme="prestige"] .tp-dec p,body[data-theme="prestige"] .tp-dec .muted,body[data-theme="prestige"] .tp-dec .dz-guide details,body[data-theme="prestige"] .tp-dec .dz-guide summary{color:var(--muted)}
+body[data-theme="prestige"] .tp-dec small,body[data-theme="prestige"] .tp-dec .dz-guide h2{color:var(--gold)}
+body[data-theme="prestige"] .tp-dec .qd-btn{border-color:rgba(227,194,122,.3);color:var(--muted);background:rgba(12,10,8,.7)}
+body[data-theme="prestige"] .tp-dec .qd-btn strong{color:var(--ink)}
+body[data-theme="prestige"] .tp-dec .qd-btn:first-child{color:#3a2a0c;border-color:rgba(255,236,190,.85);background:linear-gradient(180deg,#f7e2a6 0,#e3c27a 38%,#c99a45 72%,#e8c983 100%)}
+body[data-theme="prestige"] .tp-dec .qd-btn:first-child strong{color:#1d1407}
+body[data-theme="prestige"] .tp-dec button:not(.qd-btn):not(.primary),body[data-theme="prestige"] .tp-dec .btn:not(.primary){border-color:rgba(227,194,122,.3);color:var(--ink);background:rgba(12,10,8,.7)}
+body[data-theme="prestige"] .tp-dec button.primary,body[data-theme="prestige"] .tp-dec .primary{color:#1d1407;border-color:rgba(255,236,190,.85);background:linear-gradient(180deg,#f7e2a6 0,#e3c27a 38%,#c99a45 72%,#e8c983 100%)}
+body[data-theme="prestige"] .tp-dec .x6bar,body[data-theme="prestige"] .tp-dec [class*="bar"]{background:rgba(227,194,122,.14)}
+@media(max-width:700px){
+ body[data-theme="prestige"] aside{background:linear-gradient(180deg,#14110c,#070605)}
+ body[data-theme="prestige"] .dz-hero{background:linear-gradient(180deg,rgba(7,6,5,.85),rgba(7,6,5,.6)),var(--img-hero) 70% 60%/cover no-repeat,#070605}
+}

@@ -17,7 +17,9 @@ const path=require('path');
   return p;};
  const p=await open(23,'no-preference');
  Object.assign(R,await p.evaluate(async()=>{
-  const R={},wait=ms=>new Promise(r=>setTimeout(r,ms)),sc=()=>document.querySelector('#view .em-scene');
+  const R={},wait=ms=>new Promise(r=>setTimeout(r,ms)),sc=()=>(()=>{let h=document.getElementById('emT');if(!h){h=document.createElement('div');h.id='emT';h.className='dz';document.body.appendChild(h);}const x=emScene();if(h.dataset.k!==x){h.innerHTML=x;h.dataset.k=x;}return h.querySelector('.em-scene');})();
+  /* la scène n'est plus affichée au tableau de bord : montée hors de #view */
+  R.notInDash=!document.querySelector('#view .em-scene');
   R.emptyLots=sc().querySelectorAll('.em-lot').length===6&&sc().classList.contains('em-night')&&!!sc().querySelector('.em-water');
   /* une société par secteur, achetées d'un coup (= chargement : rien ne pousse) */
   for(let sec=0;sec<8;sec++)buyBusiness(companyCatalog.findIndex(c=>c[2]===sec&&c[3]===undefined),0);
@@ -48,8 +50,8 @@ const path=require('path');
   cvLevel='Ancien palier';cvWorth=0;await wait(2200);R.tier=document.getElementById('balance').classList.contains('cv-tier');
   R.save=!!validate(migrate(JSON.parse(JSON.stringify(s))))&&!('cv' in s.v4);
   return R;}));
- const d=await open(13,'no-preference');R.day=await d.evaluate(()=>document.querySelector('#view .em-scene').classList.contains('em-day'));
- const k=await open(19,'no-preference');R.dusk=await k.evaluate(()=>document.querySelector('#view .em-scene').classList.contains('em-dusk'));
+ const d=await open(13,'no-preference');R.day=await d.evaluate(()=>((()=>{let h=document.getElementById('emT');if(!h){h=document.createElement('div');h.id='emT';h.className='dz';document.body.appendChild(h);}const x=emScene();if(h.dataset.k!==x){h.innerHTML=x;h.dataset.k=x;}return h.querySelector('.em-scene');})()).classList.contains('em-day'));
+ const k=await open(19,'no-preference');R.dusk=await k.evaluate(()=>((()=>{let h=document.getElementById('emT');if(!h){h=document.createElement('div');h.id='emT';h.className='dz';document.body.appendChild(h);}const x=emScene();if(h.dataset.k!==x){h.innerHTML=x;h.dataset.k=x;}return h.querySelector('.em-scene');})()).classList.contains('em-dusk'));
  const q=await open(23,'reduce');
  R.reduced=await q.evaluate(async()=>{Object.assign(actions,{cvSpend:()=>{s.cash-=5e6;}});document.getElementById('view').insertAdjacentHTML('afterbegin','<button id="t1" data-action="cvSpend">a</button>');
   document.getElementById('t1').click();await new Promise(r=>setTimeout(r,30));return document.querySelectorAll('#cvCoins .cv-coin').length===0;});

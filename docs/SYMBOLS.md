@@ -1643,8 +1643,11 @@ tpDebtAll · fn · modules/tableau-pilotage.js:41
 tpCashAlert · fn · modules/tableau-pilotage.js:42
 tpIdleCash · fn · modules/tableau-pilotage.js:49
 tpDecision · fn · modules/tableau-pilotage.js:56
-tpPage · fn · modules/tableau-pilotage.js:65
-tpLive · fn · modules/tableau-pilotage.js:89
+tpEmpCounts · fn · modules/tableau-pilotage.js:66
+tpEmpire · fn · modules/tableau-pilotage.js:71
+tpChartW · const · modules/tableau-pilotage.js:80
+tpPage · fn · modules/tableau-pilotage.js:81
+tpLive · fn · modules/tableau-pilotage.js:105
 
 ## modules/ouverture-progressive.js
 OP_MODES · const · modules/ouverture-progressive.js:8

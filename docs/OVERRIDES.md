@@ -10,7 +10,7 @@ Le jeu est assemblé par couches : une action, une page ou une fonction peut êt
 
 ## Pages enregistrées plusieurs fois (pages.nom = …)
 
-- page `dashboard` : effective **modules/tableau-pilotage.js:85 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → dashboardV2, modules/tableau-de-bord.js:162 → dashboardPage
+- page `dashboard` : effective **modules/tableau-pilotage.js:101 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → dashboardV2, modules/tableau-de-bord.js:162 → dashboardPage
 - page `news` : effective **ui/navigation-domaines.js:48 → newsV2** · masquée(s) : ui/registre-pages-et-actions.js:1 → newsV2
 - page `settings` : effective **modules/ouverture-progressive.js:79 → function()** · masquée(s) : ui/registre-pages-et-actions.js:1 → settingsV2, modules/tutoriel-guide.js:216 → function()
 

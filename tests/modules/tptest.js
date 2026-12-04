@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
   const cols=[...document.querySelectorAll('.tp-grid>.tp-col')].map(c=>c.getBoundingClientRect());
   R.cols=cols.length===3&&cols[0].right<=cols[1].left&&cols[1].right<=cols[2].left&&Math.abs(cols[0].top-cols[2].top)<2;
   R.left=!!document.querySelector('.tp-left .dz-hero .dz-net[data-live="net"]')&&!!document.querySelector('.tp-left .tp-compo');
-  R.center=!!document.querySelector('.tp-center .em-scene')&&document.querySelectorAll('.tp-center .pv-biz').length>0;
+  R.center=!document.querySelector('#view .em-scene')&&!!document.querySelector('.tp-center .tp-emp #tpDay')&&!!document.querySelector('.tp-center .pv-chartcard')&&document.querySelectorAll('.tp-center .pv-biz').length>0;
   R.parts=document.querySelectorAll('.tp-kv dd').length===6&&!/NaN|undefined/.test(document.querySelector('.tp').innerHTML);
   R.oneScreen=document.querySelector('.tp-grid').getBoundingClientRect().bottom<1250;
   // décision : parcours (pas de décision rapide en attente)
@@ -32,17 +32,21 @@ const { chromium } = require('playwright');
   s.cash+=4e8;tpLive();await new Promise(r=>setTimeout(r,30));R.live=n>0&&document.getElementById('tpV0').textContent===compact(s.cash);mo.disconnect();
   // vue classique, puis retour
   actions.dzClassic();render(true);R.classic=!document.querySelector('.tp-grid');actions.dzClassic();render(true);R.back=!!document.querySelector('.tp-grid');
+  /* fortune nette : même police et même graisse que le solde du haut ; rouge si négative */
+  R.netLikeBar=(()=>{const n=getComputedStyle(document.querySelector('.dz-net')),b=getComputedStyle(document.getElementById('balance'));
+   return ['fontFamily','fontWeight'].every(k=>n[k]===b[k])&&/gradient/.test(n.backgroundImage)&&n.color==='rgba(0, 0, 0, 0)';})();
+  s.cash=-1e13;render(true);refreshLive();{const n=document.querySelector('.dz-net');R.netBad=n.classList.contains('bad')&&getComputedStyle(n).color!=='rgba(0, 0, 0, 0)';}
   gd.hidden=false;
   return R;},setup.toString());
  await p.close();
  // 2) écran moyen : fortune et décision côte à côte, scène sur toute la largeur
  p=await page(1280,900);
- const M=await p.evaluate((setup)=>{eval('('+setup+')(true)');const h=document.querySelector('.tp-hero').getBoundingClientRect(),d=document.querySelector('.tp-dec').getBoundingClientRect(),sc=document.querySelector('.tp-center .em-scene').getBoundingClientRect(),g=document.querySelector('.tp-grid').getBoundingClientRect();
+ const M=await p.evaluate((setup)=>{eval('('+setup+')(true)');const h=document.querySelector('.tp-hero').getBoundingClientRect(),d=document.querySelector('.tp-dec').getBoundingClientRect(),sc=document.querySelector('.tp-center .tp-emp').getBoundingClientRect(),g=document.querySelector('.tp-grid').getBoundingClientRect();
   return {two:Math.abs(h.top-d.top)<2&&h.right<=d.left,sceneWide:sc.top>=h.bottom&&sc.width>g.width*.95};},setup.toString());
  await p.close();
  // 3) téléphone : une colonne, pas de défilement horizontal
  p=await page(390,844);
- const P=await p.evaluate((setup)=>{eval('('+setup+')(false)');const ws=['.tp-hero','.tp-dec','.tp-center .em-scene','.tp-compo'].map(q=>document.querySelector(q).getBoundingClientRect());
+ const P=await p.evaluate((setup)=>{eval('('+setup+')(false)');const ws=['.tp-hero','.tp-dec','.tp-center .tp-emp','.tp-compo'].map(q=>document.querySelector(q).getBoundingClientRect());
   return {oneCol:ws.every(r=>Math.abs(r.left-ws[0].left)<2),noScroll:document.documentElement.scrollWidth<=window.innerWidth+1,order:ws[0].top<ws[1].top&&ws[1].top<ws[2].top};},setup.toString());
  await p.close();
  // 4) trésorerie à sec après un premier contrat : la carte de décision pousse à reprendre un contrat

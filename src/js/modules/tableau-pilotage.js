@@ -29,7 +29,7 @@ function tpHero(){
  const v=liveValues(),f=operating(),ms=dzMile(v.net),eta=f.net>0&&ms.p<1?(ms.next-v.net)/f.net:0;
  return '<section class="dz-hero tp-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="row tp-id"><span class="hero-mark">'+esc(s.profile.logo)+'</span><strong>'+esc(s.profile.group)+'</strong><span class="pill">'+level()+'</span></div>'
-  +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'
+  +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net'+(v.net<0?' bad':'')+'" data-live="net">'+compact(v.net)+'</div>'
   +'<div class="tp-rate '+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s<span class="muted"> · rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span></div>'
   +'<div class="tp-bar" title="Progression vers le prochain palier"><i id="tpBar" style="width:'+(ms.p*100).toFixed(1)+'%"></i></div>'
   +'<div class="tp-goal"><span id="tpGoal">'+Math.round(ms.p*100)+' % vers '+esc(ms.name)+' · '+compact(ms.next)+'</span>'+(eta>0&&eta/10800<=60?'<span class="muted">≈ '+aiDays(eta)+'</span>':'')+'</div>'
@@ -62,6 +62,22 @@ function tpDecision(){
  if(a)return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>'+esc(a[1])+'</h3><p>'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],true)+'</div></section>',from:'adv'};
  return {html:'<section class="card tp-next"><small>Prochaine étape</small><h3>Tout est sous contrôle</h3><p>Ton empire tourne seul. Profites-en pour viser le palier suivant.</p></section>',from:'none'};
 }
+/* « Ton empire » (colonne du milieu, à la place de l'ancienne scène 3D) : ce que tu possèdes et ce que ça rapporte par jour de jeu */
+function tpEmpCounts(){
+ const B=s.businesses.filter(Boolean),E=s.estates.filter(Boolean);
+ const c=new Set(B.map(b=>b.office&&b.office.country).concat(E.map(e=>e.country)).filter(Number.isInteger));
+ return {biz:B.length,est:E.length,lux:(s.lux||[]).filter(Boolean).length,ctry:c.size};
+}
+function tpEmpire(){
+ const n=tpEmpCounts(),day=operating().net*DAY;
+ const k=(id,ico,v,l,go)=>'<div class="tp-emp-k"><span class="tp-emp-i" aria-hidden="true">'+((typeof tabIco==='function'&&tabIco(ico==='◎'?'world':go,20))||ico)+'</span><b id="'+id+'">'+v+'</b><small>'+l+'</small></div>';
+ return '<section class="card tp-emp"><div class="row"><h2>Ton empire</h2>'+jump('Vue Empire →','empire')+'</div>'
+  +'<div class="tp-emp-grid">'+k('tpN0','▦',n.biz,n.biz>1?'sociétés':'société','owned')+k('tpN1','⌂',n.est,n.est>1?'biens':'bien','estate')
+  +k('tpN2','◆',n.lux,'luxe','luxury')+k('tpN3','◎',n.ctry,'pays','owned')+'</div>'
+  +'<div class="tp-emp-day"><span class="muted">Résultat net par jour de jeu</span><b id="tpDay" class="'+(day<0?'bad':'good')+'">'+(day>0?'+':'')+compact(day)+'</b></div></section>';
+}
+/* largeur de la courbe : colonne du milieu (3 colonnes au-delà de 1080 px de contenu), sinon toute la largeur */
+const tpChartW=()=>{const w=(byId('view')&&byId('view').clientWidth)||900;return w>1080?w*.34-40:w-60;};
 function tpPage(){
  ensureV4();
  const d=tpDecision(),adv=dzAdvice().slice(d.from==='adv'?1:0),cats=dzCats();
@@ -69,13 +85,13 @@ function tpPage(){
  return '<div class="dz tp">'
   +'<div class="tp-grid">'
   +'<div class="tp-col tp-left">'+tpHero()+tpCompo()+'</div>'
-  +'<div class="tp-col tp-center">'+emScene()+'<div class="pv-split2 tp-biz">'+pvBiz()+'</div></div>'
+  +'<div class="tp-col tp-center">'+tpEmpire()+pvChart(tpChartW())+'<div class="pv-split2 tp-biz">'+pvBiz()+'</div></div>'
   +'<div class="tp-col tp-right"><div class="tp-dec">'+d.html+'</div>'+pvNews()+questCard()+'</div>'
   +'</div>'
   +'<div class="dz-ticker" id="dzTicker" aria-label="Marchés et actualité">'+dzTicker()+'</div>'
   +'<h2 class="section tp-h">Ton empire en détail</h2>'
   +(more?'<div class="tp-more">'+more+'</div>':'')
-  +pvKpis()+'<div class="pv-split">'+pvChart()+pvActions()+'</div>'
+  +pvKpis()+pvActions()
   +fiscalCards()
   +'<div class="dz-split"><section class="card dz-card"><div class="row"><h2>Ton univers</h2><small class="muted">Patrimoine brut '+compact(liveValues().gross)+'</small></div><div class="dz-gal">'+dzGalaxy(cats)+'<div id="dzDetail" class="dz-detail" aria-live="polite">'+dzDetail(cats,dz.sel)+'</div></div></section></div>'
   +(adv.length?'<h2 class="section">Ce que tu peux faire aussi</h2><div class="dz-adv">'+adv.map(a=>'<article class="card dz-a p'+a[0]+'"><h3>'+esc(a[1])+'</h3><p class="muted">'+esc(a[2])+'</p><div class="actions">'+jump(a[3],a[4],a[0]<=1)+'</div></article>').join('')+'</div>':'')
@@ -95,5 +111,7 @@ function tpLive(){
  const P=tpParts(),gross=P.reduce((a,p)=>a+Math.max(0,p[1]),0),tot=gross||1;
  P.forEach((p,i)=>{set('tpV'+i,compact(p[1]));const e=byId('tpSeg'+i),g=(Math.max(0,p[1])/tot*1000).toFixed(0);if(e&&e.style.flexGrow!==g)e.style.flexGrow=g;});
  set('tpGross',compact(gross));
+ const n=tpEmpCounts();['biz','est','lux','ctry'].forEach((x,i)=>set('tpN'+i,String(n[x])));
+ const day=operating().net*DAY,d=byId('tpDay');if(d){set('tpDay',(day>0?'+':'')+compact(day));const c=day<0?'bad':'good';if(d.className!==c)d.className=c;}
 }
 {const _dzLive=dzLive;dzLive=function(){_dzLive();tpLive();};}

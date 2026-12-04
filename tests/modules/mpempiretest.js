@@ -30,7 +30,7 @@ const fs=require('fs'),path=require('path');
    {id:'c3',name:'Inès',worth:w/3,ts:now},
    {id:'d4',name:'Tom',worth:w/50,ts:now}];
   navigate(tabIndex('dashboard'));render(true);
-  const sc=document.querySelector('.dz .em-scene'),fr=sc?[...sc.querySelectorAll('.em-friend')]:[];
+  const sc=(()=>{let h=document.getElementById('emT');if(!h){h=document.createElement('div');h.id='emT';h.className='dz';document.body.appendChild(h);}const x=emScene();if(h.dataset.k!==x){h.innerHTML=x;h.dataset.k=x;}return h.querySelector('.em-scene');})(),fr=sc?[...sc.querySelectorAll('.em-friend')]:[];
   R.towers=fr.length>=1&&fr.length<=4&&/Léa/.test(fr[0].textContent);
   const hs=fr.map(g=>g.getBBox().height);R.towerOrder=hs.every((h,k)=>k===0||h<=hs[k-1]+.5)&&hs[0]>hs[hs.length-1];
   R.chip=/4\s*ami/.test(sc.textContent);

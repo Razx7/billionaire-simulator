@@ -17,12 +17,12 @@ const path=require('path');
   for(const t of ['markets','firms','dashboard','friends','dashboard'])if(tabIndex(t)>=0){navigate(tabIndex(t));render(true);}
   R.defsOnce=document.querySelectorAll('#axDefs').length===1&&!!document.getElementById('axAurora');
   const ring=document.getElementById('tpBar');R.ring=!!ring&&/gradient/.test(getComputedStyle(ring).backgroundImage);   /* barre de progression du tableau de bord */
-  const g=document.querySelector('.em-scene polygon[fill="url(#emGround)"]');R.ground=!!g&&/emGround/.test(getComputedStyle(g).fill);
+  const g=((()=>{let h=document.getElementById('emT');if(!h){h=document.createElement('div');h.id='emT';h.className='dz';document.body.appendChild(h);}const x=emScene();if(h.dataset.k!==x){h.innerHTML=x;h.dataset.k=x;}return h.querySelector('.em-scene');})()).querySelector('polygon[fill="url(#emGround)"]');R.ground=!!g&&/emGround/.test(getComputedStyle(g).fill);
   R.aurora=getComputedStyle(document.body,'::after').animationName==='axDrift';
-  const net=document.querySelector('.dz-net');R.sweep=!!net&&getComputedStyle(net).animationName==='axSweep'&&getComputedStyle(net).animationIterationCount==='1';
+  const net=document.querySelector('.dz-net');/* fortune nette dessinée comme le solde du haut : pas de balayage */R.sweep=!!net&&getComputedStyle(net).animationName==='none'&&getComputedStyle(net).fontFamily===getComputedStyle(document.getElementById('balance')).fontFamily;
   R.hub=getComputedStyle(document.querySelector('.hubs button[aria-current]')).backgroundImage.includes('gradient');
-  R.netFirst=(()=>{const dz=document.querySelector('#view .dz'),h=dz&&dz.querySelector('.dz-hero'),sc=dz&&dz.querySelector('.em-scene');
-   return !!h&&!!sc&&!!(h.compareDocumentPosition(sc)&Node.DOCUMENT_POSITION_FOLLOWING);})();
+  R.netFirst=(()=>{const dz=document.querySelector('#view .dz'),h=dz&&dz.querySelector('.dz-hero'),sc=dz&&dz.querySelector('.tp-emp');
+   return !document.querySelector('#view .em-scene')&&!!h&&!!sc&&!!(h.compareDocumentPosition(sc)&Node.DOCUMENT_POSITION_FOLLOWING);})();
   const stops={};
   for(const t of VALID_THEMES){applyTheme(t);render(true);
    const c1=getComputedStyle(document.querySelector('#axAurora stop')).stopColor;stops[t]=c1;

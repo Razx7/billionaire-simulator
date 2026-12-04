@@ -17,17 +17,17 @@ const { chromium } = require('playwright');
   s.estates[0]={level:1,factor:1,country:31,ready:0,lease:false,empty:0,insured:false,manager:false,tenant:50};s.lux[3]=true;s.lux[40]=true;
   s.t=DAY*20;navigate(tabIndex('dashboard'));render(true);
   // 1. scène
-  const sc=document.querySelector('.dz .em-scene');
+  R.notInDash=!document.querySelector('#view .em-scene');const mount=()=>(()=>{let h=document.getElementById('emT');if(!h){h=document.createElement('div');h.id='emT';h.className='dz';document.body.appendChild(h);}const x=emScene();if(h.dataset.k!==x){h.innerHTML=x;h.dataset.k=x;}return h.querySelector('.em-scene');})();const sc=mount();
   R.scene=!!sc&&sc.querySelectorAll('.em-b').length===4&&sc.querySelectorAll('.em-h').length===1&&sc.querySelectorAll('.em-l').length===2&&sc.querySelectorAll('.em-f').length===5
    &&!!sc.querySelector('[data-action="go"]');
   R.sceneHeight=[...sc.querySelectorAll('.em-b')].length&&(()=>{const h=i=>sc.querySelector('.em-b[data-b="'+i+'"]').getBBox().height;return h(220)>h(150);})();
   R.cache=emScene()===emScene();
-  let muts=0;const mo=new MutationObserver(l=>muts+=l.length);mo.observe(sc,{subtree:true,childList:true,attributes:true,characterData:true});
-  render(true);render(true);await wait(50);R.domStable=muts===0;
-  mk(260,1,15);render(true);await wait(50);R.sceneUpdates=muts>0&&document.querySelectorAll('.em-scene .em-b').length===5;mo.disconnect();
+  let muts=0;const mo=new MutationObserver(l=>muts+=l.length);mo.observe(sc.parentNode,{subtree:true,childList:true,attributes:true,characterData:true});
+  render(true);render(true);mount();await wait(50);R.domStable=muts===0;
+  mk(260,1,15);render(true);mount();await wait(50);R.sceneUpdates=muts>0&&document.querySelectorAll('.em-scene .em-b').length===5;mo.disconnect();
   // 2. retours sur les cartes
   await wait(1700);
-  s.businesses[100].level++;render(true);
+  s.businesses[100].level++;mount();render(true);
   const pop=()=>document.querySelector('.pv-biz[data-i="100"]>.fb-pop');
   R.level=!!pop()&&/Niveau 6/.test(pop().textContent)&&!!document.querySelector('.em-b[data-b="100"].fb-hit');
   render(true);R.survivesRender=!!pop()&&document.querySelectorAll('.pv-biz[data-i="100"]>.fb-pop').length===1;

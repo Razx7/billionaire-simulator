@@ -23,12 +23,12 @@ function pvSeries(n){
  ensurePv();
  return {f, r:s.v4.pv.rev.filter(p=>p[0]>=t0).slice(-n)};
 }
-function pvChart(){
+function pvChart(wHint){   /* wHint : largeur de dessin voulue (colonne du tableau de bord), sinon 60 % de la page */
  const {f,r}=pvSeries(pvPref.range);
  const tools='<div class="chart-tools pv-ranges">'+PV_RANGES.map(([l,n])=>button(l,'pvRange',n,0,false,pvPref.range===n?'primary':'')).join('')+'</div>';
  const head='<div class="row"><h2>Performance financière</h2><div class="pv-legend"><span><i style="background:'+PV_C.fortune+'"></i>Fortune</span><span><i style="background:'+PV_C.revenue+'"></i>Revenus mensuels</span></div>'+tools+'</div>';
  if(f.length<2)return '<section class="card pv-card pv-chartcard">'+head+'<div class="dz-empty"><strong>Ta courbe apparaîtra ici.</strong><p class="muted">Dès que tu auras gagné tes premiers euros, la fortune et les revenus se dessineront jour après jour.</p></div></section>';
- const W=Math.round(clip(((byId('view')&&byId('view').clientWidth)||900)*.6-60,320,1000)), H=clip(Math.round(W*.36),190,300), L=46, R=12, T=14, B=26;
+ const W=Math.round(clip(wHint||((byId('view')&&byId('view').clientWidth)||900)*.6-60,300,1000)), H=clip(Math.round(W*.36),190,300), L=46, R=12, T=14, B=26;
  const scale=(vals)=>{let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+Math.abs(lo)*.05+1;const p=(hi-lo)*.1;return [lo-p,hi+p];};
  const fv=f.map(x=>x[1]), [flo,fhi]=scale(fv), X=(i,n)=>L+(W-L-R)*i/Math.max(1,n-1), Y=(v,lo,hi)=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
  const path=(vals,lo,hi)=>chPath(vals.map((v,i)=>[X(i,vals.length),Y(v,lo,hi)]));

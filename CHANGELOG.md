@@ -3,6 +3,20 @@
 Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque entrée renvoie au commit publié sur `main`
 (le jeu en ligne : https://razx7.github.io/billionaire-simulator/ , mis à jour 2 à 5 minutes après l'envoi).
 
+## 2026-12-05
+
+### Chasse aux bugs : 10 corrections — `3f029dd` (publié avec `15564a9`)
+- Fiches des sociétés : « Charges après » n'affiche plus « NaN € » dans les cartes de décision.
+- Une partie abîmée (fichier modifié, ancienne version) ne plante plus et n'est plus refusée à cause d'un seul module :
+  niveaux des produits numériques, projets et locations, lots d'occasion, incident logistique, note ESG et noms de clients sont réparés au chargement
+  (avant : partie refusée, fortune infinie, pages en erreur ou « [object Object] » dans le Travail).
+- Plus de saccade d'une demi-seconde au déblocage d'un trophée : la statuette 3D est dessinée juste après l'écran.
+- L'écran « Achat majeur » s'affiche aussi pour les biens achetés depuis l'Immobilier, avec son texte.
+- Holding (cartes) : les boutons d'actions passent à la ligne au lieu de déborder sur la carte voisine.
+- Texte plus lisible : étapes faites du parcours sur la carte claire du tableau de bord, « Ton téléphone » sur la page Luxe.
+- Nouveaux contrôles automatiques à chaque vérification complète : robot qui clique partout (12 000 actions sans anomalie),
+  sauvegardes abîmées (10 000 essais), parties de 3 ans dans les 5 modes, toutes les pages × 7 thèmes × 3 tailles d'écran.
+
 ## 2026-12-04
 
 ### Gros montants : affichage et sauvegarde fiabilisés — `5d28565`

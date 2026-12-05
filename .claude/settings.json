@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/index.html)",
+      "Read(**/95-images-pilotage.css)",
+      "Read(**/96-bannieres.css)",
+      "Read(**/96-actualites-photos.css)",
+      "Read(**/photos-immobilier.html)",
+      "Read(**/20-polices-et-fermeture.html)",
+      "Read(**/carte-du-monde.js)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/garde-fous.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,6 +5,11 @@ Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque
 
 ## 2026-12-05
 
+### Outillage de développement : sessions Claude plus économes — (aucun changement dans le jeu)
+- Aucun effet pour le joueur : `index.html` et `src/` sont inchangés.
+- `CLAUDE.md` passe de 48,7 Ko à 16,7 Ko ; le détail des modules est dans `docs/MODULES.md`, l'ancien audit dans `docs/archive/`.
+- Nouvel outil de recherche `tools/g.py` ; garde-fous `.claude/settings.json` + `.claude/hooks/garde-fous.py` contre les lectures géantes ; fichiers `.pyc` retirés du suivi.
+
 ### Chasse aux bugs : 10 corrections — `3f029dd` (publié avec `15564a9`)
 - Fiches des sociétés : « Charges après » n'affiche plus « NaN € » dans les cartes de décision.
 - Une partie abîmée (fichier modifié, ancienne version) ne plante plus et n'est plus refusée à cause d'un seul module :

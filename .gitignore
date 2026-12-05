@@ -3,3 +3,7 @@
 shots/
 /ui/
 node_modules/
+
+# Python compilé (ne pas suivre)
+__pycache__/
+*.pyc

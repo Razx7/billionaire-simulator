@@ -5,6 +5,12 @@ Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque
 
 ## 2026-12-04
 
+### Gros montants : affichage et sauvegarde fiabilisés — `5d28565`
+
+- Un montant proche d'un palier ne s'affiche plus « 1 000 M € » : il passe à « 1 Md € » (idem k → M, Md → T).
+- Au-delà de 1 000 T €, de nouvelles unités (Qa, Qi, Sx) évitent les nombres interminables.
+- Une partie dont l'argent dépasse le plafond du jeu n'est plus écartée au chargement : l'argent est ramené au plafond.
+
 ### Synergies : les systèmes du jeu se renforcent entre eux — `39c64e2`
 - 7 liens « source → cible » : Immobilier loué → Commerce, Transport → Commerce et Industrie, Énergie → Industrie et Technologie,
   Brevets → Technologie et Santé, Finance → loyers, Studio média → Commerce et Services, Luxe → Services.

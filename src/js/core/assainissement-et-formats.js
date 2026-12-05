@@ -6,7 +6,7 @@ const SAN={
  int:(x,a,b,def)=>Math.round(SAN.num(x,a,b,def)),
  obj:x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},
  arr:(x,n)=>Array.isArray(x)?x.slice(0,n).filter(o=>o&&typeof o==='object'):[],
- txt:(x,n,def)=>String(x??def).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def
+ txt:(x,n,def)=>String(typeof x==='string'||typeof x==='number'?x:(def??'')).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def
 };
 const fmtFr=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
 /* Logos de groupe autorisés (validate, création de partie, écran titre). Les 6 premiers sont les logos historiques : ne jamais en retirer. */

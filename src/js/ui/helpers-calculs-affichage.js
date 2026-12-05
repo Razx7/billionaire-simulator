@@ -18,7 +18,9 @@ tabs.push(['owned','Mes sociétés','▣'],['alerts','Centre d’alertes','!'],[
 const panelSections=[['overview','Vue d’ensemble'],['pricing','Prix et implantation'],['upgrades','Investissements & ESG'],['finance','Compte et crédit']];
 const estimateHTML=(cost,before,after)=>'<div class="detail"><span>Coût immédiat</span><span>'+exact(cost)+'</span><span>Solde après opération</span><span>'+exact(round(s.cash-cost))+'</span>'
  +'<span>Résultat avant</span><span>'+exact(before.net)+' / s</span><span>Résultat après</span><span>'+exact(after.net)+' / s</span>'
- +'<span>Variation nette</span><span>'+exact(after.net-before.net)+' / s</span><span>Revenus après</span><span>'+exact(after.revenue)+' / s</span><span>Charges après</span><span>'+exact(after.expense)+' / s</span></div>';
+ +'<span>Variation nette</span><span>'+exact(after.net-before.net)+' / s</span><span>Revenus après</span><span>'+exact(after.revenue)+' / s</span><span>Charges après</span><span>'+exact(estExpense(after))+' / s</span></div>';
+/* charges : champ expense, sinon salaires + frais fixes + impôt (résultat brut de businessFinance) — sans lui, « NaN € / s » */
+const estExpense=f=>Number.isFinite(f.expense)?f.expense:(f.payroll||0)+(f.fixed||0)+(f.tax||0);
 const secondsLabel=t=>!Number.isFinite(t)||t<=0?'Indéterminé':t>=3600?Math.ceil(t/3600)+' h':t>=60?Math.ceil(t/60)+' min':Math.ceil(t)+' s';
 const canAnimate=()=>s.motion&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 const counterState=new WeakMap();

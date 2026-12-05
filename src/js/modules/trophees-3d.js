@@ -434,3 +434,7 @@ function trophyIco(x){
  return u?'<span class="trp-ico t3">'+trpImg(u)+'</span>':'<span class="trp-ico"'+(trp3dOk?' data-t3="'+x.cat+':'+mat+'"':'')+'>'+svgIcon(NAV_ICONS[ic]||'',22)+'</span>';
 }
 function trophyImg(x){try{return trp3dGet(x.cat,trpMat(x),true);}catch(e){return null;}}
+/* écran de déblocage : image déjà en cache, ou dessinée après coup (setTimeout) puis posée à la place de l'icône si l'écran est encore ouvert */
+function trophyImgCached(x){try{return trp3dCache[x.cat+':'+trpMat(x)]||null;}catch(e){return null;}}
+function trophyImgLater(x){setTimeout(()=>{const u=trophyImg(x),m=byId('moment'),ic=m&&m.querySelector('.m-ico'),v=m&&m.querySelector('.m-val');
+ if(u&&ic&&v&&v.textContent===x.name){const im=document.createElement('img');im.className='m-trp'+(trpMat(x)==='platine'?' plat':'');im.src=u;im.alt='';ic.replaceWith(im);}},60);}

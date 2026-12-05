@@ -15,14 +15,22 @@ function defaultV4(){
 }
 function ensureV4(){
  if(!s.v4||typeof s.v4!=='object')s.v4=defaultV4();
- if(typeof s.v4.esg!=='number')s.v4.esg=60;
+ if(typeof s.v4.esg!=='number'||!Number.isFinite(s.v4.esg))s.v4.esg=60;else if(s.v4.esg<0||s.v4.esg>100)s.v4.esg=Math.max(0,Math.min(100,s.v4.esg));
  if(!s.v4.lobby||typeof s.v4.lobby!=='object')s.v4.lobby={};
- if(!s.v4.disruption)s.v4.disruption={region:-1,until:0,label:''};
+ {const d=s.v4.disruption,ok=d&&typeof d==='object'&&!Array.isArray(d);
+  s.v4.disruption={region:ok&&Number.isInteger(d.region)&&d.region>=0&&d.region<regions.length?d.region:-1,until:ok&&Number.isFinite(d.until)?Math.max(0,Math.min(1e12,d.until)):0,label:ok&&typeof d.label==='string'?d.label.slice(0,120):''};
+  if(s.v4.disruption.region<0)s.v4.disruption.until=0;}
  if(!s.v4.widgets)s.v4.widgets={chart:true,empire:true,market:true,logistics:true};
  if(!Array.isArray(s.v4.resaleStock))s.v4.resaleStock=[];
+ else if(s.v4.resaleStock.some(x=>!x||typeof x!=='object'||!Number.isFinite(x.buyPrice)||x.buyPrice<0||x.buyPrice>1e15||!Number.isFinite(x.baseSell)||!resaleCatalog[x.i]))
+  s.v4.resaleStock=s.v4.resaleStock.filter(x=>x&&typeof x==='object'&&Number.isFinite(x.buyPrice)&&x.buyPrice>=0&&x.buyPrice<=1e15&&Number.isFinite(x.baseSell)&&resaleCatalog[x.i]).slice(0,12)
+   .map(x=>({i:x.i,name:resaleCatalog[x.i][0],buyPrice:x.buyPrice,baseSell:x.baseSell,boughtAt:Number.isFinite(x.boughtAt)?x.boughtAt:0}));
  if(!Array.isArray(s.v4.digitalAssets)||s.v4.digitalAssets.length!==digitalAssetCatalog.length)s.v4.digitalAssets=digitalAssetCatalog.map(()=>0);
+ else if(s.v4.digitalAssets.some(v=>!Number.isInteger(v)||v<0||v>500))s.v4.digitalAssets=s.v4.digitalAssets.map(v=>Number.isFinite(v)?Math.max(0,Math.min(500,Math.floor(v))):0);
  if(!Array.isArray(s.v4.personalProjects)||s.v4.personalProjects.length!==personalProjectCatalog.length)s.v4.personalProjects=personalProjectCatalog.map(()=>0);
+ else if(s.v4.personalProjects.some(v=>!Number.isInteger(v)||v<0||v>500))s.v4.personalProjects=s.v4.personalProjects.map(v=>Number.isFinite(v)?Math.max(0,Math.min(500,Math.floor(v))):0);
  if(!Array.isArray(s.v4.rentalAssets)||s.v4.rentalAssets.length!==rentalAssetCatalog.length)s.v4.rentalAssets=rentalAssetCatalog.map(()=>0);
+ else if(s.v4.rentalAssets.some(v=>!Number.isInteger(v)||v<0||v>500))s.v4.rentalAssets=s.v4.rentalAssets.map(v=>Number.isFinite(v)?Math.max(0,Math.min(500,Math.floor(v))):0);
  if(typeof s.v4.livretA!=='number')s.v4.livretA=0;
  if(!s.v4.dca||typeof s.v4.dca!=='object')s.v4.dca={active:false,asset:listedCount,amount:50};
  ensureExt();

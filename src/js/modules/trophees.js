@@ -52,7 +52,10 @@ function trophyCheck(){
  if(silent||!fresh.length)return;
  fresh.forEach(x=>log('Trophée débloqué',x.name+' — '+x.desc,'good'));
  const x=fresh[0];
- if(typeof moment==='function'&&moment({kind:'trophy',img:typeof trophyImg==='function'?trophyImg(x):null,plat:typeof trpMat==='function'&&trpMat(x)==='platine',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
+ /* statuette : depuis le cache seulement ; sinon elle est dessinée juste après, hors de step() (un rendu WebGL coûte ~0,4 s) */
+ const img=typeof trophyImgCached==='function'&&typeof momentOn==='function'&&momentOn()?trophyImgCached(x):null;
+ if(!img&&typeof trophyImgLater==='function'&&typeof momentOn==='function'&&momentOn())trophyImgLater(x);
+ if(typeof moment==='function'&&moment({kind:'trophy',img,plat:typeof trpMat==='function'&&trpMat(x)==='platine',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
 }
 function trophyWall(){
  if(!s.v4)return '';

@@ -135,11 +135,11 @@ assetName · const · core/aides-profil-et-modes.js:33
 ## core/etat-v4-et-migration.js
 defaultV4 · fn · core/etat-v4-et-migration.js:2
 ensureV4 · fn · core/etat-v4-et-migration.js:16
-activeDisruption · const · core/etat-v4-et-migration.js:33
-computeESG · fn · core/etat-v4-et-migration.js:34
-sideHustleIncome · fn · core/etat-v4-et-migration.js:47
-newV2State · fn · core/etat-v4-et-migration.js:55
-migrate · fn · core/etat-v4-et-migration.js:64
+activeDisruption · const · core/etat-v4-et-migration.js:41
+computeESG · fn · core/etat-v4-et-migration.js:42
+sideHustleIncome · fn · core/etat-v4-et-migration.js:55
+newV2State · fn · core/etat-v4-et-migration.js:63
+migrate · fn · core/etat-v4-et-migration.js:72
 
 ## core/aides-economie.js
 makeEmployee · fn · core/aides-economie.js:1
@@ -429,10 +429,11 @@ v3Owned · const · ui/helpers-calculs-affichage.js:9
 navGroups · const · ui/helpers-calculs-affichage.js:10
 panelSections · const · ui/helpers-calculs-affichage.js:18
 estimateHTML · const · ui/helpers-calculs-affichage.js:19
-secondsLabel · const · ui/helpers-calculs-affichage.js:22
-canAnimate · const · ui/helpers-calculs-affichage.js:23
-counterState · const · ui/helpers-calculs-affichage.js:24
-updateCounter · fn · ui/helpers-calculs-affichage.js:25
+estExpense · const · ui/helpers-calculs-affichage.js:23
+secondsLabel · const · ui/helpers-calculs-affichage.js:24
+canAnimate · const · ui/helpers-calculs-affichage.js:25
+counterState · const · ui/helpers-calculs-affichage.js:26
+updateCounter · fn · ui/helpers-calculs-affichage.js:27
 
 ## pages/societe-detail-et-alertes.js
 companyDetailPanel · fn · pages/societe-detail-et-alertes.js:1
@@ -1280,7 +1281,7 @@ TROPHEES · const · modules/trophees.js:11
 ensureTrp · fn · modules/trophees.js:35
 trophyCtx · fn · modules/trophees.js:41
 trophyCheck · fn · modules/trophees.js:47
-trophyWall · fn · modules/trophees.js:57
+trophyWall · fn · modules/trophees.js:60
 
 ## modules/trophees-3d.js
 TRP_MATS · const · modules/trophees-3d.js:11
@@ -1305,6 +1306,8 @@ trp3dPump · fn · modules/trophees-3d.js:423
 trpImg · fn · modules/trophees-3d.js:430
 trophyIco · fn · modules/trophees-3d.js:432
 trophyImg · fn · modules/trophees-3d.js:436
+trophyImgCached · fn · modules/trophees-3d.js:438
+trophyImgLater · fn · modules/trophees-3d.js:439
 
 ## modules/ambiance-richesse.js
 WEALTH_TIERS · const · modules/ambiance-richesse.js:5

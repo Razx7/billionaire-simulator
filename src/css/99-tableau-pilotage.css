@@ -39,6 +39,7 @@ body:not([data-theme="slate"]) .tp .tp-hero{background:linear-gradient(180deg,rg
 .tp-dec .qd-btn strong{color:#141826}
 .tp-dec .qd-btn:first-child{background:#141826;border-color:#141826;color:#c9cbd6}.tp-dec .qd-btn:first-child strong{color:#fff}
 .tp-dec .qd-btn:disabled{opacity:.45}
+.tp-dec .ai-steps li.done{color:#1d7a4f}
 .tp-dec button:not(.qd-btn),.tp-dec .btn{border-color:#d8d1bf;color:#141826;background:transparent}
 .tp-dec button.primary,.tp-dec .primary{background:#141826;color:#fff;border-color:#141826}
 .tp-dec .dz-guide h2{font-size:14px;font-family:inherit;color:#7a6526}

@@ -16,6 +16,8 @@ if [ "$1" = "--full" ]; then
   echo "== tests des modules (casino, IA, RH, marchés…)"
   for t in ct ct3 ct4 chtest achtest aismoke ai65smoke ai65rules hrtest gdtest mktest ovtest wmtest rktest regtest pvtest titretest graphtest icotest sontest mobtest cartestest secteurtest squelettetest momentstest richessetest dynastietest elantest badgetest achatstest gainstest dilemmetest directiontest trophestest trophees3dtest dynthemetest bouclevivetest mpempiretest worker-unit bxtest dutest jvtest eclattest vivanttest energietest tptest optest rachatstest mpcroisetest reinvesttest tutotest menuprestigetest btnlivetest sauvegardetest telephonetest immotest telboutiquetest prestigetest synergietest; do run "modules/$t" "tests/modules/$t.js" 300; done
   for t in ct2 ct5; do run "modules/$t (probabilités)" "tests/modules/$t.js" 900; done
+  echo "== chasse aux bugs (robot, sauvegardes abîmées, longues parties, contrôle visuel)"
+  for t in robot savefuzz longsim visuel; do run "modules/$t" "tests/modules/$t.js" 900; done
 fi
 [ $fail -eq 0 ] && echo "TOUT EST VERT" || echo "IL Y A DES ÉCHECS"
 exit $fail

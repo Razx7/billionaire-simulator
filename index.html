@@ -1399,6 +1399,8 @@ table.cards td.c-title small,table.cards td.c-title .muted{display:block;font:40
 table.cards td.c-act{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
 table.cards td:empty{display:none}
 table.cards td .actions{margin:0;justify-content:flex-end}
+table.cards td:has(>button),table.cards td:has(>.btn){flex-wrap:wrap;row-gap:6px;justify-content:flex-end}
+table.cards td:has(>button)::before{margin-right:auto}
 @media(hover:hover){table.cards tr{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s}table.cards tr:not(.c-wide):hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px rgba(0,0,0,.75);border-color:var(--accent)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 table.cards tr{animation:cardIn .4s cubic-bezier(.2,.7,.2,1) backwards}
@@ -1686,6 +1688,7 @@ body:not([data-theme="slate"]) .tp .tp-hero{background:linear-gradient(180deg,rg
 .tp-dec .qd-btn strong{color:#141826}
 .tp-dec .qd-btn:first-child{background:#141826;border-color:#141826;color:#c9cbd6}.tp-dec .qd-btn:first-child strong{color:#fff}
 .tp-dec .qd-btn:disabled{opacity:.45}
+.tp-dec .ai-steps li.done{color:#1d7a4f}
 .tp-dec button:not(.qd-btn),.tp-dec .btn{border-color:#d8d1bf;color:#141826;background:transparent}
 .tp-dec button.primary,.tp-dec .primary{background:#141826;color:#fff;border-color:#141826}
 .tp-dec .dz-guide h2{font-size:14px;font-family:inherit;color:#7a6526}
@@ -2259,6 +2262,7 @@ body[data-theme="prestige"] .tp-dec .x6bar,body[data-theme="prestige"] .tp-dec [
 .phs-mini[data-model="m4"]{background:linear-gradient(135deg,#f6e3a1,#c99a2e 40%,#8a6416)}.phs-mini[data-model="m4"] i{background:linear-gradient(170deg,#0d0a05,#6b4f17)}
 .phs-mini[data-model="m5"]{background:linear-gradient(135deg,#fff,#c7cdd8 40%,#9aa3b2);box-shadow:0 3px 8px rgba(0,0,0,.25),0 0 10px rgba(180,210,255,.6)}.phs-mini[data-model="m5"] i{background:conic-gradient(from 210deg,#1b2440,#9fb7ea,#2b3762,#6d86c8,#1b2440)}
 @media(max-width:700px){#lbcPhone[data-model="m3"]{width:auto}}
+.phs-page .phs-cur{color:var(--green)}
 </style>
 </head>
 <body>
@@ -2620,7 +2624,7 @@ const SAN={
  int:(x,a,b,def)=>Math.round(SAN.num(x,a,b,def)),
  obj:x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},
  arr:(x,n)=>Array.isArray(x)?x.slice(0,n).filter(o=>o&&typeof o==='object'):[],
- txt:(x,n,def)=>String(x??def).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def
+ txt:(x,n,def)=>String(typeof x==='string'||typeof x==='number'?x:(def??'')).replace(/[\u0000-\u001f<>&"']/g,'').slice(0,n)||def
 };
 const fmtFr=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
 /* Logos de groupe autorisés (validate, création de partie, écran titre). Les 6 premiers sont les logos historiques : ne jamais en retirer. */
@@ -2714,14 +2718,22 @@ function defaultV4(){
 }
 function ensureV4(){
  if(!s.v4||typeof s.v4!=='object')s.v4=defaultV4();
- if(typeof s.v4.esg!=='number')s.v4.esg=60;
+ if(typeof s.v4.esg!=='number'||!Number.isFinite(s.v4.esg))s.v4.esg=60;else if(s.v4.esg<0||s.v4.esg>100)s.v4.esg=Math.max(0,Math.min(100,s.v4.esg));
  if(!s.v4.lobby||typeof s.v4.lobby!=='object')s.v4.lobby={};
- if(!s.v4.disruption)s.v4.disruption={region:-1,until:0,label:''};
+ {const d=s.v4.disruption,ok=d&&typeof d==='object'&&!Array.isArray(d);
+  s.v4.disruption={region:ok&&Number.isInteger(d.region)&&d.region>=0&&d.region<regions.length?d.region:-1,until:ok&&Number.isFinite(d.until)?Math.max(0,Math.min(1e12,d.until)):0,label:ok&&typeof d.label==='string'?d.label.slice(0,120):''};
+  if(s.v4.disruption.region<0)s.v4.disruption.until=0;}
  if(!s.v4.widgets)s.v4.widgets={chart:true,empire:true,market:true,logistics:true};
  if(!Array.isArray(s.v4.resaleStock))s.v4.resaleStock=[];
+ else if(s.v4.resaleStock.some(x=>!x||typeof x!=='object'||!Number.isFinite(x.buyPrice)||x.buyPrice<0||x.buyPrice>1e15||!Number.isFinite(x.baseSell)||!resaleCatalog[x.i]))
+  s.v4.resaleStock=s.v4.resaleStock.filter(x=>x&&typeof x==='object'&&Number.isFinite(x.buyPrice)&&x.buyPrice>=0&&x.buyPrice<=1e15&&Number.isFinite(x.baseSell)&&resaleCatalog[x.i]).slice(0,12)
+   .map(x=>({i:x.i,name:resaleCatalog[x.i][0],buyPrice:x.buyPrice,baseSell:x.baseSell,boughtAt:Number.isFinite(x.boughtAt)?x.boughtAt:0}));
  if(!Array.isArray(s.v4.digitalAssets)||s.v4.digitalAssets.length!==digitalAssetCatalog.length)s.v4.digitalAssets=digitalAssetCatalog.map(()=>0);
+ else if(s.v4.digitalAssets.some(v=>!Number.isInteger(v)||v<0||v>500))s.v4.digitalAssets=s.v4.digitalAssets.map(v=>Number.isFinite(v)?Math.max(0,Math.min(500,Math.floor(v))):0);
  if(!Array.isArray(s.v4.personalProjects)||s.v4.personalProjects.length!==personalProjectCatalog.length)s.v4.personalProjects=personalProjectCatalog.map(()=>0);
+ else if(s.v4.personalProjects.some(v=>!Number.isInteger(v)||v<0||v>500))s.v4.personalProjects=s.v4.personalProjects.map(v=>Number.isFinite(v)?Math.max(0,Math.min(500,Math.floor(v))):0);
  if(!Array.isArray(s.v4.rentalAssets)||s.v4.rentalAssets.length!==rentalAssetCatalog.length)s.v4.rentalAssets=rentalAssetCatalog.map(()=>0);
+ else if(s.v4.rentalAssets.some(v=>!Number.isInteger(v)||v<0||v>500))s.v4.rentalAssets=s.v4.rentalAssets.map(v=>Number.isFinite(v)?Math.max(0,Math.min(500,Math.floor(v))):0);
  if(typeof s.v4.livretA!=='number')s.v4.livretA=0;
  if(!s.v4.dca||typeof s.v4.dca!=='object')s.v4.dca={active:false,asset:listedCount,amount:50};
  ensureExt();
@@ -3965,7 +3977,7 @@ const actions={
  saasToggle:i=>{const b=s.businesses[i];if(!b)throw Error('Société introuvable.');if(companies[i].sector!==3)throw Error('Les abonnements sont réservés aux entreprises technologiques.');b.saas=!b.saas;b.subs=b.subs||0;},
  buyEstate:i=>{
   if(s.estates[i])throw Error('Vous possédez déjà ce type de bien.');
-  requireCash(estatePrice(i));s.estates[i]={level:0,factor:1,lease:false,empty:0};
+  requireCash(estatePrice(i));s.estates[i]={level:0,factor:1,lease:false,empty:0,...newProperty(s.profile.country)};   /* pays, assurance… : sans eux la sauvegarde est refusée au chargement */
  },
  mortgage,
  lease:i=>{const p=s.estates[i];if(p)p.lease=!p.lease;},
@@ -4988,7 +5000,9 @@ tabs.push(['owned','Mes sociétés','▣'],['alerts','Centre d’alertes','!'],[
 const panelSections=[['overview','Vue d’ensemble'],['pricing','Prix et implantation'],['upgrades','Investissements & ESG'],['finance','Compte et crédit']];
 const estimateHTML=(cost,before,after)=>'<div class="detail"><span>Coût immédiat</span><span>'+exact(cost)+'</span><span>Solde après opération</span><span>'+exact(round(s.cash-cost))+'</span>'
  +'<span>Résultat avant</span><span>'+exact(before.net)+' / s</span><span>Résultat après</span><span>'+exact(after.net)+' / s</span>'
- +'<span>Variation nette</span><span>'+exact(after.net-before.net)+' / s</span><span>Revenus après</span><span>'+exact(after.revenue)+' / s</span><span>Charges après</span><span>'+exact(after.expense)+' / s</span></div>';
+ +'<span>Variation nette</span><span>'+exact(after.net-before.net)+' / s</span><span>Revenus après</span><span>'+exact(after.revenue)+' / s</span><span>Charges après</span><span>'+exact(estExpense(after))+' / s</span></div>';
+/* charges : champ expense, sinon salaires + frais fixes + impôt (résultat brut de businessFinance) — sans lui, « NaN € / s » */
+const estExpense=f=>Number.isFinite(f.expense)?f.expense:(f.payroll||0)+(f.fixed||0)+(f.tax||0);
 const secondsLabel=t=>!Number.isFinite(t)||t<=0?'Indéterminé':t>=3600?Math.ceil(t/3600)+' h':t>=60?Math.ceil(t/60)+' min':Math.ceil(t)+' s';
 const canAnimate=()=>s.motion&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 const counterState=new WeakMap();
@@ -9346,7 +9360,7 @@ function ensureX6(){
  if(v.x6&&x6Checked.has(v.x6))return;
  const fresh=!v.x6, src=v.x6&&typeof v.x6==='object'?v.x6:{}, d=defaultX6();
  const {num,int,obj,arr}=SAN;
- const txt=(x,n,def='')=>String(x??def).replace(/[\u0000-\u001f<>&"'\\]/g,'').trim().slice(0,n);
+ const txt=(x,n,def='')=>String(typeof x==='string'||typeof x==='number'?x:def).replace(/[\u0000-\u001f<>&"'\\]/g,'').trim().slice(0,n);
  const big=1e15, e={};
  e.exp=fresh?int(s.xp,0,1e6,0):int(src.exp,0,1e6,0);
  e.lvl=int(src.lvl,0,5,0);
@@ -11245,7 +11259,7 @@ function momentDay(){
 }
 onDay(momentDay);
 /* ===== Moments d'achat : les gros achats (entreprise, bien immobilier, objet de luxe) ont leur écran plein cadre =====
-   Enveloppe de `actions.firm`, `actions.buyEstate`, `actions.luxury` : le coût réel = liquidités avant − après.
+   Enveloppe de `actions.firm`, `actions.property` (bouton de la page Immobilier ; `buyEstate` est l'ancienne action sans bouton), `actions.luxury` : le coût réel = liquidités avant − après.
    Seuil : ACHAT_MIN. Réutilise `moment()` (jamais hors connexion, jamais en rattrapage). Rien n'est sauvegardé, aucun rng(). */
 const ACHAT_MIN=1e6;
 MOMENT_KINDS.purchase={cls:'gold',icon:'business',tag:'Achat majeur'};
@@ -11258,12 +11272,13 @@ function achatWrap(name,info){
  const orig=actions[name];if(typeof orig!=='function')return;
  actions[name]=function(i,j){
   const c0=s.cash,r=orig.apply(this,arguments);
-  try{const cost=c0-s.cash;if(cost>0){const [t,x]=info(i,j,cost);achatMoment(t,cost,x);}}catch(e){}
+  try{const cost=c0-s.cash;if(cost>0){const [t,,x]=info(i,j,cost);achatMoment(t,cost,x);}}catch(e){}
   return r;
  };
 }
 achatWrap('firm',(i,count)=>[companyCatalog[i][0]+(count>1?' ×'+count:''),0,'Nouvelle entreprise au sein de ton groupe.']);
 achatWrap('buyEstate',i=>[properties[i][0],0,'Un nouveau bien rejoint ton patrimoine.']);
+achatWrap('property',i=>[properties[i][0],0,'Un nouveau bien rejoint ton patrimoine.']);   /* bouton réel de la page Immobilier */
 achatWrap('luxury',i=>[luxuries[i].name,0,'Une pièce de prestige de plus dans ta collection.']);
 /* ===== Gains flottants : « +1,2 k€ » qui monte au-dessus du solde quand l'argent rentre =====
    Une fois par seconde, compare les liquidités à la seconde précédente ; au plus un chiffre à l'écran par seconde.
@@ -11521,7 +11536,10 @@ function trophyCheck(){
  if(silent||!fresh.length)return;
  fresh.forEach(x=>log('Trophée débloqué',x.name+' — '+x.desc,'good'));
  const x=fresh[0];
- if(typeof moment==='function'&&moment({kind:'trophy',img:typeof trophyImg==='function'?trophyImg(x):null,plat:typeof trpMat==='function'&&trpMat(x)==='platine',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
+ /* statuette : depuis le cache seulement ; sinon elle est dessinée juste après, hors de step() (un rendu WebGL coûte ~0,4 s) */
+ const img=typeof trophyImgCached==='function'&&typeof momentOn==='function'&&momentOn()?trophyImgCached(x):null;
+ if(!img&&typeof trophyImgLater==='function'&&typeof momentOn==='function'&&momentOn())trophyImgLater(x);
+ if(typeof moment==='function'&&moment({kind:'trophy',img,plat:typeof trpMat==='function'&&trpMat(x)==='platine',title:'Trophée débloqué',value:x.name,text:x.desc+(fresh.length>1?' (+'+(fresh.length-1)+' autre'+(fresh.length>2?'s':'')+')':'')}))try{celebrate(4);}catch(e){}
 }
 function trophyWall(){
  if(!s.v4)return '';
@@ -11975,6 +11993,10 @@ function trophyIco(x){
  return u?'<span class="trp-ico t3">'+trpImg(u)+'</span>':'<span class="trp-ico"'+(trp3dOk?' data-t3="'+x.cat+':'+mat+'"':'')+'>'+svgIcon(NAV_ICONS[ic]||'',22)+'</span>';
 }
 function trophyImg(x){try{return trp3dGet(x.cat,trpMat(x),true);}catch(e){return null;}}
+/* écran de déblocage : image déjà en cache, ou dessinée après coup (setTimeout) puis posée à la place de l'icône si l'écran est encore ouvert */
+function trophyImgCached(x){try{return trp3dCache[x.cat+':'+trpMat(x)]||null;}catch(e){return null;}}
+function trophyImgLater(x){setTimeout(()=>{const u=trophyImg(x),m=byId('moment'),ic=m&&m.querySelector('.m-ico'),v=m&&m.querySelector('.m-val');
+ if(u&&ic&&v&&v.textContent===x.name){const im=document.createElement('img');im.className='m-trp'+(trpMat(x)==='platine'?' plat':'');im.src=u;im.alt='';ic.replaceWith(im);}},60);}
 /* ===== Ambiance selon la richesse =====
    `body[data-tier]` (0 à 5) suit la fortune : Départ < 1 M€ · Millionnaire · Fortuné (≥ 100 M€) · Milliardaire · Magnat (≥ 10 Md€) · Empire (≥ 1 000 Md€).
    Le décor (halo du fond), les bannières de page (liseré, reflet) et les titres s'enrichissent par palier : css/99-ambiance-richesse.css.

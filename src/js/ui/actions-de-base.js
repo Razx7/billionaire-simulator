@@ -23,7 +23,7 @@ const actions={
  saasToggle:i=>{const b=s.businesses[i];if(!b)throw Error('Société introuvable.');if(companies[i].sector!==3)throw Error('Les abonnements sont réservés aux entreprises technologiques.');b.saas=!b.saas;b.subs=b.subs||0;},
  buyEstate:i=>{
   if(s.estates[i])throw Error('Vous possédez déjà ce type de bien.');
-  requireCash(estatePrice(i));s.estates[i]={level:0,factor:1,lease:false,empty:0};
+  requireCash(estatePrice(i));s.estates[i]={level:0,factor:1,lease:false,empty:0,...newProperty(s.profile.country)};   /* pays, assurance… : sans eux la sauvegarde est refusée au chargement */
  },
  mortgage,
  lease:i=>{const p=s.estates[i];if(p)p.lease=!p.lease;},

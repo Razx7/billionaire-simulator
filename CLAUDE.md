@@ -24,6 +24,10 @@ python3 build.py              # src/ (ordre du manifeste) → index.html   (buil
 tests/run-all.sh              # rapide (~30 s) : tests/check.js + suite historique ; --full : + modules et gros calculs de probabilités
 node tests/check.js           # pages, sauvegarde, probabilités casino, simulation d'origine
 node tests/modules/NOM.js     # test d'un module (casino, IA, RH, marchés, monde, classement…)
+node tests/modules/robot.js [actions=120] [graine]     # robot : clics au hasard, 5 modes × 3 fortunes × ordinateur/téléphone (erreurs JS, NaN, undefined, [object…)
+node tests/modules/savefuzz.js [essais=600] [graine]   # sauvegardes abîmées : un module abîmé ne doit jamais faire perdre la partie
+node tests/modules/longsim.js [années=1] [graine]      # longues parties par mode : fortune finie et cohérente, aller-retour de sauvegarde, step() < 1 s
+node tests/modules/visuel.js [thèmes] [d,t,m]          # toutes les pages × thèmes × 3 tailles : débordement, contraste < 3:1, boutons superposés
 python3 tools/analyze.py      # régénère docs/SYMBOLS.md, FILES.md, OVERRIDES.md
 git push origin main          # GitHub Pages publie index.html (2 à 5 min) ; GitHub Actions lance build --check + tests (onglet Actions)
 ```
@@ -100,3 +104,5 @@ CSS : `src/css/*.css` par domaine (thèmes = variables `--gold`, `--green`, `--p
 - Fluidité : animer seulement `transform`/`opacity` (pas `margin`, `top`, `width` : mise en page à chaque image) ; pas de boucle `requestAnimationFrame` permanente (la Vue Empire ne tourne que sur son onglet, relancée par `render`) ; dans un rafraîchissement périodique, n'écrire dans le DOM que si la valeur a changé.
 - Les `setInterval` des modules (`mp`, `gd`, `mk`, `wm`…) tournent même hors de leur onglet (ils sortent aussitôt) : rester léger.
 - `localStorage` : `billionaire-global-*` (thème), `billionaire-multi-v1` (id + salle), `billionaire-dash-v1`, `billionaire-guide-v1` — non inclus dans la sauvegarde de partie.
+- Rien de lourd dans `step()` ni dans une accroche `onDay` : un rendu WebGL (statuette de trophée) y coûtait 0,4 s ; il est désormais fait après coup (`trophyImgLater`). `longsim.js` mesure le `step()` le plus lent.
+- `ensureV4` assainit aussi les niveaux de `digitalAssets`/`personalProjects`/`rentalAssets` (entiers 0-500), `resaleStock` (lots valides), `disruption` et `esg` (0-100) ; `SAN.txt` et le `txt` du module revenus refusent un objet (plus de « [object Object] »).

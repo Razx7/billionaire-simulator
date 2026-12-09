@@ -5,6 +5,9 @@ Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque
 
 ## 2026-12-09
 
+### Tableau de bord : même « / s » que la barre du haut — `21a8982`
+- Le revenu par seconde sous la fortune nette est maintenant le même que celui de la barre du haut (toutes sources confondues) ; il n'affichait que le résultat des sociétés, loyers et revenus digitaux.
+
 ### Barre du haut : tout ton revenu par seconde — `6152870`
 - Le « + X / s » à gauche du solde compte maintenant toutes tes sources d'argent (sociétés, loyers, dividendes, carrière et contrats, énergie, brevets, médias, IA, grands rachats, coentreprises, bourse des amis…), en moyenne sur les 60 dernières secondes. Avant, il n'affichait que le résultat des sociétés, loyers et revenus digitaux.
 

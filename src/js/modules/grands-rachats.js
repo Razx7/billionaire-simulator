@@ -90,22 +90,22 @@ function acqPage(){
  if(x6Legacy)return head+'<section class="card section"><p class="muted">Les grands rachats sont désactivés dans ce mode de jeu.</p></section>';
  const v=acqState(),w=worth(),day=Math.floor(s.t/DAY),daily=sum(v.own,acqDaily);
  let h=head+'<div class="tiles">'+tile('Groupes rachetés',v.own.length+' / '+ACQ_MAX)+tile('Valeur de revente',compact(acqWorth()))
-  +tile('Dividende / jour',compact(daily),daily?'good':'')+tile('Dividendes cumulés',compact(v.earned))+'</div>';
+  +tile('Dividende / seconde',compact(daily/DAY),daily?'good':'')+tile('Dividendes cumulés',compact(v.earned))+'</div>';
  h+='<section class="card section"><h2>Offres du moment</h2>';
  if(w<ACQ_MIN&&!v.offers.length)h+='<p class="muted">Les vendeurs de groupes établis ne parlent qu’aux fortunes de '+compact(ACQ_MIN)+' et plus (la tienne : '+compact(w)+').</p>';
  else if(v.own.length>=ACQ_MAX)h+='<p class="muted">Tu détiens le maximum de '+ACQ_MAX+' groupes : revends-en un pour recevoir de nouvelles offres.</p>';
  else if(!v.offers.length)h+='<p class="muted">Pas d’offre pour l’instant : de nouveaux vendeurs se présentent dans '+Math.max(1,v.next-day)+' jour(s).</p>';
- else h+='<div class="table"><table><thead><tr><th>Groupe</th><th>Prix</th><th>Dividende estimé / jour</th><th>Rendement</th><th></th></tr></thead><tbody>'
+ else h+='<div class="table"><table><thead><tr><th>Groupe</th><th>Prix</th><th>Dividende estimé / seconde</th><th>Rendement</th><th></th></tr></thead><tbody>'
   +v.offers.map((o,j)=>{const r=o.r*Math.max(.5,1-.04*v.own.length),d=o.p*r*acqMargin();
-   return '<tr><td><strong>'+esc(ACQ_CAT[o.k][0])+'</strong><br><small class="muted">'+esc(ACQ_CAT[o.k][1])+'</small></td><td>'+compact(o.p)+'</td><td class="good">+'+compact(d)+'</td><td>'+percent(r*acqMargin())+' / jour</td><td>'
+   return '<tr><td><strong>'+esc(ACQ_CAT[o.k][0])+'</strong><br><small class="muted">'+esc(ACQ_CAT[o.k][1])+'</small></td><td>'+compact(o.p)+'</td><td class="good">+'+compact(d/DAY)+'/s</td><td>'+percent(r*acqMargin())+' / jour</td><td>'
     +button('Racheter','acqBuy',j,0,o.p>s.cash,'primary')+'</td></tr>';}).join('')
   +'</tbody></table></div><p class="muted">Nouvelles offres dans '+Math.max(1,v.next-day)+' jour(s). Prix fixés à 8, 15 et 25 % de ta fortune le jour de l’offre ; frais de rachat de '+percent(1-ACQ_RESALE)+' (valeur de revente).</p>';
  h+='</section><section class="card section"><h2>Mes groupes</h2>';
  if(!v.own.length)h+='<p class="muted">Aucun groupe racheté pour l’instant.</p>';
- else h+='<div class="table"><table><thead><tr><th>Groupe</th><th>Prix payé</th><th>Dividende / jour</th><th>Déjà versé</th><th></th></tr></thead><tbody>'
-  +v.own.map((o,i)=>'<tr><td><strong>'+esc(ACQ_CAT[o.k][0])+'</strong><br><small class="muted">'+esc(ACQ_CAT[o.k][1])+'</small></td><td>'+compact(o.p)+'</td><td class="good">+'+compact(acqDaily(o))+'</td><td>'+compact(o.e)+'</td><td>'
+ else h+='<div class="table"><table><thead><tr><th>Groupe</th><th>Prix payé</th><th>Dividende / seconde</th><th>Déjà versé</th><th></th></tr></thead><tbody>'
+  +v.own.map((o,i)=>'<tr><td><strong>'+esc(ACQ_CAT[o.k][0])+'</strong><br><small class="muted">'+esc(ACQ_CAT[o.k][1])+'</small></td><td>'+compact(o.p)+'</td><td class="good">+'+compact(acqDaily(o)/DAY)+'/s</td><td>'+compact(o.e)+'</td><td>'
    +button('Revendre ('+compact(o.p*ACQ_RESALE)+')','acqSell',i)+'</td></tr>').join('')+'</tbody></table></div>';
- return h+'<p class="muted">Le dividende varie de ±20 % d’un jour à l’autre. Chaque groupe déjà détenu réduit de 4 % le rendement du suivant.</p></section>';
+ return h+'<p class="muted">Le dividende est versé chaque jour de jeu (affiché ici par seconde) et varie de ±20 % d’un jour à l’autre. Chaque groupe déjà détenu réduit de 4 % le rendement du suivant.</p></section>';
 }
 pages.acq=acqPage;tabs.push(['acq','Grands rachats','◆']);
 {const hub=HUBS.find(h=>h[0]==='firms');if(hub){const at=hub[3].findIndex(t=>t[0]==='business');hub[3].splice(at<0?hub[3].length:at+1,0,['acq','Grands rachats']);}}

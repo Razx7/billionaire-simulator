@@ -30,7 +30,7 @@ function tpHero(){
  return '<section class="dz-hero tp-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="row tp-id"><span class="hero-mark">'+esc(s.profile.logo)+'</span><strong>'+esc(s.profile.group)+'</strong><span class="pill">'+level()+'</span></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net'+(v.net<0?' bad':'')+'" data-live="net">'+compact(v.net)+'</div>'
-  +'<div class="tp-rate '+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s<span class="muted"> · rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span></div>'
+  +'<div class="tp-rate '+(incomeRate()>=0?'good':'bad')+'"><b data-live="income">'+compact(incomeRate())+'</b> / s<span class="muted"> · rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span></div>'
   +'<div class="tp-bar" title="Progression vers le prochain palier"><i id="tpBar" style="width:'+(ms.p*100).toFixed(1)+'%"></i></div>'
   +'<div class="tp-goal"><span id="tpGoal">'+Math.round(ms.p*100)+' % vers '+esc(ms.name)+' · '+compact(ms.next)+'</span>'+(eta>0&&eta/10800<=60?'<span class="muted">≈ '+aiDays(eta)+'</span>':'')+'</div>'
   +tpSpark()+pvHeroLine()+'</section>';

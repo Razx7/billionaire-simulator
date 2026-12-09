@@ -4607,7 +4607,7 @@ function browserSlotLabel(key,i){
 function liveValues(){
  /* affichage seulement : la dette de vie (frais de vie impayés, x6) est retirée de la fortune nette et ajoutée aux dettes ; worth() est inchangé */
  const life=typeof lifeArrears==='function'?lifeArrears():0, f=operating(), net=worth()-life, debt=totalDebt()+life;
- return {cash:s.cash,net,gross:net+debt+s.publicShare,passive:f.net,revenue:f.revenue,expense:f.expense,taxes:f.tax,debt,
+ return {cash:s.cash,net,gross:net+debt+s.publicShare,passive:f.net,income:typeof incomeRate==='function'?incomeRate():f.net,revenue:f.revenue,expense:f.expense,taxes:f.tax,debt,
   business:sum(s.businesses,businessValue),market:stakeValue(),returns:stakeValue()-sum(s.hold,p=>p.basis),
   saving:s.saving+(s.v4?.livretA||0),property:sum(s.estates,(p,i)=>p?estateValue(p,i):0)};
 }
@@ -9990,7 +9990,7 @@ function dashboardWow(){
   +'<section class="dz-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="dz-hero-main"><div class="row"><span class="hero-mark">'+esc(s.profile.logo)+'</span><span><strong>'+esc(s.profile.group)+'</strong></span><span class="pill">'+level()+'</span><small class="muted">'+countryLabel(s.profile.country)+' · '+modes().name+'</small></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net" data-live="net">'+compact(v.net)+'</div>'+pvHeroLine()
-  +'<div class="dz-sub"><span class="'+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s</span><span class="muted">· rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span><span class="muted">· liquidités <b data-live="cash">'+compact(v.cash)+'</b></span></div>'
+  +'<div class="dz-sub"><span class="'+(incomeRate()>=0?'good':'bad')+'"><b data-live="income">'+compact(incomeRate())+'</b> / s</span><span class="muted">· rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span><span class="muted">· liquidités <b data-live="cash">'+compact(v.cash)+'</b></span></div>'
   +'<div class="actions">'+button('Palette de commandes · Ctrl K','dzPalette',0,0,false,'primary')+jump('Carrière','work')+jump('Mes entreprises','owned')+jump('Vue empire','empire')+'</div></div>'
   +'<div class="dz-ring" title="Progression vers le prochain palier"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dz-ring-bg"/><circle id="dzRingC" cx="60" cy="60" r="52" class="dz-ring-fg" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-ms.p)).toFixed(1)+'" transform="rotate(-90 60 60)"/></svg>'
   +'<div class="dz-ring-t"><b id="dzRingP">'+Math.round(ms.p*100)+' %</b><small>vers '+esc(ms.name)+'</small></div></div></section>'
@@ -10256,7 +10256,7 @@ function pvTop(){
  document.getElementById('balance-debt')?.remove();
  let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.before(f);}
  if(f.nextSibling!==b)b.before(f);
- let n=typeof rbRate==='function'&&!offlineRunning?rbRate():0;if(!n)n=Math.min(0,operating().net);const neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
+ const n=incomeRate(), neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
  if(!f.title)f.title='Revenu moyen par seconde de jeu, toutes sources confondues (sociétés, loyers, dividendes, carrière, énergie, brevets, médias, IA, grands rachats, coentreprises…), mesuré sur les 60 dernières secondes.';
 }
@@ -11317,6 +11317,8 @@ setInterval(gainTick,1000);
 const RB_WIN=60;
 let rbSamples=[];
 /* affiché par pvTop (pilotage-courbes.js) dans #balance-flow, à gauche du solde */
+/* valeur unique pour la barre du haut ET le tableau de bord : revenu mesuré, sinon la perte des sociétés si négative */
+function incomeRate(){let n=typeof offlineRunning!=='undefined'&&offlineRunning?0:rbRate();if(!n)n=Math.min(0,operating().net);return n;}
 function rbRate(){
  const t=s.t,e=s.stats.earned,last=rbSamples[rbSamples.length-1];
  if(last&&(t<last[0]||t-last[0]>3600))rbSamples=[];            /* nouvelle partie, chargement ou rattrapage : on repart */
@@ -14553,7 +14555,7 @@ function tpHero(){
  return '<section class="dz-hero tp-hero"><div class="dz-aurora" aria-hidden="true"></div>'
   +'<div class="row tp-id"><span class="hero-mark">'+esc(s.profile.logo)+'</span><strong>'+esc(s.profile.group)+'</strong><span class="pill">'+level()+'</span></div>'
   +'<div class="muted dz-lbl">Fortune nette</div><div class="dz-net'+(v.net<0?' bad':'')+'" data-live="net">'+compact(v.net)+'</div>'
-  +'<div class="tp-rate '+(f.net>=0?'good':'bad')+'"><b data-live="passive">'+compact(f.net)+'</b> / s<span class="muted"> · rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span></div>'
+  +'<div class="tp-rate '+(incomeRate()>=0?'good':'bad')+'"><b data-live="income">'+compact(incomeRate())+'</b> / s<span class="muted"> · rang '+s.lastRank+' / '+(s.rivals.length+1)+'</span></div>'
   +'<div class="tp-bar" title="Progression vers le prochain palier"><i id="tpBar" style="width:'+(ms.p*100).toFixed(1)+'%"></i></div>'
   +'<div class="tp-goal"><span id="tpGoal">'+Math.round(ms.p*100)+' % vers '+esc(ms.name)+' · '+compact(ms.next)+'</span>'+(eta>0&&eta/10800<=60?'<span class="muted">≈ '+aiDays(eta)+'</span>':'')+'</div>'
   +tpSpark()+pvHeroLine()+'</section>';

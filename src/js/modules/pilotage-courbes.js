@@ -81,7 +81,7 @@ function pvTop(){
  document.getElementById('balance-debt')?.remove();
  let f=byId('balance-flow');if(!f){f=document.createElement('small');f.id='balance-flow';b.before(f);}
  if(f.nextSibling!==b)b.before(f);
- let n=typeof rbRate==='function'&&!offlineRunning?rbRate():0;if(!n)n=Math.min(0,operating().net);const neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
+ const n=incomeRate(), neg=n<0, ft=(neg?'−':'+')+compact(Math.abs(n))+' / s';
  if(f.textContent!==ft){f.textContent=ft;f.className=neg?'bad':'good';}
  if(!f.title)f.title='Revenu moyen par seconde de jeu, toutes sources confondues (sociétés, loyers, dividendes, carrière, énergie, brevets, médias, IA, grands rachats, coentreprises…), mesuré sur les 60 dernières secondes.';
 }

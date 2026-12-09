@@ -22,7 +22,7 @@ function browserSlotLabel(key,i){
 function liveValues(){
  /* affichage seulement : la dette de vie (frais de vie impayés, x6) est retirée de la fortune nette et ajoutée aux dettes ; worth() est inchangé */
  const life=typeof lifeArrears==='function'?lifeArrears():0, f=operating(), net=worth()-life, debt=totalDebt()+life;
- return {cash:s.cash,net,gross:net+debt+s.publicShare,passive:f.net,revenue:f.revenue,expense:f.expense,taxes:f.tax,debt,
+ return {cash:s.cash,net,gross:net+debt+s.publicShare,passive:f.net,income:typeof incomeRate==='function'?incomeRate():f.net,revenue:f.revenue,expense:f.expense,taxes:f.tax,debt,
   business:sum(s.businesses,businessValue),market:stakeValue(),returns:stakeValue()-sum(s.hold,p=>p.basis),
   saving:s.saving+(s.v4?.livretA||0),property:sum(s.estates,(p,i)=>p?estateValue(p,i):0)};
 }

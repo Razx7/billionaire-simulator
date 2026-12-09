@@ -19,7 +19,7 @@ function qstDay(){
   if(w>=c.target){
    q.won++;q.cur=null;
    log('Défi accompli','+'+compact(c.target-c.base)+' de fortune en '+(day-c.startDay)+' jours.','good');
-   if(typeof moment==='function')moment({kind:'fortune',level:5,title:'Défi accompli',value:'+'+compact(c.target-c.base),num:c.target-c.base,text:q.won+' défi'+(q.won>1?'s':'')+' réussi'+(q.won>1?'s':'')+' au total.'});
+   if(q.won%10===0&&typeof moment==='function')moment({kind:'fortune',level:5,title:'Défi accompli',value:'+'+compact(c.target-c.base),num:c.target-c.base,text:q.won+' défi'+(q.won>1?'s':'')+' réussi'+(q.won>1?'s':'')+' au total.'});
   }else if(day>=c.startDay+c.days){q.lost++;q.cur=null;log('Défi manqué','Le délai est écoulé : un nouveau défi arrive.','bad');}
   else return;
  }

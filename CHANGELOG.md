@@ -5,6 +5,9 @@ Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque
 
 ## 2026-12-09
 
+### Barre du haut : tout ton revenu par seconde — `6152870`
+- Le « + X / s » à gauche du solde compte maintenant toutes tes sources d'argent (sociétés, loyers, dividendes, carrière et contrats, énergie, brevets, médias, IA, grands rachats, coentreprises, bourse des amis…), en moyenne sur les 60 dernières secondes. Avant, il n'affichait que le résultat des sociétés, loyers et revenus digitaux.
+
 ### Grands rachats : dividende par seconde — `15b901b`
 - Dans la page Grands rachats, le dividende (offres, groupes détenus, total) est affiché par seconde au lieu de par jour. Le versement reste quotidien.
 

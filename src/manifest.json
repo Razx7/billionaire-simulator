@@ -177,6 +177,7 @@
   "js/modules/moments-forts.js",
   "js/modules/moments-achats.js",
   "js/modules/gains-flottants.js",
+  "js/modules/revenu-barre.js",
   "js/modules/evenements-enjeux.js",
   "js/modules/objectif-visible.js",
   "js/modules/quetes-courtes.js",

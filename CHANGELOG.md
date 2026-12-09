@@ -5,6 +5,9 @@ Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque
 
 ## 2026-12-09
 
+### Grands rachats : dividende par seconde — `15b901b`
+- Dans la page Grands rachats, le dividende (offres, groupes détenus, total) est affiché par seconde au lieu de par jour. Le versement reste quotidien.
+
 ### Défi accompli moins envahissant — `cb42885`
 - L'écran plein cadre « Défi accompli » n'apparaît plus qu'un défi réussi sur dix (10ᵉ, 20ᵉ…). Les autres défis sont toujours notés dans le journal.
 

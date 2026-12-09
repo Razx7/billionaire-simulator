@@ -3,6 +3,11 @@
 Toutes les modifications du jeu, de la plus récente à la plus ancienne. Chaque entrée renvoie au commit publié sur `main`
 (le jeu en ligne : https://razx7.github.io/billionaire-simulator/ , mis à jour 2 à 5 minutes après l'envoi).
 
+## 2026-12-09
+
+### Défi accompli moins envahissant — `cb42885`
+- L'écran plein cadre « Défi accompli » n'apparaît plus qu'un défi réussi sur dix (10ᵉ, 20ᵉ…). Les autres défis sont toujours notés dans le journal.
+
 ## 2026-12-05
 
 ### Chasse aux bugs : 10 corrections — `3f029dd` (publié avec `15564a9`)

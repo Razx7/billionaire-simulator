@@ -5044,7 +5044,7 @@ function companyDetailPanel(i){
  const suppliers=s.businesses.map((q,k)=>[k,q]).filter(([k,q])=>q&&k!==i&&stage(k)<stage(i)).map(([k,q])=>[k,businessName(q,k)]);
  const same=s.businesses.map((q,k)=>[k,q]).filter(([k,q])=>q&&k!==i&&k%companyCatalog.length===i%companyCatalog.length).map(([k,q])=>[k,businessName(q,k)]);
  const section=companyTab==='overview'?metrics([['Chiffre d’affaires / s',exact(f.revenue)],['Salaires / s',exact(f.payroll)],['Charges fixes / s',exact(f.fixed)],['Impôts / s',exact(f.tax)],['Bénéfice net / s',exact(f.net)],['Valeur estimée',exact(businessValue(b,i))],['Trésorerie professionnelle',exact(o.capital)],['Crédit professionnel',exact(o.loan)],['Effectif',b.staff.length+' / '+maxTeam(b)],['Réputation',Math.round(reputation(b))+' / 100'],['Stress',Math.round(b.stress)+' / 100'],['Clients / s',f.clients]])
-  +'<div class="actions">'+button('Développer · '+exact(upCost),'upgrade',i,0,b.level>=20||s.t<permitSeconds(upCost),'primary')+button('Gérer les salariés','team',i)+button('Vendre la société','sellBusiness',i)+(hasRole(b,6)?button(b.automation?'Arrêter l’auto-développement':'Auto-développement','bizAuto',i):'')+'</div>'
+  +'<div class="actions"'+(s.t<permitSeconds(upCost)?' data-unlock-at="'+permitSeconds(upCost)+'"':'')+'>'+button('Développer · '+exact(upCost),'upgrade',i,0,b.level>=20||s.t<permitSeconds(upCost),'primary')+button('Gérer les salariés','team',i)+button('Vendre la société','sellBusiness',i)+(hasRole(b,6)?button(b.automation?'Arrêter l’auto-développement':'Auto-développement','bizAuto',i):'')+'</div>'
   +'<details class="section"><summary>Estimation avant amélioration</summary>'+estimateHTML(upCost,{net:f.net,revenue:f.revenue,expense:f.payroll+f.fixed+f.tax},{net:up.net,revenue:up.revenue,expense:up.payroll+up.fixed+up.tax})+'</details>'
  :companyTab==='pricing'?'<div class="form-row">'+entry('Nom commercial','officeName',o.name,'text','maxlength="45"')+entry('Coefficient de prix','officePrice',o.price,'number','min=".65" max="1.55" step=".01"')+chooseCountry('officeCountry',o.country)
   +select('Exportation','officeExport',[[-1,'Marché national'],...positionOptions],o.exportTo)+select('Fournisseur interne','supplier',[[-1,'Marché externe'],...suppliers],o.supplier)+'</div><div class="actions">'+button('Appliquer la stratégie','configure',i,0,false,'primary')+'</div>'
@@ -6868,7 +6868,7 @@ function businessCatalogV3(){
    const [name,base,sector,tech]=companies[i], open=freeCompany(i)!==undefined, cost=companyCost(i,selectedCountry), preview=businessFinance({level:1,rep:0,stress:0,staff:[],automation:false,office:{...newOffice(selectedCountry),cost}},i);
    const locked=!open||s.t<permitSeconds(base)||tech!==undefined&&!s.tech[tech];
    return '<tr><td>'+sectorIco(sector)+'<span class="sec-txt"><strong>'+esc(name)+'</strong><small class="muted">'+esc(sectors[sector])+'</small></span></td><td>'+exact(cost)+'</td><td>'+exact(preview.net)+'</td><td>'+(preview.net>0?secondsLabel(cost/preview.net):'Indéterminé')+'</td>'
-    +'<td class="wrap">'+esc(permitLabel(base))+(tech!==undefined?'<small>Recherche : '+esc(techs[tech][0])+'</small>':'')+'</td><td>'+s.businesses.filter((x,k)=>x&&k%companyCatalog.length===i).length+' / 4</td>'
+    +'<td class="wrap"><span data-permit="'+base+'"'+(s.t<permitSeconds(base)?' data-unlock-at="'+permitSeconds(base)+'"':'')+'>'+esc(permitLabel(base))+'</span>'+(tech!==undefined?'<small>Recherche : '+esc(techs[tech][0])+'</small>':'')+'</td><td>'+s.businesses.filter((x,k)=>x&&k%companyCatalog.length===i).length+' / 4</td>'
     +'<td><div class="actions">'+button('Créer','firm',i,1,locked||s.cash<cost,'primary')+button('Créer 2','firm',i,2,locked||s.cash<round(cost*2)||companies.filter((_,j)=>j%companyCatalog.length===i&&!s.businesses[j]).length<2)+'</div></td></tr>';
   }).join('')+'</tbody></table></div>'+pager;
 }
@@ -15532,6 +15532,17 @@ Object.assign(actions,{
 });
 {const _p=lbcPaint;lbcPaint=function(){const r=_p.apply(this,arguments);try{phsApply();}catch(e){}return r;};}
 onEnsure(ensurePhs);onWorth(phsWorth);
+/* ===== Licences en direct =====
+   Les textes « Licence commerciale dans … » et les boutons grisés par une licence étaient écrits au moment du rendu : ils restaient figés
+   jusqu'à une action. Ici, chaque seconde de jeu : (1) les libellés `[data-permit]` se recalculent ; (2) dès qu'une licence arrive à échéance
+   (`[data-unlock-at]` ≤ temps de jeu), la page est rafraîchie une fois pour dégriser le bouton. Rien ne bouge quand le jeu est en pause. */
+function permitLive(){
+ if(!session||s.paused||document.hidden)return;
+ const v=byId('view');if(!v)return;
+ v.querySelectorAll('[data-permit]').forEach(el=>{const t=permitLabel(Number(el.dataset.permit));if(el.textContent!==t)el.textContent=t;});
+ for(const el of v.querySelectorAll('[data-unlock-at]'))if(s.t>=Number(el.dataset.unlockAt)){render(true);break;}
+}
+setInterval(permitLive,1000);
 boot();bootT=s.t;document.documentElement.dataset.ready='1';titleStart();
 /* La copie IndexedDB est lue en arrière-plan : le jeu démarre tout de suite depuis localStorage. Si IndexedDB contient une sauvegarde
    plus récente (localStorage vidé ou saturé) et que le joueur n'a encore rien fait, on la recharge. Les sauvegardes sont suspendues

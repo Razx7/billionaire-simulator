@@ -216,6 +216,7 @@
   "js/modules/revente-appli/immo.js",
   "js/modules/revente-appli/alertes.js",
   "js/modules/revente-appli/boutique.js",
+  "js/modules/permis-en-direct.js",
   "js/core/demarrage.js",
   "html/20-polices-et-fermeture.html",
   "assets/photos-immobilier.html",

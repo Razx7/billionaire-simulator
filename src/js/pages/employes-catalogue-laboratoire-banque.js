@@ -46,7 +46,7 @@ function businessCatalogV3(){
    const [name,base,sector,tech]=companies[i], open=freeCompany(i)!==undefined, cost=companyCost(i,selectedCountry), preview=businessFinance({level:1,rep:0,stress:0,staff:[],automation:false,office:{...newOffice(selectedCountry),cost}},i);
    const locked=!open||s.t<permitSeconds(base)||tech!==undefined&&!s.tech[tech];
    return '<tr><td>'+sectorIco(sector)+'<span class="sec-txt"><strong>'+esc(name)+'</strong><small class="muted">'+esc(sectors[sector])+'</small></span></td><td>'+exact(cost)+'</td><td>'+exact(preview.net)+'</td><td>'+(preview.net>0?secondsLabel(cost/preview.net):'Indéterminé')+'</td>'
-    +'<td class="wrap">'+esc(permitLabel(base))+(tech!==undefined?'<small>Recherche : '+esc(techs[tech][0])+'</small>':'')+'</td><td>'+s.businesses.filter((x,k)=>x&&k%companyCatalog.length===i).length+' / 4</td>'
+    +'<td class="wrap"><span data-permit="'+base+'"'+(s.t<permitSeconds(base)?' data-unlock-at="'+permitSeconds(base)+'"':'')+'>'+esc(permitLabel(base))+'</span>'+(tech!==undefined?'<small>Recherche : '+esc(techs[tech][0])+'</small>':'')+'</td><td>'+s.businesses.filter((x,k)=>x&&k%companyCatalog.length===i).length+' / 4</td>'
     +'<td><div class="actions">'+button('Créer','firm',i,1,locked||s.cash<cost,'primary')+button('Créer 2','firm',i,2,locked||s.cash<round(cost*2)||companies.filter((_,j)=>j%companyCatalog.length===i&&!s.businesses[j]).length<2)+'</div></td></tr>';
   }).join('')+'</tbody></table></div>'+pager;
 }
